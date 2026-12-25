@@ -14,7 +14,7 @@ Tv:n är bordet, varje spelare har sin egen mobil som handkontroll. Inget konto.
 - Stjärnor köper hjälp: årtiondet (1), dubbla (2, rätt svar ger en film till), köp filmen (3), sno en film (4, sker vid facit, aldrig någons sista film, stjärnorna tillbaka om inget finns).
 - Läge Alla samtidigt: alla svarar på samma film.
 - Läge En i taget: när svaret låsts har de andra 20 sekunder att utmana med en annan plats för en stjärna. Hade den första fel får den första utmanaren med rätt plats filmen.
-- Räcker filmerna med klipp till ett helt parti (minst 40 i urvalet) används bara de. Annars blandas de med filmer som bara har ledtråd.
+- Räcker filmerna med klipp till ett helt parti (minst 30 i urvalet) används bara de. Annars blandas de med filmer som bara har ledtråd.
 - Vid facit rullar årtalet fram på tv:n i 1,5 sekunder innan resultatet visas, även på mobilerna. Nästa film kommer av sig själv efter 20 sekunder om ingen trycker Vänta, vi pratar.
 - Vill se den: varje spelare kan spara filmen vid facit. På slutskärmen visas de filmer flest vill se, till nästa filmkväll.
 - Filmer: Allt blandat, Kända filmer eller Filmnörd (stumfilm, världsfilm och klassiker). Fler urval ligger under Fler val.

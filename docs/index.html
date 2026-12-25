@@ -1017,7 +1017,7 @@ var _a, _b, _c, _d, _e, _f;
     let alla = blanda(F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])));
     for (const nyckel of ["k", "fri"]) {
       const bio = alla.filter((i) => F[i][nyckel].length);
-      if (ytKlar && bio.length >= 40) alla = bio;
+      if (ytKlar && bio.length >= 30) alla = bio;
     }
     alla.sort((a, b2) => sett.indexOf(b2) - sett.indexOf(a));
     H.hog = alla;

@@ -160,7 +160,7 @@ function hFacit(){const f=F[H.nu],a=akt();let tagen=false;
   H.kast.push(H.nu);H.fas='facit';H.facitNar=Date.now();if(!hAvgjort()&&H.sp.some(p=>p.kort.length>=H.mal))H.handelser.push('Oavgjort i toppen, en film till');setTimeout(()=>ton(tagen?[523,659,784]:[330,247]),1700)}
 function hStart(){const sett=las(K+'-sett',[]);let alla=blanda(F.map((f,i)=>i).filter(i=>PACK[H.pack][1](F[i])));
   /* räcker filmerna med klipp till ett helt parti används bara de */
-  for(const nyckel of['k','fri']){const bio=alla.filter(i=>F[i][nyckel].length);if(ytKlar&&bio.length>=40)alla=bio}
+  for(const nyckel of['k','fri']){const bio=alla.filter(i=>F[i][nyckel].length);if(ytKlar&&bio.length>=30)alla=bio}
   alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a));H.hog=alla;H.kast=[];H.tur=-1;H.extra=0;H.forh=null;H.handelser=[];H.sp.forEach(p=>{p.kort=[H.hog.pop()];p.stj=2;p.vill=[];p.st={r:0,ti:0,rad:0,max:0}});hRunda()}
 const FARG=['#ffd166','#7fe0d2','#ff9e80','#a7c7ff','#d3f07a','#f6a6d7','#c9b6ff','#ffffff','#ffb400','#6fd3ff'];
 const ledigFarg=()=>FARG.findIndex((_,i)=>!H.sp.some(p=>p.f===i));
