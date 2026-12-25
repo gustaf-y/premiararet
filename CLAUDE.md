@@ -5,5 +5,5 @@ Läs SPEC.md först. Svara Gustaf på svenska, kort, utan tankstreck. Repot är 
 - Lägg nya filmer sist i `filmer.txt`, formatet står överst i filen. Sparade spel pekar på platsen i listan. Året är första premiären i världen.
 - Spelet ska fungera i tv-webbläsare från Chrome 68. `utlagg.js` tolkar om syntaxen men inte funktioner: använd inte Object.hasOwn, .at eller replaceAll.
 - Allt från nätet tvättas i mTvatta och hTa och skrivs ut med esc.
-- Spela aldrig upp trailers eller musikklipp i spelet, se Inte i v1 i SPEC.md.
+- Filmklipp spelas bara i YouTubes egen inbäddade spelare på tv:n (bioSynk i `spel.js`): hel, synlig och utan något ovanpå. Klippets titel på YouTube får aldrig innehålla ett årtal. Ladda aldrig ner klipp. Se Filmklippen i SPEC.md.
 - `npm run check` ska vara grön och granskaren ha sagt GODKÄNT före PR. Arbeta på en claude/-gren. Merga aldrig utan Gustafs ja: main är det familjen spelar.

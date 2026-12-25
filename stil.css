@@ -22,7 +22,6 @@ label{display:block;font-weight:600;margin:18px 0 6px;color:var(--dov)}
 .scen{margin:0}
 .duk{padding:18px 0;min-height:130px;display:grid;align-content:center;text-align:center;font-size:19px}
 .duk p{margin:4px 0}.duk .ar{font-size:76px}.duk h2{font-size:28px;margin:4px 0}.duk .mer{font-size:16px;color:var(--dov)}
-.em{font-size:42px;line-height:1.2;margin:0}
 .st{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}.st div{flex:1 0 auto;background:var(--deep);border-radius:10px;padding:6px 12px;font-size:14px}
 .st .nu{background:var(--ink);color:var(--text)}.st b{display:block;font-size:16px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .remsa{list-style:none;margin:12px 0;padding:0}
@@ -33,7 +32,7 @@ label{display:block;font-weight:600;margin:18px 0 6px;color:var(--dov)}
 .remsa .ny{background:var(--ink);color:var(--text)}
 /* mobilen i tv-läge */
 .mtopp{display:flex;align-items:baseline;padding-bottom:10px;color:var(--dov)}.mtopp>*{margin-right:10px}.mtopp b{font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}.mtopp #mtid{margin:0 0 0 auto;font-weight:800;color:var(--ink);font-size:19px;flex:none}
-.mled{text-align:center;min-height:104px}.mled p{margin:0}
+.mled{text-align:center;min-height:56px;display:grid;align-content:center;font-weight:600}.mled p{margin:0}
 .mini{display:flex;margin:6px 0 12px}.mini i{flex:1 1 0;max-width:64px;margin:0 2px;font-style:normal;font-weight:700;font-size:13px;text-align:center;color:#000;border-radius:5px;padding:4px 0}.mini .ute{opacity:.28}.mini .nu{outline:2px solid #fff;outline-offset:1px}.mini{justify-content:center}
 .kortet{background:var(--f,#1c1c1c);color:#000;border-radius:20px;padding:22px 18px;text-align:center;min-height:176px;display:grid;align-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.kortet.in{animation:in .18s ease-out}.kortet p{margin:0 0 6px;font-weight:600}.kortet h2{font-size:27px}.kortet .ar{font-size:60px;margin-top:4px}
 .kortet.klart{background:var(--ink);cursor:default;min-height:120px}@keyframes in{from{transform:scale(.94);opacity:.3}}
@@ -61,7 +60,8 @@ main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:fl
 .tvvill{margin:0;flex:none;color:var(--dov);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvvill b{color:var(--gul);margin-right:1vw}
 .tvhand{flex:none;font-size:3vh;color:var(--gul);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 2vw}.tvhand p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvhand p:only-child{grid-column:1/-1}
 .tv button{font-size:3vh}
-.tv .em{font-size:14vh}.tv .em span{display:inline-block;margin:0 .08em;animation:pop .5s both}@keyframes pop{from{transform:scale(0)}}
+#bio{position:fixed;left:4vw;top:3vh;visibility:hidden;background:var(--deep)}#bio.pa{visibility:visible}#bio iframe{display:block;width:100%;height:100%;border:0}
+.tv .bio .duk{height:100%;min-height:0;padding:0;text-align:left;font-size:3.6vh}.tv .bio .duk .ar{font-size:17vh}.tv .bio .duk h2{font-size:5vh}.tv .bio .mer{font-size:3vh}.tv .bio #tvtext{font-size:5.4vh;font-weight:800;line-height:1.1;min-height:2.2em}.tv .bio .tvfraga{font-size:3.6vh;color:var(--dov)}
 .sen,.tv.facit .tvsp,.tv.facit .tvhand,.drojd{animation:tona .4s 1.6s both}@keyframes tona{from{opacity:0}}
 .konf{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}.konf i{position:absolute;top:-4vh;width:1.4vw;height:2.4vh;animation:fall 3.5s linear both}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
