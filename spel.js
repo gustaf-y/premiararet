@@ -130,7 +130,7 @@ const akt=()=>H.sp.find(p=>p.id===H.akt);
 function hRunda(){const redo=H.forh,i=redo?redo.i:hDra();H.forh=null;if(i==null){hSlut();return}
   H.r++;H.nu=i;H.fas='gissa';H.paus=null;H.uppl=false;H.vanta=false;H.handelser=[];H.till=Date.now()+H.tid*1000;
   if(H.lage==='tur'){for(let v=0;v<H.sp.length;v++){H.tur=((H.tur??-1)+1)%H.sp.length;if(!borta(H.sp[H.tur]))break}H.akt=H.sp[H.tur].id}else H.akt='';
-  H.klipp=redo&&redo.k&&!ytFel[redo.k]?redo.k:klippTill(i);H.laddar=Date.now();if(H.klipp)H.fas='ladda';
+  H.klipp=redo&&redo.k&&ytKlar&&!ytFel[redo.k]?redo.k:klippTill(i);H.laddar=Date.now();if(H.klipp)H.fas='ladda';
   H.sp.forEach(p=>{p.svar=tomt();p.res=null});
   const sett=las(K+'-sett',[]).filter(x=>x!==i);sett.push(i);spara(K+'-sett',sett);ton([392,523])}
 function hKor(){H.fas='gissa';H.till=Date.now()+H.tid*1000}
@@ -180,7 +180,7 @@ function hTa(d){
     if(d.a==='rost'&&typeof d.v==='boolean')H.rost=d.v;if(d.a==='start')hStart()}
   else if(d.r!==H.r)return;
   else if(H.fas==='ladda'){
-    if(d.a==='utan'){H.klipp='';hKor()}}
+    if(d.a==='utan')utanKlipp()}
   else if((H.fas==='gissa'||H.fas==='utmana')&&d.a==='paus'){if(typeof d.v!=='boolean'||d.v===(H.paus!=null))return;if(d.v)H.paus=Math.max(0,H.till-Date.now());else{H.till=Date.now()+H.paus;H.paus=null}}
   else if(H.paus!=null)return;
   else if(H.fas==='gissa'){const s=p.svar;if(s.klar||(H.akt&&H.akt!==id))return;
@@ -201,7 +201,7 @@ function hTa(d){
   else if(H.fas==='facit'&&d.a==='vill'&&typeof d.v==='boolean'){p.vill=(p.vill||[]).filter(i=>i!==H.nu);if(d.v)p.vill.push(H.nu)}
   else if(H.fas==='slut'&&d.a==='igen'){H.fas='lobby';H.sp.forEach(q=>{q.kort=[];q.res=null;q.stj=2})}
   hKolla();hUt()}
-function hKolla(){if(H.fas==='facit'&&nastaMs()===0&&H.sp.some(p=>!borta(p))){hNasta();return true}if(H.fas==='ladda'&&Date.now()-H.laddar>45000){if(++ytMiss>1)ytKlar=false;H.klipp='';hKor();return true}if(!['gissa','utmana'].includes(H.fas)||H.paus!=null)return false;
+function hKolla(){if(H.fas==='facit'&&nastaMs()===0&&H.sp.some(p=>!borta(p))){hNasta();return true}if(H.fas==='ladda'&&Date.now()-H.laddar>45000){utanKlipp();return true}if(!['gissa','utmana'].includes(H.fas)||H.paus!=null)return false;
   if(H.akt&&!akt()){hRunda();return true}
   const slut=Date.now()>=H.till;
   if(H.fas==='gissa'&&H.akt){if(slut||hKlar(akt())||borta(akt())){hLas();return true}return false}
@@ -243,13 +243,15 @@ const TEXT_EFTER=8000;
 function trappa(d,kvar){const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana';
   return{c:!d.klipp?f.c:u||kvar<d.tid*1000-TEXT_EFTER?f.t:'',m:[(u||del<.5)&&f.a?'Med '+f.a:'',u||del<.25?'Regi: '+f.d:'']}}
 /* Filmklippen spelas i YouTubes egen spelare, alltid hel och utan något ovanpå. Klockan startar först när klippet rullar, så reklam stjäl ingen tid */
-const BORJA=8;let yt,ytKlar=false,ytNu='',ytTid=0,ytNar=0,ytPaus=false,ytBytt=false,ytMiss=0;const ytFel={};
+const BORJA=8;let yt,ytKlar=false,ytNu='',ytTid=0,ytNar=0,ytPaus=false,ytBytt=false,ytMiss=0,ytRor=false,ytSist=0;const ytFel={};
 const klippTill=i=>{const l=ytKlar?F[i].k.filter(v=>!ytFel[v]):[];return l.length?slump(l):''};
 function bioStart(){if(yt)return;self.onYouTubeIframeAPIReady=()=>{const e=document.createElement('div');e.id='bio';e.innerHTML='<div id="yt"></div>';document.body.append(e);
     yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,rel:0,playsinline:1,disablekb:1,fs:0,iv_load_policy:3,origin:location.origin},events:{onReady:()=>{ytKlar=true;if(H)tvRita()},
       onError:()=>{if(!H||!H.klipp||!ytNu)return;const f=H.fas==='facit'&&H.forh;if(f){ytFel[f.k]=1;f.k=klippTill(f.i);return}ytFel[H.klipp]=1;H.klipp=klippTill(H.nu);if(!H.klipp&&H.fas==='ladda')hKor();hUt()}}})};
   HAMTA('https://www.youtube.com/iframe_api').catch(()=>{})}
 /* YouTube vill ha minst 480 gånger 270 */
+/* Står spelaren helt still två filmer i rad når tv:n inte klippen: sluta försöka. Reklam räknas inte */
+function utanKlipp(){if(!ytRor&&++ytMiss>1)ytKlar=false;H.klipp='';hKor()}
 const bioHojd=()=>Math.max(H.sp.length>6?46:56,27200/innerHeight);
 function bioSynk(){const e=document.getElementById('bio');if(!e)return;const pa=ytKlar&&!!H.klipp&&['ladda','gissa','utmana','facit'].includes(H.fas);
   e.className=pa?'pa':'';if(!pa){if(ytNu){ytNu='';yt.stopVideo()}return}
@@ -257,11 +259,11 @@ function bioSynk(){const e=document.getElementById('bio');if(!e)return;const pa=
   /* nästa klipp laddas redan under facit, så att reklamen hamnar medan ni pratar */
   if(H.fas==='facit'&&!H.forh&&Date.now()-H.facitNar>9000&&!hAvgjort()){const i=hDra();if(i!=null)H.forh={i,k:klippTill(i)}}
   const f=H.fas==='facit'?H.forh:null,id=f?f.k:H.klipp,nyckel=H.r+(f?1:0)+id;if(!id)return;
-  if(ytNu!==nyckel){ytNu=nyckel;ytTid=0;ytNar=Date.now();ytPaus=ytBytt=false;if(f)f.klar=false;yt.loadVideoById({videoId:id,startSeconds:BORJA});return}
+  if(ytNu!==nyckel){ytNu=nyckel;ytTid=0;ytNar=Date.now();ytPaus=ytBytt=ytRor=false;if(f)f.klar=false;yt.loadVideoById({videoId:id,startSeconds:BORJA});return}
   const s=yt.getPlayerState(),t=yt.getCurrentTime()||0,hel=yt.getDuration()||0;
   yt.setVolume(H.fas==='facit'?35:100);
   if(f||H.fas==='ladda'){if(f&&f.klar)return;if(s===2)yt.playVideo();
-    if(s!==1)ytBytt=true;
+    if(s!==1)ytBytt=true;if(t!==ytSist&&Date.now()-ytNar>2500)ytRor=true;ytSist=t;
     if(s===1&&(ytBytt||Date.now()-ytNar>3000)&&Date.now()-ytNar>700&&ytTid>=BORJA-1&&t>ytTid&&t<BORJA+20){ytMiss=0;if(f){f.klar=true;yt.pauseVideo();H.facitNar=Math.min(H.facitNar,Date.now()-NASTA_MS+3500)}else hKor();ytTid=0;hUt();return}
     ytTid=s===1?t:0;return}
   if(H.paus!=null){if(s===1){ytPaus=true;yt.pauseVideo()}return}

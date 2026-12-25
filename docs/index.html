@@ -901,7 +901,7 @@ var _a, _b, _c, _d, _e, _f;
       }
       H.akt = H.sp[H.tur].id;
     } else H.akt = "";
-    H.klipp = redo && redo.k && !ytFel[redo.k] ? redo.k : klippTill(i);
+    H.klipp = redo && redo.k && ytKlar && !ytFel[redo.k] ? redo.k : klippTill(i);
     H.laddar = Date.now();
     if (H.klipp) H.fas = "ladda";
     H.sp.forEach((p) => {
@@ -1072,10 +1072,7 @@ var _a, _b, _c, _d, _e, _f;
       if (d.a === "start") hStart2();
     } else if (d.r !== H.r) return;
     else if (H.fas === "ladda") {
-      if (d.a === "utan") {
-        H.klipp = "";
-        hKor2();
-      }
+      if (d.a === "utan") utanKlipp2();
     } else if ((H.fas === "gissa" || H.fas === "utmana") && d.a === "paus") {
       if (typeof d.v !== "boolean" || d.v === (H.paus != null)) return;
       if (d.v) H.paus = Math.max(0, H.till - Date.now());
@@ -1158,9 +1155,7 @@ var _a, _b, _c, _d, _e, _f;
       return true;
     }
     if (H.fas === "ladda" && Date.now() - H.laddar > 45e3) {
-      if (++ytMiss > 1) ytKlar = false;
-      H.klipp = "";
-      hKor2();
+      utanKlipp2();
       return true;
     }
     if (!["gissa", "utmana"].includes(H.fas) || H.paus != null) return false;
@@ -1262,6 +1257,10 @@ var _a, _b, _c, _d, _e, _f;
     };
     HAMTA("https://www.youtube.com/iframe_api").catch(() => {
     });
+  }, utanKlipp2 = function() {
+    if (!ytRor && ++ytMiss > 1) ytKlar = false;
+    H.klipp = "";
+    hKor2();
   }, bioSynk2 = function() {
     const e = document.getElementById("bio");
     if (!e) return;
@@ -1291,7 +1290,7 @@ var _a, _b, _c, _d, _e, _f;
       ytNu = nyckel;
       ytTid = 0;
       ytNar = Date.now();
-      ytPaus = ytBytt = false;
+      ytPaus = ytBytt = ytRor = false;
       if (f) f.klar = false;
       yt.loadVideoById({ videoId: id, startSeconds: BORJA });
       return;
@@ -1302,6 +1301,8 @@ var _a, _b, _c, _d, _e, _f;
       if (f && f.klar) return;
       if (s === 2) yt.playVideo();
       if (s !== 1) ytBytt = true;
+      if (t !== ytSist && Date.now() - ytNar > 2500) ytRor = true;
+      ytSist = t;
       if (s === 1 && (ytBytt || Date.now() - ytNar > 3e3) && Date.now() - ytNar > 700 && ytTid >= BORJA - 1 && t > ytTid && t < BORJA + 20) {
         ytMiss = 0;
         if (f) {
@@ -1571,7 +1572,7 @@ var _a, _b, _c, _d, _e, _f;
     app.innerHTML = V[S.fas]();
     spara(K, S);
   };
-  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hFacit = hFacit2, hStart = hStart2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, bioStart = bioStart2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, rulla = rulla2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSvep = mSvep2, mGissat = mGissat2, mVisaForslag = mVisaForslag2, mHjalp = mHjalp2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, rita = rita2;
+  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hFacit = hFacit2, hStart = hStart2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, bioStart = bioStart2, utanKlipp = utanKlipp2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, rulla = rulla2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSvep = mSvep2, mGissat = mGissat2, mVisaForslag = mVisaForslag2, mHjalp = mHjalp2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, rita = rita2;
   const F = [
     ["Casablanca", "1942", "Michael Curtiz", "En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.", "M", "Humphrey Bogart", "JsTkC8OxpOs 93WuCPokDr0", ""],
     ["Citizen Kane", "1941", "Orson Welles", "En reporter försöker förstå vad en tidningskungs sista ord betydde.", "M", "Orson Welles", "ttTyXqwsP0o Rfl2M8B9WA8", ""],
@@ -2242,7 +2243,7 @@ var _a, _b, _c, _d, _e, _f;
   }
   const TEXT_EFTER = 8e3;
   const BORJA = 8;
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytPaus = false, ytBytt = false, ytMiss = 0;
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytPaus = false, ytBytt = false, ytMiss = 0, ytRor = false, ytSist = 0;
   const ytFel = {};
   const klippTill = (i) => {
     const l = ytKlar ? F[i].k.filter((v) => !ytFel[v]) : [];

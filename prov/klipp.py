@@ -58,7 +58,8 @@ with sync_playwright() as p:
     E("__yt.reklam=200;__prov.H.till=0");fas('facit');tv.wait_for_timeout(1700);A.click('#mnasta');fas('gissa');assert E('__prov.H.klipp')
     # klippet kommer aldrig: klockan startar ändå, och efter två i rad stängs klippen av
     E("__yt.reklam=1e6;__prov.H.till=0");fas('facit');tv.wait_for_timeout(1700);A.click('#mnasta');fas('ladda');E('__prov.H.laddar-=45000');fas('gissa');assert E('__prov.H.klipp')=='' and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext')
-    E("__yt.reklam=200;__prov.H.lage='tur';__prov.H.till=0");fas('facit');tv.wait_for_timeout(1700);A.click('#mnasta');fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
+    E("__prov.H.till=0");fas('facit');tv.wait_for_timeout(1700);A.click('#mnasta');fas('ladda');B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');E("__prov.H.till=0");fas('facit');tv.wait_for_timeout(1700);A.click('#mnasta');fas('gissa',2000);assert E('__prov.H.klipp')=='','två stillastående i rad ska stänga av klippen'
+    tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()');tv.wait_for_timeout(400);E("__yt.reklam=200;__prov.H.lage='tur';__prov.H.till=0");fas('facit');tv.wait_for_timeout(1700);A.click('#mnasta');fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
     while g.query_selector('#svep'):g.click('#mfore');g.wait_for_timeout(60)
     g.wait_for_timeout(520);E("__prov.H.sp.forEach(p=>p.stj=3)");g.click('#mklar');fas('utmana');synlig();tv.screenshot(path='f9.png');E("__prov.H.till=0;__prov.H.lage='alla'");fas('facit');tv.wait_for_timeout(1700);A.click('#mnasta');fas('gissa')
     # en liten tv: spelaren får aldrig bli mindre än YouTube tillåter
