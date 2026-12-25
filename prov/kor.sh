@@ -1,0 +1,7 @@
+#!/bin/bash
+# Kräver: pip install playwright. Sätt CHROME om Playwright inte har en egen webbläsare.
+set -e
+python3 prov/en_mobil.py | tail -1
+node prov/srv.cjs & P=$!; trap "kill $P" EXIT; sleep 1
+cd "$(mktemp -d)"; R="$OLDPWD/prov"
+python3 "$R/fel.py" | tail -1; python3 "$R/varv2.py"; python3 "$R/mask.py"; python3 "$R/tv2.py" 1 | tail -1; python3 "$R/tv2.py" 2 tio | tail -1

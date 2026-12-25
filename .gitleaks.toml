@@ -1,0 +1,12 @@
+title = "Nyckelvakten"
+
+# Alla gitleaks vanliga regler gäller.
+[extend]
+useDefault = true
+
+# ntfy-ämnet fungerar som ett lösenord och ska ligga som secret NTFY_TOPIC.
+[[rules]]
+id = "ntfy-amne"
+description = "ntfy-ämne skrivet direkt i koden"
+regex = '''ntfy\.sh/[A-Za-z0-9_-]{6,}'''
+keywords = ["ntfy.sh/"]

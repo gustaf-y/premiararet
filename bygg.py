@@ -1,0 +1,33 @@
+s=open('bas.html').read();nya=open('nya.txt').read().rstrip('\n')+'\n'+open('nya2.txt').read().rstrip('\n')
+import re,json
+EM=dict(l.split('=',1) for l in open('emoji.txt').read().strip().split('\n'))
+EM={k:re.sub('🪞','👄',v).replace('🪶','🌳').replace('🪖','💣').replace('🥷','👊').replace('🫰','👌').replace('🪜','😢').replace('🪵','🔨').replace('🪑','🌙').replace('🩸','💧').replace('🩱','👙').replace('🩰','💃').replace('🪙','💰') for k,v in EM.items()}
+SK=dict(l.split('=',1) for l in open('skadis.txt').read().strip().split('\n'))
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:60]);s=s.replace(a,b)
+r("hajar i vattnet.`.split","hajar i vattnet.\n"+nya+"`.split")
+r("sv:['Svenska',f=>f.s]}","sv:['Svenska',f=>f.s],fam:['Familj',f=>FAM.has(f.t)]}")
+titlar=re.findall(r'^([^|\n]+)\|\d{4}\|',s.replace('const F=`',''),re.M)
+assert set(EM)==set(titlar),(set(EM)^set(titlar));assert not set(SK)-set(titlar),set(SK)-set(titlar)
+r("return{t,y:+y,d,c,s:!!s}});","return{t,y:+y,d,c,s:!!s,a:SK[t]||'',e:EM[t]}});")
+r("const F=`","const SK="+json.dumps(SK,ensure_ascii=False)+";\nconst EM="+json.dumps(EM,ensure_ascii=False)+";\nconst F=`")
+r("(S.visad?`<h2>${esc(f.t)}</h2>`:'')+`<p>${esc(f.c)}</p>`)","(S.visad?`<h2>${esc(f.t)}</h2>`:'')+`<p class=\"em\">${f.e}</p><p>${esc(f.c)}</p>`+(S.mer?`<p class=\"mer\">Regi: ${esc(f.d)}${f.a?'. Med '+esc(f.a):''}</p>`:''))")
+r("${b('titel',S.visad","${S.mer?'':b('mer','Regissör och skådespelare')}${b('titel',S.visad")
+r("titel:()=>S.visad=true,","titel:()=>S.visad=true,mer:()=>S.mer=true,")
+r("visad:false,ut:null","visad:false,mer:false,ut:null")
+r(".duk p{margin:0}",".duk p{margin:0}.duk .mer{font-size:16px;margin-top:8px}")
+r("const PACK=","""const FAM=new Set(['Bambi','Trollkarlen från Oz','Snövit och de sju dvärgarna','Lady och Lufsen','Pongo och de 101 dalmatinerna','Mary Poppins','Sound of Music','Djungelboken','Aristocats','Robin Hood','Stjärnornas krig','E.T.','Ghostbusters','Karate Kid','Ronja Rövardotter','Tillbaka till framtiden','Den lilla sjöjungfrun','Ensam hemma','Aladdin','Lejonkungen','Toy Story','Shrek','Harry Potter och de vises sten','Hitta Nemo','Pirates of the Caribbean','Råttatouille','Mamma Mia!','Upp','Frost','Insidan ut','Zootropolis','Barbie','Insidan ut 2','Pinocchio','Askungen','Peter Pan','Törnrosa','Emil i Lönneberga','Tjorven och Skrållan','Rasmus på luffen','Sunes sommar','Sune i Grekland','Tsatsiki, morsan och polisen','Pippi Långstrump på de sju haven','Bröderna Lejonhjärta','Goonies','Älskling, jag krympte barnen','Skönheten och odjuret','Välkommen Mrs. Doubtfire','Babe - den modiga lilla grisen','Mulan','Monsters, Inc.','Superhjältarna','WALL-E','Coco','Wicked','Sällskapsresan','Star Wars: The Force Awakens']);
+const PACK=""")
+r("nya:['Från 1980',f=>f.y>=1980]","nya:['Från 1980',f=>f.y>=1980],atti:['80- och 90-tal',f=>f.y>=1980&&f.y<2000],gamla:['Före 1980',f=>f.y<1980]")
+r(".fot{position:fixed;inset:auto 0 0;",".fot{position:fixed;left:0;right:0;bottom:0;")
+r("/* ställning */",open('net.css').read()+"/* ställning */")
+r("`<label>Vilka spelar?</label>","natHtml()+`<label>Vilka spelar?</label>")
+r("function rita(){app","function rita(){app.className='';app")
+r("A[k.dataset.a](k.dataset.v);rita();","if(M){MA[k.dataset.a]?.(k.dataset.v);mRita();document.getElementById(id)?.focus({preventScroll:true});return}A[k.dataset.a](k.dataset.v);if(k.dataset.a.startsWith('tv')||M)return;rita();")
+r("addEventListener('input',e=>{","addEventListener('input',e=>{if(e.target.id==='mtitel'){M.t=e.target.value;mVal();return}if(e.target.id==='mnamn'){M.namn=e.target.value;return}")
+r("function rita(){",open('net.js').read()+"\nfunction rita(){")
+r("if(!V[S.fas])S=start();rita()}","if(!V[S.fas])S=start();const k=location.hash.slice(1).toUpperCase();if(NAT&&/^[A-Z]{4}$/.test(k))mStart(k);else rita()}")
+r("get S(){return S},ratt}","get S(){return S},get H(){return H},get M(){return M},ratt,rattTitel}")
+r("Filmquiz, partyspel","Kan också visas på tv med varsin mobil som handkontroll när sidan ligger på en egen adress. Filmquiz, partyspel")
+open('index.html','w').write(s)
