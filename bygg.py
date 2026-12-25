@@ -2,7 +2,7 @@ import json,re
 # Sätter ihop index.html av bas.html, stil.css, spel.js och filmer.txt
 rader=[l.split('|') for l in open('filmer.txt').read().split('\n') if l and l[0]!='#']
 for r in rader:
-    assert len(r)>=8 and r[0] and r[1].isdigit() and r[2] and r[3] and re.fullmatch(r'([\w-]{11}( [\w-]{11})?)?',r[6]),r
+    assert len(r)>=8 and r[0] and r[1].isdigit() and r[2] and r[3] and re.fullmatch(r'([\w-]{11}!?( [\w-]{11}!?)?)?',r[6]),r
 assert len({r[0] for r in rader})==len(rader),'samma titel två gånger'
 js=open('spel.js').read();a,b='/*FILMER*/','/*SLUT*/';assert js.count(a)==1 and js.count(b)==1
 js=js[:js.index(a)]+json.dumps(rader,ensure_ascii=False).replace('], [','],\n[').replace('</','<\\/')+js[js.index(b)+len(b):]

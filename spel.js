@@ -1,6 +1,6 @@
 {
 // Lägg bara till filmer sist i listan: sparade spel pekar på platsen. S = svensk film.
-const F=/*FILMER*/[]/*SLUT*/.map(r=>({t:r[0],y:+r[1],d:r[2],c:r[3],s:r[4].includes('S'),n:r[4].includes('N'),m:r[4].includes('M'),a:r[5],k:r[6]?r[6].split(' '):[],alt:r.slice(7)}));
+const F=/*FILMER*/[]/*SLUT*/.map(r=>({t:r[0],y:+r[1],d:r[2],c:r[3],s:r[4].includes('S'),n:r[4].includes('N'),m:r[4].includes('M'),a:r[5],k:r[6]?r[6].split(' ').map(v=>v.slice(0,11)):[],fri:r[6]?r[6].split(' ').filter(v=>v.length<12):[],alt:r.slice(7)}));
 
 const app=document.getElementById('app'),K='premiaret-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -160,7 +160,7 @@ function hFacit(){const f=F[H.nu],a=akt();let tagen=false;
   H.kast.push(H.nu);H.fas='facit';H.facitNar=Date.now();if(!hAvgjort()&&H.sp.some(p=>p.kort.length>=H.mal))H.handelser.push('Oavgjort i toppen, en film till');setTimeout(()=>ton(tagen?[523,659,784]:[330,247]),1700)}
 function hStart(){const sett=las(K+'-sett',[]);let alla=blanda(F.map((f,i)=>i).filter(i=>PACK[H.pack][1](F[i])));
   /* räcker filmerna med klipp till ett helt parti används bara de */
-  const bio=ytKlar?alla.filter(i=>F[i].k.length):[];if(bio.length>=40)alla=bio;
+  for(const nyckel of['k','fri']){const bio=alla.filter(i=>F[i][nyckel].length);if(ytKlar&&bio.length>=40)alla=bio}
   alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a));H.hog=alla;H.kast=[];H.tur=-1;H.extra=0;H.forh=null;H.handelser=[];H.sp.forEach(p=>{p.kort=[H.hog.pop()];p.stj=2;p.vill=[];p.st={r:0,ti:0,rad:0,max:0}});hRunda()}
 const FARG=['#ffd166','#7fe0d2','#ff9e80','#a7c7ff','#d3f07a','#f6a6d7','#c9b6ff','#ffffff','#ffb400','#6fd3ff'];
 const ledigFarg=()=>FARG.findIndex((_,i)=>!H.sp.some(p=>p.f===i));
@@ -244,7 +244,8 @@ function trappa(d,kvar){const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana'
   return{c:!d.klipp?f.c:u||kvar<d.tid*1000-TEXT_EFTER?f.t:'',m:[(u||del<.5)&&f.a?'Med '+f.a:'',u||del<.25?'Regi: '+f.d:'']}}
 /* Filmklippen spelas i YouTubes egen spelare, alltid hel och utan något ovanpå. Klockan startar först när klippet rullar, så reklam stjäl ingen tid */
 const BORJA=8;let yt,ytKlar=false,ytNu='',ytTid=0,ytNar=0,ytPaus=false,ytBytt=false,ytMiss=0,ytRor=false,ytSist=0;const ytFel={};
-const klippTill=i=>{const l=ytKlar?F[i].k.filter(v=>!ytFel[v]):[];return l.length?slump(l):''};
+/* helst ett klipp som YouTube inte brukar lägga reklam före */
+const klippTill=i=>{const hel=l=>l.filter(v=>ytKlar&&!ytFel[v]),l=hel(F[i].fri).length?hel(F[i].fri):hel(F[i].k);return l.length?slump(l):''};
 function bioStart(){if(yt)return;self.onYouTubeIframeAPIReady=()=>{const e=document.createElement('div');e.id='bio';e.innerHTML='<div id="yt"></div>';document.body.append(e);
     yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,rel:0,playsinline:1,disablekb:1,fs:0,iv_load_policy:3,origin:location.origin},events:{onReady:()=>{ytKlar=true;if(H)tvRita()},
       onError:()=>{if(!H||!H.klipp||!ytNu)return;const f=H.fas==='facit'&&H.forh;if(f){ytFel[f.k]=1;f.k=klippTill(f.i);return}ytFel[H.klipp]=1;H.klipp=klippTill(H.nu);if(!H.klipp&&H.fas==='ladda')hKor();hUt()}}})};

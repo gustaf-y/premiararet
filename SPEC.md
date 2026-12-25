@@ -34,7 +34,7 @@ En statisk sida utan backend och nycklar. Tv:n är spelledare och all spelstatus
 `npm run check` bygger och spelar hela partier i Chrome: en mobil (en_mobil.py), båda lägena med fem och tio mobiler (tv2.py), svepet, förslagen, regissören och vill se (svep.py), filmklippen med en låtsad YouTube-spelare (klipp.py) och granskarens fynd (fel.py, varv2.py). Provad en runda i Chrome 78 vid varje större version.
 
 ## Filmklippen
-Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen kommer från filmbolagens kanaler och kanaler för licensierade klipp. YouTubes regler: spelaren är minst 480 gånger 270, syns hel, har inget ovanpå sig och är framme när den spelar. YouTube visar videons titel de första sekunderna, därför ger titeln ingen stjärna och därför får klippets titel aldrig innehålla ett årtal. Klippet börjar 8 sekunder in och börjar om 12 sekunder före slutet. Alla klipp är provspelade från Sverige 25 december 2026.
+Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen kommer från filmbolagens kanaler och kanaler för licensierade klipp. YouTubes regler: spelaren är minst 480 gånger 270, syns hel, har inget ovanpå sig och är framme när den spelar. YouTube visar videons titel de första sekunderna, därför ger titeln ingen stjärna och därför får klippets titel aldrig innehålla ett årtal. Klippet börjar 8 sekunder in och börjar om 12 sekunder före slutet. Alla klipp är provspelade från Sverige 25 december 2026. Klipp där YouTube la reklam före är märkta med ! i `filmer.txt` och används bara när urvalet annars blir för litet.
 
 ## Inte i v1
 Klipp på mobilen eller i läget med en mobil. Musik. Nedladdade klipp.
