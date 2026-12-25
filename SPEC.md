@@ -6,8 +6,8 @@ Tv:n är bordet, varje spelare har sin egen mobil som handkontroll. Inget konto.
 
 ## Regler
 - Alla börjar med en film och två stjärnor. Först till 5, 7 eller 10 filmer vinner (flest filmer, sedan flest stjärnor). Oavgjort i toppen ger en film till, men högst tre.
-- Tv:n spelar en scen ur filmen i YouTubes egen spelare. Klockan startar först när klippet rullar, så reklam före klippet tar ingen tid. Titeln skrivs ut efter 8 sekunder, skådespelaren vid halva tiden och regissören vid 25 procent kvar. Vid facit rullar klippet vidare med lägre ljud.
-- Går klippet inte att spela tas filmens andra klipp, och finns inget visas handlingen i stället. Efter 75 sekunder, eller när någon trycker Kör den här filmen utan klipp, startar klockan ändå.
+- Tv:n spelar en scen ur filmen i YouTubes egen spelare. Klockan startar först när klippet rullar, så reklam före klippet tar ingen tid. Nio sekunder in i facit börjar nästa klipp laddas, så att reklamen hamnar medan man pratar, och när det är redo går spelet vidare efter tre sekunder om ingen tryckt Vänta, vi pratar. Titeln skrivs ut efter 8 sekunder, skådespelaren vid halva tiden och regissören vid 25 procent kvar. Vid facit rullar klippet vidare med lägre ljud.
+- Går klippet inte att spela tas filmens andra klipp, och finns inget visas handlingen i stället. Efter 45 sekunder, eller när någon trycker Kör den här filmen utan klipp, startar klockan ändå.
 - Man svarar med ett kort i taget, som i Filmkväll: Kom filmen före eller efter den här? Svep åt vänster för före och åt höger för efter, eller tryck på knapparna. Varje svar halverar platserna, så högst fyra svar räcker. Ångra backar ett steg. Den som vill se hela tidslinjen slår på det, och valet sparas.
 - Rätt plats ger filmen. Samma år räknas som rätt på båda sidor.
 - Ett fält för regissören eller exakta året, med förslag medan man skriver. Rätt regissör ger en stjärna och exakt rätt år två (högst 6 totalt). Utan klipp ger också titeln en stjärna. Efternamn räcker. Både en vald tagg och det som står kvar i fältet prövas. Regissören räknas bara innan ledtråden visar den. Små stavfel går bra, en annan films titel gör det inte.
@@ -40,4 +40,4 @@ Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen 
 Klipp på mobilen eller i läget med en mobil. Musik. Nedladdade klipp.
 
 ## Öppna frågor
-Känns 60 sekunder rätt? Vilka rebusar är för lätta eller för svåra? Test en vecka.
+Känns 60 sekunder rätt? Kommer det för mycket reklam? Vilka klipp är för lätta eller för svåra? Test en vecka.

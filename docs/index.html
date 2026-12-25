@@ -880,7 +880,8 @@ var _a, _b, _c, _d, _e, _f;
     return H.hog.pop();
   }, hRunda2 = function() {
     var _a2;
-    const i = hDra2();
+    const redo = H.forh, i = redo ? redo.i : hDra2();
+    H.forh = null;
     if (i == null) {
       hSlut2();
       return;
@@ -900,7 +901,7 @@ var _a, _b, _c, _d, _e, _f;
       }
       H.akt = H.sp[H.tur].id;
     } else H.akt = "";
-    H.klipp = klippTill(i);
+    H.klipp = redo && redo.k && !ytFel[redo.k] ? redo.k : klippTill(i);
     H.laddar = Date.now();
     if (H.klipp) H.fas = "ladda";
     H.sp.forEach((p) => {
@@ -927,6 +928,8 @@ var _a, _b, _c, _d, _e, _f;
     H.sp.forEach((p) => (p.vill || []).forEach((i) => m[i] = (m[i] || 0) + 1));
     return Object.keys(m).map((i) => [+i, m[i]]).sort((a, b2) => b2[1] - a[1]).slice(0, 8);
   }, hSlut2 = function() {
+    if (H.forh) H.kast.push(H.forh.i);
+    H.forh = null;
     H.fas = "slut";
     ton2([523, 659, 784, 1047]);
   }, hLas2 = function() {
@@ -1019,6 +1022,7 @@ var _a, _b, _c, _d, _e, _f;
     H.kast = [];
     H.tur = -1;
     H.extra = 0;
+    H.forh = null;
     H.handelser = [];
     H.sp.forEach((p) => {
       p.kort = [H.hog.pop()];
@@ -1153,7 +1157,8 @@ var _a, _b, _c, _d, _e, _f;
       hNasta2();
       return true;
     }
-    if (H.fas === "ladda" && Date.now() - H.laddar > 75e3) {
+    if (H.fas === "ladda" && Date.now() - H.laddar > 45e3) {
+      if (++ytMiss > 1) ytKlar = false;
       H.klipp = "";
       hKor2();
       return true;
@@ -1242,6 +1247,12 @@ var _a, _b, _c, _d, _e, _f;
         },
         onError: () => {
           if (!H || !H.klipp || !ytNu) return;
+          const f = H.fas === "facit" && H.forh;
+          if (f) {
+            ytFel[f.k] = 1;
+            f.k = klippTill(f.i);
+            return;
+          }
           ytFel[H.klipp] = 1;
           H.klipp = klippTill(H.nu);
           if (!H.klipp && H.fas === "ladda") hKor2();
@@ -1253,8 +1264,8 @@ var _a, _b, _c, _d, _e, _f;
     });
   }, bioSynk2 = function() {
     const e = document.getElementById("bio");
-    if (!e || !ytKlar) return;
-    const pa = !!H.klipp && ["ladda", "gissa", "utmana", "facit"].includes(H.fas);
+    if (!e) return;
+    const pa = ytKlar && !!H.klipp && ["ladda", "gissa", "utmana", "facit"].includes(H.fas);
     e.className = pa ? "pa" : "";
     if (!pa) {
       if (ytNu) {
@@ -1270,20 +1281,37 @@ var _a, _b, _c, _d, _e, _f;
       c.style.height = bioHojd() + "vh";
       c.style.paddingLeft = (bioHojd() * 16 / 9 + 3).toFixed(1) + "vh";
     }
-    if (ytNu !== H.r + H.klipp) {
-      ytNu = H.r + H.klipp;
+    if (H.fas === "facit" && !H.forh && Date.now() - H.facitNar > 9e3 && !hAvgjort2()) {
+      const i = hDra2();
+      if (i != null) H.forh = { i, k: klippTill(i) };
+    }
+    const f = H.fas === "facit" ? H.forh : null, id = f ? f.k : H.klipp, nyckel = H.r + (f ? 1 : 0) + id;
+    if (!id) return;
+    if (ytNu !== nyckel) {
+      ytNu = nyckel;
       ytTid = 0;
       ytNar = Date.now();
-      ytPaus = false;
-      yt.setVolume(100);
-      yt.loadVideoById({ videoId: H.klipp, startSeconds: BORJA });
+      ytPaus = ytBytt = false;
+      if (f) f.klar = false;
+      yt.loadVideoById({ videoId: id, startSeconds: BORJA });
       return;
     }
     const s = yt.getPlayerState(), t = yt.getCurrentTime() || 0, hel = yt.getDuration() || 0;
-    if (H.fas === "ladda") {
-      if (s === 1 && Date.now() - ytNar > 700 && ytTid && t > ytTid && t < BORJA + 20) {
-        hKor2();
+    yt.setVolume(H.fas === "facit" ? 35 : 100);
+    if (f || H.fas === "ladda") {
+      if (f && f.klar) return;
+      if (s === 2) yt.playVideo();
+      if (s !== 1) ytBytt = true;
+      if (s === 1 && (ytBytt || Date.now() - ytNar > 3e3) && Date.now() - ytNar > 700 && ytTid >= BORJA - 1 && t > ytTid && t < BORJA + 20) {
+        ytMiss = 0;
+        if (f) {
+          f.klar = true;
+          yt.pauseVideo();
+          H.facitNar = Math.min(H.facitNar, Date.now() - NASTA_MS + 3500);
+        } else hKor2();
+        ytTid = 0;
         hUt2();
+        return;
       }
       ytTid = s === 1 ? t : 0;
       return;
@@ -1299,7 +1327,6 @@ var _a, _b, _c, _d, _e, _f;
       ytPaus = false;
       yt.playVideo();
     }
-    yt.setVolume(H.fas === "facit" ? 35 : 100);
     if (s === 0 || s === 1 && hel > 40 && t > hel - 12) {
       yt.seekTo(BORJA, true);
       yt.playVideo();
@@ -1394,7 +1421,7 @@ var _a, _b, _c, _d, _e, _f;
       },
       ladda: () => {
         var _a2;
-        return `${scen}<div class="duk"><h2>${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</h2><p class="mer">Klockan startar när klippet rullar. Kommer det reklam väntar spelet.</p></div></div>${rader}${hem}`;
+        return `${scen}<div class="duk"><h2>${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</h2><p class="mer">Klockan startar när klippet rullar. Kommer det reklam väntar spelet, hoppa över den på tv:n om det går.</p></div></div>${rader}${hem}`;
       },
       facit: () => {
         var _a2;
@@ -1411,13 +1438,13 @@ var _a, _b, _c, _d, _e, _f;
     h0.utmana = h0.gissa;
     const h = h0[H.fas]();
     if (h !== tvHtml) {
-      const samma = ["ladda", "gissa", "utmana", "facit"].includes(H.fas) && app.dataset.rond === H.fas + H.r, sp = app.querySelector(".tvsp");
+      const samma = ["ladda", "gissa", "utmana", "facit"].includes(H.fas) && app.dataset.rond === H.fas + H.r + !!H.klipp, sp = app.querySelector(".tvsp");
       tvHtml = h;
       if (samma && sp) sp.outerHTML = rader;
       else {
         app.innerHTML = h;
         app.className = "tv " + H.fas;
-        app.dataset.rond = H.fas + H.r;
+        app.dataset.rond = H.fas + H.r + !!H.klipp;
         if (H.fas === "facit") {
           rulla2(F[H.nu].y);
         }
@@ -2182,6 +2209,15 @@ var _a, _b, _c, _d, _e, _f;
     if (!PACK[H.pack]) H.pack = "alla";
     H.sp.forEach((p) => p.sen = Date.now());
     bioStart2();
+    if (H.lage !== "tur") H.lage = "alla";
+    H.laddar = Date.now();
+    if (H.fas === "ladda" && !H.klipp) hKor2();
+    if (H.klipp) setTimeout(() => {
+      if (ytKlar || !H.klipp) return;
+      H.klipp = "";
+      if (H.fas === "ladda") hKor2();
+      hUt2();
+    }, 1e4);
     const pa = () => {
       kopp.subscribe(amne(H.kod, "m"), { qos: 1 });
       hUt2();
@@ -2206,13 +2242,13 @@ var _a, _b, _c, _d, _e, _f;
   }
   const TEXT_EFTER = 8e3;
   const BORJA = 8;
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytPaus = false;
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytPaus = false, ytBytt = false, ytMiss = 0;
   const ytFel = {};
   const klippTill = (i) => {
     const l = ytKlar ? F[i].k.filter((v) => !ytFel[v]) : [];
     return l.length ? slump(l) : "";
   };
-  const bioHojd = () => H.sp.length > 6 ? 46 : 56;
+  const bioHojd = () => Math.max(H.sp.length > 6 ? 46 : 56, 27200 / innerHeight);
   const adress = () => location.host + location.pathname.replace(/index\.html$/, "");
   const lank = () => location.origin + location.pathname + location.search + "#" + H.kod;
   const NAMN = "premiaret-namn";
