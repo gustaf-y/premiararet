@@ -4,7 +4,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'))
     pg=b.new_page(viewport={'width':390,'height':844});err=[];pg.on('pageerror',lambda e:err.append(str(e)))
     pg.goto('file://'+__import__('os').path.abspath('index.html')+'',wait_until='domcontentloaded')
-    F=pg.evaluate('__prov.F');print(len(F),'filmer',sum(f['s'] for f in F),'svenska','dubbletter',len(F)-len({f['t'] for f in F}),'trasiga',[f['t'] for f in F if not f['c'] or not 1930<f['y']<2027])
+    pg.click('#en');F=pg.evaluate('__prov.F');print(len(F),'filmer',sum(f['s'] for f in F),'svenska','dubbletter',len(F)-len({f['t'] for f in F}),'trasiga',[f['t'] for f in F if not f['c'] or not 1930<f['y']<2027])
     for f in F:
         w=[x for x in re.findall(r'\w{4,}',f['t'].lower()) if x in re.findall(r'\w+',f['c'].lower())]
         if w: print('läcker',f['t'],w)

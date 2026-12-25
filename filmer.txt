@@ -1,0 +1,387 @@
+# titel|premiärår|regissör|ledtråd|flaggor (S svensk, N nörd, M känd men nördig)|skådespelare|rebus|andra titlar som godkänns...
+# Lägg alltid nya filmer sist: sparade spel pekar på platsen.
+Casablanca|1942|Michael Curtiz|En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.|M|Humphrey Bogart|🍸🎹✈️💔|
+Citizen Kane|1941|Orson Welles|En reporter försöker förstå vad en tidningskungs sista ord betydde.|M|Orson Welles|📰👑❄️🛷|
+Bambi|1942|David Hand|En rådjurskid växer upp i skogen och förlorar sin mamma.|||🦌🐰🌲🔥|
+Trollkarlen från Oz|1939|Victor Fleming|En virvelstorm för en flicka från Kansas till ett land med en gul väg.||Judy Garland|🌪️👧🐕👠|wizard of oz
+Borta med vinden|1939|Victor Fleming|En bortskämd plantageägardotter kämpar sig genom amerikanska inbördeskriget.||Clark Gable|👗🔥🏛️💨|gone with the wind
+Snövit och de sju dvärgarna|1937|David Hand|En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.|||👸🍎⛏️👄|snövit|snow white
+Moderna tider|1936|Charlie Chaplin|En luffare fastnar bland kugghjulen vid det löpande bandet.|M|Charlie Chaplin|🎩🔧⚙️🏭|
+Livet är underbart|1946|Frank Capra|En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.||James Stewart|👼🎄🔔💵|its a wonderful life
+Singin' in the Rain|1952|Stanley Donen och Gene Kelly|En stumfilmsstjärna dansar med paraply när Hollywood får ljud.||Gene Kelly|🌧️☂️🕺🎬|
+Fönstret åt gården|1954|Alfred Hitchcock|En fotograf med benet i gips tror att grannen mitt emot är en mördare.||Grace Kelly|🏢👀🔭🔪|rear window
+Lady och Lufsen|1955|Clyde Geronimi m.fl.|En fin cockerspaniel och en gatuhund delar en tallrik spagetti.|||🐶🍝🐕❤️|lady and the tramp
+Det sjunde inseglet|1957|Ingmar Bergman|En riddare spelar schack mot döden under pesten.|SM|Max von Sydow|♟️💀⚔️🌊|sjunde inseglet
+Smultronstället|1957|Ingmar Bergman|En gammal professor åker bil till Lund för att bli hedersdoktor och minns sin ungdom.|SM|Victor Sjöström|👴🚗🍓🎓|
+12 edsvurna män|1957|Sidney Lumet|En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.|M|Henry Fonda|⚖️👨🔪🗳️|
+I hetaste laget|1959|Billy Wilder|Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.||Marilyn Monroe|🎷👗👨🚂|some like it hot
+Ben-Hur|1959|William Wyler|En judisk furste blir slav och hämnas i en hästkapplöpning med vagnar.||Charlton Heston|🏇🏛️⛓️🏆|
+Psycho|1960|Alfred Hitchcock|En kvinna på flykt med stulna pengar tar in på fel motell och duschar.||Anthony Perkins|🚿🔪🏨👵|
+Pongo och de 101 dalmatinerna|1961|Wolfgang Reitherman m.fl.|En modegalen skurk vill göra päls av prickiga valpar.|||🐶🐾🧥🚬|101 dalmatiner|101 dalmatians
+West Side Story|1961|Robert Wise och Jerome Robbins|Romeo och Julia flyttas till två gatugäng i New York.||Natalie Wood|🗽💃🔪❤️|
+Lawrence av Arabien|1962|David Lean|En brittisk officer leder ett uppror i öknen under första världskriget.||Peter O'Toole|🏜️🐫🇬🇧⚔️|
+Agent 007 med rätt att döda|1962|Terence Young|En brittisk spion skickas till Jamaica i sin allra första biofilm.||Sean Connery|🕵️🏝️👙🔫|dr no
+Fåglarna|1963|Alfred Hitchcock|En kuststad attackeras av måsar och kråkor.||Tippi Hedren|🐦🐦🏠😱|birds
+Mary Poppins|1964|Robert Stevenson|En barnflicka landar med paraply hos en familj i London.||Julie Andrews|☂️👜🧒🎠|
+Goldfinger|1964|Guy Hamilton|En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.||Sean Connery|🥇👩🚗💥|
+Sound of Music|1965|Robert Wise|En nunna blir guvernant åt sju barn som lär sig sjunga i Österrike.||Julie Andrews|🎶🏔️👧🇦🇹|
+Den gode, den onde, den fule|1966|Sergio Leone|Tre revolvermän jagar samma begravda guldskatt.|M|Clint Eastwood|🤠💰⚰️🔫|good bad ugly
+Djungelboken|1967|Wolfgang Reitherman|En pojke uppfostrad av vargar får lära sig ta det lugnt av en björn.|||👦🐻🐍🐅|jungle book
+Mandomsprovet|1967|Mike Nichols|En nyutexaminerad ung man förförs av en äldre gift kvinna.|M|Dustin Hoffman|🎓👩💍🚌|graduate
+2001: Ett rymdäventyr|1968|Stanley Kubrick|En skeppsdator vägrar öppna dörren på väg mot Jupiter.|M|Keir Dullea|🐒🦴🚀🔴|space odyssey|2001
+Apornas planet|1968|Franklin J. Schaffner|En astronaut kraschar där människan är boskap och hittar en förstörd staty.||Charlton Heston|🐒🐴🧑‍🚀🗽|planet of the apes
+Aristocats|1970|Wolfgang Reitherman|En kattfamilj i Paris ska ärva allt, men betjänten vill annat.|||🐱🎹🇫🇷🥛|
+En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|SM|Ann-Sofie Kylin|👦👧🛵☀️|
+Gudfadern|1972|Francis Ford Coppola|Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.||Marlon Brando|🌹🐴🔫🍊|godfather
+Exorcisten|1973|William Friedkin|Två präster försöker driva ut en demon ur en tolvårig flicka.||Linda Blair|👧😈✝️🤮|exorcist
+Blåsningen|1973|George Roy Hill|Två lurendrejare bygger upp en falsk spelhåla för att lura en gangster.||Paul Newman|🎩🃏🏇💵|sting
+Robin Hood|1973|Wolfgang Reitherman|En räv stjäl från de rika i Disneys tecknade version.|||🦊🏹🐻💰|
+Gökboet|1975|Milos Forman|En fånge spelar galen och hamnar i krig med en iskall sjuksköterska.||Jack Nicholson|🏥💊🤪🐦|one flew over the cuckoos nest
+Hajen|1975|Steven Spielberg|En polischef på en badö inser att de skulle ha behövt en större båt.||Roy Scheider|🏖️🦈🚤🎶|jaws
+Rocky|1976|John G. Avildsen|En okänd boxare i Philadelphia får chansen mot världsmästaren.||Sylvester Stallone|🥊🥩🏃🏆|
+Taxi Driver|1976|Martin Scorsese|En sömnlös krigsveteran kör på nätterna i New York och pratar med spegeln.|M|Robert De Niro|🚕🌃🔫👀|
+Stjärnornas krig|1977|George Lucas|En bondpojke från en ökenplanet räddar en prinsessa och spränger en rymdstation.||Harrison Ford|👸🤖⚔️🌌|star wars|a new hope
+Saturday Night Fever|1977|John Badham|Ett butiksbiträde i Brooklyn är kung på dansgolvet.||John Travolta|🕺🌃🎨🎵|
+Grease|1978|Randal Kleiser|En skötsam flicka och en raggare möts igen på high school efter sommarlovet.||Olivia Newton-John|🚗💇👗🎤|
+Stålmannen|1978|Richard Donner|En reporter i glasögon kan flyga och kommer från en sprängd planet.||Christopher Reeve|👓☎️🦸📰|superman
+Alien|1979|Ridley Scott|Besättningen på ett fraktskepp får ombord något som kläcks ur ett bröst.||Sigourney Weaver|🚀🥚👽🐈|
+Apocalypse Now|1979|Francis Ford Coppola|En kapten åker uppför en flod i Vietnamkriget för att döda en överste.|M|Martin Sheen|🚁🌴🌊🔥|
+Ett päron till farsa|1983|Harold Ramis|En familj bilar genom hela USA till en nöjespark som visar sig vara stängd.||Chevy Chase|👨‍👩‍👧‍👦🚗🎢🚫|vacation
+Life of Brian|1979|Terry Jones|En man föds i stallet bredvid och misstas för Messias.||Graham Chapman|👶⭐✝️🎶|ett herrans liv
+Rymdimperiet slår tillbaka|1980|Irvin Kershner|En hjälte tränar i ett träsk och får veta vem hans pappa är.||Mark Hamill|❄️🐸⚔️👨‍👦|empire strikes back
+The Shining|1980|Stanley Kubrick|En författare vaktar ett tomt hotell över vintern med sin fru och son.||Jack Nicholson|🏨❄️🚪🔪|shining
+Sällskapsresan|1980|Lasse Åberg|En flygrädd man reser till Gran Canaria över jul.|S|Lasse Åberg|✈️🇪🇸🎄🍷|
+Jakten på den försvunna skatten|1981|Steven Spielberg|En arkeolog med piska tävlar med nazister om förbundsarken.||Harrison Ford|🤠🐍📦🔥|raiders of the lost ark|indiana jones
+E.T.|1982|Steven Spielberg|En pojke gömmer en utomjording som vill ringa hem.||Drew Barrymore|👽🚲🌕☎️|et
+Blade Runner|1982|Ridley Scott|En polis jagar konstgjorda människor i ett regnigt Los Angeles.|M|Harrison Ford|🤖🌧️🌃🔫|
+Fanny och Alexander|1982|Ingmar Bergman|Två syskon i Uppsala får en sträng biskop till styvfar.|S|Ewa Fröling|👦👧🎄⛪|fanny and alexander
+G som i gemenskap|1983|Staffan Hildebrand|Unga musiker i Stockholm väljer mellan bandet och karriären.|S|Niclas Wahlgren|🎸🇸🇪👦🎤|
+Scarface|1983|Brian De Palma|En kubansk flykting blir knarkkung i Miami.||Al Pacino|🇨🇺💵🔫🌴|
+Ghostbusters|1984|Ivan Reitman|Tre sparkade forskare startar en firma som fångar spöken i New York.||Bill Murray|👻🚫🚑🗽|
+Terminator|1984|James Cameron|En robot från framtiden skickas för att döda en servitris.||Arnold Schwarzenegger|🤖🕶️🔫👶|
+Karate Kid|1984|John G. Avildsen|En mobbad tonåring lär sig slåss genom att vaxa bilar.||Ralph Macchio|🥋🚗🧽🏆|
+Ronja Rövardotter|1984|Tage Danielsson|Två barn från fientliga klaner blir vänner i skogen.|S|Hanna Zetterberg|👧🌲🏰⚡|
+Tillbaka till framtiden|1985|Robert Zemeckis|En tonåring åker bil till sina föräldrars skoltid.||Michael J. Fox|🚗⚡⏰🎸|back to the future
+Mitt liv som hund|1985|Lasse Hallström|En pojke skickas till släktingar i Småland och tänker på Lajka.|S|Anton Glanzelius|👦🐕🚀🇸🇪|
+Sällskapsresan 2: Snowroller|1985|Lasse Åberg|En tafatt svensk åker på skidsemester i Alperna.|S|Lasse Åberg|⛷️🏔️🍻🇸🇪|snowroller|sällskapsresan 2
+Top Gun|1986|Tony Scott|En kaxig stridspilot tävlar om att bli bäst på flygskolan.||Tom Cruise|✈️🕶️🏍️🏐|
+Aliens|1986|James Cameron|En överlevande återvänder med marinsoldater till en koloni full av monster.||Sigourney Weaver|👽👽👩🔫|
+Dirty Dancing|1987|Emile Ardolino|En läkardotter lär sig dansa av hotellets instruktör på semestern.||Patrick Swayze|💃🍉🏨❤️|
+Die Hard|1988|John McTiernan|En barfota polis slåss mot tjuvar i en skyskrapa på julafton.||Bruce Willis|🏢🎄🦶🔫|
+Rain Man|1988|Barry Levinson|En bilhandlare reser genom USA med en bror han inte visste fanns.||Dustin Hoffman|🃏👬🚗🔢|
+S.O.S. En segelsällskapsresa|1988|Lasse Åberg|En tafatt svensk ger sig ut med båt i skärgården.|S|Lasse Åberg|⛵🆘🏝️🇸🇪|sos|segelsällskapsresan
+Den lilla sjöjungfrun|1989|Ron Clements och John Musker|En prinsessa byter bort sin röst mot ett par ben.|||🧜‍♀️🦀🐙🎵|little mermaid
+När Harry mötte Sally|1989|Rob Reiner|Två vänner undrar i tolv år om män och kvinnor kan vara bara vänner.||Meg Ryan|👨👩🥪😩|
+Batman|1989|Tim Burton|En miljardär i mask möter en skrattande gangster i den första stora filmen om honom.||Michael Keaton|🦇🤡🌃🎈|
+Ensam hemma|1990|Chris Columbus|En åttaåring glöms kvar över jul och riggar fällor mot inbrottstjuvar.||Macaulay Culkin|👦🏠🎄😱|home alone
+Pretty Woman|1990|Garry Marshall|En affärsman anlitar en prostituerad för en vecka i Los Angeles.||Julia Roberts|👠🛍️💵❤️|
+Maffiabröder|1990|Martin Scorsese|En kille har alltid drömt om att bli gangster och slutar som vittne.||Ray Liotta|🔫🍝🚗💰|goodfellas
+Terminator 2|1991|James Cameron|Roboten är tillbaka, men nu för att skydda pojken.||Arnold Schwarzenegger|🤖👍🔥👦|judgment day
+När lammen tystnar|1991|Jonathan Demme|En FBI-elev tar hjälp av en kannibal för att hitta en mördare.||Jodie Foster|🐑🤫🍷👮|silence of the lambs
+Den ofrivillige golfaren|1991|Lasse Åberg|En nybörjare får en vecka på sig att lära sig spela arton hål.|S|Lasse Åberg|⛳🏌️😰🇸🇪|
+Aladdin|1992|Ron Clements och John Musker|En gatupojke hittar en lampa med en pratglad ande.|||🧞🐒👳🏰|
+Änglagård|1992|Colin Nutley|En kabaretartist ärver en gård i Västergötland och byn upprörs.|S|Helena Bergström|👼🏡🏍️🇸🇪|
+Jurassic Park|1993|Steven Spielberg|En nöjespark med klonade urtidsdjur tappar strömmen.||Sam Neill|🦖🏝️🚙⚡|
+Schindler's List|1993|Steven Spielberg|En tysk fabrikör räddar över tusen judar undan Förintelsen.||Liam Neeson|🏭📝👧🕯️|
+Måndag hela veckan|1993|Harold Ramis|En väderpresentatör vaknar till samma dag om och om igen.||Bill Murray|⏰🔁🐿️❄️|groundhog day
+Sökarna|1993|Daniel Fridell och Peter Cartriers|Unga killar i Stockholmsförorten hamnar i brott och fängelse.|SM||🏙️👊🚔🇸🇪|
+Lejonkungen|1994|Roger Allers och Rob Minkoff|En unge på savannen flyr efter att hans farbror tagit makten.|||🦁👑🐗🌅|lion king
+Forrest Gump|1994|Robert Zemeckis|En man på en bänk berättar om sitt liv och en ask choklad.||Tom Hanks|🏃🍫🦐🌳|
+Pulp Fiction|1994|Quentin Tarantino|Två yrkesmördare diskuterar hamburgare innan de hämtar en väska.||John Travolta|🍔💼💃🔫|
+Nyckeln till frihet|1994|Frank Darabont|En dömd bankman gräver sig ut bakom en affisch.||Morgan Freeman|⛓️🔨🖼️🌧️|shawshank redemption
+Dum och dummare|1994|Peter Farrelly|Två korkade vänner kör till Aspen med en väska full av pengar.||Jim Carrey|🐶🚐💼⛷️|dumb and dumber|dum och dummare
+Toy Story|1995|John Lasseter|En cowboy blir svartsjuk på en ny rymdleksak.|||🤠🚀🧸👦|
+Seven|1995|David Fincher|Två poliser jagar en mördare som följer dödssynderna.|M|Brad Pitt|7️⃣😈📦🌧️|se7en|7
+Braveheart|1995|Mel Gibson|En skotte målar ansiktet blått och gör uppror mot England.||Mel Gibson|🔵⚔️🐴🇬🇧|
+Fargo|1996|Joel Coen|En gravid polischef utreder en misslyckad kidnappning i snön.|M|Frances McDormand|❄️🤰👮🚗|
+Independence Day|1996|Roland Emmerich|Enorma rymdskepp spränger Vita huset i början av juli.||Will Smith|👽🛸🇺🇸💥|
+Titanic|1997|James Cameron|En fattig konstnär och en överklassflicka förälskar sig på en båt mot New York.||Kate Winslet|🚢🧊🎻❤️|
+Men in Black|1997|Barry Sonnenfeld|En polis rekryteras till en hemlig byrå som håller koll på utomjordingar.||Will Smith|🕶️👽🔫🐶|
+Adam & Eva|1997|Måns Herngren och Hannes Holm|Ett gift par i Stockholm tröttnar efter några år och han är otrogen.|S|Björn Kjellman|💍👨👩💔|
+The Big Lebowski|1998|Joel Coen|En bowlande slacker vill ha ersättning för sin matta.|M|Jeff Bridges|🎳🥛🛋️🧔|
+Rädda menige Ryan|1998|Steven Spielberg|Åtta soldater letar efter en enda man efter landstigningen i Normandie.||Tom Hanks|💣🏖️🔍👨|saving private ryan
+Fucking Åmål|1998|Lukas Moodysson|Två tjejer blir kära i en liten stad i Dalsland.|S|Rebecka Liljeberg|👧❤️👧🚽|
+Matrix|1999|Wachowskis|En hackare väljer det röda pillret.||Keanu Reeves|💊🕶️🥄💻|
+Fight Club|1999|David Fincher|En uttråkad kontorist och en tvålförsäljare slåss i källare.||Edward Norton|👊🧼🏢💥|
+Sjätte sinnet|1999|M. Night Shyamalan|En pojke ser döda människor och får hjälp av en psykolog.||Bruce Willis|👦👻🥶🧠|sixth sense
+Notting Hill|1999|Roger Michell|En bokhandlare i London spiller juice på en filmstjärna.||Hugh Grant|📚🍊🎬❤️|
+Tomten är far till alla barnen|1999|Kjell Sundvall|En kvinna bjuder alla sina ex och deras nya på julafton.|S|Katarina Ewerlöf|🎅👨👨👶|
+Gladiator|2000|Ridley Scott|En romersk general blir slav och söker hämnd på arenan.||Russell Crowe|⚔️🏛️🐅🌾|
+Tillsammans|2000|Lukas Moodysson|En mamma flyttar in i ett kollektiv i Stockholm 1975.|S|Michael Nyqvist|☮️🏠⚽🎸|
+Jalla! Jalla!|2000|Josef Fares|En parkarbetare ska giftas bort men är redan kär i en svensk.|S|Fares Fares|💍🌳🐕😬|
+Shrek|2001|Andrew Adamson och Vicky Jenson|Ett grönt troll räddar en prinsessa för att få sitt träsk tillbaka.|||👹🐴👸🏰|
+Härskarringen|2001|Peter Jackson|Nio vänner ger sig av för att förstöra ett smycke, i trilogins första del.||Elijah Wood|💍🧙🌋🧝|sagan om ringen|sagan om ringen härskarringen|lord of the rings|lord of the rings fellowship of the ring|fellowship of the ring
+Harry Potter och de vises sten|2001|Chris Columbus|En föräldralös pojke får veta att han är trollkarl.||Daniel Radcliffe|⚡👓🧙🚂|harry potter
+Ocean's Eleven|2001|Steven Soderbergh|En nysläppt tjuv samlar ett gäng för att råna tre kasinon på en natt.||George Clooney|🎰💰1️⃣1️⃣|
+Catch Me If You Can|2002|Steven Spielberg|En ung bedragare utger sig för att vara pilot, läkare och jurist.||Leonardo DiCaprio|👨‍✈️💵🏃✈️|
+Spider-Man|2002|Sam Raimi|En blyg elev blir biten på studiebesök och klättrar på väggar, i den första av tre 2000-talsfilmer.||Tobey Maguire|🕷️🕸️🏙️💋|
+Grabben i graven bredvid|2002|Kjell Sundvall|En bibliotekarie och en bonde möts på kyrkogården.|S|Michael Nyqvist|⚰️❤️🐄📚|
+Hitta Nemo|2003|Andrew Stanton|En orolig pappa simmar över havet för att få hem sin son.|||🐠🔍🌊🐢|finding nemo
+Pirates of the Caribbean|2003|Gore Verbinski|En vinglig kapten vill ha tillbaka sitt skepp från en förbannad besättning.||Johnny Depp|🏴‍☠️🚢💀🌙|pirates of the caribbean svarta pärlans förbannelse|svarta pärlan
+Love Actually|2003|Richard Curtis|Tio kärlekshistorier i London veckorna före jul.||Hugh Grant|❤️🎄🇬🇧✈️|
+Kopps|2003|Josef Fares|En liten polisstation hittar på brott för att slippa läggas ner.|S|Torkel Petersson|👮🌭😴🇸🇪|
+Ondskan|2003|Mikael Håfström|En slagskämpe hamnar på internatskola där äldre elever styr med våld.|S|Andreas Wilson|🏫👊👑🏊|
+Smala Sussie|2003|Ulf Malmros|En kille åker hem till en värmländsk håla för att leta efter sin syster.|S|Tuva Novotny|👱‍♀️🔍🌲💊|
+Så som i himmelen|2004|Kay Pollak|En världsberömd dirigent flyttar hem och tar över kyrkokören.|S|Michael Nyqvist|🎶⛪👼❄️|
+Batman Begins|2005|Christopher Nolan|En miljardär tränar hos en hemlig orden och blir maskerad hämnare när allt börjar om.||Christian Bale|🦇🏔️👊🌃|
+Casino Royale|2006|Martin Campbell|En ny blond agent spelar poker mot en terroristbankir i Montenegro.||Daniel Craig|♠️🍸🔫👱|
+The Departed|2006|Martin Scorsese|Polisen har en mullvad i maffian och maffian har en hos polisen i Boston.||Leonardo DiCaprio|🐀👮🔫🍀|
+Djävulen bär Prada|2006|David Frankel|En nyutexaminerad journalist blir assistent åt en fruktad modechef.||Meryl Streep|😈👠👜☕|devil wears prada
+Göta kanal 2|2006|Pelle Seth|En båttävlan från åttiotalet får en fortsättning.|S||🚤🌊2️⃣🇸🇪|
+Råttatouille|2007|Brad Bird|En gnagare lagar mat på en fin restaurang i Paris.|||🐀👨‍🍳🧀🇫🇷|ratatouille
+Superbad|2007|Greg Mottola|Två skolkompisar ska skaffa sprit till festen med ett uselt falskt id.||Jonah Hill|🍺👓🚓🎉|
+Mamma Mia!|2008|Phyllida Lloyd|En brud på en grekisk ö bjuder tre möjliga pappor till bröllopet.||Meryl Streep|👰🏝️👨👨👨|
+The Dark Knight|2008|Christopher Nolan|En clownsminkad anarkist sprider kaos i Gotham.||Heath Ledger|🦇🤡🔥🃏|
+Iron Man|2008|Jon Favreau|En vapenmiljardär bygger en flygande rustning i en grotta.||Robert Downey Jr.|🤖❤️🔧🚀|
+Låt den rätte komma in|2008|Tomas Alfredson|En mobbad pojke i Blackeberg får en granne som bara kommer ut på natten.|S|Lina Leandersson|👧💧❄️🚪|let the right one in
+Avatar|2009|James Cameron|En förlamad soldat får en ny blå kropp på en främmande måne.||Sam Worthington|🔵🌳🌌🐉|
+Baksmällan|2009|Todd Phillips|Tre vänner vaknar i Las Vegas och har tappat bort brudgummen.||Bradley Cooper|🍾🐅👶🎰|hangover
+Upp|2009|Pete Docter|En änkling fäster ballonger i huset och flyger till Sydamerika.|||🎈🏠👴🐕|up
+Inglourious Basterds|2009|Quentin Tarantino|Judiska soldater jagar nazister i ockuperade Frankrike och en biograf brinner.||Brad Pitt|🥛🇫🇷🔥🎬|
+Män som hatar kvinnor|2009|Niels Arden Oplev|En journalist och en hackare utreder ett fyrtio år gammalt försvinnande på en ö.|S|Noomi Rapace|👩‍💻🐉📰🏝️|girl with the dragon tattoo
+Inception|2010|Christopher Nolan|Tjuvar tar sig in i drömmar för att plantera en tanke.||Leonardo DiCaprio|😴🌀🏙️🔄|
+The Social Network|2010|David Fincher|En student på Harvard startar en sajt och stäms av sin bästa vän.||Jesse Eisenberg|💻👍🎓💵|
+Snabba cash|2010|Daniel Espinosa|En student på Handels finansierar lyxlivet med kokain.|S|Joel Kinnaman|💵❄️🏃🇸🇪|
+En oväntad vänskap|2011|Olivier Nakache och Éric Toledano|En förlamad rik parisare anställer en kille från förorten som assistent.||Omar Sy|♿🤝🇫🇷🎶|intouchables
+Django Unchained|2012|Quentin Tarantino|En befriad slav blir prisjägare och söker sin fru.||Jamie Foxx|⛓️🤠🦷🔫|
+Skyfall|2012|Sam Mendes|En agent försvarar sin chef i sitt barndomshem i Skottland.||Daniel Craig|🕵️🏴󠁧󠁢󠁳󠁣󠁴󠁿🏚️🔥|
+Palme|2012|Kristina Lindström och Maud Nycander|En dokumentär om en svensk statsminister från uppväxt till mord.|S||🌹🇸🇪🎥🗳️|
+Frost|2013|Chris Buck och Jennifer Lee|En drottning med iskrafter flyr och hennes syster letar efter henne.|||❄️👸⛄🏰|frozen
+The Wolf of Wall Street|2013|Martin Scorsese|En börsmäklare säljer skräpaktier och festar på en lyxbåt.||Leonardo DiCaprio|🐺💵🛥️💊|
+Gravity|2013|Alfonso Cuarón|En astronaut driver ensam i omloppsbana efter en olycka.||Sandra Bullock|👩‍🚀🌍🛰️😱|
+Hundraåringen som klev ut genom fönstret och försvann|2013|Felix Herngren|En mycket gammal man rymmer från äldreboendet på sin födelsedag.|S|Robert Gustafsson|💯👴💼🐘|hundraåringen
+Interstellar|2014|Christopher Nolan|En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.||Matthew McConaughey|🚀🌽⏳🕳️|
+Whiplash|2014|Damien Chazelle|En ung trummis drivs till gränsen av sin lärare.|M|Miles Teller|🥁💧😡🎷|
+Turist|2014|Ruben Östlund|En pappa springer ifrån familjen när en lavin närmar sig restaurangen.|SM|Johannes Bah Kuhnke|🏔️❄️🏃📱|
+Mad Max: Fury Road|2015|George Miller|En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.||Charlize Theron|🏜️🚛🎸🔥|fury road|mad max 4
+Insidan ut|2015|Pete Docter|Känslorna i en elvaårings huvud tappar kontrollen efter en flytt.|||😀😢😡🧠|inside out
+The Big Short|2015|Adam McKay|Några investerare satsar mot den amerikanska bostadsmarknaden.||Christian Bale|🏠📉💵🏦|
+En man som heter Ove|2015|Hannes Holm|En butter änkling patrullerar sitt radhusområde och får nya grannar.|S|Rolf Lassgård|👴🚗🐈🏘️|ove
+La La Land|2016|Damien Chazelle|En skådespelerska och en jazzpianist dansar ovanför Los Angeles.||Emma Stone|🎹💃🌃🌴|
+Zootropolis|2016|Byron Howard och Rich Moore|En kaninpolis och en räv löser ett fall i en stad med bara djur.|||🐰👮🦊🏙️|zootopia
+The Square|2017|Ruben Östlund|En museichef får sin mobil stulen och en konstfest spårar ur.|SM|Claes Bang|⬜🖼️📱🐒|
+Borg|2017|Janus Metz|En iskall svensk tennisspelare möter en hetlevrad amerikan i Wimbledon.|S|Sverrir Gudnason|🎾🧊🔥🇸🇪|borg mcenroe|borg vs mcenroe
+Get Out|2017|Jordan Peele|En ung man följer med hem till flickvännens föräldrar och allt känns fel.||Daniel Kaluuya|☕🥄🏡😨|
+Black Panther|2018|Ryan Coogler|En kung försvarar ett högteknologiskt land gömt i Afrika.||Chadwick Boseman|🐆👑🌍💎|
+Bohemian Rhapsody|2018|Bryan Singer|En sångare med stora framtänder tar sitt band till Live Aid.||Rami Malek|👑🎤🎸🎹|
+Avengers: Endgame|2019|Anthony och Joe Russo|Hjältar reser i tiden för att få tillbaka halva universum.||Robert Downey Jr.|🦸⏳💎👌|endgame|avengers
+Joker|2019|Todd Phillips|En ensam clown med skrattattacker blir symbol för ett uppror.||Joaquin Phoenix|🤡😂😢🚬|
+Parasit|2019|Bong Joon-ho|En fattig familj nästlar sig in hos en rik i Seoul.|M|Song Kang-ho|🏠🍑☔🔪|parasite
+Once Upon a Time in Hollywood|2019|Quentin Tarantino|En avdankad tv-skådis och hans stuntman är grannar med Sharon Tate.||Brad Pitt|🎬🌴🐕🔥|
+Tenet|2020|Christopher Nolan|En agent försöker stoppa ett krig där kulor går baklänges.||John David Washington|⏪🔫✈️⏩|
+Dune|2021|Denis Villeneuve|En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.||Timothée Chalamet|🏜️🐛👁️🌙|
+No Time to Die|2021|Cary Joji Fukunaga|En pensionerad agent tar ett sista uppdrag från Jamaica.||Daniel Craig|🕵️🏝️💉👧|
+Top Gun: Maverick|2022|Joseph Kosinski|En åldrad stridspilot kommer tillbaka som lärare.||Tom Cruise|✈️👴🏍️🎯|maverick|top gun 2
+Triangle of Sadness|2022|Ruben Östlund|Två modeller åker på lyxkryssning som slutar i sjösjuka och skeppsbrott.|S|Harris Dickinson|🛥️🤮💃🏝️|
+Barbie|2023|Greta Gerwig|En docka lämnar sin perfekta rosa värld för den riktiga.||Margot Robbie|👱‍♀️💖👠🚗|
+Oppenheimer|2023|Christopher Nolan|En fysiker leder arbetet med den första atombomben.||Cillian Murphy|🎩⚛️💥🏜️|
+Insidan ut 2|2024|Kelsey Mann|En tonåring får ångest som ny känsla i huvudet.|||😰🧠🏒👧|inside out 2
+Gladiator II|2024|Ridley Scott|En ny kämpe går in på Colosseum, med hajar i vattnet.||Paul Mescal|⚔️🦈🏛️2️⃣|gladiator 2
+King Kong|1933|Merian C. Cooper och Ernest B. Schoedsack|En jätteapa klättrar upp på en skyskrapa i New York.||Fay Wray|🦍🏙️✈️👱‍♀️|
+Pinocchio|1940|Ben Sharpsteen m.fl.|En trädocka får längre näsa när han ljuger.|||🤥👃🐳🧚|
+Askungen|1950|Clyde Geronimi m.fl.|En piga tappar skon när klockan slår tolv i Disneys tecknade version.|||👠🎃🐭🕛|cinderella
+Peter Pan|1953|Clyde Geronimi m.fl.|En pojke som aldrig vill bli vuxen slåss mot en kapten med krok, tecknat av Disney.|||🧚⏰🐊🏴‍☠️|
+Prinsessa på vift|1953|William Wyler|En kunglighet smiter ut och åker vespa genom Rom med en reporter.||Audrey Hepburn|👸🛵🇮🇹🍦|roman holiday
+Hon dansade en sommar|1951|Arne Mattsson|En student och en bondflicka badar nakna och förälskar sig på landet.|SM|Ulla Jacobsson|💃☀️🏊⛪|
+Törnrosa|1959|Clyde Geronimi m.fl.|En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.|||👸😴🌹🐉|sleeping beauty
+Frukost på Tiffany's|1961|Blake Edwards|En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.||Audrey Hepburn|💎🥐🐈🗽|
+Den stora flykten|1963|John Sturges|Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.||Steve McQueen|🏍️🕳️⛓️🏃|great escape
+Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|SM|Liv Ullmann|👩👩🤐🌊|
+Bonnie och Clyde|1967|Arthur Penn|Ett kärlekspar rånar banker under depressionen.||Warren Beatty|👫🏦🔫🚗|
+Easy Rider|1969|Dennis Hopper|Två män kör motorcykel genom USA för att hitta friheten.|M|Peter Fonda|🏍️🇺🇸🌵🎶|
+Utvandrarna|1971|Jan Troell|En fattig familj från Småland tar båten till Amerika.|S|Max von Sydow|👨‍👩‍👧‍👦🚢🇸🇪🇺🇸|
+A Clockwork Orange|1971|Stanley Kubrick|En våldsam ungdom som älskar Beethoven tvingas se på film med uppspärrade ögon.|M|Malcolm McDowell|🍊⏰🥛👁️|
+Den siste mohikanen|1992|Michael Mann|En man uppfostrad av indianer räddar en officers döttrar 1757.||Daniel Day-Lewis|🏹🌲🔫❤️|last of the mohicans
+Viskningar och rop|1972|Ingmar Bergman|Tre systrar i ett rött hus när en av dem ligger för döden.|SM|Harriet Andersson|🔴👩👩👩|
+Emil i Lönneberga|1971|Olle Hellbom|En pojke fastnar med huvudet i en soppskål.|S|Allan Edwall|👦🥣🔨🐷|
+Pippi Långstrump på de sju haven|1970|Olle Hellbom|Världens starkaste flicka räddar sin pappa från sjörövare.|S|Inger Nilsson|👧🐒🏴‍☠️🌊|pippi
+Bröderna Lejonhjärta|1977|Olle Hellbom|Två syskon möts efter döden i en körsbärsdal.|S|Allan Edwall|👬🌸🐉🔥|
+Monty Pythons galna värld|1975|Terry Gilliam och Terry Jones|Riddare utan hästar slår kokosnötter mot varandra och letar efter en bägare.||John Cleese|🥥🏰🐰🏆|monty python|holy grail|den heliga graal
+Barry Lyndon|1975|Stanley Kubrick|En irländsk äventyrare tar sig upp i 1700-talets överklass i levande ljus.|M|Ryan O'Neal|🕯️🇮🇪🃏🔫|
+Annie Hall|1977|Woody Allen|En neurotisk komiker i New York funderar på varför det tog slut.|M|Diane Keaton|🗽👓🦞💔|
+Närkontakt av tredje graden|1977|Steven Spielberg|En elektriker bygger ett berg av potatismos efter att ha sett ljus på himlen.||Richard Dreyfuss|🛸🎶🏔️🥔|close encounters
+Mad Max|1979|George Miller|En polis hämnas på ett motorcykelgäng i ett förfallet Australien.||Mel Gibson|🚓🏍️🇦🇺😡|
+Göta kanal|1981|Hans Iveberg|Två båtföretag gör upp genom en kapplöpning mellan slussarna.|S|Janne Loffe Carlsson|🚤🏁🌊🇸🇪|
+Jönssonligan och Dynamit-Harry|1982|Mikael Ekman|En tjuv med perfekta planer får hjälp av en berusad sprängare.|S|Gösta Ekman|🧨🍺🎩💰|jönssonligan
+Tootsie|1982|Sydney Pollack|En arbetslös skådespelare klär sig till kvinna och blir såpastjärna.||Dustin Hoffman|👨👗📺🎭|
+Flashdance|1983|Adrian Lyne|En svetsare drömmer om att komma in på balettskolan.||Jennifer Beals|👩‍🏭💃🔥💦|
+Snuten i Hollywood|1984|Martin Brest|En pratglad polis från Detroit letar mördare bland de rika i Los Angeles.||Eddie Murphy|👮🍌🌴😂|beverly hills cop
+Indiana Jones och de fördömdas tempel|1984|Steven Spielberg|En äventyrare med hatt åker gruvvagn under ett palats i Indien.||Harrison Ford|🤠🐒🧠🛤️|temple of doom|indiana jones|indiana jones 2
+Breakfast Club|1985|John Hughes|Fem elever sitter kvarsittning en lördag.||Molly Ringwald|🏫5️⃣📚✊|
+Goonies|1985|Richard Donner|Ett gäng barn hittar en piratkarta på vinden.||Sean Astin|🗺️👦💀🚲|dödskallegänget|the goonies
+Ferris Bueller|1986|John Hughes|En elev skolkar och lånar kompisens pappas röda Ferrari.||Matthew Broderick|🏫🚫🚗😎|fira med ferris|ferris buellers day off
+Offret|1986|Andrej Tarkovskij|En man på Gotland lovar bränna ner sitt hus om kriget uteblir.|SM|Erland Josephson|🏠🔥🌳🌊|
+Wall Street|1987|Oliver Stone|En ung mäklare får höra av en finanshaj att girighet är bra.||Michael Douglas|📈💵🐍📱|
+Full Metal Jacket|1987|Stanley Kubrick|En skrikande sergeant drillar rekryter inför Vietnam.||Matthew Modine|💣🗣️🚽🔫|
+Livet är en schlager|2000|Susanne Bier|En schlagertokig mamma skickar in en låt till Melodifestivalen som inte är hennes.|S|Helena Bergström|🎤👩🎶🏆|
+Döda poeters sällskap|1989|Peter Weir|En lärare får eleverna att ställa sig på katedern.||Robin Williams|📖🏫🕯️🧑‍🏫|dead poets society
+Älskling, jag krympte barnen|1989|Joe Johnston|En uppfinnare råkar göra ungarna mindre än myror.||Rick Moranis|🔬👧🐜🌱|
+Edward Scissorhands|1990|Tim Burton|En blek ung man med vassa verktyg som händer klipper häckar i en förort.||Johnny Depp|✂️🖤🌳❄️|
+Skönheten och odjuret|1991|Gary Trousdale och Kirk Wise|En bokälskande flicka bor i ett slott med talande porslin, i Disneys tecknade version.|||👸🌹🦁🕰️|beauty and the beast
+Thelma & Louise|1991|Ridley Scott|Två väninnor på flykt kör en öppen bil mot en ravin.||Susan Sarandon|👩👩🚗🏜️|
+De hänsynslösa|1992|Quentin Tarantino|Tjuvar med färger som namn misstänker en tjallare efter en kupp.|M|Harvey Keitel|🔫👔💎👂|reservoir dogs
+Wayne's World|1992|Penelope Spheeris|Två hårdrockare sänder tv från källaren och sjunger Queen i bilen.||Mike Myers|🎸📺🚗🤘|
+Välkommen Mrs. Doubtfire|1993|Chris Columbus|En skild pappa klär ut sig till barnflicka för att träffa sina ungar.||Robin Williams|👨👵🧹🔥|mrs doubtfire
+Philadelphia|1993|Jonathan Demme|En advokat med aids stämmer byrån som sparkat honom.||Tom Hanks|⚖️🎀🏥👨‍⚖️|
+Speed|1994|Jan de Bont|En buss sprängs om den kör för långsamt.||Keanu Reeves|🚌💣🏎️💥|
+Léon|1994|Luc Besson|En yrkesmördare som dricker mjölk tar hand om grannflickan.|M|Natalie Portman|🥛🌱👧🔫|
+Heat|1995|Michael Mann|En polis och en rånare dricker kaffe innan de försöker döda varandra.|M|Al Pacino|🏦🔫☕🌃|
+Babe - den modiga lilla grisen|1995|Chris Noonan|En kulting på en bondgård lär sig valla får.|||🐷🐑🏆👨‍🌾|babe
+Trainspotting|1996|Danny Boyle|En heroinist i Edinburgh försöker välja livet.|M|Ewan McGregor|💉🚽🏃🚂|
+Mission: Impossible|1996|Brian De Palma|En agent hänger i en vajer ovanför ett datarum.||Tom Cruise|💻🕶️💣🚄|
+Will Hunting|1997|Gus Van Sant|En städare löser matteproblem på universitetets tavla.||Matt Damon|🧹➗🎓🛋️|good will hunting
+La vita è bella|1997|Roberto Benigni|En pappa låtsas att koncentrationslägret är en lek för sin son.||Roberto Benigni|👨‍👦🇮🇹🎮😢|livet är underbart|life is beautiful
+Det femte elementet|1997|Luc Besson|En taxichaufför i framtiden får en orangehårig kvinna genom taket.||Bruce Willis|🚕👽🔥💎|fifth element|femte elementet
+Truman Show|1998|Peter Weir|En man upptäcker att hela hans liv är ett tv-program.||Jim Carrey|📺👨🌅🎥|
+Mulan|1998|Tony Bancroft och Barry Cook|En kinesisk flicka klär ut sig till soldat i tecknad version.|||👧⚔️🐉🇨🇳|
+American Pie|1999|Paul Weitz|Fyra killar lovar att bli av med oskulden före balen, och en bakelse får lida.||Jason Biggs|🥧😳🎓🇺🇸|
+American Beauty|1999|Sam Mendes|En medelålders förortspappa drömmer om dotterns kompis i rosenblad.||Kevin Spacey|🌹🛁🏡📹|
+Den gröna milen|1999|Frank Darabont|En jätte med helande händer väntar på elektriska stolen.||Tom Hanks|⚡🐭🌙👮|green mile
+Cast Away|2000|Robert Zemeckis|En man på en öde ö blir bästa vän med en volleyboll.||Tom Hanks|🏝️🏐✈️🧔|
+Memento|2000|Christopher Nolan|En man utan närminne tatuerar in ledtrådar medan filmen går baklänges.|M|Guy Pearce|📸🧠⏪💉|
+Bridget Jones dagbok|2001|Sharon Maguire|En singel i London räknar kilon, cigaretter och män.||Renée Zellweger|📔🍷🚬👙|
+Amelie från Montmartre|2001|Jean-Pierre Jeunet|En servitris i Paris gör i hemlighet andra människor lyckliga.||Audrey Tautou|🇫🇷🥄🎠👩|amelie
+Monsters, Inc.|2001|Pete Docter|Håriga varelser samlar skrik från barn, tills en flicka följer med in.|||👹🚪👧😱|monster ab|monsters inc
+Donnie Darko|2001|Richard Kelly|En tonåring får besked av en kanin att världen snart går under.|M|Jake Gyllenhaal|🐰✈️💤⏳|
+Lilja 4-ever|2002|Lukas Moodysson|En övergiven flicka från forna Sovjet luras till Malmö.|SM|Oksana Akinsjina|👧👼🏢😢|
+Guds stad|2002|Fernando Meirelles|En ung fotograf växer upp bland gäng i Rio de Janeiro.|M||🇧🇷📷🔫🐔|city of god
+Kill Bill|2003|Quentin Tarantino|En brud i gul dräkt vaknar ur koma och skriver en dödslista, i första delen.||Uma Thurman|👰🗡️💛💧|kill bill 1|kill bill vol 1|kill bill volume 1
+Lost in Translation|2003|Sofia Coppola|En trött filmstjärna och en ung kvinna möts på ett hotell i Tokyo.|M|Scarlett Johansson|🇯🇵🥃🏨🎤|
+Superhjältarna|2004|Brad Bird|En familj med hemliga krafter tvingas leva som en vanlig förortsfamilj.|||🦸👨‍👩‍👧‍👦💪🏝️|incredibles
+Dagboken|2004|Nick Cassavetes|En gammal man läser om en sommarkärlek för en kvinna som glömt.||Ryan Gosling|📔👴👵🌧️|notebook
+Brokeback Mountain|2005|Ang Lee|Två cowboys vallar får och blir kära 1963.||Heath Ledger|🤠❤️🤠🐑|
+Borat|2006|Larry Charles|En reporter från Kazakstan reser genom USA i grön baddräkt.||Sacha Baron Cohen|🇰🇿👍👙🇺🇸|
+No Country for Old Men|2007|Joel och Ethan Coen|En mördare med konstig frisyr singlar slant om folks liv i Texas.||Javier Bardem|💰💇🔫🌵|
+Juno|2007|Jason Reitman|En sextonåring blir gravid och väljer adoptivföräldrar ur en annons.||Elliot Page|🤰☎️🍔👟|
+WALL-E|2008|Andrew Stanton|En ensam städrobot blir kär i en vit och modern robot.|||🤖🌱❤️🚀|
+Slumdog Millionaire|2008|Danny Boyle|En fattig kille i Mumbai misstänks för fusk i en frågesport.||Dev Patel|🇮🇳❓💰🚂|
+Twilight|2008|Catherine Hardwicke|En ny elev blir kär i en blek kille som glittrar i solen.||Kristen Stewart|🧛❤️🍎🌲|
+Black Swan|2010|Darren Aronofsky|En ballerina tappar greppet när hon får huvudrollen.|M|Natalie Portman|🦢🖤💃👄|
+Bridesmaids|2011|Paul Feig|En vän till bruden förstör allt, bland annat en provning av klänningar.||Kristen Wiig|👰👗🤢💩|
+Hunger Games|2012|Gary Ross|En bågskytt anmäler sig frivilligt i systerns ställe till en dödlig tv-tävling.||Jennifer Lawrence|🏹🔥👧🍞|hungerspelen
+Berättelsen om Pi|2012|Ang Lee|En pojke delar livbåt med en tiger.||Suraj Sharma|🐅🚣👦🌊|life of pi
+Monica Z|2013|Per Fly|En telefonist från Hagfors blir jazzstjärna i New York och Stockholm.|S|Edda Magnason|🎤🎷☎️🇸🇪|
+Grand Budapest Hotel|2014|Wes Anderson|En concierge i lila uniform anklagas för mord i rosa kulisser.||Ralph Fiennes|🏨💜🖼️🎂|
+Gone Girl|2014|David Fincher|En fru försvinner på bröllopsdagen och alla misstänker maken.||Ben Affleck|👩❓💍📔|
+The Revenant|2015|Alejandro G. Iñárritu|En pälsjägare överlever en björn och kryper genom snön efter hämnd.||Leonardo DiCaprio|🐻❄️🏹🧔|
+Spotlight|2015|Tom McCarthy|Reportrar i Boston avslöjar övergrepp inom kyrkan.||Mark Ruffalo|📰⛪🔦🤐|
+Star Wars: The Force Awakens|2015|J.J. Abrams|En skrotsamlare och en avhoppad soldat hittar en rund robot.||Daisy Ridley|⚽🤖👩⚔️|force awakens|star wars 7
+Deadpool|2016|Tim Miller|En hjälte i rött svär och pratar med publiken.||Ryan Reynolds|🔴💀😂🦄|
+Sameblod|2016|Amanda Kernell|En renskötarflicka lämnar allt för att bli svensk på trettiotalet.|SM||🦌👧📏🇸🇪|
+Dunkirk|2017|Christopher Nolan|Hundratusentals soldater väntar på småbåtar vid en fransk strand.||Fionn Whitehead|🏖️💣⛵✈️|
+Coco|2017|Lee Unkrich|En gitarrspelande pojke hamnar i de dödas land i Mexiko.|||💀🎸👵🇲🇽|
+A Star Is Born|2018|Bradley Cooper|En alkoholiserad rocksångare upptäcker en servitris som kan sjunga.||Lady Gaga|⭐🎤🍺❤️|
+Gräns|2018|Ali Abbasi|En tulltjänsteman kan lukta sig till skuld och möter någon som liknar henne.|SM|Eva Melander|🛃👃🌲👹|
+Knives Out|2019|Rian Johnson|En detektiv med sydstatsdialekt utreder en rik deckarförfattares död.||Daniel Craig|🔪🍩🏰🕵️|
+Everything Everywhere All at Once|2022|Daniel Kwan och Daniel Scheinert|En tvättomatsägare deklarerar och räddar multiversum.|M|Michelle Yeoh|🥯👁️🧾🌭|
+Dune: Part Two|2024|Denis Villeneuve|En ung ledare rider sandmask och startar ett heligt krig.||Timothée Chalamet|🏜️🐛⚔️2️⃣|dune 2
+Wicked|2024|Jon M. Chu|En grön student delar rum med en populär blondin på trollkarlsskolan.||Ariana Grande|💚🧹💖🏰|
+Att angöra en brygga|1965|Tage Danielsson|Ett sällskap försöker lägga till vid en ö för att äta kräftor, men båten vill inte.|S|Monica Zetterlund|⛵🏝️🦞😤|
+Tjorven och Skrållan|1965|Olle Hellbom|En rund flicka på Saltkråkan får sällskap av ett litet barn.|S|Maria Johansson|👧👶🐶🏝️|
+Elvira Madigan|1967|Bo Widerberg|En lindanserska rymmer med en löjtnant till Mozarts musik.|SM|Pia Degermark|🎪❤️🔫🎻|
+Äppelkriget|1971|Tage Danielsson|Ett sällskap med trollkrafter stoppar en tysk nöjespark i Österlen.|S|Max von Sydow|🍎🧙🇩🇪🇸🇪|
+Nybyggarna|1972|Jan Troell|En småländsk familj röjer mark i Minnesota i den andra filmen om dem.|S|Liv Ullmann|🏡🌽🇺🇸🇸🇪|
+Mannen på taket|1976|Bo Widerberg|En helikopter störtar på Odenplan när en prickskytt jagar poliser.|S|Carl-Gustaf Lindstedt|🏢🔫🚁👮|
+Picassos äventyr|1978|Tage Danielsson|En helt påhittad levnadsteckning om en berömd spansk målare, nästan utan ord.|S|Gösta Ekman|🎨🇪🇸👨‍🎨🍷|
+Repmånad|1979|Lasse Åberg|Ett omaka gäng män kallas in till det militära för att öva i skogen.|S|Janne Loffe Carlsson|💣🌲😩🇸🇪|
+Varning för Jönssonligan|1981|Jonas Cornell|En tjuv med perfekta planer drar igång den första av många kupper med Vanheden och Rocky.|S|Gösta Ekman|🎩💰1️⃣🚔|jönssonligan
+Rasmus på luffen|1981|Olle Hellbom|En pojke rymmer från barnhemmet och träffar en man med dragspel.|S|Allan Edwall|👦🎶👣☀️|
+Jönssonligan får guldfeber|1984|Mikael Ekman|En kuppmakare ska stjäla guld från tåg, i den tredje filmen om honom.|S|Gösta Ekman|🎩🥇🚂💰|jönssonligan
+Morrhår och ärtor|1986|Gösta Ekman|En skvallrig mammas pojke ljuger ihop ett spännande liv för att imponera på en kvinna.|S|Gösta Ekman|🐈🥫🛒❤️|
+Jönssonligan på Mallorca|1989|Mikael Ekman|Tre tjuvar åker på charter och jagar pengar i solen.|S|Gösta Ekman|🎩🇪🇸💰☀️|jönssonligan
+Macken|1990|Claes Eriksson|Två bröder driver bensinstation med sång och skruvade kunder, efter en tv-serie.|S||⛽👬🔧🎶|
+Sunes sommar|1993|Stephan Apelgren|En familj på semester med en pappa som till varje pris vill spara pengar.|S|Peter Haber|🏕️🚗👨💰|sune
+Drömkåken|1993|Peter Dalle|En familj köper ett fallfärdigt hus och hantverkarna blir aldrig klara.|S|Björn Skifs|🏠🔨😱💸|
+Jägarna|1996|Kjell Sundvall|En polis flyttar hem till Norrbotten och utreder tjuvskytte på renar.|S|Rolf Lassgård|🔫🦌🌲👮|
+Hälsoresan|1999|Lasse Åberg|En tafatt svensk checkar in på ett spa där man ska äta lite och må bra.|S|Lasse Åberg|🧖🥕⚖️🇸🇪|en smal film av stor vikt
+Tsatsiki, morsan och polisen|1999|Ella Lemhagen|En pojke med rockbasist till mamma drömmer om sin pappa, en grekisk bläckfiskfiskare.|S||👦🐙👮🇬🇷|tsatsiki
+Livvakterna|2001|Anders Nilsson|Polisen Johan Falk skyddar en företagare från utpressare i Göteborg.|S|Jakob Eklund|🛡️🔫🚗👨|
+Masjävlar|2004|Maria Blom|En Stockholmsbo åker hem till Dalarna för pappans sjuttioårsfest.|S|Sofia Helin|🎂🏡🍺🇸🇪|
+Arn: Tempelriddaren|2007|Peter Flinth|En västgötsk munkelev skickas till Jerusalem som straff för en förbjuden kärlek.|S|Joakim Nätterqvist|⚔️✝️🐴🏜️|arn
+Sune i Grekland|2012|Hannes Holm|En snål pappa tar familjen på all inclusive.|S||👨‍👩‍👧‍👦🇬🇷✈️☀️|all inclusive
+En underbar jävla jul|2015|Helena Bergström|Två killar berättar vid julbordet att de väntar barn, och svärfar tappar fattningen.|S|Robert Gustafsson|🎄👨❤️👨|
+Solsidan|2017|Felix Herngren och Måns Herngren|En nyskild tandläkare i Saltsjöbaden firar en rörig jul, efter en tv-serie.|S|Felix Herngren|🏡🦷🎄⛵|
+Doktor Caligaris kabinett|1920|Robert Wiene|En hypnotisör skickar ut en sömngångare för att mörda i en stad med sneda hus.|N|Conrad Veidt|🎪😴🔪🏚️|das cabinet des dr caligari|cabinet of dr caligari
+Körkarlen|1921|Victor Sjöström|Den som dör sist på nyårsafton måste köra dödens vagn i ett år.|SN|Victor Sjöström|💀🐴🎆⛓️|phantom carriage
+Nosferatu|1922|F.W. Murnau|En greve med långa naglar reser med råttor och kistor till en tysk stad.|N|Max Schreck|🧛🐀⚰️🚢|nosferatu eine symphonie des grauens
+Pansarkryssaren Potemkin|1925|Sergej Eisenstein|En barnvagn rullar nerför trapporna i Odessa.|N||🚢👶😱🇷🇺|battleship potemkin|potemkin
+Generalen|1926|Buster Keaton och Clyde Bruckman|En lokförare med stenansikte jagar sitt stulna lok i inbördeskriget.|N|Buster Keaton|🚂😐🇺🇸💨|the general
+Metropolis|1927|Fritz Lang|En robot i kvinnogestalt hetsar arbetarna under en jättestad.|N|Brigitte Helm|🤖👩🏙️⚙️|
+En andalusisk hund|1929|Luis Buñuel|Ett rakblad, ett öga och myror ur en hand på sexton minuter.|N||👁️🔪🐜🌙|un chien andalou
+M|1931|Fritz Lang|En barnamördare visslar Grieg och jagas av både polis och undre värld.|N|Peter Lorre|🎈👧🎶😨|m eine stadt sucht einen mörder
+Stadens ljus|1931|Charlie Chaplin|En luffare skaffar pengar till en blind blomsterflicka.|N|Charlie Chaplin|🎩🌸👩‍🦯🥊|city lights
+Den stora illusionen|1937|Jean Renoir|Franska officerare planerar flykt från en tysk kommendant med nackkrage.|N|Jean Gabin|🇫🇷🇩🇪🏰🏃|la grande illusion|grand illusion
+Spelets regler|1939|Jean Renoir|En jakthelg på ett franskt slott slutar med fel person skjuten.|N|Marcel Dalio|🏰🐇🔫🎭|la regle du jeu|rules of the game
+Cykeltjuven|1948|Vittorio De Sica|En far och hans son letar genom Rom efter det han behöver för sitt jobb.|N|Lamberto Maggiorani|🚲🇮🇹👨‍👦😢|ladri di biciclette|bicycle thieves|bicycle thief
+Den tredje mannen|1949|Carol Reed|En författare söker en död vän i Wien till cittramusik.|N|Orson Welles|🎡🐈🌃👞|third man
+Sunset Boulevard|1950|Billy Wilder|En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.|N|Gloria Swanson|🌇🏊💀🎬|sunset blvd
+Rashomon|1950|Akira Kurosawa|Ett brott i skogen berättas på fyra olika sätt.|N|Toshiro Mifune|🌲🗡️4️⃣🌧️|demonernas port
+Allt om Eva|1950|Joseph L. Mankiewicz|En beundrarinna nästlar sig in hos en stjärna på Broadway.|N|Bette Davis|🎭👩👩🏆|all about eve
+Tokyo Story|1953|Yasujiro Ozu|Ett äldre par besöker sina barn i storstaden, men ingen har tid.|N|Chishu Ryu|👴👵🚂🗼|tokyo monogatari|föräldrarna
+De sju samurajerna|1954|Akira Kurosawa|Fattiga bönder anlitar krigare mot rövare och betalar i ris.|N|Toshiro Mifune|7️⃣⚔️🍚🌧️|seven samurai|sju samurajer
+La strada|1954|Federico Fellini|En stark man på motorcykel köper en flicka som spelar trumpet.|N|Giulietta Masina|🎪💪🎺🏍️|landsvägen
+Storstadshamn|1954|Elia Kazan|En före detta boxare vittnar mot facket på kajen och kunde ha blivit något.|N|Marlon Brando|⚓🥊🕊️🧤|on the waterfront
+Förföljaren|1956|John Ford|En bitter krigsveteran letar i åratal efter sin rövade brorsdotter.|N|John Wayne|🤠🏜️👧🚪|searchers
+Ärans väg|1957|Stanley Kubrick|Tre franska soldater ska avrättas för en anfallsorder ingen kunde lyda.|N|Kirk Douglas|🇫🇷⚖️🔫💥|paths of glory
+Studie i brott|1958|Alfred Hitchcock|En höjdrädd detektiv gör om en kvinna till en annan i San Francisco.|N|James Stewart|🌀🗼👱‍♀️🌉|vertigo
+De 400 slagen|1959|François Truffaut|En pojke i Paris skolkar, stjäl en skrivmaskin och springer till havet.|N|Jean-Pierre Léaud|👦🇫🇷🏃🌊|les quatre cents coups|400 blows|400 slagen
+Till sista andetaget|1960|Jean-Luc Godard|En biltjuv som vill vara Bogart gömmer sig hos en amerikansk tidningsflicka i Paris.|N|Jean-Paul Belmondo|🚬🇫🇷🚗📰|a bout de souffle|breathless
+Det ljuva livet|1960|Federico Fellini|En skvallerjournalist driver genom Rom och en filmstjärna badar i en fontän.|N|Marcello Mastroianni|⛲🇮🇹📸🌃|la dolce vita|dolce vita
+Cléo från 5 till 7|1962|Agnès Varda|En sångerska går runt i Paris i väntan på ett läkarbesked.|N|Corinne Marchand|🇫🇷⏰👩🏥|cleo de 5 a 7|cleo from 5 to 7
+8½|1963|Federico Fellini|En regissör med skrivkramp fastnar i en bilkö och svävar iväg.|N|Marcello Mastroianni|🎬😵🚗☁️|8 1 2|otto e mezzo|8 och en halv|8 5
+Dr. Strangelove|1964|Stanley Kubrick|En galen general skickar bombplan och en pilot rider på bomben.|N|Peter Sellers|💣🤠☎️☢️|doktor strangelove
+Blow-Up|1966|Michelangelo Antonioni|En modefotograf i London tror att han har plåtat ett mord i en park.|N|David Hemmings|📷🌳🔍🇬🇧|blowup|förstoringen
+Andrej Rubljov|1966|Andrej Tarkovskij|En ikonmålare tystnar i medeltidens Ryssland och en pojke gjuter en klocka.|N|Anatolij Solonitsyn|🎨✝️🔔🇷🇺|andrei rublev
+Playtime|1967|Jacques Tati|En herre med hatt och paraply går vilse i ett Paris av glas och stål.|N|Jacques Tati|🏢☂️🎩🇫🇷|
+Rosemary's Baby|1968|Roman Polanski|Ett ungt par flyttar in i New York och grannarna är lite för hjälpsamma.|N|Mia Farrow|🤰😈🏢🥤|rosemarys baby
+Harmonica - en hämnare|1968|Sergio Leone|En namnlös man med munspel väntar in en blåögd mördare när järnvägen dras fram.|N|Henry Fonda|🎶🚂🤠🔫|once upon a time in the west|cera una volta il west|harmonica
+Solaris|1972|Andrej Tarkovskij|En psykolog på en rymdstation får besök av sin döda fru.|N|Donatas Banionis|🚀🌊👩💭|
+Chinatown|1974|Roman Polanski|En privatdetektiv får näsan uppskuren när han snokar i vattenaffärer i Los Angeles.|N|Jack Nicholson|🕵️👃💧🌴|
+Avlyssningen|1974|Francis Ford Coppola|En ensam expert spelar om samma band tills han hör vad paret i parken egentligen sa.|N|Gene Hackman|🎧🎷📼😰|conversation
+Motorsågsmassakern|1974|Tobe Hooper|Ungdomar stannar vid fel hus i Texas och möter en man med ansiktsmask.|N|Marilyn Burns|🔨👺🚐🤠|texas chain saw massacre|texas chainsaw massacre
+Suspiria|1977|Dario Argento|En amerikansk elev börjar på en balettskola i Tyskland som styrs av häxor.|N|Jessica Harper|💃🧙🔴🌧️|
+Eraserhead|1977|David Lynch|En man med högt hår tar hand om ett gråtande missfoster.|N|Jack Nance|👶😱💇🏭|
+Stalker|1979|Andrej Tarkovskij|En guide leder en författare och en professor till ett rum som uppfyller önskningar.|N|Aleksandr Kajdanovskij|🚧🌿🚪🐕|
+Tjuren från Bronx|1980|Martin Scorsese|En svartsjuk boxare slår sig till toppen och äter sig därifrån.|N|Robert De Niro|🐂🥊⚫🍝|raging bull
+Das Boot|1981|Wolfgang Petersen|En tysk besättning svettas under ytan i Atlanten.|N|Jürgen Prochnow|🌊🇩🇪💣😰|ubåten
+Brazil|1985|Terry Gilliam|En kontorist drömmer om att flyga bort från pappersarbete och ventilationsrör.|N|Jonathan Pryce|📄🔧👼🏢|
+Blue Velvet|1986|David Lynch|En student hittar ett avskuret öra i gräset i en prydlig småstad.|N|Isabella Rossellini|👂💙🎤🌹|
+Himmel över Berlin|1987|Wim Wenders|En ängel lyssnar på människors tankar och blir kär i en trapetskonstnär.|N|Bruno Ganz|👼🎪🇩🇪🧥|der himmel über berlin|wings of desire
+Akira|1988|Katsuhiro Otomo|Ett motorcykelgäng i framtidens Tokyo får en kompis med farliga krafter.|N||🏍️🔴🗼💥|
+Cinema Paradiso|1988|Giuseppe Tornatore|En pojke på Sicilien blir vän med biografmaskinisten.|N|Philippe Noiret|🎞️👦🇮🇹💋|nuovo cinema paradiso
+Do the Right Thing|1989|Spike Lee|Den hetaste dagen på året kokar det över vid en pizzeria i Brooklyn.|N|Spike Lee|🍕☀️📻🔥|
+Delicatessen|1991|Marc Caro och Jean-Pierre Jeunet|En clown får jobb i ett hyreshus där slaktaren har dålig tillgång på vanligt kött.|N|Dominique Pinon|🥩🤡🏚️🐌|
+Chungking Express|1994|Wong Kar-wai|En polis i Hongkong köper ananasburkar med utgångsdatum första maj.|N|Tony Leung|🍍👮🇭🇰💔|
+La haine|1995|Mathieu Kassovitz|Tre kompisar i en parisisk förort driver runt ett dygn med en upphittad pistol.|N|Vincent Cassel|🏙️🔫🐄⏰|hat|medan vi faller
+De misstänkta|1995|Bryan Singer|En haltande bedragare berättar för polisen om en mytisk brottskung.|N|Kevin Spacey|👥☕🦵🚢|usual suspects
+Breaking the Waves|1996|Lars von Trier|En troende ung kvinna på en skotsk ö offrar sig för sin förlamade man.|N|Emily Watson|🌊⛪🔔💔|
+Boogie Nights|1997|Paul Thomas Anderson|En diskare blir porrstjärna i San Fernando Valley.|N|Mark Wahlberg|🕺🎥🌃⭐|
+Festen|1998|Thomas Vinterberg|En son håller tal på pappas sextioårsdag och avslöjar en hemlighet.|N|Ulrich Thomsen|🎂🥂🇩🇰😶|celebration
+Spring Lola|1998|Tom Tykwer|En rödhårig kvinna har tjugo minuter på sig att skaffa hundratusen mark, tre gånger om.|N|Franka Potente|🏃‍♀️🔴⏰💰|lola rennt|run lola run
+Allt om min mamma|1999|Pedro Almodóvar|En sjuksköterska reser till Barcelona efter sonens död för att hitta hans pappa.|N|Cecilia Roth|👩‍👦🎭🇪🇸💔|todo sobre mi madre|all about my mother
+Magnolia|1999|Paul Thomas Anderson|Ensamma människor i Los Angeles hänger ihop och till slut regnar det groddjur.|N|Tom Cruise|🌸🐸🌧️🌴|
+Being John Malkovich|1999|Spike Jonze|En dockspelare hittar en lucka in i en skådespelares huvud.|N|John Cusack|🚪🧠🎭🏢|
+In the Mood for Love|2000|Wong Kar-wai|Två grannar i Hongkong förstår att deras äkta hälfter har en affär med varandra.|N|Maggie Cheung|👗🍜🇭🇰🚬|
+Dancer in the Dark|2000|Lars von Trier|En fabriksarbetare som håller på att bli blind drömmer sig bort i musikaler.|N|Björk|👓🎶🏭⚖️|
+Sånger från andra våningen|2000|Roy Andersson|En möbelhandlare har eldat upp sin butik i en stad där trafiken står still.|SN|Lars Nordh|🛋️🔥🚗😐|songs from the second floor
+Spirited Away|2001|Hayao Miyazaki|En flickas föräldrar blir grisar och hon får jobb i ett badhus för andar.|N||👧🐷🛁🐉|sen to chihiro
+Mulholland Drive|2001|David Lynch|En hoppfull skådespelerska hjälper en kvinna med minnesförlust och en blå nyckel.|N|Naomi Watts|🔑💙🚗🌴|
+Oldboy|2003|Park Chan-wook|En man släpps efter femton år i ett låst rum och slåss med hammare i en korridor.|N|Choi Min-sik|🔨🐙🍜🔒|
+Eternal Sunshine of the Spotless Mind|2004|Michel Gondry|Ett par låter radera minnena av varandra.|N|Jim Carrey|🧠❌❤️🍊|
+De andras liv|2006|Florian Henckel von Donnersmarck|En Stasiofficer avlyssnar en dramatiker och börjar skydda honom.|N|Ulrich Mühe|🎧🇩🇪✍️🎹|das leben der anderen|lives of others
+Pans labyrint|2006|Guillermo del Toro|En flicka i Francos Spanien får tre uppdrag av en faun.|N|Ivana Baquero|👧🐐🇪🇸👁️|el laberinto del fauno|pans labyrinth
+There Will Be Blood|2007|Paul Thomas Anderson|En oljeletare krossar alla i sin väg och dricker upp din milkshake.|N|Daniel Day-Lewis|🛢️🥤🎳⛪|
+Du levande|2007|Roy Andersson|En tubaspelare och andra bleka Göteborgsbor drömmer och klagar i korta scener.|SN|Jessika Lundberg|🎺😐🛏️🌧️|you the living
+Drive|2011|Nicolas Winding Refn|En tystlåten stuntman med skorpion på jackan kör flyktbil.|N|Ryan Gosling|🚗🦂🌃🔨|
+Melancholia|2011|Lars von Trier|En deprimerad brud gifter sig medan en planet närmar sig.|N|Kirsten Dunst|👰🌍😔🏰|
+Jakten|2012|Thomas Vinterberg|En man på en dansk förskola anklagas falskt av en liten flicka.|N|Mads Mikkelsen|🦌🇩🇰👧😡|jagten|hunt
+Her|2013|Spike Jonze|En ensam brevskrivare blir kär i sitt operativsystem.|N|Joaquin Phoenix|📱❤️👓🗣️|
+Under the Skin|2013|Jonathan Glazer|En utomjording i päls plockar upp män med skåpbil i Skottland.|N|Scarlett Johansson|👽👩🚐⚫|
+Moonlight|2016|Barry Jenkins|En pojke i Miami växer upp i tre delar.|N|Mahershala Ali|🌙💙🌊👦|
+Arrival|2016|Denis Villeneuve|En språkforskare tolkar cirklar från besökare i tolv skal.|N|Amy Adams|🛸⭕🗣️⏳|
+Toni Erdmann|2016|Maren Ade|En pappa med lösgaddar dyker upp på dotterns jobb i Bukarest.|N|Peter Simonischek|😬👨‍👧🧀🇷🇴|
+Porträtt av en kvinna i brand|2019|Céline Sciamma|En målare ska avbilda en blivande brud i smyg på en ö i Bretagne.|N|Adèle Haenel|🎨👗🔥🌊|portrait de la jeune fille en feu|portrait of a lady on fire
+En runda till|2020|Thomas Vinterberg|Fyra lärare testar att ha en halv promille i blodet hela dagarna.|N|Mads Mikkelsen|🍾🏫🇩🇰🕺|druk|another round
+Drive My Car|2021|Ryusuke Hamaguchi|En teaterregissör sätter upp Tjechov i Hiroshima och får en chaufför till sin röda Saab.|N|Hidetoshi Nishijima|🚗🔴🇯🇵🎭|doraibu mai ka
+The Zone of Interest|2023|Jonathan Glazer|En familj sköter sin trädgård med lägret Auschwitz på andra sidan muren.|N|Sandra Hüller|🏡🧱🌷💨|
+Fallet|2023|Justine Triet|En författare misstänks när mannen hittas död nedanför huset i Alperna.|N|Sandra Hüller|🏔️⚖️🐕📉|anatomie dune chute|anatomy of a fall

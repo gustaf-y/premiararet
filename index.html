@@ -1,391 +1,471 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><title>Premiäråret</title>
-<meta name="claude:search" content="Ett sällskapsspel på svenska om film. Spelarna skickar runt en mobil, läser en ledtråd om en film och lägger den på rätt plats i sin tidslinje efter premiäråret. Stjärnor används för att byta film, köpa kort och utmana. Ser ut som en röd biosalong med en filmremsa. Kan också visas på tv med varsin mobil som handkontroll när sidan ligger på en egen adress. Filmquiz, partyspel, tidslinjespel, som musikspelet Hitster fast för filmer.">
+<meta name="claude:search" content="Ett sällskapsspel på svenska om film. Spelarna skickar runt en mobil, läser en ledtråd om en film och lägger den på rätt plats i sin tidslinje efter premiäråret. Stjärnor används för att byta film, köpa kort och utmana. Svart och vitt utseende där varje årtionde har sin färg. Kan också visas på tv med varsin mobil som handkontroll när sidan ligger på en egen adress. Filmquiz, partyspel, tidslinjespel, som musikspelet Hitster fast för filmer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&display=swap">
 <style>
-:root,:root[data-theme]{color-scheme:dark;--bg:#7d0f22;--deep:#560815;--ink:#fff4ee;--duk:#fbf7f1;--text:#24100f;--acc:#7fe0d2;--film:#1d1113}
+/* Svart, vitt och ett typsnitt som i Filmkväll. Färg betyder årtionde, gult betyder stjärnor. */
+:root,:root[data-theme]{color-scheme:dark;--bg:#000;--deep:#1c1c1c;--ink:#f4f4f4;--dov:#a8a8a8;--text:#000;--linje:#3a3a3a;--gul:#f5c518}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{max-width:560px;margin:auto;padding:14px 16px 120px}
-h1,h2,.ar{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:44px}h2{font-size:32px}p{margin:8px 0}
-button,input{font:inherit;color:inherit;min-height:48px;border-radius:10px;border:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Libre Franklin","Franklin Gothic Medium",system-ui,sans-serif;overflow-x:hidden}
+main{max-width:520px;margin:auto;padding:14px 16px 110px}
+h1,h2,.ar{font-weight:800;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:46px}h2{font-size:26px}p{margin:8px 0}
+button,input{font:inherit;color:inherit;min-height:48px;border-radius:12px;border:0}
 button{cursor:pointer;background:var(--deep);padding:10px 16px;font-weight:600}
-button:disabled{opacity:.45;cursor:default}
-button.go{background:var(--acc);color:#06302b;font-weight:800;width:100%;font-size:19px;min-height:56px}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.rad{display:flex;gap:8px;flex-wrap:wrap}.rad>button{flex:1 1 auto}
-[aria-pressed=true]{background:var(--ink);color:var(--text)}
-.liten{font-size:14px}
-.fot{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
-.fot>*{max-width:528px;margin:auto;display:block}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* duken */
-.scen{margin:0 -16px 14px;padding:16px 40px 26px;background:repeating-linear-gradient(90deg,#8f1429 0 14px,#6b0b1b 14px 28px)}
-.duk{background:var(--duk);color:var(--text);padding:20px 18px;min-height:170px;display:grid;align-content:center;box-shadow:0 12px 0 -4px #3d050f;text-align:center;font-size:20px;line-height:1.35}
-.duk p{margin:0}.duk .mer{font-size:16px;margin-top:8px}.duk .ar{font-size:64px;color:#a5122c}.duk h2{font-size:28px;margin:4px 0}
-/* mobilen i tv-läge */
-.mtopp{display:flex;gap:12px;align-items:baseline;padding-bottom:10px}.mtopp b{font-size:19px;overflow:hidden;text-overflow:ellipsis}.mtopp #mtid{margin-left:auto;font-weight:800;color:var(--acc);font-size:19px;flex:none}
-.mled{background:var(--duk);color:var(--text);padding:14px;font-size:18px;margin:0 0 10px}
-/* tv:n */
-main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:flex;flex-direction:column;gap:2vh;overflow:hidden;font-size:2.7vh}
-.tv .scen{margin:-3vh -4vw 0;padding:3vh 12vw 4vh;flex:none}.tv .duk{min-height:32vh;font-size:4.2vh;padding:2vh 4vw}
-.tv h1{font-size:9vh}.tv .duk h2{font-size:6vh}.tv .duk .ar{font-size:14vh}
-.tvmitt{margin:auto}.tvbar{height:1.6vh;background:var(--deep);flex:none}#tvtid{height:100%;background:var(--acc)}.tvklocka{display:flex;align-items:center;flex:none}.tvklocka .tvbar{flex:1}#tvsek{font-size:3.6vh;width:9vw;text-align:right}#tvtid.brast{background:#ffb4a8}#tvmer{font-size:3.4vh;min-height:1.4em;margin-top:1vh}
-.tvsp{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vh 2vw;align-content:start}
-.tvsp>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:.6vh 1vw;gap:.6vh 1vw;align-items:baseline;background:var(--film);padding:1vh 1.2vw;border-left:0}
-.tvsp .j{background:#0b4a43}.tvsp b{font-size:3vh}.tvsp em{font-style:normal;text-align:right}.tvsp small{font-size:2.2vh}
-.tvsp b{order:1;max-width:17vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvsp small{order:2}.tvsp em{order:3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvsp .ruta{order:4;grid-column:1/-1}
-.ruta{display:flex;gap:.3vw}.ruta i{font-style:normal;font-size:2vh;background:#f0dccb;color:var(--text);padding:.4vh 0;flex:0 1 5.4vw;text-align:center;min-height:3.4vh}.ruta .tom{background:none;border:1px dashed #a98a86}.ruta .ny{background:var(--acc)}
-.tvkod{position:absolute;left:4vw;bottom:.6vh;font-size:2.1vh}.tvlobby{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:4vw;align-items:stretch}.qr{background:#fff;height:56vh;width:56vh}.qr svg{width:100%;height:100%;display:block}
-.tv .kod{font:400 16vh/1 Limelight,Georgia,serif;letter-spacing:.08em;color:#a5122c}.tvnamn{display:flex;flex-wrap:wrap;gap:1.4vh;font-size:4vh}.tvnamn span{background:var(--ink);color:var(--text);padding:.6vh 1.6vw;font-weight:800}.tvnamn p{margin:0}
-.tvinfo{margin:auto 0 0}
-.tvsp>div{zoom:var(--z)}
-.bricka{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em;flex:none}
-.tvregler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:3vw;gap:3vw;flex:none;font-size:2.6vh;line-height:1.35}.tvregler p{margin:0}.tvregler b{display:block;font-size:3vh;color:var(--acc)}
-.duk .ar{animation:fram .5s ease-out}@keyframes fram{from{transform:rotateX(80deg);opacity:0}}
-.tv button{font-size:3vh}
-.em{font-size:44px;line-height:1.25}.duk .em span,.tv .em span{display:inline-block;margin:0 .08em;animation:pop .5s both}.tv .duk .em{font-size:13vh;line-height:1.2}@keyframes pop{from{transform:scale(0)}}
-.mled p{margin:0}.mled .em{text-align:center}
-.tvhand{flex:none;font-size:3vh;color:var(--acc)}.tvhand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 2vw}.tvhand p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trailer{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-weight:600}
-#tvtext{min-height:1.35em}
-.tvhand p:only-child{grid-column:1/-1}
-.knapp{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:10px;background:var(--ink);color:var(--text);font-weight:800;text-decoration:none}
-.tvinfo2{margin:0;font-size:3vh;flex:none}
-.sen,.tv.facit .tvsp,.tv.facit .tvhand,.drojd{animation:tona .4s 1.6s both}@keyframes tona{from{opacity:0}}
-.tv .duk #tvar{animation:none}
-.konf{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}.konf i{position:absolute;top:-4vh;width:1.4vw;height:2.4vh;animation:fall 3.5s linear both}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-/* ställning */
-.st{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
-.st div{flex:1 0 auto;background:var(--deep);border-radius:8px;padding:6px 12px;font-size:14px}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--ink);color:var(--text);font-weight:800;width:100%;font-size:19px;min-height:58px}
+:focus-visible{outline:3px solid var(--gul);outline-offset:2px}
+.rad{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rad>*{flex:1 1 auto}.rad>button{padding:10px 12px}
+[aria-pressed=true],.valt{background:var(--ink);color:var(--text)}
+.liten{font-size:15px}.tyst{justify-content:center}.tyst>button{flex:0 1 auto;background:none;color:var(--dov);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.fot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--linje);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.fot>*{max-width:488px;margin:auto;display:block}.fot>.tva{display:flex;gap:10px}.tva .go{flex:1;font-size:21px}.tva .mot{background:var(--gul)}
+label{display:block;font-weight:600;margin:18px 0 6px;color:var(--dov)}
+.nam{display:flex;gap:8px;margin:8px 0}.nam input{flex:1;background:var(--deep);border:1px solid var(--linje);padding:0 14px;font-size:17px}.nam input::placeholder{color:var(--dov)}
+.val{display:grid;grid-gap:8px;gap:8px}.val>button{text-align:left;padding:14px 16px}.val b{display:block;font-size:18px;font-weight:800}.val span{color:var(--dov);font-weight:400;font-size:15px}
+.val [aria-pressed=true] span{color:#444}.val .stor{background:var(--ink);color:var(--text)}.val .stor span{color:#444}.gm{background:var(--deep);border-radius:12px;padding:12px 16px}.gm label{margin:0}.gm .nam input{background:#000}
+.scen{margin:0}
+.duk{padding:18px 0;min-height:130px;display:grid;align-content:center;text-align:center;font-size:19px}
+.duk p{margin:4px 0}.duk .ar{font-size:76px}.duk h2{font-size:28px;margin:4px 0}.duk .mer{font-size:16px;color:var(--dov)}
+.em{font-size:42px;line-height:1.2;margin:0}
+.st{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}.st div{flex:1 0 auto;background:var(--deep);border-radius:10px;padding:6px 12px;font-size:14px}
 .st .nu{background:var(--ink);color:var(--text)}.st b{display:block;font-size:16px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* filmremsan */
-.remsa{background:var(--film);padding:12px 34px;position:relative;list-style:none;margin:12px 0;border-radius:6px}
-.remsa::before,.remsa::after{content:"";position:absolute;top:0;bottom:0;width:14px;background:repeating-linear-gradient(#0000 0 8px,#f3e6dc 8px 20px,#0000 20px 24px)}
-.remsa::before{left:10px}.remsa::after{right:10px}
-.remsa .kort{background:#f0dccb;color:var(--text);padding:9px 12px;display:flex;gap:12px;align-items:baseline;border-radius:3px}
-.kort .ar{font-size:23px;flex:none}
-.remsa button{width:100%;background:none;color:var(--ink);border:2px dashed #a98a86;margin:6px 0;min-height:44px;padding:6px}
-.remsa button[aria-pressed=true]{background:var(--acc);color:#06302b;border-color:var(--acc)}
-.remsa button:disabled{opacity:1;border-color:#f3a0ac;color:#f3a0ac}
-.remsa .ny{background:var(--acc)}.remsa .kort+.kort{margin-top:6px}
-label{display:block;font-weight:600;margin:18px 0 6px}
-.nam{display:flex;gap:8px;margin-bottom:8px}.nam input{flex:1;background:var(--ink);color:var(--text);padding:0 14px;font-size:17px}
+.remsa{list-style:none;margin:12px 0;padding:0}
+.remsa .kort{background:var(--deep);border-radius:10px;padding:8px 12px 8px 8px;display:flex;align-items:center}.remsa .kort+.kort{margin-top:6px}
+.kort .ar{font-size:18px;letter-spacing:0;color:#000;border-radius:6px;padding:5px 8px;margin-right:12px;flex:none}
+.remsa button{width:100%;background:none;border:1px dashed #777;margin:6px 0;min-height:44px;padding:6px}
+.remsa button[aria-pressed=true]{background:var(--ink);color:var(--text);border-style:solid}
+.remsa .ny{background:var(--ink);color:var(--text)}
+/* mobilen i tv-läge */
+.mtopp{display:flex;align-items:baseline;padding-bottom:10px;color:var(--dov)}.mtopp>*{margin-right:10px}.mtopp b{font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}.mtopp #mtid{margin:0 0 0 auto;font-weight:800;color:var(--ink);font-size:19px;flex:none}
+.mled{text-align:center;min-height:104px}.mled p{margin:0}
+.mini{display:flex;margin:6px 0 12px}.mini i{flex:1 1 0;max-width:64px;margin:0 2px;font-style:normal;font-weight:700;font-size:13px;text-align:center;color:#000;border-radius:5px;padding:4px 0}.mini .ute{opacity:.28}.mini .nu{outline:2px solid #fff;outline-offset:1px}.mini{justify-content:center}
+.kortet{background:var(--f,#1c1c1c);color:#000;border-radius:20px;padding:22px 18px;text-align:center;min-height:176px;display:grid;align-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.kortet.in{animation:in .18s ease-out}.kortet p{margin:0 0 6px;font-weight:600}.kortet h2{font-size:27px}.kortet .ar{font-size:60px;margin-top:4px}
+.kortet.klart{background:var(--ink);cursor:default;min-height:120px}@keyframes in{from{transform:scale(.94);opacity:.3}}
+.hjalp{display:grid;grid-gap:6px;gap:6px}.hjalp button{display:flex;justify-content:space-between;align-items:center;text-align:left}.hjalp b{color:var(--gul);flex:none;margin-left:12px;font-size:15px}
+.fakta{text-align:center;font-weight:800;color:var(--gul)}
+.vilka{display:flex;flex-wrap:wrap}.vilka span{background:var(--deep);border-radius:20px;padding:6px 14px;margin:0 6px 6px 0;font-weight:600}
+.vlista{list-style:none;padding:0}.vlista li{padding:10px 0;border-bottom:1px solid var(--linje)}.vlista span{float:right;color:var(--gul);font-weight:600}
+.bricka{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.45em;flex:none}
+.knapp{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--deep);color:var(--ink);font-weight:600;text-decoration:none;padding:0 16px}
+/* tv:n */
+main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:flex;flex-direction:column;gap:2vh;overflow:hidden;font-size:2.8vh}
+.tv .scen{flex:none}.tv .duk{min-height:36vh;font-size:4.6vh;padding:0 6vw}
+.tv h1{font-size:10vh}.tv .duk h2{font-size:6vh}.tv .duk .ar{font-size:19vh}
+.tvmitt{margin:auto}.tvbar{height:1vh;border-radius:1vh;overflow:hidden;background:var(--deep)}#tvtid{height:100%;background:var(--ink)}.tvklocka{display:flex;align-items:center;flex:none}.tvklocka .tvbar{flex:1}#tvsek{font-size:3.6vh;width:9vw;text-align:right}#tvtid.brast{background:#ff6b5e}#tvmer{font-size:3.6vh;color:var(--dov);min-height:1.4em}#tvtext{min-height:1.35em}
+.tvsp{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vh 2vw;align-content:start}
+.tvsp>div{zoom:var(--z);display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-gap:.6vh 1vw;gap:.6vh 1vw;align-items:baseline;background:#141414;border-radius:1.4vh;padding:1vh 1.2vw}
+.tvsp .j{background:var(--ink);color:#000}.tvsp b{font-size:3vh;order:1;max-width:17vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvsp small{order:2;white-space:nowrap;font-size:2.2vh;color:var(--gul)}.tvsp .j small{color:#555}.tvsp em{order:3;font-style:normal;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ruta{order:4;grid-column:1/-1;display:flex}.ruta i{margin-right:.3vw;font-style:normal;font-weight:700;font-size:2vh;color:#000;border-radius:.6vh;padding:.4vh 0;flex:0 1 5.4vw;text-align:center;min-height:3.4vh}.ruta .tom{border:1px dashed #777}.ruta .ny{outline:.4vh solid #000;outline-offset:-.4vh}
+.tvkod{position:absolute;left:4vw;bottom:.6vh;font-size:2.2vh;color:var(--dov)}.tvkod.hoger{left:auto;right:4vw}
+.tvlobby{display:grid;grid-template-columns:minmax(0,1.5fr) auto;grid-gap:4vw;gap:4vw;flex:none}.tvlobby .duk{text-align:left;padding:0}.qr{background:#fff;height:52vh;width:52vh;border-radius:2vh;overflow:hidden}.qr svg{width:100%;height:100%;display:block}
+.tv .kod{font-weight:900;font-size:18vh;line-height:1;letter-spacing:.06em}.tvnamn{display:flex;flex-wrap:wrap;gap:1.2vh;font-size:3.6vh}.tvnamn span{color:#000;border-radius:4vh;padding:.6vh 1.6vw;font-weight:800}.tvnamn p{margin:0;color:var(--dov)}
+.tvinfo{margin:auto 0 0;color:var(--dov)}.tvinfo2{margin:0;font-size:3vh;flex:none;text-align:center}
+.tvregler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:3vw;gap:3vw;flex:none;color:var(--dov);line-height:1.3}.tvregler p{margin:0}.tvregler b{display:block;font-size:3.2vh;color:var(--ink)}
+.tvvill{margin:0;flex:none;color:var(--dov);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvvill b{color:var(--gul);margin-right:1vw}
+.tvhand{flex:none;font-size:3vh;color:var(--gul);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 2vw}.tvhand p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvhand p:only-child{grid-column:1/-1}
+.tv button{font-size:3vh}
+.tv .em{font-size:14vh}.tv .em span{display:inline-block;margin:0 .08em;animation:pop .5s both}@keyframes pop{from{transform:scale(0)}}
+.sen,.tv.facit .tvsp,.tv.facit .tvhand,.drojd{animation:tona .4s 1.6s both}@keyframes tona{from{opacity:0}}
+.konf{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}.konf i{position:absolute;top:-4vh;width:1.4vw;height:2.4vh;animation:fall 3.5s linear both}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"></main>
 <script>
 {
 // Lägg bara till filmer sist i listan: sparade spel pekar på platsen. S = svensk film.
-const SK={"Casablanca": "Humphrey Bogart", "Citizen Kane": "Orson Welles", "Trollkarlen från Oz": "Judy Garland", "Borta med vinden": "Clark Gable", "Moderna tider": "Charlie Chaplin", "Livet är underbart": "James Stewart", "Singin' in the Rain": "Gene Kelly", "Fönstret åt gården": "Grace Kelly", "Det sjunde inseglet": "Max von Sydow", "Smultronstället": "Victor Sjöström", "12 edsvurna män": "Henry Fonda", "I hetaste laget": "Marilyn Monroe", "Ben-Hur": "Charlton Heston", "Psycho": "Anthony Perkins", "West Side Story": "Natalie Wood", "Lawrence av Arabien": "Peter O'Toole", "Agent 007 med rätt att döda": "Sean Connery", "Fåglarna": "Tippi Hedren", "Mary Poppins": "Julie Andrews", "Goldfinger": "Sean Connery", "Sound of Music": "Julie Andrews", "Den gode, den onde, den fule": "Clint Eastwood", "Mandomsprovet": "Dustin Hoffman", "2001: Ett rymdäventyr": "Keir Dullea", "Apornas planet": "Charlton Heston", "En kärlekshistoria": "Ann-Sofie Kylin", "Gudfadern": "Marlon Brando", "Exorcisten": "Linda Blair", "Blåsningen": "Paul Newman", "Gökboet": "Jack Nicholson", "Hajen": "Roy Scheider", "Rocky": "Sylvester Stallone", "Taxi Driver": "Robert De Niro", "Stjärnornas krig": "Harrison Ford", "Saturday Night Fever": "John Travolta", "Grease": "Olivia Newton-John", "Stålmannen": "Christopher Reeve", "Alien": "Sigourney Weaver", "Apocalypse Now": "Martin Sheen", "Ett päron till farsa": "Chevy Chase", "Life of Brian": "Graham Chapman", "Rymdimperiet slår tillbaka": "Mark Hamill", "The Shining": "Jack Nicholson", "Sällskapsresan": "Lasse Åberg", "Jakten på den försvunna skatten": "Harrison Ford", "E.T.": "Drew Barrymore", "Blade Runner": "Harrison Ford", "Fanny och Alexander": "Ewa Fröling", "G som i gemenskap": "Niclas Wahlgren", "Scarface": "Al Pacino", "Ghostbusters": "Bill Murray", "Terminator": "Arnold Schwarzenegger", "Karate Kid": "Ralph Macchio", "Ronja Rövardotter": "Hanna Zetterberg", "Tillbaka till framtiden": "Michael J. Fox", "Mitt liv som hund": "Anton Glanzelius", "Sällskapsresan 2: Snowroller": "Lasse Åberg", "Top Gun": "Tom Cruise", "Aliens": "Sigourney Weaver", "Dirty Dancing": "Patrick Swayze", "Die Hard": "Bruce Willis", "Rain Man": "Dustin Hoffman", "S.O.S. En segelsällskapsresa": "Lasse Åberg", "När Harry mötte Sally": "Meg Ryan", "Batman": "Michael Keaton", "Ensam hemma": "Macaulay Culkin", "Pretty Woman": "Julia Roberts", "Maffiabröder": "Ray Liotta", "Terminator 2": "Arnold Schwarzenegger", "När lammen tystnar": "Jodie Foster", "Den ofrivillige golfaren": "Lasse Åberg", "Änglagård": "Helena Bergström", "Jurassic Park": "Sam Neill", "Schindler's List": "Liam Neeson", "Måndag hela veckan": "Bill Murray", "Forrest Gump": "Tom Hanks", "Pulp Fiction": "John Travolta", "Nyckeln till frihet": "Morgan Freeman", "Dum och dummare": "Jim Carrey", "Seven": "Brad Pitt", "Braveheart": "Mel Gibson", "Fargo": "Frances McDormand", "Independence Day": "Will Smith", "Titanic": "Kate Winslet", "Men in Black": "Will Smith", "Adam & Eva": "Björn Kjellman", "The Big Lebowski": "Jeff Bridges", "Rädda menige Ryan": "Tom Hanks", "Fucking Åmål": "Rebecka Liljeberg", "Matrix": "Keanu Reeves", "Fight Club": "Edward Norton", "Sjätte sinnet": "Bruce Willis", "Notting Hill": "Hugh Grant", "Tomten är far till alla barnen": "Katarina Ewerlöf", "Gladiator": "Russell Crowe", "Tillsammans": "Michael Nyqvist", "Jalla! Jalla!": "Fares Fares", "Härskarringen": "Elijah Wood", "Harry Potter och de vises sten": "Daniel Radcliffe", "Ocean's Eleven": "George Clooney", "Catch Me If You Can": "Leonardo DiCaprio", "Spider-Man": "Tobey Maguire", "Grabben i graven bredvid": "Michael Nyqvist", "Pirates of the Caribbean": "Johnny Depp", "Love Actually": "Hugh Grant", "Kopps": "Torkel Petersson", "Ondskan": "Andreas Wilson", "Smala Sussie": "Tuva Novotny", "Så som i himmelen": "Michael Nyqvist", "Batman Begins": "Christian Bale", "Casino Royale": "Daniel Craig", "The Departed": "Leonardo DiCaprio", "Djävulen bär Prada": "Meryl Streep", "Superbad": "Jonah Hill", "Mamma Mia!": "Meryl Streep", "The Dark Knight": "Heath Ledger", "Iron Man": "Robert Downey Jr.", "Låt den rätte komma in": "Lina Leandersson", "Avatar": "Sam Worthington", "Baksmällan": "Bradley Cooper", "Inglourious Basterds": "Brad Pitt", "Män som hatar kvinnor": "Noomi Rapace", "Inception": "Leonardo DiCaprio", "The Social Network": "Jesse Eisenberg", "Snabba cash": "Joel Kinnaman", "En oväntad vänskap": "Omar Sy", "Django Unchained": "Jamie Foxx", "Skyfall": "Daniel Craig", "The Wolf of Wall Street": "Leonardo DiCaprio", "Gravity": "Sandra Bullock", "Hundraåringen som klev ut genom fönstret och försvann": "Robert Gustafsson", "Interstellar": "Matthew McConaughey", "Whiplash": "Miles Teller", "Turist": "Johannes Bah Kuhnke", "Mad Max: Fury Road": "Charlize Theron", "The Big Short": "Christian Bale", "En man som heter Ove": "Rolf Lassgård", "La La Land": "Emma Stone", "The Square": "Claes Bang", "Borg": "Sverrir Gudnason", "Get Out": "Daniel Kaluuya", "Black Panther": "Chadwick Boseman", "Bohemian Rhapsody": "Rami Malek", "Avengers: Endgame": "Robert Downey Jr.", "Joker": "Joaquin Phoenix", "Parasit": "Song Kang-ho", "Once Upon a Time in Hollywood": "Brad Pitt", "Tenet": "John David Washington", "Dune": "Timothée Chalamet", "No Time to Die": "Daniel Craig", "Top Gun: Maverick": "Tom Cruise", "Triangle of Sadness": "Harris Dickinson", "Barbie": "Margot Robbie", "Oppenheimer": "Cillian Murphy", "Gladiator II": "Paul Mescal", "King Kong": "Fay Wray", "Prinsessa på vift": "Audrey Hepburn", "Hon dansade en sommar": "Ulla Jacobsson", "Frukost på Tiffany's": "Audrey Hepburn", "Den stora flykten": "Steve McQueen", "Persona": "Liv Ullmann", "Bonnie och Clyde": "Warren Beatty", "Easy Rider": "Peter Fonda", "Utvandrarna": "Max von Sydow", "A Clockwork Orange": "Malcolm McDowell", "Den siste mohikanen": "Daniel Day-Lewis", "Viskningar och rop": "Harriet Andersson", "Emil i Lönneberga": "Allan Edwall", "Pippi Långstrump på de sju haven": "Inger Nilsson", "Bröderna Lejonhjärta": "Allan Edwall", "Monty Pythons galna värld": "John Cleese", "Barry Lyndon": "Ryan O'Neal", "Annie Hall": "Diane Keaton", "Närkontakt av tredje graden": "Richard Dreyfuss", "Mad Max": "Mel Gibson", "Göta kanal": "Janne Loffe Carlsson", "Jönssonligan och Dynamit-Harry": "Gösta Ekman", "Tootsie": "Dustin Hoffman", "Flashdance": "Jennifer Beals", "Snuten i Hollywood": "Eddie Murphy", "Indiana Jones och de fördömdas tempel": "Harrison Ford", "Breakfast Club": "Molly Ringwald", "Goonies": "Sean Astin", "Ferris Bueller": "Matthew Broderick", "Offret": "Erland Josephson", "Wall Street": "Michael Douglas", "Full Metal Jacket": "Matthew Modine", "Livet är en schlager": "Helena Bergström", "Döda poeters sällskap": "Robin Williams", "Älskling, jag krympte barnen": "Rick Moranis", "Edward Scissorhands": "Johnny Depp", "Thelma & Louise": "Susan Sarandon", "De hänsynslösa": "Harvey Keitel", "Wayne's World": "Mike Myers", "Välkommen Mrs. Doubtfire": "Robin Williams", "Philadelphia": "Tom Hanks", "Speed": "Keanu Reeves", "Léon": "Natalie Portman", "Heat": "Al Pacino", "Trainspotting": "Ewan McGregor", "Mission: Impossible": "Tom Cruise", "Will Hunting": "Matt Damon", "La vita è bella": "Roberto Benigni", "Det femte elementet": "Bruce Willis", "Truman Show": "Jim Carrey", "American Pie": "Jason Biggs", "American Beauty": "Kevin Spacey", "Den gröna milen": "Tom Hanks", "Cast Away": "Tom Hanks", "Memento": "Guy Pearce", "Bridget Jones dagbok": "Renée Zellweger", "Amelie från Montmartre": "Audrey Tautou", "Donnie Darko": "Jake Gyllenhaal", "Lilja 4-ever": "Oksana Akinsjina", "Kill Bill": "Uma Thurman", "Lost in Translation": "Scarlett Johansson", "Dagboken": "Ryan Gosling", "Brokeback Mountain": "Heath Ledger", "Borat": "Sacha Baron Cohen", "No Country for Old Men": "Javier Bardem", "Juno": "Elliot Page", "Slumdog Millionaire": "Dev Patel", "Twilight": "Kristen Stewart", "Black Swan": "Natalie Portman", "Bridesmaids": "Kristen Wiig", "Hunger Games": "Jennifer Lawrence", "Berättelsen om Pi": "Suraj Sharma", "Monica Z": "Edda Magnason", "Grand Budapest Hotel": "Ralph Fiennes", "Gone Girl": "Ben Affleck", "The Revenant": "Leonardo DiCaprio", "Spotlight": "Mark Ruffalo", "Star Wars: The Force Awakens": "Daisy Ridley", "Deadpool": "Ryan Reynolds", "Dunkirk": "Fionn Whitehead", "A Star Is Born": "Lady Gaga", "Gräns": "Eva Melander", "Knives Out": "Daniel Craig", "Everything Everywhere All at Once": "Michelle Yeoh", "Dune: Part Two": "Timothée Chalamet", "Wicked": "Ariana Grande", "Att angöra en brygga": "Monica Zetterlund", "Tjorven och Skrållan": "Maria Johansson", "Elvira Madigan": "Pia Degermark", "Äppelkriget": "Max von Sydow", "Nybyggarna": "Liv Ullmann", "Mannen på taket": "Carl-Gustaf Lindstedt", "Picassos äventyr": "Gösta Ekman", "Repmånad": "Janne Loffe Carlsson", "Varning för Jönssonligan": "Gösta Ekman", "Rasmus på luffen": "Allan Edwall", "Jönssonligan får guldfeber": "Gösta Ekman", "Morrhår och ärtor": "Gösta Ekman", "Jönssonligan på Mallorca": "Gösta Ekman", "Sunes sommar": "Peter Haber", "Drömkåken": "Björn Skifs", "Jägarna": "Rolf Lassgård", "Hälsoresan": "Lasse Åberg", "Livvakterna": "Jakob Eklund", "Masjävlar": "Sofia Helin", "Arn: Tempelriddaren": "Joakim Nätterqvist", "En underbar jävla jul": "Robert Gustafsson", "Solsidan": "Felix Herngren"};
-const EM={"Casablanca": "🍸🎹✈️💔", "Citizen Kane": "📰👑❄️🛷", "Bambi": "🦌🐰🌲🔥", "Trollkarlen från Oz": "🌪️👧🐕👠", "Borta med vinden": "👗🔥🏛️💨", "Snövit och de sju dvärgarna": "👸🍎⛏️👄", "Moderna tider": "🎩🔧⚙️🏭", "Livet är underbart": "👼🎄🔔💵", "Singin' in the Rain": "🌧️☂️🕺🎬", "Fönstret åt gården": "🏢👀🔭🔪", "Lady och Lufsen": "🐶🍝🐕❤️", "Det sjunde inseglet": "♟️💀⚔️🌊", "Smultronstället": "👴🚗🍓🎓", "12 edsvurna män": "⚖️👨🔪🗳️", "I hetaste laget": "🎷👗👨🚂", "Ben-Hur": "🏇🏛️⛓️🏆", "Psycho": "🚿🔪🏨👵", "Pongo och de 101 dalmatinerna": "🐶🐾🧥🚬", "West Side Story": "🗽💃🔪❤️", "Lawrence av Arabien": "🏜️🐫🇬🇧⚔️", "Agent 007 med rätt att döda": "🕵️🏝️👙🔫", "Fåglarna": "🐦🐦🏠😱", "Mary Poppins": "☂️👜🧒🎠", "Goldfinger": "🥇👩🚗💥", "Sound of Music": "🎶🏔️👧🇦🇹", "Den gode, den onde, den fule": "🤠💰⚰️🔫", "Djungelboken": "👦🐻🐍🐅", "Mandomsprovet": "🎓👩💍🚌", "2001: Ett rymdäventyr": "🐒🦴🚀🔴", "Apornas planet": "🐒🐴🧑‍🚀🗽", "Aristocats": "🐱🎹🇫🇷🥛", "En kärlekshistoria": "👦👧🛵☀️", "Gudfadern": "🌹🐴🔫🍊", "Exorcisten": "👧😈✝️🤮", "Blåsningen": "🎩🃏🏇💵", "Robin Hood": "🦊🏹🐻💰", "Gökboet": "🏥💊🤪🐦", "Hajen": "🏖️🦈🚤🎶", "Rocky": "🥊🥩🏃🏆", "Taxi Driver": "🚕🌃🔫👀", "Stjärnornas krig": "👸🤖⚔️🌌", "Saturday Night Fever": "🕺🌃🎨🎵", "Grease": "🚗💇👗🎤", "Stålmannen": "👓☎️🦸📰", "Alien": "🚀🥚👽🐈", "Apocalypse Now": "🚁🌴🌊🔥", "Ett päron till farsa": "👨‍👩‍👧‍👦🚗🎢🚫", "Life of Brian": "👶⭐✝️🎶", "Rymdimperiet slår tillbaka": "❄️🐸⚔️👨‍👦", "The Shining": "🏨❄️🚪🔪", "Sällskapsresan": "✈️🇪🇸🎄🍷", "Jakten på den försvunna skatten": "🤠🐍📦🔥", "E.T.": "👽🚲🌕☎️", "Blade Runner": "🤖🌧️🌃🔫", "Fanny och Alexander": "👦👧🎄⛪", "G som i gemenskap": "🎸🇸🇪👦🎤", "Scarface": "🇨🇺💵🔫🌴", "Ghostbusters": "👻🚫🚑🗽", "Terminator": "🤖🕶️🔫👶", "Karate Kid": "🥋🚗🧽🏆", "Ronja Rövardotter": "👧🌲🏰⚡", "Tillbaka till framtiden": "🚗⚡⏰🎸", "Mitt liv som hund": "👦🐕🚀🇸🇪", "Sällskapsresan 2: Snowroller": "⛷️🏔️🍻🇸🇪", "Top Gun": "✈️🕶️🏍️🏐", "Aliens": "👽👽👩🔫", "Dirty Dancing": "💃🍉🏨❤️", "Die Hard": "🏢🎄🦶🔫", "Rain Man": "🃏👬🚗🔢", "S.O.S. En segelsällskapsresa": "⛵🆘🏝️🇸🇪", "När Harry mötte Sally": "👨👩🥪😩", "Batman": "🦇🤡🌃🎈", "Ensam hemma": "👦🏠🎄😱", "Pretty Woman": "👠🛍️💵❤️", "Maffiabröder": "🔫🍝🚗💰", "Terminator 2": "🤖👍🔥👦", "När lammen tystnar": "🐑🤫🍷👮", "Den ofrivillige golfaren": "⛳🏌️😰🇸🇪", "Aladdin": "🧞🐒👳🏰", "Änglagård": "👼🏡🏍️🇸🇪", "Jurassic Park": "🦖🏝️🚙⚡", "Schindler's List": "🏭📝👧🕯️", "Måndag hela veckan": "⏰🔁🐿️❄️", "Sökarna": "🏙️👊🚔🇸🇪", "Lejonkungen": "🦁👑🐗🌅", "Forrest Gump": "🏃🍫🦐🌳", "Pulp Fiction": "🍔💼💃🔫", "Nyckeln till frihet": "⛓️🔨🖼️🌧️", "Dum och dummare": "🐶🚐💼⛷️", "Toy Story": "🤠🚀🧸👦", "Seven": "7️⃣😈📦🌧️", "Braveheart": "🔵⚔️🐴🇬🇧", "Fargo": "❄️🤰👮🚗", "Independence Day": "👽🛸🇺🇸💥", "Titanic": "🚢🧊🎻❤️", "Men in Black": "🕶️👽🔫🐶", "Adam & Eva": "💍👨👩💔", "The Big Lebowski": "🎳🥛🛋️🧔", "Rädda menige Ryan": "💣🏖️🔍👨", "Fucking Åmål": "👧❤️👧🚽", "Matrix": "💊🕶️🥄💻", "Fight Club": "👊🧼🏢💥", "Sjätte sinnet": "👦👻🥶🧠", "Notting Hill": "📚🍊🎬❤️", "Tomten är far till alla barnen": "🎅👨👨👶", "Gladiator": "⚔️🏛️🐅🌾", "Tillsammans": "☮️🏠⚽🎸", "Jalla! Jalla!": "💍🌳🐕😬", "Shrek": "👹🐴👸🏰", "Härskarringen": "💍🧙🌋🧝", "Harry Potter och de vises sten": "⚡👓🧙🚂", "Ocean's Eleven": "🎰💰1️⃣1️⃣", "Catch Me If You Can": "👨‍✈️💵🏃✈️", "Spider-Man": "🕷️🕸️🏙️💋", "Grabben i graven bredvid": "⚰️❤️🐄📚", "Hitta Nemo": "🐠🔍🌊🐢", "Pirates of the Caribbean": "🏴‍☠️🚢💀🌙", "Love Actually": "❤️🎄🇬🇧✈️", "Kopps": "👮🌭😴🇸🇪", "Ondskan": "🏫👊👑🏊", "Smala Sussie": "👱‍♀️🔍🌲💊", "Så som i himmelen": "🎶⛪👼❄️", "Batman Begins": "🦇🏔️👊🌃", "Casino Royale": "♠️🍸🔫👱", "The Departed": "🐀👮🔫🍀", "Djävulen bär Prada": "😈👠👜☕", "Göta kanal 2": "🚤🌊2️⃣🇸🇪", "Råttatouille": "🐀👨‍🍳🧀🇫🇷", "Superbad": "🍺👓🚓🎉", "Mamma Mia!": "👰🏝️👨👨👨", "The Dark Knight": "🦇🤡🔥🃏", "Iron Man": "🤖❤️🔧🚀", "Låt den rätte komma in": "👧💧❄️🚪", "Avatar": "🔵🌳🌌🐉", "Baksmällan": "🍾🐅👶🎰", "Upp": "🎈🏠👴🐕", "Inglourious Basterds": "🥛🇫🇷🔥🎬", "Män som hatar kvinnor": "👩‍💻🐉📰🏝️", "Inception": "😴🌀🏙️🔄", "The Social Network": "💻👍🎓💵", "Snabba cash": "💵❄️🏃🇸🇪", "En oväntad vänskap": "♿🤝🇫🇷🎶", "Django Unchained": "⛓️🤠🦷🔫", "Skyfall": "🕵️🏴󠁧󠁢󠁳󠁣󠁴󠁿🏚️🔥", "Palme": "🌹🇸🇪🎥🗳️", "Frost": "❄️👸⛄🏰", "The Wolf of Wall Street": "🐺💵🛥️💊", "Gravity": "👩‍🚀🌍🛰️😱", "Hundraåringen som klev ut genom fönstret och försvann": "💯👴💼🐘", "Interstellar": "🚀🌽⏳🕳️", "Whiplash": "🥁💧😡🎷", "Turist": "🏔️❄️🏃📱", "Mad Max: Fury Road": "🏜️🚛🎸🔥", "Insidan ut": "😀😢😡🧠", "The Big Short": "🏠📉💵🏦", "En man som heter Ove": "👴🚗🐈🏘️", "La La Land": "🎹💃🌃🌴", "Zootropolis": "🐰👮🦊🏙️", "The Square": "⬜🖼️📱🐒", "Borg": "🎾🧊🔥🇸🇪", "Get Out": "☕🥄🏡😨", "Black Panther": "🐆👑🌍💎", "Bohemian Rhapsody": "👑🎤🎸🎹", "Avengers: Endgame": "🦸⏳💎👌", "Joker": "🤡😂😢🚬", "Parasit": "🏠🍑☔🔪", "Once Upon a Time in Hollywood": "🎬🌴🐕🔥", "Tenet": "⏪🔫✈️⏩", "Dune": "🏜️🐛👁️🌙", "No Time to Die": "🕵️🏝️💉👧", "Top Gun: Maverick": "✈️👴🏍️🎯", "Triangle of Sadness": "🛥️🤮💃🏝️", "Barbie": "👱‍♀️💖👠🚗", "Oppenheimer": "🎩⚛️💥🏜️", "Insidan ut 2": "😰🧠🏒👧", "Gladiator II": "⚔️🦈🏛️2️⃣", "King Kong": "🦍🏙️✈️👱‍♀️", "Pinocchio": "🤥👃🐳🧚", "Askungen": "👠🎃🐭🕛", "Peter Pan": "🧚⏰🐊🏴‍☠️", "Prinsessa på vift": "👸🛵🇮🇹🍦", "Hon dansade en sommar": "💃☀️🏊⛪", "Törnrosa": "👸😴🌹🐉", "Frukost på Tiffany's": "💎🥐🐈🗽", "Den stora flykten": "🏍️🕳️⛓️🏃", "Persona": "👩👩🤐🌊", "Bonnie och Clyde": "👫🏦🔫🚗", "Easy Rider": "🏍️🇺🇸🌵🎶", "Utvandrarna": "👨‍👩‍👧‍👦🚢🇸🇪🇺🇸", "A Clockwork Orange": "🍊⏰🥛👁️", "Den siste mohikanen": "🏹🌲🔫❤️", "Viskningar och rop": "🔴👩👩👩", "Emil i Lönneberga": "👦🥣🔨🐷", "Pippi Långstrump på de sju haven": "👧🐒🏴‍☠️🌊", "Bröderna Lejonhjärta": "👬🌸🐉🔥", "Monty Pythons galna värld": "🥥🏰🐰🏆", "Barry Lyndon": "🕯️🇮🇪🃏🔫", "Annie Hall": "🗽👓🦞💔", "Närkontakt av tredje graden": "🛸🎶🏔️🥔", "Mad Max": "🚓🏍️🇦🇺😡", "Göta kanal": "🚤🏁🌊🇸🇪", "Jönssonligan och Dynamit-Harry": "🧨🍺🎩💰", "Tootsie": "👨👗📺🎭", "Flashdance": "👩‍🏭💃🔥💦", "Snuten i Hollywood": "👮🍌🌴😂", "Indiana Jones och de fördömdas tempel": "🤠🐒🧠🛤️", "Breakfast Club": "🏫5️⃣📚✊", "Goonies": "🗺️👦💀🚲", "Ferris Bueller": "🏫🚫🚗😎", "Offret": "🏠🔥🌳🌊", "Wall Street": "📈💵🐍📱", "Full Metal Jacket": "💣🗣️🚽🔫", "Livet är en schlager": "🎤👩🎶🏆", "Döda poeters sällskap": "📖🏫🕯️🧑‍🏫", "Älskling, jag krympte barnen": "🔬👧🐜🌱", "Edward Scissorhands": "✂️🖤🌳❄️", "Skönheten och odjuret": "👸🌹🦁🕰️", "Thelma & Louise": "👩👩🚗🏜️", "De hänsynslösa": "🔫👔💎👂", "Wayne's World": "🎸📺🚗🤘", "Välkommen Mrs. Doubtfire": "👨👵🧹🔥", "Philadelphia": "⚖️🎀🏥👨‍⚖️", "Speed": "🚌💣🏎️💥", "Léon": "🥛🌱👧🔫", "Heat": "🏦🔫☕🌃", "Babe - den modiga lilla grisen": "🐷🐑🏆👨‍🌾", "Trainspotting": "💉🚽🏃🚂", "Mission: Impossible": "💻🕶️💣🚄", "Will Hunting": "🧹➗🎓🛋️", "La vita è bella": "👨‍👦🇮🇹🎮😢", "Det femte elementet": "🚕👽🔥💎", "Truman Show": "📺👨🌅🎥", "Mulan": "👧⚔️🐉🇨🇳", "American Pie": "🥧😳🎓🇺🇸", "American Beauty": "🌹🛁🏡📹", "Den gröna milen": "⚡🐭🌙👮", "Cast Away": "🏝️🏐✈️🧔", "Memento": "📸🧠⏪💉", "Bridget Jones dagbok": "📔🍷🚬👙", "Amelie från Montmartre": "🇫🇷🥄🎠👩", "Monsters, Inc.": "👹🚪👧😱", "Donnie Darko": "🐰✈️💤⏳", "Lilja 4-ever": "👧👼🏢😢", "Guds stad": "🇧🇷📷🔫🐔", "Kill Bill": "👰🗡️💛💧", "Lost in Translation": "🇯🇵🥃🏨🎤", "Superhjältarna": "🦸👨‍👩‍👧‍👦💪🏝️", "Dagboken": "📔👴👵🌧️", "Brokeback Mountain": "🤠❤️🤠🐑", "Borat": "🇰🇿👍👙🇺🇸", "No Country for Old Men": "💰💇🔫🌵", "Juno": "🤰☎️🍔👟", "WALL-E": "🤖🌱❤️🚀", "Slumdog Millionaire": "🇮🇳❓💰🚂", "Twilight": "🧛❤️🍎🌲", "Black Swan": "🦢🖤💃👄", "Bridesmaids": "👰👗🤢💩", "Hunger Games": "🏹🔥👧🍞", "Berättelsen om Pi": "🐅🚣👦🌊", "Monica Z": "🎤🎷☎️🇸🇪", "Grand Budapest Hotel": "🏨💜🖼️🎂", "Gone Girl": "👩❓💍📔", "The Revenant": "🐻❄️🏹🧔", "Spotlight": "📰⛪🔦🤐", "Star Wars: The Force Awakens": "⚽🤖👩⚔️", "Deadpool": "🔴💀😂🦄", "Sameblod": "🦌👧📏🇸🇪", "Dunkirk": "🏖️💣⛵✈️", "Coco": "💀🎸👵🇲🇽", "A Star Is Born": "⭐🎤🍺❤️", "Gräns": "🛃👃🌲👹", "Knives Out": "🔪🍩🏰🕵️", "Everything Everywhere All at Once": "🥯👁️🧾🌭", "Dune: Part Two": "🏜️🐛⚔️2️⃣", "Wicked": "💚🧹💖🏰", "Att angöra en brygga": "⛵🏝️🦞😤", "Tjorven och Skrållan": "👧👶🐶🏝️", "Elvira Madigan": "🎪❤️🔫🎻", "Äppelkriget": "🍎🧙🇩🇪🇸🇪", "Nybyggarna": "🏡🌽🇺🇸🇸🇪", "Mannen på taket": "🏢🔫🚁👮", "Picassos äventyr": "🎨🇪🇸👨‍🎨🍷", "Repmånad": "💣🌲😩🇸🇪", "Varning för Jönssonligan": "🎩💰1️⃣🚔", "Rasmus på luffen": "👦🎶👣☀️", "Jönssonligan får guldfeber": "🎩🥇🚂💰", "Morrhår och ärtor": "🐈🥫🛒❤️", "Jönssonligan på Mallorca": "🎩🇪🇸💰☀️", "Macken": "⛽👬🔧🎶", "Sunes sommar": "🏕️🚗👨💰", "Drömkåken": "🏠🔨😱💸", "Jägarna": "🔫🦌🌲👮", "Hälsoresan": "🧖🥕⚖️🇸🇪", "Tsatsiki, morsan och polisen": "👦🐙👮🇬🇷", "Livvakterna": "🛡️🔫🚗👨", "Masjävlar": "🎂🏡🍺🇸🇪", "Arn: Tempelriddaren": "⚔️✝️🐴🏜️", "Sune i Grekland": "👨‍👩‍👧‍👦🇬🇷✈️☀️", "En underbar jävla jul": "🎄👨❤️👨", "Solsidan": "🏡🦷🎄⛵", "Den lilla sjöjungfrun": "🧜‍♀️🦀🐙🎵"};
-const F=`Casablanca|1942|Michael Curtiz|En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.
-Citizen Kane|1941|Orson Welles|En reporter försöker förstå vad en tidningskungs sista ord betydde.
-Bambi|1942|David Hand|En rådjurskid växer upp i skogen och förlorar sin mamma.
-Trollkarlen från Oz|1939|Victor Fleming|En virvelstorm för en flicka från Kansas till ett land med en gul väg.
-Borta med vinden|1939|Victor Fleming|En bortskämd plantageägardotter kämpar sig genom amerikanska inbördeskriget.
-Snövit och de sju dvärgarna|1937|David Hand|En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.
-Moderna tider|1936|Charlie Chaplin|En luffare fastnar bland kugghjulen vid det löpande bandet.
-Livet är underbart|1946|Frank Capra|En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.
-Singin' in the Rain|1952|Stanley Donen och Gene Kelly|En stumfilmsstjärna dansar med paraply när Hollywood får ljud.
-Fönstret åt gården|1954|Alfred Hitchcock|En fotograf med benet i gips tror att grannen mitt emot är en mördare.
-Lady och Lufsen|1955|Clyde Geronimi m.fl.|En fin cockerspaniel och en gatuhund delar en tallrik spagetti.
-Det sjunde inseglet|1957|Ingmar Bergman|En riddare spelar schack mot döden under pesten.|S
-Smultronstället|1957|Ingmar Bergman|En gammal professor åker bil till Lund för att bli hedersdoktor och minns sin ungdom.|S
-12 edsvurna män|1957|Sidney Lumet|En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.
-I hetaste laget|1959|Billy Wilder|Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.
-Ben-Hur|1959|William Wyler|En judisk furste blir slav och hämnas i en hästkapplöpning med vagnar.
-Psycho|1960|Alfred Hitchcock|En kvinna på flykt med stulna pengar tar in på fel motell och duschar.
-Pongo och de 101 dalmatinerna|1961|Wolfgang Reitherman m.fl.|En modegalen skurk vill göra päls av prickiga valpar.
-West Side Story|1961|Robert Wise och Jerome Robbins|Romeo och Julia flyttas till två gatugäng i New York.
-Lawrence av Arabien|1962|David Lean|En brittisk officer leder ett uppror i öknen under första världskriget.
-Agent 007 med rätt att döda|1962|Terence Young|En brittisk spion skickas till Jamaica i sin allra första biofilm.
-Fåglarna|1963|Alfred Hitchcock|En kuststad attackeras av måsar och kråkor.
-Mary Poppins|1964|Robert Stevenson|En barnflicka landar med paraply hos en familj i London.
-Goldfinger|1964|Guy Hamilton|En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.
-Sound of Music|1965|Robert Wise|En nunna blir guvernant åt sju barn som lär sig sjunga i Österrike.
-Den gode, den onde, den fule|1966|Sergio Leone|Tre revolvermän jagar samma begravda guldskatt.
-Djungelboken|1967|Wolfgang Reitherman|En pojke uppfostrad av vargar får lära sig ta det lugnt av en björn.
-Mandomsprovet|1967|Mike Nichols|En nyutexaminerad ung man förförs av en äldre gift kvinna.
-2001: Ett rymdäventyr|1968|Stanley Kubrick|En skeppsdator vägrar öppna dörren på väg mot Jupiter.
-Apornas planet|1968|Franklin J. Schaffner|En astronaut kraschar där människan är boskap och hittar en förstörd staty.
-Aristocats|1970|Wolfgang Reitherman|En kattfamilj i Paris ska ärva allt, men betjänten vill annat.
-En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|S
-Gudfadern|1972|Francis Ford Coppola|Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.
-Exorcisten|1973|William Friedkin|Två präster försöker driva ut en demon ur en tolvårig flicka.
-Blåsningen|1973|George Roy Hill|Två lurendrejare bygger upp en falsk spelhåla för att lura en gangster.
-Robin Hood|1973|Wolfgang Reitherman|En räv stjäl från de rika i Disneys tecknade version.
-Gökboet|1975|Milos Forman|En fånge spelar galen och hamnar i krig med en iskall sjuksköterska.
-Hajen|1975|Steven Spielberg|En polischef på en badö inser att de skulle ha behövt en större båt.
-Rocky|1976|John G. Avildsen|En okänd boxare i Philadelphia får chansen mot världsmästaren.
-Taxi Driver|1976|Martin Scorsese|En sömnlös krigsveteran kör på nätterna i New York och pratar med spegeln.
-Stjärnornas krig|1977|George Lucas|En bondpojke från en ökenplanet räddar en prinsessa och spränger en rymdstation.
-Saturday Night Fever|1977|John Badham|Ett butiksbiträde i Brooklyn är kung på dansgolvet.
-Grease|1978|Randal Kleiser|En skötsam flicka och en raggare möts igen på high school efter sommarlovet.
-Stålmannen|1978|Richard Donner|En reporter i glasögon kan flyga och kommer från en sprängd planet.
-Alien|1979|Ridley Scott|Besättningen på ett fraktskepp får ombord något som kläcks ur ett bröst.
-Apocalypse Now|1979|Francis Ford Coppola|En kapten åker uppför en flod i Vietnamkriget för att döda en överste.
-Ett päron till farsa|1983|Harold Ramis|En familj bilar genom hela USA till en nöjespark som visar sig vara stängd.
-Life of Brian|1979|Terry Jones|En man föds i stallet bredvid och misstas för Messias.
-Rymdimperiet slår tillbaka|1980|Irvin Kershner|En hjälte tränar i ett träsk och får veta vem hans pappa är.
-The Shining|1980|Stanley Kubrick|En författare vaktar ett tomt hotell över vintern med sin fru och son.
-Sällskapsresan|1980|Lasse Åberg|En flygrädd man reser till Gran Canaria över jul.|S
-Jakten på den försvunna skatten|1981|Steven Spielberg|En arkeolog med piska tävlar med nazister om förbundsarken.
-E.T.|1982|Steven Spielberg|En pojke gömmer en utomjording som vill ringa hem.
-Blade Runner|1982|Ridley Scott|En polis jagar konstgjorda människor i ett regnigt Los Angeles.
-Fanny och Alexander|1982|Ingmar Bergman|Två syskon i Uppsala får en sträng biskop till styvfar.|S
-G som i gemenskap|1983|Staffan Hildebrand|Unga musiker i Stockholm väljer mellan bandet och karriären.|S
-Scarface|1983|Brian De Palma|En kubansk flykting blir knarkkung i Miami.
-Ghostbusters|1984|Ivan Reitman|Tre sparkade forskare startar en firma som fångar spöken i New York.
-Terminator|1984|James Cameron|En robot från framtiden skickas för att döda en servitris.
-Karate Kid|1984|John G. Avildsen|En mobbad tonåring lär sig slåss genom att vaxa bilar.
-Ronja Rövardotter|1984|Tage Danielsson|Två barn från fientliga klaner blir vänner i skogen.|S
-Tillbaka till framtiden|1985|Robert Zemeckis|En tonåring åker bil till sina föräldrars skoltid.
-Mitt liv som hund|1985|Lasse Hallström|En pojke skickas till släktingar i Småland och tänker på Lajka.|S
-Sällskapsresan 2: Snowroller|1985|Lasse Åberg|En tafatt svensk åker på skidsemester i Alperna.|S
-Top Gun|1986|Tony Scott|En kaxig stridspilot tävlar om att bli bäst på flygskolan.
-Aliens|1986|James Cameron|En överlevande återvänder med marinsoldater till en koloni full av monster.
-Dirty Dancing|1987|Emile Ardolino|En läkardotter lär sig dansa av hotellets instruktör på semestern.
-Die Hard|1988|John McTiernan|En barfota polis slåss mot tjuvar i en skyskrapa på julafton.
-Rain Man|1988|Barry Levinson|En bilhandlare reser genom USA med en bror han inte visste fanns.
-S.O.S. En segelsällskapsresa|1988|Lasse Åberg|En tafatt svensk ger sig ut med båt i skärgården.|S
-Den lilla sjöjungfrun|1989|Ron Clements och John Musker|En prinsessa byter bort sin röst mot ett par ben.
-När Harry mötte Sally|1989|Rob Reiner|Två vänner undrar i tolv år om män och kvinnor kan vara bara vänner.
-Batman|1989|Tim Burton|En miljardär i mask möter en skrattande gangster i den första stora filmen om honom.
-Ensam hemma|1990|Chris Columbus|En åttaåring glöms kvar över jul och riggar fällor mot inbrottstjuvar.
-Pretty Woman|1990|Garry Marshall|En affärsman anlitar en prostituerad för en vecka i Los Angeles.
-Maffiabröder|1990|Martin Scorsese|En kille har alltid drömt om att bli gangster och slutar som vittne.
-Terminator 2|1991|James Cameron|Roboten är tillbaka, men nu för att skydda pojken.
-När lammen tystnar|1991|Jonathan Demme|En FBI-elev tar hjälp av en kannibal för att hitta en mördare.
-Den ofrivillige golfaren|1991|Lasse Åberg|En nybörjare får en vecka på sig att lära sig spela arton hål.|S
-Aladdin|1992|Ron Clements och John Musker|En gatupojke hittar en lampa med en pratglad ande.
-Änglagård|1992|Colin Nutley|En kabaretartist ärver en gård i Västergötland och byn upprörs.|S
-Jurassic Park|1993|Steven Spielberg|En nöjespark med klonade urtidsdjur tappar strömmen.
-Schindler's List|1993|Steven Spielberg|En tysk fabrikör räddar över tusen judar undan Förintelsen.
-Måndag hela veckan|1993|Harold Ramis|En väderpresentatör vaknar till samma dag om och om igen.
-Sökarna|1993|Daniel Fridell och Peter Cartriers|Unga killar i Stockholmsförorten hamnar i brott och fängelse.|S
-Lejonkungen|1994|Roger Allers och Rob Minkoff|En unge på savannen flyr efter att hans farbror tagit makten.
-Forrest Gump|1994|Robert Zemeckis|En man på en bänk berättar om sitt liv och en ask choklad.
-Pulp Fiction|1994|Quentin Tarantino|Två yrkesmördare diskuterar hamburgare innan de hämtar en väska.
-Nyckeln till frihet|1994|Frank Darabont|En dömd bankman gräver sig ut bakom en affisch.
-Dum och dummare|1994|Peter Farrelly|Två korkade vänner kör till Aspen med en väska full av pengar.
-Toy Story|1995|John Lasseter|En cowboy blir svartsjuk på en ny rymdleksak.
-Seven|1995|David Fincher|Två poliser jagar en mördare som följer dödssynderna.
-Braveheart|1995|Mel Gibson|En skotte målar ansiktet blått och gör uppror mot England.
-Fargo|1996|Joel Coen|En gravid polischef utreder en misslyckad kidnappning i snön.
-Independence Day|1996|Roland Emmerich|Enorma rymdskepp spränger Vita huset i början av juli.
-Titanic|1997|James Cameron|En fattig konstnär och en överklassflicka förälskar sig på en båt mot New York.
-Men in Black|1997|Barry Sonnenfeld|En polis rekryteras till en hemlig byrå som håller koll på utomjordingar.
-Adam & Eva|1997|Måns Herngren och Hannes Holm|Ett gift par i Stockholm tröttnar efter några år och han är otrogen.|S
-The Big Lebowski|1998|Joel Coen|En bowlande slacker vill ha ersättning för sin matta.
-Rädda menige Ryan|1998|Steven Spielberg|Åtta soldater letar efter en enda man efter landstigningen i Normandie.
-Fucking Åmål|1998|Lukas Moodysson|Två tjejer blir kära i en liten stad i Dalsland.|S
-Matrix|1999|Wachowskis|En hackare väljer det röda pillret.
-Fight Club|1999|David Fincher|En uttråkad kontorist och en tvålförsäljare slåss i källare.
-Sjätte sinnet|1999|M. Night Shyamalan|En pojke ser döda människor och får hjälp av en psykolog.
-Notting Hill|1999|Roger Michell|En bokhandlare i London spiller juice på en filmstjärna.
-Tomten är far till alla barnen|1999|Kjell Sundvall|En kvinna bjuder alla sina ex och deras nya på julafton.|S
-Gladiator|2000|Ridley Scott|En romersk general blir slav och söker hämnd på arenan.
-Tillsammans|2000|Lukas Moodysson|En mamma flyttar in i ett kollektiv i Stockholm 1975.|S
-Jalla! Jalla!|2000|Josef Fares|En parkarbetare ska giftas bort men är redan kär i en svensk.|S
-Shrek|2001|Andrew Adamson och Vicky Jenson|Ett grönt troll räddar en prinsessa för att få sitt träsk tillbaka.
-Härskarringen|2001|Peter Jackson|Nio vänner ger sig av för att förstöra ett smycke, i trilogins första del.
-Harry Potter och de vises sten|2001|Chris Columbus|En föräldralös pojke får veta att han är trollkarl.
-Ocean's Eleven|2001|Steven Soderbergh|En nysläppt tjuv samlar ett gäng för att råna tre kasinon på en natt.
-Catch Me If You Can|2002|Steven Spielberg|En ung bedragare utger sig för att vara pilot, läkare och jurist.
-Spider-Man|2002|Sam Raimi|En blyg elev blir biten på studiebesök och klättrar på väggar, i den första av tre 2000-talsfilmer.
-Grabben i graven bredvid|2002|Kjell Sundvall|En bibliotekarie och en bonde möts på kyrkogården.|S
-Hitta Nemo|2003|Andrew Stanton|En orolig pappa simmar över havet för att få hem sin son.
-Pirates of the Caribbean|2003|Gore Verbinski|En vinglig kapten vill ha tillbaka sitt skepp från en förbannad besättning.
-Love Actually|2003|Richard Curtis|Tio kärlekshistorier i London veckorna före jul.
-Kopps|2003|Josef Fares|En liten polisstation hittar på brott för att slippa läggas ner.|S
-Ondskan|2003|Mikael Håfström|En slagskämpe hamnar på internatskola där äldre elever styr med våld.|S
-Smala Sussie|2003|Ulf Malmros|En kille åker hem till en värmländsk håla för att leta efter sin syster.|S
-Så som i himmelen|2004|Kay Pollak|En världsberömd dirigent flyttar hem och tar över kyrkokören.|S
-Batman Begins|2005|Christopher Nolan|En miljardär tränar hos en hemlig orden och blir maskerad hämnare när allt börjar om.
-Casino Royale|2006|Martin Campbell|En ny blond agent spelar poker mot en terroristbankir i Montenegro.
-The Departed|2006|Martin Scorsese|Polisen har en mullvad i maffian och maffian har en hos polisen i Boston.
-Djävulen bär Prada|2006|David Frankel|En nyutexaminerad journalist blir assistent åt en fruktad modechef.
-Göta kanal 2|2006|Pelle Seth|En båttävlan från åttiotalet får en fortsättning.|S
-Råttatouille|2007|Brad Bird|En gnagare lagar mat på en fin restaurang i Paris.
-Superbad|2007|Greg Mottola|Två skolkompisar ska skaffa sprit till festen med ett uselt falskt id.
-Mamma Mia!|2008|Phyllida Lloyd|En brud på en grekisk ö bjuder tre möjliga pappor till bröllopet.
-The Dark Knight|2008|Christopher Nolan|En clownsminkad anarkist sprider kaos i Gotham.
-Iron Man|2008|Jon Favreau|En vapenmiljardär bygger en flygande rustning i en grotta.
-Låt den rätte komma in|2008|Tomas Alfredson|En mobbad pojke i Blackeberg får en granne som bara kommer ut på natten.|S
-Avatar|2009|James Cameron|En förlamad soldat får en ny blå kropp på en främmande måne.
-Baksmällan|2009|Todd Phillips|Tre vänner vaknar i Las Vegas och har tappat bort brudgummen.
-Upp|2009|Pete Docter|En änkling fäster ballonger i huset och flyger till Sydamerika.
-Inglourious Basterds|2009|Quentin Tarantino|Judiska soldater jagar nazister i ockuperade Frankrike och en biograf brinner.
-Män som hatar kvinnor|2009|Niels Arden Oplev|En journalist och en hackare utreder ett fyrtio år gammalt försvinnande på en ö.|S
-Inception|2010|Christopher Nolan|Tjuvar tar sig in i drömmar för att plantera en tanke.
-The Social Network|2010|David Fincher|En student på Harvard startar en sajt och stäms av sin bästa vän.
-Snabba cash|2010|Daniel Espinosa|En student på Handels finansierar lyxlivet med kokain.|S
-En oväntad vänskap|2011|Olivier Nakache och Éric Toledano|En förlamad rik parisare anställer en kille från förorten som assistent.
-Django Unchained|2012|Quentin Tarantino|En befriad slav blir prisjägare och söker sin fru.
-Skyfall|2012|Sam Mendes|En agent försvarar sin chef i sitt barndomshem i Skottland.
-Palme|2012|Kristina Lindström och Maud Nycander|En dokumentär om en svensk statsminister från uppväxt till mord.|S
-Frost|2013|Chris Buck och Jennifer Lee|En drottning med iskrafter flyr och hennes syster letar efter henne.
-The Wolf of Wall Street|2013|Martin Scorsese|En börsmäklare säljer skräpaktier och festar på en lyxbåt.
-Gravity|2013|Alfonso Cuarón|En astronaut driver ensam i omloppsbana efter en olycka.
-Hundraåringen som klev ut genom fönstret och försvann|2013|Felix Herngren|En mycket gammal man rymmer från äldreboendet på sin födelsedag.|S
-Interstellar|2014|Christopher Nolan|En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.
-Whiplash|2014|Damien Chazelle|En ung trummis drivs till gränsen av sin lärare.
-Turist|2014|Ruben Östlund|En pappa springer ifrån familjen när en lavin närmar sig restaurangen.|S
-Mad Max: Fury Road|2015|George Miller|En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.
-Insidan ut|2015|Pete Docter|Känslorna i en elvaårings huvud tappar kontrollen efter en flytt.
-The Big Short|2015|Adam McKay|Några investerare satsar mot den amerikanska bostadsmarknaden.
-En man som heter Ove|2015|Hannes Holm|En butter änkling patrullerar sitt radhusområde och får nya grannar.|S
-La La Land|2016|Damien Chazelle|En skådespelerska och en jazzpianist dansar ovanför Los Angeles.
-Zootropolis|2016|Byron Howard och Rich Moore|En kaninpolis och en räv löser ett fall i en stad med bara djur.
-The Square|2017|Ruben Östlund|En museichef får sin mobil stulen och en konstfest spårar ur.|S
-Borg|2017|Janus Metz|En iskall svensk tennisspelare möter en hetlevrad amerikan i Wimbledon.|S
-Get Out|2017|Jordan Peele|En ung man följer med hem till flickvännens föräldrar och allt känns fel.
-Black Panther|2018|Ryan Coogler|En kung försvarar ett högteknologiskt land gömt i Afrika.
-Bohemian Rhapsody|2018|Bryan Singer|En sångare med stora framtänder tar sitt band till Live Aid.
-Avengers: Endgame|2019|Anthony och Joe Russo|Hjältar reser i tiden för att få tillbaka halva universum.
-Joker|2019|Todd Phillips|En ensam clown med skrattattacker blir symbol för ett uppror.
-Parasit|2019|Bong Joon-ho|En fattig familj nästlar sig in hos en rik i Seoul.
-Once Upon a Time in Hollywood|2019|Quentin Tarantino|En avdankad tv-skådis och hans stuntman är grannar med Sharon Tate.
-Tenet|2020|Christopher Nolan|En agent försöker stoppa ett krig där kulor går baklänges.
-Dune|2021|Denis Villeneuve|En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.
-No Time to Die|2021|Cary Joji Fukunaga|En pensionerad agent tar ett sista uppdrag från Jamaica.
-Top Gun: Maverick|2022|Joseph Kosinski|En åldrad stridspilot kommer tillbaka som lärare.
-Triangle of Sadness|2022|Ruben Östlund|Två modeller åker på lyxkryssning som slutar i sjösjuka och skeppsbrott.|S
-Barbie|2023|Greta Gerwig|En docka lämnar sin perfekta rosa värld för den riktiga.
-Oppenheimer|2023|Christopher Nolan|En fysiker leder arbetet med den första atombomben.
-Insidan ut 2|2024|Kelsey Mann|En tonåring får ångest som ny känsla i huvudet.
-Gladiator II|2024|Ridley Scott|En ny kämpe går in på Colosseum, med hajar i vattnet.
-King Kong|1933|Merian C. Cooper och Ernest B. Schoedsack|En jätteapa klättrar upp på en skyskrapa i New York.
-Pinocchio|1940|Ben Sharpsteen m.fl.|En trädocka får längre näsa när han ljuger.
-Askungen|1950|Clyde Geronimi m.fl.|En piga tappar skon när klockan slår tolv i Disneys tecknade version.
-Peter Pan|1953|Clyde Geronimi m.fl.|En pojke som aldrig vill bli vuxen slåss mot en kapten med krok, tecknat av Disney.
-Prinsessa på vift|1953|William Wyler|En kunglighet smiter ut och åker vespa genom Rom med en reporter.
-Hon dansade en sommar|1951|Arne Mattsson|En student och en bondflicka badar nakna och förälskar sig på landet.|S
-Törnrosa|1959|Clyde Geronimi m.fl.|En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.
-Frukost på Tiffany's|1961|Blake Edwards|En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.
-Den stora flykten|1963|John Sturges|Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.
-Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|S
-Bonnie och Clyde|1967|Arthur Penn|Ett kärlekspar rånar banker under depressionen.
-Easy Rider|1969|Dennis Hopper|Två män kör motorcykel genom USA för att hitta friheten.
-Utvandrarna|1971|Jan Troell|En fattig familj från Småland tar båten till Amerika.|S
-A Clockwork Orange|1971|Stanley Kubrick|En våldsam ungdom som älskar Beethoven tvingas se på film med uppspärrade ögon.
-Den siste mohikanen|1992|Michael Mann|En man uppfostrad av indianer räddar en officers döttrar 1757.
-Viskningar och rop|1972|Ingmar Bergman|Tre systrar i ett rött hus när en av dem ligger för döden.|S
-Emil i Lönneberga|1971|Olle Hellbom|En pojke fastnar med huvudet i en soppskål.|S
-Pippi Långstrump på de sju haven|1970|Olle Hellbom|Världens starkaste flicka räddar sin pappa från sjörövare.|S
-Bröderna Lejonhjärta|1977|Olle Hellbom|Två syskon möts efter döden i en körsbärsdal.|S
-Monty Pythons galna värld|1975|Terry Gilliam och Terry Jones|Riddare utan hästar slår kokosnötter mot varandra och letar efter en bägare.
-Barry Lyndon|1975|Stanley Kubrick|En irländsk äventyrare tar sig upp i 1700-talets överklass i levande ljus.
-Annie Hall|1977|Woody Allen|En neurotisk komiker i New York funderar på varför det tog slut.
-Närkontakt av tredje graden|1977|Steven Spielberg|En elektriker bygger ett berg av potatismos efter att ha sett ljus på himlen.
-Mad Max|1979|George Miller|En polis hämnas på ett motorcykelgäng i ett förfallet Australien.
-Göta kanal|1981|Hans Iveberg|Två båtföretag gör upp genom en kapplöpning mellan slussarna.|S
-Jönssonligan och Dynamit-Harry|1982|Mikael Ekman|En tjuv med perfekta planer får hjälp av en berusad sprängare.|S
-Tootsie|1982|Sydney Pollack|En arbetslös skådespelare klär sig till kvinna och blir såpastjärna.
-Flashdance|1983|Adrian Lyne|En svetsare drömmer om att komma in på balettskolan.
-Snuten i Hollywood|1984|Martin Brest|En pratglad polis från Detroit letar mördare bland de rika i Los Angeles.
-Indiana Jones och de fördömdas tempel|1984|Steven Spielberg|En äventyrare med hatt åker gruvvagn under ett palats i Indien.
-Breakfast Club|1985|John Hughes|Fem elever sitter kvarsittning en lördag.
-Goonies|1985|Richard Donner|Ett gäng barn hittar en piratkarta på vinden.
-Ferris Bueller|1986|John Hughes|En elev skolkar och lånar kompisens pappas röda Ferrari.
-Offret|1986|Andrej Tarkovskij|En man på Gotland lovar bränna ner sitt hus om kriget uteblir.|S
-Wall Street|1987|Oliver Stone|En ung mäklare får höra av en finanshaj att girighet är bra.
-Full Metal Jacket|1987|Stanley Kubrick|En skrikande sergeant drillar rekryter inför Vietnam.
-Livet är en schlager|2000|Susanne Bier|En schlagertokig mamma skickar in en låt till Melodifestivalen som inte är hennes.|S
-Döda poeters sällskap|1989|Peter Weir|En lärare får eleverna att ställa sig på katedern.
-Älskling, jag krympte barnen|1989|Joe Johnston|En uppfinnare råkar göra ungarna mindre än myror.
-Edward Scissorhands|1990|Tim Burton|En blek ung man med vassa verktyg som händer klipper häckar i en förort.
-Skönheten och odjuret|1991|Gary Trousdale och Kirk Wise|En bokälskande flicka bor i ett slott med talande porslin, i Disneys tecknade version.
-Thelma & Louise|1991|Ridley Scott|Två väninnor på flykt kör en öppen bil mot en ravin.
-De hänsynslösa|1992|Quentin Tarantino|Tjuvar med färger som namn misstänker en tjallare efter en kupp.
-Wayne's World|1992|Penelope Spheeris|Två hårdrockare sänder tv från källaren och sjunger Queen i bilen.
-Välkommen Mrs. Doubtfire|1993|Chris Columbus|En skild pappa klär ut sig till barnflicka för att träffa sina ungar.
-Philadelphia|1993|Jonathan Demme|En advokat med aids stämmer byrån som sparkat honom.
-Speed|1994|Jan de Bont|En buss sprängs om den kör för långsamt.
-Léon|1994|Luc Besson|En yrkesmördare som dricker mjölk tar hand om grannflickan.
-Heat|1995|Michael Mann|En polis och en rånare dricker kaffe innan de försöker döda varandra.
-Babe - den modiga lilla grisen|1995|Chris Noonan|En kulting på en bondgård lär sig valla får.
-Trainspotting|1996|Danny Boyle|En heroinist i Edinburgh försöker välja livet.
-Mission: Impossible|1996|Brian De Palma|En agent hänger i en vajer ovanför ett datarum.
-Will Hunting|1997|Gus Van Sant|En städare löser matteproblem på universitetets tavla.
-La vita è bella|1997|Roberto Benigni|En pappa låtsas att koncentrationslägret är en lek för sin son.
-Det femte elementet|1997|Luc Besson|En taxichaufför i framtiden får en orangehårig kvinna genom taket.
-Truman Show|1998|Peter Weir|En man upptäcker att hela hans liv är ett tv-program.
-Mulan|1998|Tony Bancroft och Barry Cook|En kinesisk flicka klär ut sig till soldat i tecknad version.
-American Pie|1999|Paul Weitz|Fyra killar lovar att bli av med oskulden före balen, och en bakelse får lida.
-American Beauty|1999|Sam Mendes|En medelålders förortspappa drömmer om dotterns kompis i rosenblad.
-Den gröna milen|1999|Frank Darabont|En jätte med helande händer väntar på elektriska stolen.
-Cast Away|2000|Robert Zemeckis|En man på en öde ö blir bästa vän med en volleyboll.
-Memento|2000|Christopher Nolan|En man utan närminne tatuerar in ledtrådar medan filmen går baklänges.
-Bridget Jones dagbok|2001|Sharon Maguire|En singel i London räknar kilon, cigaretter och män.
-Amelie från Montmartre|2001|Jean-Pierre Jeunet|En servitris i Paris gör i hemlighet andra människor lyckliga.
-Monsters, Inc.|2001|Pete Docter|Håriga varelser samlar skrik från barn, tills en flicka följer med in.
-Donnie Darko|2001|Richard Kelly|En tonåring får besked av en kanin att världen snart går under.
-Lilja 4-ever|2002|Lukas Moodysson|En övergiven flicka från forna Sovjet luras till Malmö.|S
-Guds stad|2002|Fernando Meirelles|En ung fotograf växer upp bland gäng i Rio de Janeiro.
-Kill Bill|2003|Quentin Tarantino|En brud i gul dräkt vaknar ur koma och skriver en dödslista, i första delen.
-Lost in Translation|2003|Sofia Coppola|En trött filmstjärna och en ung kvinna möts på ett hotell i Tokyo.
-Superhjältarna|2004|Brad Bird|En familj med hemliga krafter tvingas leva som en vanlig förortsfamilj.
-Dagboken|2004|Nick Cassavetes|En gammal man läser om en sommarkärlek för en kvinna som glömt.
-Brokeback Mountain|2005|Ang Lee|Två cowboys vallar får och blir kära 1963.
-Borat|2006|Larry Charles|En reporter från Kazakstan reser genom USA i grön baddräkt.
-No Country for Old Men|2007|Joel och Ethan Coen|En mördare med konstig frisyr singlar slant om folks liv i Texas.
-Juno|2007|Jason Reitman|En sextonåring blir gravid och väljer adoptivföräldrar ur en annons.
-WALL-E|2008|Andrew Stanton|En ensam städrobot blir kär i en vit och modern robot.
-Slumdog Millionaire|2008|Danny Boyle|En fattig kille i Mumbai misstänks för fusk i en frågesport.
-Twilight|2008|Catherine Hardwicke|En ny elev blir kär i en blek kille som glittrar i solen.
-Black Swan|2010|Darren Aronofsky|En ballerina tappar greppet när hon får huvudrollen.
-Bridesmaids|2011|Paul Feig|En vän till bruden förstör allt, bland annat en provning av klänningar.
-Hunger Games|2012|Gary Ross|En bågskytt anmäler sig frivilligt i systerns ställe till en dödlig tv-tävling.
-Berättelsen om Pi|2012|Ang Lee|En pojke delar livbåt med en tiger.
-Monica Z|2013|Per Fly|En telefonist från Hagfors blir jazzstjärna i New York och Stockholm.|S
-Grand Budapest Hotel|2014|Wes Anderson|En concierge i lila uniform anklagas för mord i rosa kulisser.
-Gone Girl|2014|David Fincher|En fru försvinner på bröllopsdagen och alla misstänker maken.
-The Revenant|2015|Alejandro G. Iñárritu|En pälsjägare överlever en björn och kryper genom snön efter hämnd.
-Spotlight|2015|Tom McCarthy|Reportrar i Boston avslöjar övergrepp inom kyrkan.
-Star Wars: The Force Awakens|2015|J.J. Abrams|En skrotsamlare och en avhoppad soldat hittar en rund robot.
-Deadpool|2016|Tim Miller|En hjälte i rött svär och pratar med publiken.
-Sameblod|2016|Amanda Kernell|En renskötarflicka lämnar allt för att bli svensk på trettiotalet.|S
-Dunkirk|2017|Christopher Nolan|Hundratusentals soldater väntar på småbåtar vid en fransk strand.
-Coco|2017|Lee Unkrich|En gitarrspelande pojke hamnar i de dödas land i Mexiko.
-A Star Is Born|2018|Bradley Cooper|En alkoholiserad rocksångare upptäcker en servitris som kan sjunga.
-Gräns|2018|Ali Abbasi|En tulltjänsteman kan lukta sig till skuld och möter någon som liknar henne.|S
-Knives Out|2019|Rian Johnson|En detektiv med sydstatsdialekt utreder en rik deckarförfattares död.
-Everything Everywhere All at Once|2022|Daniel Kwan och Daniel Scheinert|En tvättomatsägare deklarerar och räddar multiversum.
-Dune: Part Two|2024|Denis Villeneuve|En ung ledare rider sandmask och startar ett heligt krig.
-Wicked|2024|Jon M. Chu|En grön student delar rum med en populär blondin på trollkarlsskolan.
-Att angöra en brygga|1965|Tage Danielsson|Ett sällskap försöker lägga till vid en ö för att äta kräftor, men båten vill inte.|S
-Tjorven och Skrållan|1965|Olle Hellbom|En rund flicka på Saltkråkan får sällskap av ett litet barn.|S
-Elvira Madigan|1967|Bo Widerberg|En lindanserska rymmer med en löjtnant till Mozarts musik.|S
-Äppelkriget|1971|Tage Danielsson|Ett sällskap med trollkrafter stoppar en tysk nöjespark i Österlen.|S
-Nybyggarna|1972|Jan Troell|En småländsk familj röjer mark i Minnesota i den andra filmen om dem.|S
-Mannen på taket|1976|Bo Widerberg|En helikopter störtar på Odenplan när en prickskytt jagar poliser.|S
-Picassos äventyr|1978|Tage Danielsson|En helt påhittad levnadsteckning om en berömd spansk målare, nästan utan ord.|S
-Repmånad|1979|Lasse Åberg|Ett omaka gäng män kallas in till det militära för att öva i skogen.|S
-Varning för Jönssonligan|1981|Jonas Cornell|En tjuv med perfekta planer drar igång den första av många kupper med Vanheden och Rocky.|S
-Rasmus på luffen|1981|Olle Hellbom|En pojke rymmer från barnhemmet och träffar en man med dragspel.|S
-Jönssonligan får guldfeber|1984|Mikael Ekman|En kuppmakare ska stjäla guld från tåg, i den tredje filmen om honom.|S
-Morrhår och ärtor|1986|Gösta Ekman|En skvallrig mammas pojke ljuger ihop ett spännande liv för att imponera på en kvinna.|S
-Jönssonligan på Mallorca|1989|Mikael Ekman|Tre tjuvar åker på charter och jagar pengar i solen.|S
-Macken|1990|Claes Eriksson|Två bröder driver bensinstation med sång och skruvade kunder, efter en tv-serie.|S
-Sunes sommar|1993|Stephan Apelgren|En familj på semester med en pappa som till varje pris vill spara pengar.|S
-Drömkåken|1993|Peter Dalle|En familj köper ett fallfärdigt hus och hantverkarna blir aldrig klara.|S
-Jägarna|1996|Kjell Sundvall|En polis flyttar hem till Norrbotten och utreder tjuvskytte på renar.|S
-Hälsoresan|1999|Lasse Åberg|En tafatt svensk checkar in på ett spa där man ska äta lite och må bra.|S
-Tsatsiki, morsan och polisen|1999|Ella Lemhagen|En pojke med rockbasist till mamma drömmer om sin pappa, en grekisk bläckfiskfiskare.|S
-Livvakterna|2001|Anders Nilsson|Polisen Johan Falk skyddar en företagare från utpressare i Göteborg.|S
-Masjävlar|2004|Maria Blom|En Stockholmsbo åker hem till Dalarna för pappans sjuttioårsfest.|S
-Arn: Tempelriddaren|2007|Peter Flinth|En västgötsk munkelev skickas till Jerusalem som straff för en förbjuden kärlek.|S
-Sune i Grekland|2012|Hannes Holm|En snål pappa tar familjen på all inclusive.|S
-En underbar jävla jul|2015|Helena Bergström|Två killar berättar vid julbordet att de väntar barn, och svärfar tappar fattningen.|S
-Solsidan|2017|Felix Herngren och Måns Herngren|En nyskild tandläkare i Saltsjöbaden firar en rörig jul, efter en tv-serie.|S`.split('\n').map(r=>{const[t,y,d,c,s]=r.split('|');return{t,y:+y,d,c,s:!!s,a:SK[t]||'',e:EM[t]}});
+const F=[["Casablanca", "1942", "Michael Curtiz", "En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.", "M", "Humphrey Bogart", "🍸🎹✈️💔", ""],
+["Citizen Kane", "1941", "Orson Welles", "En reporter försöker förstå vad en tidningskungs sista ord betydde.", "M", "Orson Welles", "📰👑❄️🛷", ""],
+["Bambi", "1942", "David Hand", "En rådjurskid växer upp i skogen och förlorar sin mamma.", "", "", "🦌🐰🌲🔥", ""],
+["Trollkarlen från Oz", "1939", "Victor Fleming", "En virvelstorm för en flicka från Kansas till ett land med en gul väg.", "", "Judy Garland", "🌪️👧🐕👠", "wizard of oz"],
+["Borta med vinden", "1939", "Victor Fleming", "En bortskämd plantageägardotter kämpar sig genom amerikanska inbördeskriget.", "", "Clark Gable", "👗🔥🏛️💨", "gone with the wind"],
+["Snövit och de sju dvärgarna", "1937", "David Hand", "En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.", "", "", "👸🍎⛏️👄", "snövit", "snow white"],
+["Moderna tider", "1936", "Charlie Chaplin", "En luffare fastnar bland kugghjulen vid det löpande bandet.", "M", "Charlie Chaplin", "🎩🔧⚙️🏭", ""],
+["Livet är underbart", "1946", "Frank Capra", "En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.", "", "James Stewart", "👼🎄🔔💵", "its a wonderful life"],
+["Singin' in the Rain", "1952", "Stanley Donen och Gene Kelly", "En stumfilmsstjärna dansar med paraply när Hollywood får ljud.", "", "Gene Kelly", "🌧️☂️🕺🎬", ""],
+["Fönstret åt gården", "1954", "Alfred Hitchcock", "En fotograf med benet i gips tror att grannen mitt emot är en mördare.", "", "Grace Kelly", "🏢👀🔭🔪", "rear window"],
+["Lady och Lufsen", "1955", "Clyde Geronimi m.fl.", "En fin cockerspaniel och en gatuhund delar en tallrik spagetti.", "", "", "🐶🍝🐕❤️", "lady and the tramp"],
+["Det sjunde inseglet", "1957", "Ingmar Bergman", "En riddare spelar schack mot döden under pesten.", "SM", "Max von Sydow", "♟️💀⚔️🌊", "sjunde inseglet"],
+["Smultronstället", "1957", "Ingmar Bergman", "En gammal professor åker bil till Lund för att bli hedersdoktor och minns sin ungdom.", "SM", "Victor Sjöström", "👴🚗🍓🎓", ""],
+["12 edsvurna män", "1957", "Sidney Lumet", "En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.", "M", "Henry Fonda", "⚖️👨🔪🗳️", ""],
+["I hetaste laget", "1959", "Billy Wilder", "Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.", "", "Marilyn Monroe", "🎷👗👨🚂", "some like it hot"],
+["Ben-Hur", "1959", "William Wyler", "En judisk furste blir slav och hämnas i en hästkapplöpning med vagnar.", "", "Charlton Heston", "🏇🏛️⛓️🏆", ""],
+["Psycho", "1960", "Alfred Hitchcock", "En kvinna på flykt med stulna pengar tar in på fel motell och duschar.", "", "Anthony Perkins", "🚿🔪🏨👵", ""],
+["Pongo och de 101 dalmatinerna", "1961", "Wolfgang Reitherman m.fl.", "En modegalen skurk vill göra päls av prickiga valpar.", "", "", "🐶🐾🧥🚬", "101 dalmatiner", "101 dalmatians"],
+["West Side Story", "1961", "Robert Wise och Jerome Robbins", "Romeo och Julia flyttas till två gatugäng i New York.", "", "Natalie Wood", "🗽💃🔪❤️", ""],
+["Lawrence av Arabien", "1962", "David Lean", "En brittisk officer leder ett uppror i öknen under första världskriget.", "", "Peter O'Toole", "🏜️🐫🇬🇧⚔️", ""],
+["Agent 007 med rätt att döda", "1962", "Terence Young", "En brittisk spion skickas till Jamaica i sin allra första biofilm.", "", "Sean Connery", "🕵️🏝️👙🔫", "dr no"],
+["Fåglarna", "1963", "Alfred Hitchcock", "En kuststad attackeras av måsar och kråkor.", "", "Tippi Hedren", "🐦🐦🏠😱", "birds"],
+["Mary Poppins", "1964", "Robert Stevenson", "En barnflicka landar med paraply hos en familj i London.", "", "Julie Andrews", "☂️👜🧒🎠", ""],
+["Goldfinger", "1964", "Guy Hamilton", "En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.", "", "Sean Connery", "🥇👩🚗💥", ""],
+["Sound of Music", "1965", "Robert Wise", "En nunna blir guvernant åt sju barn som lär sig sjunga i Österrike.", "", "Julie Andrews", "🎶🏔️👧🇦🇹", ""],
+["Den gode, den onde, den fule", "1966", "Sergio Leone", "Tre revolvermän jagar samma begravda guldskatt.", "M", "Clint Eastwood", "🤠💰⚰️🔫", "good bad ugly"],
+["Djungelboken", "1967", "Wolfgang Reitherman", "En pojke uppfostrad av vargar får lära sig ta det lugnt av en björn.", "", "", "👦🐻🐍🐅", "jungle book"],
+["Mandomsprovet", "1967", "Mike Nichols", "En nyutexaminerad ung man förförs av en äldre gift kvinna.", "M", "Dustin Hoffman", "🎓👩💍🚌", "graduate"],
+["2001: Ett rymdäventyr", "1968", "Stanley Kubrick", "En skeppsdator vägrar öppna dörren på väg mot Jupiter.", "M", "Keir Dullea", "🐒🦴🚀🔴", "space odyssey", "2001"],
+["Apornas planet", "1968", "Franklin J. Schaffner", "En astronaut kraschar där människan är boskap och hittar en förstörd staty.", "", "Charlton Heston", "🐒🐴🧑‍🚀🗽", "planet of the apes"],
+["Aristocats", "1970", "Wolfgang Reitherman", "En kattfamilj i Paris ska ärva allt, men betjänten vill annat.", "", "", "🐱🎹🇫🇷🥛", ""],
+["En kärlekshistoria", "1970", "Roy Andersson", "Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.", "SM", "Ann-Sofie Kylin", "👦👧🛵☀️", ""],
+["Gudfadern", "1972", "Francis Ford Coppola", "Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.", "", "Marlon Brando", "🌹🐴🔫🍊", "godfather"],
+["Exorcisten", "1973", "William Friedkin", "Två präster försöker driva ut en demon ur en tolvårig flicka.", "", "Linda Blair", "👧😈✝️🤮", "exorcist"],
+["Blåsningen", "1973", "George Roy Hill", "Två lurendrejare bygger upp en falsk spelhåla för att lura en gangster.", "", "Paul Newman", "🎩🃏🏇💵", "sting"],
+["Robin Hood", "1973", "Wolfgang Reitherman", "En räv stjäl från de rika i Disneys tecknade version.", "", "", "🦊🏹🐻💰", ""],
+["Gökboet", "1975", "Milos Forman", "En fånge spelar galen och hamnar i krig med en iskall sjuksköterska.", "", "Jack Nicholson", "🏥💊🤪🐦", "one flew over the cuckoos nest"],
+["Hajen", "1975", "Steven Spielberg", "En polischef på en badö inser att de skulle ha behövt en större båt.", "", "Roy Scheider", "🏖️🦈🚤🎶", "jaws"],
+["Rocky", "1976", "John G. Avildsen", "En okänd boxare i Philadelphia får chansen mot världsmästaren.", "", "Sylvester Stallone", "🥊🥩🏃🏆", ""],
+["Taxi Driver", "1976", "Martin Scorsese", "En sömnlös krigsveteran kör på nätterna i New York och pratar med spegeln.", "M", "Robert De Niro", "🚕🌃🔫👀", ""],
+["Stjärnornas krig", "1977", "George Lucas", "En bondpojke från en ökenplanet räddar en prinsessa och spränger en rymdstation.", "", "Harrison Ford", "👸🤖⚔️🌌", "star wars", "a new hope"],
+["Saturday Night Fever", "1977", "John Badham", "Ett butiksbiträde i Brooklyn är kung på dansgolvet.", "", "John Travolta", "🕺🌃🎨🎵", ""],
+["Grease", "1978", "Randal Kleiser", "En skötsam flicka och en raggare möts igen på high school efter sommarlovet.", "", "Olivia Newton-John", "🚗💇👗🎤", ""],
+["Stålmannen", "1978", "Richard Donner", "En reporter i glasögon kan flyga och kommer från en sprängd planet.", "", "Christopher Reeve", "👓☎️🦸📰", "superman"],
+["Alien", "1979", "Ridley Scott", "Besättningen på ett fraktskepp får ombord något som kläcks ur ett bröst.", "", "Sigourney Weaver", "🚀🥚👽🐈", ""],
+["Apocalypse Now", "1979", "Francis Ford Coppola", "En kapten åker uppför en flod i Vietnamkriget för att döda en överste.", "M", "Martin Sheen", "🚁🌴🌊🔥", ""],
+["Ett päron till farsa", "1983", "Harold Ramis", "En familj bilar genom hela USA till en nöjespark som visar sig vara stängd.", "", "Chevy Chase", "👨‍👩‍👧‍👦🚗🎢🚫", "vacation"],
+["Life of Brian", "1979", "Terry Jones", "En man föds i stallet bredvid och misstas för Messias.", "", "Graham Chapman", "👶⭐✝️🎶", "ett herrans liv"],
+["Rymdimperiet slår tillbaka", "1980", "Irvin Kershner", "En hjälte tränar i ett träsk och får veta vem hans pappa är.", "", "Mark Hamill", "❄️🐸⚔️👨‍👦", "empire strikes back"],
+["The Shining", "1980", "Stanley Kubrick", "En författare vaktar ett tomt hotell över vintern med sin fru och son.", "", "Jack Nicholson", "🏨❄️🚪🔪", "shining"],
+["Sällskapsresan", "1980", "Lasse Åberg", "En flygrädd man reser till Gran Canaria över jul.", "S", "Lasse Åberg", "✈️🇪🇸🎄🍷", ""],
+["Jakten på den försvunna skatten", "1981", "Steven Spielberg", "En arkeolog med piska tävlar med nazister om förbundsarken.", "", "Harrison Ford", "🤠🐍📦🔥", "raiders of the lost ark", "indiana jones"],
+["E.T.", "1982", "Steven Spielberg", "En pojke gömmer en utomjording som vill ringa hem.", "", "Drew Barrymore", "👽🚲🌕☎️", "et"],
+["Blade Runner", "1982", "Ridley Scott", "En polis jagar konstgjorda människor i ett regnigt Los Angeles.", "M", "Harrison Ford", "🤖🌧️🌃🔫", ""],
+["Fanny och Alexander", "1982", "Ingmar Bergman", "Två syskon i Uppsala får en sträng biskop till styvfar.", "S", "Ewa Fröling", "👦👧🎄⛪", "fanny and alexander"],
+["G som i gemenskap", "1983", "Staffan Hildebrand", "Unga musiker i Stockholm väljer mellan bandet och karriären.", "S", "Niclas Wahlgren", "🎸🇸🇪👦🎤", ""],
+["Scarface", "1983", "Brian De Palma", "En kubansk flykting blir knarkkung i Miami.", "", "Al Pacino", "🇨🇺💵🔫🌴", ""],
+["Ghostbusters", "1984", "Ivan Reitman", "Tre sparkade forskare startar en firma som fångar spöken i New York.", "", "Bill Murray", "👻🚫🚑🗽", ""],
+["Terminator", "1984", "James Cameron", "En robot från framtiden skickas för att döda en servitris.", "", "Arnold Schwarzenegger", "🤖🕶️🔫👶", ""],
+["Karate Kid", "1984", "John G. Avildsen", "En mobbad tonåring lär sig slåss genom att vaxa bilar.", "", "Ralph Macchio", "🥋🚗🧽🏆", ""],
+["Ronja Rövardotter", "1984", "Tage Danielsson", "Två barn från fientliga klaner blir vänner i skogen.", "S", "Hanna Zetterberg", "👧🌲🏰⚡", ""],
+["Tillbaka till framtiden", "1985", "Robert Zemeckis", "En tonåring åker bil till sina föräldrars skoltid.", "", "Michael J. Fox", "🚗⚡⏰🎸", "back to the future"],
+["Mitt liv som hund", "1985", "Lasse Hallström", "En pojke skickas till släktingar i Småland och tänker på Lajka.", "S", "Anton Glanzelius", "👦🐕🚀🇸🇪", ""],
+["Sällskapsresan 2: Snowroller", "1985", "Lasse Åberg", "En tafatt svensk åker på skidsemester i Alperna.", "S", "Lasse Åberg", "⛷️🏔️🍻🇸🇪", "snowroller", "sällskapsresan 2"],
+["Top Gun", "1986", "Tony Scott", "En kaxig stridspilot tävlar om att bli bäst på flygskolan.", "", "Tom Cruise", "✈️🕶️🏍️🏐", ""],
+["Aliens", "1986", "James Cameron", "En överlevande återvänder med marinsoldater till en koloni full av monster.", "", "Sigourney Weaver", "👽👽👩🔫", ""],
+["Dirty Dancing", "1987", "Emile Ardolino", "En läkardotter lär sig dansa av hotellets instruktör på semestern.", "", "Patrick Swayze", "💃🍉🏨❤️", ""],
+["Die Hard", "1988", "John McTiernan", "En barfota polis slåss mot tjuvar i en skyskrapa på julafton.", "", "Bruce Willis", "🏢🎄🦶🔫", ""],
+["Rain Man", "1988", "Barry Levinson", "En bilhandlare reser genom USA med en bror han inte visste fanns.", "", "Dustin Hoffman", "🃏👬🚗🔢", ""],
+["S.O.S. En segelsällskapsresa", "1988", "Lasse Åberg", "En tafatt svensk ger sig ut med båt i skärgården.", "S", "Lasse Åberg", "⛵🆘🏝️🇸🇪", "sos", "segelsällskapsresan"],
+["Den lilla sjöjungfrun", "1989", "Ron Clements och John Musker", "En prinsessa byter bort sin röst mot ett par ben.", "", "", "🧜‍♀️🦀🐙🎵", "little mermaid"],
+["När Harry mötte Sally", "1989", "Rob Reiner", "Två vänner undrar i tolv år om män och kvinnor kan vara bara vänner.", "", "Meg Ryan", "👨👩🥪😩", ""],
+["Batman", "1989", "Tim Burton", "En miljardär i mask möter en skrattande gangster i den första stora filmen om honom.", "", "Michael Keaton", "🦇🤡🌃🎈", ""],
+["Ensam hemma", "1990", "Chris Columbus", "En åttaåring glöms kvar över jul och riggar fällor mot inbrottstjuvar.", "", "Macaulay Culkin", "👦🏠🎄😱", "home alone"],
+["Pretty Woman", "1990", "Garry Marshall", "En affärsman anlitar en prostituerad för en vecka i Los Angeles.", "", "Julia Roberts", "👠🛍️💵❤️", ""],
+["Maffiabröder", "1990", "Martin Scorsese", "En kille har alltid drömt om att bli gangster och slutar som vittne.", "", "Ray Liotta", "🔫🍝🚗💰", "goodfellas"],
+["Terminator 2", "1991", "James Cameron", "Roboten är tillbaka, men nu för att skydda pojken.", "", "Arnold Schwarzenegger", "🤖👍🔥👦", "judgment day"],
+["När lammen tystnar", "1991", "Jonathan Demme", "En FBI-elev tar hjälp av en kannibal för att hitta en mördare.", "", "Jodie Foster", "🐑🤫🍷👮", "silence of the lambs"],
+["Den ofrivillige golfaren", "1991", "Lasse Åberg", "En nybörjare får en vecka på sig att lära sig spela arton hål.", "S", "Lasse Åberg", "⛳🏌️😰🇸🇪", ""],
+["Aladdin", "1992", "Ron Clements och John Musker", "En gatupojke hittar en lampa med en pratglad ande.", "", "", "🧞🐒👳🏰", ""],
+["Änglagård", "1992", "Colin Nutley", "En kabaretartist ärver en gård i Västergötland och byn upprörs.", "S", "Helena Bergström", "👼🏡🏍️🇸🇪", ""],
+["Jurassic Park", "1993", "Steven Spielberg", "En nöjespark med klonade urtidsdjur tappar strömmen.", "", "Sam Neill", "🦖🏝️🚙⚡", ""],
+["Schindler's List", "1993", "Steven Spielberg", "En tysk fabrikör räddar över tusen judar undan Förintelsen.", "", "Liam Neeson", "🏭📝👧🕯️", ""],
+["Måndag hela veckan", "1993", "Harold Ramis", "En väderpresentatör vaknar till samma dag om och om igen.", "", "Bill Murray", "⏰🔁🐿️❄️", "groundhog day"],
+["Sökarna", "1993", "Daniel Fridell och Peter Cartriers", "Unga killar i Stockholmsförorten hamnar i brott och fängelse.", "SM", "", "🏙️👊🚔🇸🇪", ""],
+["Lejonkungen", "1994", "Roger Allers och Rob Minkoff", "En unge på savannen flyr efter att hans farbror tagit makten.", "", "", "🦁👑🐗🌅", "lion king"],
+["Forrest Gump", "1994", "Robert Zemeckis", "En man på en bänk berättar om sitt liv och en ask choklad.", "", "Tom Hanks", "🏃🍫🦐🌳", ""],
+["Pulp Fiction", "1994", "Quentin Tarantino", "Två yrkesmördare diskuterar hamburgare innan de hämtar en väska.", "", "John Travolta", "🍔💼💃🔫", ""],
+["Nyckeln till frihet", "1994", "Frank Darabont", "En dömd bankman gräver sig ut bakom en affisch.", "", "Morgan Freeman", "⛓️🔨🖼️🌧️", "shawshank redemption"],
+["Dum och dummare", "1994", "Peter Farrelly", "Två korkade vänner kör till Aspen med en väska full av pengar.", "", "Jim Carrey", "🐶🚐💼⛷️", "dumb and dumber", "dum och dummare"],
+["Toy Story", "1995", "John Lasseter", "En cowboy blir svartsjuk på en ny rymdleksak.", "", "", "🤠🚀🧸👦", ""],
+["Seven", "1995", "David Fincher", "Två poliser jagar en mördare som följer dödssynderna.", "M", "Brad Pitt", "7️⃣😈📦🌧️", "se7en", "7"],
+["Braveheart", "1995", "Mel Gibson", "En skotte målar ansiktet blått och gör uppror mot England.", "", "Mel Gibson", "🔵⚔️🐴🇬🇧", ""],
+["Fargo", "1996", "Joel Coen", "En gravid polischef utreder en misslyckad kidnappning i snön.", "M", "Frances McDormand", "❄️🤰👮🚗", ""],
+["Independence Day", "1996", "Roland Emmerich", "Enorma rymdskepp spränger Vita huset i början av juli.", "", "Will Smith", "👽🛸🇺🇸💥", ""],
+["Titanic", "1997", "James Cameron", "En fattig konstnär och en överklassflicka förälskar sig på en båt mot New York.", "", "Kate Winslet", "🚢🧊🎻❤️", ""],
+["Men in Black", "1997", "Barry Sonnenfeld", "En polis rekryteras till en hemlig byrå som håller koll på utomjordingar.", "", "Will Smith", "🕶️👽🔫🐶", ""],
+["Adam & Eva", "1997", "Måns Herngren och Hannes Holm", "Ett gift par i Stockholm tröttnar efter några år och han är otrogen.", "S", "Björn Kjellman", "💍👨👩💔", ""],
+["The Big Lebowski", "1998", "Joel Coen", "En bowlande slacker vill ha ersättning för sin matta.", "M", "Jeff Bridges", "🎳🥛🛋️🧔", ""],
+["Rädda menige Ryan", "1998", "Steven Spielberg", "Åtta soldater letar efter en enda man efter landstigningen i Normandie.", "", "Tom Hanks", "💣🏖️🔍👨", "saving private ryan"],
+["Fucking Åmål", "1998", "Lukas Moodysson", "Två tjejer blir kära i en liten stad i Dalsland.", "S", "Rebecka Liljeberg", "👧❤️👧🚽", ""],
+["Matrix", "1999", "Wachowskis", "En hackare väljer det röda pillret.", "", "Keanu Reeves", "💊🕶️🥄💻", ""],
+["Fight Club", "1999", "David Fincher", "En uttråkad kontorist och en tvålförsäljare slåss i källare.", "", "Edward Norton", "👊🧼🏢💥", ""],
+["Sjätte sinnet", "1999", "M. Night Shyamalan", "En pojke ser döda människor och får hjälp av en psykolog.", "", "Bruce Willis", "👦👻🥶🧠", "sixth sense"],
+["Notting Hill", "1999", "Roger Michell", "En bokhandlare i London spiller juice på en filmstjärna.", "", "Hugh Grant", "📚🍊🎬❤️", ""],
+["Tomten är far till alla barnen", "1999", "Kjell Sundvall", "En kvinna bjuder alla sina ex och deras nya på julafton.", "S", "Katarina Ewerlöf", "🎅👨👨👶", ""],
+["Gladiator", "2000", "Ridley Scott", "En romersk general blir slav och söker hämnd på arenan.", "", "Russell Crowe", "⚔️🏛️🐅🌾", ""],
+["Tillsammans", "2000", "Lukas Moodysson", "En mamma flyttar in i ett kollektiv i Stockholm 1975.", "S", "Michael Nyqvist", "☮️🏠⚽🎸", ""],
+["Jalla! Jalla!", "2000", "Josef Fares", "En parkarbetare ska giftas bort men är redan kär i en svensk.", "S", "Fares Fares", "💍🌳🐕😬", ""],
+["Shrek", "2001", "Andrew Adamson och Vicky Jenson", "Ett grönt troll räddar en prinsessa för att få sitt träsk tillbaka.", "", "", "👹🐴👸🏰", ""],
+["Härskarringen", "2001", "Peter Jackson", "Nio vänner ger sig av för att förstöra ett smycke, i trilogins första del.", "", "Elijah Wood", "💍🧙🌋🧝", "sagan om ringen", "sagan om ringen härskarringen", "lord of the rings", "lord of the rings fellowship of the ring", "fellowship of the ring"],
+["Harry Potter och de vises sten", "2001", "Chris Columbus", "En föräldralös pojke får veta att han är trollkarl.", "", "Daniel Radcliffe", "⚡👓🧙🚂", "harry potter"],
+["Ocean's Eleven", "2001", "Steven Soderbergh", "En nysläppt tjuv samlar ett gäng för att råna tre kasinon på en natt.", "", "George Clooney", "🎰💰1️⃣1️⃣", ""],
+["Catch Me If You Can", "2002", "Steven Spielberg", "En ung bedragare utger sig för att vara pilot, läkare och jurist.", "", "Leonardo DiCaprio", "👨‍✈️💵🏃✈️", ""],
+["Spider-Man", "2002", "Sam Raimi", "En blyg elev blir biten på studiebesök och klättrar på väggar, i den första av tre 2000-talsfilmer.", "", "Tobey Maguire", "🕷️🕸️🏙️💋", ""],
+["Grabben i graven bredvid", "2002", "Kjell Sundvall", "En bibliotekarie och en bonde möts på kyrkogården.", "S", "Michael Nyqvist", "⚰️❤️🐄📚", ""],
+["Hitta Nemo", "2003", "Andrew Stanton", "En orolig pappa simmar över havet för att få hem sin son.", "", "", "🐠🔍🌊🐢", "finding nemo"],
+["Pirates of the Caribbean", "2003", "Gore Verbinski", "En vinglig kapten vill ha tillbaka sitt skepp från en förbannad besättning.", "", "Johnny Depp", "🏴‍☠️🚢💀🌙", "pirates of the caribbean svarta pärlans förbannelse", "svarta pärlan"],
+["Love Actually", "2003", "Richard Curtis", "Tio kärlekshistorier i London veckorna före jul.", "", "Hugh Grant", "❤️🎄🇬🇧✈️", ""],
+["Kopps", "2003", "Josef Fares", "En liten polisstation hittar på brott för att slippa läggas ner.", "S", "Torkel Petersson", "👮🌭😴🇸🇪", ""],
+["Ondskan", "2003", "Mikael Håfström", "En slagskämpe hamnar på internatskola där äldre elever styr med våld.", "S", "Andreas Wilson", "🏫👊👑🏊", ""],
+["Smala Sussie", "2003", "Ulf Malmros", "En kille åker hem till en värmländsk håla för att leta efter sin syster.", "S", "Tuva Novotny", "👱‍♀️🔍🌲💊", ""],
+["Så som i himmelen", "2004", "Kay Pollak", "En världsberömd dirigent flyttar hem och tar över kyrkokören.", "S", "Michael Nyqvist", "🎶⛪👼❄️", ""],
+["Batman Begins", "2005", "Christopher Nolan", "En miljardär tränar hos en hemlig orden och blir maskerad hämnare när allt börjar om.", "", "Christian Bale", "🦇🏔️👊🌃", ""],
+["Casino Royale", "2006", "Martin Campbell", "En ny blond agent spelar poker mot en terroristbankir i Montenegro.", "", "Daniel Craig", "♠️🍸🔫👱", ""],
+["The Departed", "2006", "Martin Scorsese", "Polisen har en mullvad i maffian och maffian har en hos polisen i Boston.", "", "Leonardo DiCaprio", "🐀👮🔫🍀", ""],
+["Djävulen bär Prada", "2006", "David Frankel", "En nyutexaminerad journalist blir assistent åt en fruktad modechef.", "", "Meryl Streep", "😈👠👜☕", "devil wears prada"],
+["Göta kanal 2", "2006", "Pelle Seth", "En båttävlan från åttiotalet får en fortsättning.", "S", "", "🚤🌊2️⃣🇸🇪", ""],
+["Råttatouille", "2007", "Brad Bird", "En gnagare lagar mat på en fin restaurang i Paris.", "", "", "🐀👨‍🍳🧀🇫🇷", "ratatouille"],
+["Superbad", "2007", "Greg Mottola", "Två skolkompisar ska skaffa sprit till festen med ett uselt falskt id.", "", "Jonah Hill", "🍺👓🚓🎉", ""],
+["Mamma Mia!", "2008", "Phyllida Lloyd", "En brud på en grekisk ö bjuder tre möjliga pappor till bröllopet.", "", "Meryl Streep", "👰🏝️👨👨👨", ""],
+["The Dark Knight", "2008", "Christopher Nolan", "En clownsminkad anarkist sprider kaos i Gotham.", "", "Heath Ledger", "🦇🤡🔥🃏", ""],
+["Iron Man", "2008", "Jon Favreau", "En vapenmiljardär bygger en flygande rustning i en grotta.", "", "Robert Downey Jr.", "🤖❤️🔧🚀", ""],
+["Låt den rätte komma in", "2008", "Tomas Alfredson", "En mobbad pojke i Blackeberg får en granne som bara kommer ut på natten.", "S", "Lina Leandersson", "👧💧❄️🚪", "let the right one in"],
+["Avatar", "2009", "James Cameron", "En förlamad soldat får en ny blå kropp på en främmande måne.", "", "Sam Worthington", "🔵🌳🌌🐉", ""],
+["Baksmällan", "2009", "Todd Phillips", "Tre vänner vaknar i Las Vegas och har tappat bort brudgummen.", "", "Bradley Cooper", "🍾🐅👶🎰", "hangover"],
+["Upp", "2009", "Pete Docter", "En änkling fäster ballonger i huset och flyger till Sydamerika.", "", "", "🎈🏠👴🐕", "up"],
+["Inglourious Basterds", "2009", "Quentin Tarantino", "Judiska soldater jagar nazister i ockuperade Frankrike och en biograf brinner.", "", "Brad Pitt", "🥛🇫🇷🔥🎬", ""],
+["Män som hatar kvinnor", "2009", "Niels Arden Oplev", "En journalist och en hackare utreder ett fyrtio år gammalt försvinnande på en ö.", "S", "Noomi Rapace", "👩‍💻🐉📰🏝️", "girl with the dragon tattoo"],
+["Inception", "2010", "Christopher Nolan", "Tjuvar tar sig in i drömmar för att plantera en tanke.", "", "Leonardo DiCaprio", "😴🌀🏙️🔄", ""],
+["The Social Network", "2010", "David Fincher", "En student på Harvard startar en sajt och stäms av sin bästa vän.", "", "Jesse Eisenberg", "💻👍🎓💵", ""],
+["Snabba cash", "2010", "Daniel Espinosa", "En student på Handels finansierar lyxlivet med kokain.", "S", "Joel Kinnaman", "💵❄️🏃🇸🇪", ""],
+["En oväntad vänskap", "2011", "Olivier Nakache och Éric Toledano", "En förlamad rik parisare anställer en kille från förorten som assistent.", "", "Omar Sy", "♿🤝🇫🇷🎶", "intouchables"],
+["Django Unchained", "2012", "Quentin Tarantino", "En befriad slav blir prisjägare och söker sin fru.", "", "Jamie Foxx", "⛓️🤠🦷🔫", ""],
+["Skyfall", "2012", "Sam Mendes", "En agent försvarar sin chef i sitt barndomshem i Skottland.", "", "Daniel Craig", "🕵️🏴󠁧󠁢󠁳󠁣󠁴󠁿🏚️🔥", ""],
+["Palme", "2012", "Kristina Lindström och Maud Nycander", "En dokumentär om en svensk statsminister från uppväxt till mord.", "S", "", "🌹🇸🇪🎥🗳️", ""],
+["Frost", "2013", "Chris Buck och Jennifer Lee", "En drottning med iskrafter flyr och hennes syster letar efter henne.", "", "", "❄️👸⛄🏰", "frozen"],
+["The Wolf of Wall Street", "2013", "Martin Scorsese", "En börsmäklare säljer skräpaktier och festar på en lyxbåt.", "", "Leonardo DiCaprio", "🐺💵🛥️💊", ""],
+["Gravity", "2013", "Alfonso Cuarón", "En astronaut driver ensam i omloppsbana efter en olycka.", "", "Sandra Bullock", "👩‍🚀🌍🛰️😱", ""],
+["Hundraåringen som klev ut genom fönstret och försvann", "2013", "Felix Herngren", "En mycket gammal man rymmer från äldreboendet på sin födelsedag.", "S", "Robert Gustafsson", "💯👴💼🐘", "hundraåringen"],
+["Interstellar", "2014", "Christopher Nolan", "En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.", "", "Matthew McConaughey", "🚀🌽⏳🕳️", ""],
+["Whiplash", "2014", "Damien Chazelle", "En ung trummis drivs till gränsen av sin lärare.", "M", "Miles Teller", "🥁💧😡🎷", ""],
+["Turist", "2014", "Ruben Östlund", "En pappa springer ifrån familjen när en lavin närmar sig restaurangen.", "SM", "Johannes Bah Kuhnke", "🏔️❄️🏃📱", ""],
+["Mad Max: Fury Road", "2015", "George Miller", "En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.", "", "Charlize Theron", "🏜️🚛🎸🔥", "fury road", "mad max 4"],
+["Insidan ut", "2015", "Pete Docter", "Känslorna i en elvaårings huvud tappar kontrollen efter en flytt.", "", "", "😀😢😡🧠", "inside out"],
+["The Big Short", "2015", "Adam McKay", "Några investerare satsar mot den amerikanska bostadsmarknaden.", "", "Christian Bale", "🏠📉💵🏦", ""],
+["En man som heter Ove", "2015", "Hannes Holm", "En butter änkling patrullerar sitt radhusområde och får nya grannar.", "S", "Rolf Lassgård", "👴🚗🐈🏘️", "ove"],
+["La La Land", "2016", "Damien Chazelle", "En skådespelerska och en jazzpianist dansar ovanför Los Angeles.", "", "Emma Stone", "🎹💃🌃🌴", ""],
+["Zootropolis", "2016", "Byron Howard och Rich Moore", "En kaninpolis och en räv löser ett fall i en stad med bara djur.", "", "", "🐰👮🦊🏙️", "zootopia"],
+["The Square", "2017", "Ruben Östlund", "En museichef får sin mobil stulen och en konstfest spårar ur.", "SM", "Claes Bang", "⬜🖼️📱🐒", ""],
+["Borg", "2017", "Janus Metz", "En iskall svensk tennisspelare möter en hetlevrad amerikan i Wimbledon.", "S", "Sverrir Gudnason", "🎾🧊🔥🇸🇪", "borg mcenroe", "borg vs mcenroe"],
+["Get Out", "2017", "Jordan Peele", "En ung man följer med hem till flickvännens föräldrar och allt känns fel.", "", "Daniel Kaluuya", "☕🥄🏡😨", ""],
+["Black Panther", "2018", "Ryan Coogler", "En kung försvarar ett högteknologiskt land gömt i Afrika.", "", "Chadwick Boseman", "🐆👑🌍💎", ""],
+["Bohemian Rhapsody", "2018", "Bryan Singer", "En sångare med stora framtänder tar sitt band till Live Aid.", "", "Rami Malek", "👑🎤🎸🎹", ""],
+["Avengers: Endgame", "2019", "Anthony och Joe Russo", "Hjältar reser i tiden för att få tillbaka halva universum.", "", "Robert Downey Jr.", "🦸⏳💎👌", "endgame", "avengers"],
+["Joker", "2019", "Todd Phillips", "En ensam clown med skrattattacker blir symbol för ett uppror.", "", "Joaquin Phoenix", "🤡😂😢🚬", ""],
+["Parasit", "2019", "Bong Joon-ho", "En fattig familj nästlar sig in hos en rik i Seoul.", "M", "Song Kang-ho", "🏠🍑☔🔪", "parasite"],
+["Once Upon a Time in Hollywood", "2019", "Quentin Tarantino", "En avdankad tv-skådis och hans stuntman är grannar med Sharon Tate.", "", "Brad Pitt", "🎬🌴🐕🔥", ""],
+["Tenet", "2020", "Christopher Nolan", "En agent försöker stoppa ett krig där kulor går baklänges.", "", "John David Washington", "⏪🔫✈️⏩", ""],
+["Dune", "2021", "Denis Villeneuve", "En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.", "", "Timothée Chalamet", "🏜️🐛👁️🌙", ""],
+["No Time to Die", "2021", "Cary Joji Fukunaga", "En pensionerad agent tar ett sista uppdrag från Jamaica.", "", "Daniel Craig", "🕵️🏝️💉👧", ""],
+["Top Gun: Maverick", "2022", "Joseph Kosinski", "En åldrad stridspilot kommer tillbaka som lärare.", "", "Tom Cruise", "✈️👴🏍️🎯", "maverick", "top gun 2"],
+["Triangle of Sadness", "2022", "Ruben Östlund", "Två modeller åker på lyxkryssning som slutar i sjösjuka och skeppsbrott.", "S", "Harris Dickinson", "🛥️🤮💃🏝️", ""],
+["Barbie", "2023", "Greta Gerwig", "En docka lämnar sin perfekta rosa värld för den riktiga.", "", "Margot Robbie", "👱‍♀️💖👠🚗", ""],
+["Oppenheimer", "2023", "Christopher Nolan", "En fysiker leder arbetet med den första atombomben.", "", "Cillian Murphy", "🎩⚛️💥🏜️", ""],
+["Insidan ut 2", "2024", "Kelsey Mann", "En tonåring får ångest som ny känsla i huvudet.", "", "", "😰🧠🏒👧", "inside out 2"],
+["Gladiator II", "2024", "Ridley Scott", "En ny kämpe går in på Colosseum, med hajar i vattnet.", "", "Paul Mescal", "⚔️🦈🏛️2️⃣", "gladiator 2"],
+["King Kong", "1933", "Merian C. Cooper och Ernest B. Schoedsack", "En jätteapa klättrar upp på en skyskrapa i New York.", "", "Fay Wray", "🦍🏙️✈️👱‍♀️", ""],
+["Pinocchio", "1940", "Ben Sharpsteen m.fl.", "En trädocka får längre näsa när han ljuger.", "", "", "🤥👃🐳🧚", ""],
+["Askungen", "1950", "Clyde Geronimi m.fl.", "En piga tappar skon när klockan slår tolv i Disneys tecknade version.", "", "", "👠🎃🐭🕛", "cinderella"],
+["Peter Pan", "1953", "Clyde Geronimi m.fl.", "En pojke som aldrig vill bli vuxen slåss mot en kapten med krok, tecknat av Disney.", "", "", "🧚⏰🐊🏴‍☠️", ""],
+["Prinsessa på vift", "1953", "William Wyler", "En kunglighet smiter ut och åker vespa genom Rom med en reporter.", "", "Audrey Hepburn", "👸🛵🇮🇹🍦", "roman holiday"],
+["Hon dansade en sommar", "1951", "Arne Mattsson", "En student och en bondflicka badar nakna och förälskar sig på landet.", "SM", "Ulla Jacobsson", "💃☀️🏊⛪", ""],
+["Törnrosa", "1959", "Clyde Geronimi m.fl.", "En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.", "", "", "👸😴🌹🐉", "sleeping beauty"],
+["Frukost på Tiffany's", "1961", "Blake Edwards", "En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.", "", "Audrey Hepburn", "💎🥐🐈🗽", ""],
+["Den stora flykten", "1963", "John Sturges", "Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.", "", "Steve McQueen", "🏍️🕳️⛓️🏃", "great escape"],
+["Persona", "1966", "Ingmar Bergman", "En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.", "SM", "Liv Ullmann", "👩👩🤐🌊", ""],
+["Bonnie och Clyde", "1967", "Arthur Penn", "Ett kärlekspar rånar banker under depressionen.", "", "Warren Beatty", "👫🏦🔫🚗", ""],
+["Easy Rider", "1969", "Dennis Hopper", "Två män kör motorcykel genom USA för att hitta friheten.", "M", "Peter Fonda", "🏍️🇺🇸🌵🎶", ""],
+["Utvandrarna", "1971", "Jan Troell", "En fattig familj från Småland tar båten till Amerika.", "S", "Max von Sydow", "👨‍👩‍👧‍👦🚢🇸🇪🇺🇸", ""],
+["A Clockwork Orange", "1971", "Stanley Kubrick", "En våldsam ungdom som älskar Beethoven tvingas se på film med uppspärrade ögon.", "M", "Malcolm McDowell", "🍊⏰🥛👁️", ""],
+["Den siste mohikanen", "1992", "Michael Mann", "En man uppfostrad av indianer räddar en officers döttrar 1757.", "", "Daniel Day-Lewis", "🏹🌲🔫❤️", "last of the mohicans"],
+["Viskningar och rop", "1972", "Ingmar Bergman", "Tre systrar i ett rött hus när en av dem ligger för döden.", "SM", "Harriet Andersson", "🔴👩👩👩", ""],
+["Emil i Lönneberga", "1971", "Olle Hellbom", "En pojke fastnar med huvudet i en soppskål.", "S", "Allan Edwall", "👦🥣🔨🐷", ""],
+["Pippi Långstrump på de sju haven", "1970", "Olle Hellbom", "Världens starkaste flicka räddar sin pappa från sjörövare.", "S", "Inger Nilsson", "👧🐒🏴‍☠️🌊", "pippi"],
+["Bröderna Lejonhjärta", "1977", "Olle Hellbom", "Två syskon möts efter döden i en körsbärsdal.", "S", "Allan Edwall", "👬🌸🐉🔥", ""],
+["Monty Pythons galna värld", "1975", "Terry Gilliam och Terry Jones", "Riddare utan hästar slår kokosnötter mot varandra och letar efter en bägare.", "", "John Cleese", "🥥🏰🐰🏆", "monty python", "holy grail", "den heliga graal"],
+["Barry Lyndon", "1975", "Stanley Kubrick", "En irländsk äventyrare tar sig upp i 1700-talets överklass i levande ljus.", "M", "Ryan O'Neal", "🕯️🇮🇪🃏🔫", ""],
+["Annie Hall", "1977", "Woody Allen", "En neurotisk komiker i New York funderar på varför det tog slut.", "M", "Diane Keaton", "🗽👓🦞💔", ""],
+["Närkontakt av tredje graden", "1977", "Steven Spielberg", "En elektriker bygger ett berg av potatismos efter att ha sett ljus på himlen.", "", "Richard Dreyfuss", "🛸🎶🏔️🥔", "close encounters"],
+["Mad Max", "1979", "George Miller", "En polis hämnas på ett motorcykelgäng i ett förfallet Australien.", "", "Mel Gibson", "🚓🏍️🇦🇺😡", ""],
+["Göta kanal", "1981", "Hans Iveberg", "Två båtföretag gör upp genom en kapplöpning mellan slussarna.", "S", "Janne Loffe Carlsson", "🚤🏁🌊🇸🇪", ""],
+["Jönssonligan och Dynamit-Harry", "1982", "Mikael Ekman", "En tjuv med perfekta planer får hjälp av en berusad sprängare.", "S", "Gösta Ekman", "🧨🍺🎩💰", "jönssonligan"],
+["Tootsie", "1982", "Sydney Pollack", "En arbetslös skådespelare klär sig till kvinna och blir såpastjärna.", "", "Dustin Hoffman", "👨👗📺🎭", ""],
+["Flashdance", "1983", "Adrian Lyne", "En svetsare drömmer om att komma in på balettskolan.", "", "Jennifer Beals", "👩‍🏭💃🔥💦", ""],
+["Snuten i Hollywood", "1984", "Martin Brest", "En pratglad polis från Detroit letar mördare bland de rika i Los Angeles.", "", "Eddie Murphy", "👮🍌🌴😂", "beverly hills cop"],
+["Indiana Jones och de fördömdas tempel", "1984", "Steven Spielberg", "En äventyrare med hatt åker gruvvagn under ett palats i Indien.", "", "Harrison Ford", "🤠🐒🧠🛤️", "temple of doom", "indiana jones", "indiana jones 2"],
+["Breakfast Club", "1985", "John Hughes", "Fem elever sitter kvarsittning en lördag.", "", "Molly Ringwald", "🏫5️⃣📚✊", ""],
+["Goonies", "1985", "Richard Donner", "Ett gäng barn hittar en piratkarta på vinden.", "", "Sean Astin", "🗺️👦💀🚲", "dödskallegänget", "the goonies"],
+["Ferris Bueller", "1986", "John Hughes", "En elev skolkar och lånar kompisens pappas röda Ferrari.", "", "Matthew Broderick", "🏫🚫🚗😎", "fira med ferris", "ferris buellers day off"],
+["Offret", "1986", "Andrej Tarkovskij", "En man på Gotland lovar bränna ner sitt hus om kriget uteblir.", "SM", "Erland Josephson", "🏠🔥🌳🌊", ""],
+["Wall Street", "1987", "Oliver Stone", "En ung mäklare får höra av en finanshaj att girighet är bra.", "", "Michael Douglas", "📈💵🐍📱", ""],
+["Full Metal Jacket", "1987", "Stanley Kubrick", "En skrikande sergeant drillar rekryter inför Vietnam.", "", "Matthew Modine", "💣🗣️🚽🔫", ""],
+["Livet är en schlager", "2000", "Susanne Bier", "En schlagertokig mamma skickar in en låt till Melodifestivalen som inte är hennes.", "S", "Helena Bergström", "🎤👩🎶🏆", ""],
+["Döda poeters sällskap", "1989", "Peter Weir", "En lärare får eleverna att ställa sig på katedern.", "", "Robin Williams", "📖🏫🕯️🧑‍🏫", "dead poets society"],
+["Älskling, jag krympte barnen", "1989", "Joe Johnston", "En uppfinnare råkar göra ungarna mindre än myror.", "", "Rick Moranis", "🔬👧🐜🌱", ""],
+["Edward Scissorhands", "1990", "Tim Burton", "En blek ung man med vassa verktyg som händer klipper häckar i en förort.", "", "Johnny Depp", "✂️🖤🌳❄️", ""],
+["Skönheten och odjuret", "1991", "Gary Trousdale och Kirk Wise", "En bokälskande flicka bor i ett slott med talande porslin, i Disneys tecknade version.", "", "", "👸🌹🦁🕰️", "beauty and the beast"],
+["Thelma & Louise", "1991", "Ridley Scott", "Två väninnor på flykt kör en öppen bil mot en ravin.", "", "Susan Sarandon", "👩👩🚗🏜️", ""],
+["De hänsynslösa", "1992", "Quentin Tarantino", "Tjuvar med färger som namn misstänker en tjallare efter en kupp.", "M", "Harvey Keitel", "🔫👔💎👂", "reservoir dogs"],
+["Wayne's World", "1992", "Penelope Spheeris", "Två hårdrockare sänder tv från källaren och sjunger Queen i bilen.", "", "Mike Myers", "🎸📺🚗🤘", ""],
+["Välkommen Mrs. Doubtfire", "1993", "Chris Columbus", "En skild pappa klär ut sig till barnflicka för att träffa sina ungar.", "", "Robin Williams", "👨👵🧹🔥", "mrs doubtfire"],
+["Philadelphia", "1993", "Jonathan Demme", "En advokat med aids stämmer byrån som sparkat honom.", "", "Tom Hanks", "⚖️🎀🏥👨‍⚖️", ""],
+["Speed", "1994", "Jan de Bont", "En buss sprängs om den kör för långsamt.", "", "Keanu Reeves", "🚌💣🏎️💥", ""],
+["Léon", "1994", "Luc Besson", "En yrkesmördare som dricker mjölk tar hand om grannflickan.", "M", "Natalie Portman", "🥛🌱👧🔫", ""],
+["Heat", "1995", "Michael Mann", "En polis och en rånare dricker kaffe innan de försöker döda varandra.", "M", "Al Pacino", "🏦🔫☕🌃", ""],
+["Babe - den modiga lilla grisen", "1995", "Chris Noonan", "En kulting på en bondgård lär sig valla får.", "", "", "🐷🐑🏆👨‍🌾", "babe"],
+["Trainspotting", "1996", "Danny Boyle", "En heroinist i Edinburgh försöker välja livet.", "M", "Ewan McGregor", "💉🚽🏃🚂", ""],
+["Mission: Impossible", "1996", "Brian De Palma", "En agent hänger i en vajer ovanför ett datarum.", "", "Tom Cruise", "💻🕶️💣🚄", ""],
+["Will Hunting", "1997", "Gus Van Sant", "En städare löser matteproblem på universitetets tavla.", "", "Matt Damon", "🧹➗🎓🛋️", "good will hunting"],
+["La vita è bella", "1997", "Roberto Benigni", "En pappa låtsas att koncentrationslägret är en lek för sin son.", "", "Roberto Benigni", "👨‍👦🇮🇹🎮😢", "livet är underbart", "life is beautiful"],
+["Det femte elementet", "1997", "Luc Besson", "En taxichaufför i framtiden får en orangehårig kvinna genom taket.", "", "Bruce Willis", "🚕👽🔥💎", "fifth element", "femte elementet"],
+["Truman Show", "1998", "Peter Weir", "En man upptäcker att hela hans liv är ett tv-program.", "", "Jim Carrey", "📺👨🌅🎥", ""],
+["Mulan", "1998", "Tony Bancroft och Barry Cook", "En kinesisk flicka klär ut sig till soldat i tecknad version.", "", "", "👧⚔️🐉🇨🇳", ""],
+["American Pie", "1999", "Paul Weitz", "Fyra killar lovar att bli av med oskulden före balen, och en bakelse får lida.", "", "Jason Biggs", "🥧😳🎓🇺🇸", ""],
+["American Beauty", "1999", "Sam Mendes", "En medelålders förortspappa drömmer om dotterns kompis i rosenblad.", "", "Kevin Spacey", "🌹🛁🏡📹", ""],
+["Den gröna milen", "1999", "Frank Darabont", "En jätte med helande händer väntar på elektriska stolen.", "", "Tom Hanks", "⚡🐭🌙👮", "green mile"],
+["Cast Away", "2000", "Robert Zemeckis", "En man på en öde ö blir bästa vän med en volleyboll.", "", "Tom Hanks", "🏝️🏐✈️🧔", ""],
+["Memento", "2000", "Christopher Nolan", "En man utan närminne tatuerar in ledtrådar medan filmen går baklänges.", "M", "Guy Pearce", "📸🧠⏪💉", ""],
+["Bridget Jones dagbok", "2001", "Sharon Maguire", "En singel i London räknar kilon, cigaretter och män.", "", "Renée Zellweger", "📔🍷🚬👙", ""],
+["Amelie från Montmartre", "2001", "Jean-Pierre Jeunet", "En servitris i Paris gör i hemlighet andra människor lyckliga.", "", "Audrey Tautou", "🇫🇷🥄🎠👩", "amelie"],
+["Monsters, Inc.", "2001", "Pete Docter", "Håriga varelser samlar skrik från barn, tills en flicka följer med in.", "", "", "👹🚪👧😱", "monster ab", "monsters inc"],
+["Donnie Darko", "2001", "Richard Kelly", "En tonåring får besked av en kanin att världen snart går under.", "M", "Jake Gyllenhaal", "🐰✈️💤⏳", ""],
+["Lilja 4-ever", "2002", "Lukas Moodysson", "En övergiven flicka från forna Sovjet luras till Malmö.", "SM", "Oksana Akinsjina", "👧👼🏢😢", ""],
+["Guds stad", "2002", "Fernando Meirelles", "En ung fotograf växer upp bland gäng i Rio de Janeiro.", "M", "", "🇧🇷📷🔫🐔", "city of god"],
+["Kill Bill", "2003", "Quentin Tarantino", "En brud i gul dräkt vaknar ur koma och skriver en dödslista, i första delen.", "", "Uma Thurman", "👰🗡️💛💧", "kill bill 1", "kill bill vol 1", "kill bill volume 1"],
+["Lost in Translation", "2003", "Sofia Coppola", "En trött filmstjärna och en ung kvinna möts på ett hotell i Tokyo.", "M", "Scarlett Johansson", "🇯🇵🥃🏨🎤", ""],
+["Superhjältarna", "2004", "Brad Bird", "En familj med hemliga krafter tvingas leva som en vanlig förortsfamilj.", "", "", "🦸👨‍👩‍👧‍👦💪🏝️", "incredibles"],
+["Dagboken", "2004", "Nick Cassavetes", "En gammal man läser om en sommarkärlek för en kvinna som glömt.", "", "Ryan Gosling", "📔👴👵🌧️", "notebook"],
+["Brokeback Mountain", "2005", "Ang Lee", "Två cowboys vallar får och blir kära 1963.", "", "Heath Ledger", "🤠❤️🤠🐑", ""],
+["Borat", "2006", "Larry Charles", "En reporter från Kazakstan reser genom USA i grön baddräkt.", "", "Sacha Baron Cohen", "🇰🇿👍👙🇺🇸", ""],
+["No Country for Old Men", "2007", "Joel och Ethan Coen", "En mördare med konstig frisyr singlar slant om folks liv i Texas.", "", "Javier Bardem", "💰💇🔫🌵", ""],
+["Juno", "2007", "Jason Reitman", "En sextonåring blir gravid och väljer adoptivföräldrar ur en annons.", "", "Elliot Page", "🤰☎️🍔👟", ""],
+["WALL-E", "2008", "Andrew Stanton", "En ensam städrobot blir kär i en vit och modern robot.", "", "", "🤖🌱❤️🚀", ""],
+["Slumdog Millionaire", "2008", "Danny Boyle", "En fattig kille i Mumbai misstänks för fusk i en frågesport.", "", "Dev Patel", "🇮🇳❓💰🚂", ""],
+["Twilight", "2008", "Catherine Hardwicke", "En ny elev blir kär i en blek kille som glittrar i solen.", "", "Kristen Stewart", "🧛❤️🍎🌲", ""],
+["Black Swan", "2010", "Darren Aronofsky", "En ballerina tappar greppet när hon får huvudrollen.", "M", "Natalie Portman", "🦢🖤💃👄", ""],
+["Bridesmaids", "2011", "Paul Feig", "En vän till bruden förstör allt, bland annat en provning av klänningar.", "", "Kristen Wiig", "👰👗🤢💩", ""],
+["Hunger Games", "2012", "Gary Ross", "En bågskytt anmäler sig frivilligt i systerns ställe till en dödlig tv-tävling.", "", "Jennifer Lawrence", "🏹🔥👧🍞", "hungerspelen"],
+["Berättelsen om Pi", "2012", "Ang Lee", "En pojke delar livbåt med en tiger.", "", "Suraj Sharma", "🐅🚣👦🌊", "life of pi"],
+["Monica Z", "2013", "Per Fly", "En telefonist från Hagfors blir jazzstjärna i New York och Stockholm.", "S", "Edda Magnason", "🎤🎷☎️🇸🇪", ""],
+["Grand Budapest Hotel", "2014", "Wes Anderson", "En concierge i lila uniform anklagas för mord i rosa kulisser.", "", "Ralph Fiennes", "🏨💜🖼️🎂", ""],
+["Gone Girl", "2014", "David Fincher", "En fru försvinner på bröllopsdagen och alla misstänker maken.", "", "Ben Affleck", "👩❓💍📔", ""],
+["The Revenant", "2015", "Alejandro G. Iñárritu", "En pälsjägare överlever en björn och kryper genom snön efter hämnd.", "", "Leonardo DiCaprio", "🐻❄️🏹🧔", ""],
+["Spotlight", "2015", "Tom McCarthy", "Reportrar i Boston avslöjar övergrepp inom kyrkan.", "", "Mark Ruffalo", "📰⛪🔦🤐", ""],
+["Star Wars: The Force Awakens", "2015", "J.J. Abrams", "En skrotsamlare och en avhoppad soldat hittar en rund robot.", "", "Daisy Ridley", "⚽🤖👩⚔️", "force awakens", "star wars 7"],
+["Deadpool", "2016", "Tim Miller", "En hjälte i rött svär och pratar med publiken.", "", "Ryan Reynolds", "🔴💀😂🦄", ""],
+["Sameblod", "2016", "Amanda Kernell", "En renskötarflicka lämnar allt för att bli svensk på trettiotalet.", "SM", "", "🦌👧📏🇸🇪", ""],
+["Dunkirk", "2017", "Christopher Nolan", "Hundratusentals soldater väntar på småbåtar vid en fransk strand.", "", "Fionn Whitehead", "🏖️💣⛵✈️", ""],
+["Coco", "2017", "Lee Unkrich", "En gitarrspelande pojke hamnar i de dödas land i Mexiko.", "", "", "💀🎸👵🇲🇽", ""],
+["A Star Is Born", "2018", "Bradley Cooper", "En alkoholiserad rocksångare upptäcker en servitris som kan sjunga.", "", "Lady Gaga", "⭐🎤🍺❤️", ""],
+["Gräns", "2018", "Ali Abbasi", "En tulltjänsteman kan lukta sig till skuld och möter någon som liknar henne.", "SM", "Eva Melander", "🛃👃🌲👹", ""],
+["Knives Out", "2019", "Rian Johnson", "En detektiv med sydstatsdialekt utreder en rik deckarförfattares död.", "", "Daniel Craig", "🔪🍩🏰🕵️", ""],
+["Everything Everywhere All at Once", "2022", "Daniel Kwan och Daniel Scheinert", "En tvättomatsägare deklarerar och räddar multiversum.", "M", "Michelle Yeoh", "🥯👁️🧾🌭", ""],
+["Dune: Part Two", "2024", "Denis Villeneuve", "En ung ledare rider sandmask och startar ett heligt krig.", "", "Timothée Chalamet", "🏜️🐛⚔️2️⃣", "dune 2"],
+["Wicked", "2024", "Jon M. Chu", "En grön student delar rum med en populär blondin på trollkarlsskolan.", "", "Ariana Grande", "💚🧹💖🏰", ""],
+["Att angöra en brygga", "1965", "Tage Danielsson", "Ett sällskap försöker lägga till vid en ö för att äta kräftor, men båten vill inte.", "S", "Monica Zetterlund", "⛵🏝️🦞😤", ""],
+["Tjorven och Skrållan", "1965", "Olle Hellbom", "En rund flicka på Saltkråkan får sällskap av ett litet barn.", "S", "Maria Johansson", "👧👶🐶🏝️", ""],
+["Elvira Madigan", "1967", "Bo Widerberg", "En lindanserska rymmer med en löjtnant till Mozarts musik.", "SM", "Pia Degermark", "🎪❤️🔫🎻", ""],
+["Äppelkriget", "1971", "Tage Danielsson", "Ett sällskap med trollkrafter stoppar en tysk nöjespark i Österlen.", "S", "Max von Sydow", "🍎🧙🇩🇪🇸🇪", ""],
+["Nybyggarna", "1972", "Jan Troell", "En småländsk familj röjer mark i Minnesota i den andra filmen om dem.", "S", "Liv Ullmann", "🏡🌽🇺🇸🇸🇪", ""],
+["Mannen på taket", "1976", "Bo Widerberg", "En helikopter störtar på Odenplan när en prickskytt jagar poliser.", "S", "Carl-Gustaf Lindstedt", "🏢🔫🚁👮", ""],
+["Picassos äventyr", "1978", "Tage Danielsson", "En helt påhittad levnadsteckning om en berömd spansk målare, nästan utan ord.", "S", "Gösta Ekman", "🎨🇪🇸👨‍🎨🍷", ""],
+["Repmånad", "1979", "Lasse Åberg", "Ett omaka gäng män kallas in till det militära för att öva i skogen.", "S", "Janne Loffe Carlsson", "💣🌲😩🇸🇪", ""],
+["Varning för Jönssonligan", "1981", "Jonas Cornell", "En tjuv med perfekta planer drar igång den första av många kupper med Vanheden och Rocky.", "S", "Gösta Ekman", "🎩💰1️⃣🚔", "jönssonligan"],
+["Rasmus på luffen", "1981", "Olle Hellbom", "En pojke rymmer från barnhemmet och träffar en man med dragspel.", "S", "Allan Edwall", "👦🎶👣☀️", ""],
+["Jönssonligan får guldfeber", "1984", "Mikael Ekman", "En kuppmakare ska stjäla guld från tåg, i den tredje filmen om honom.", "S", "Gösta Ekman", "🎩🥇🚂💰", "jönssonligan"],
+["Morrhår och ärtor", "1986", "Gösta Ekman", "En skvallrig mammas pojke ljuger ihop ett spännande liv för att imponera på en kvinna.", "S", "Gösta Ekman", "🐈🥫🛒❤️", ""],
+["Jönssonligan på Mallorca", "1989", "Mikael Ekman", "Tre tjuvar åker på charter och jagar pengar i solen.", "S", "Gösta Ekman", "🎩🇪🇸💰☀️", "jönssonligan"],
+["Macken", "1990", "Claes Eriksson", "Två bröder driver bensinstation med sång och skruvade kunder, efter en tv-serie.", "S", "", "⛽👬🔧🎶", ""],
+["Sunes sommar", "1993", "Stephan Apelgren", "En familj på semester med en pappa som till varje pris vill spara pengar.", "S", "Peter Haber", "🏕️🚗👨💰", "sune"],
+["Drömkåken", "1993", "Peter Dalle", "En familj köper ett fallfärdigt hus och hantverkarna blir aldrig klara.", "S", "Björn Skifs", "🏠🔨😱💸", ""],
+["Jägarna", "1996", "Kjell Sundvall", "En polis flyttar hem till Norrbotten och utreder tjuvskytte på renar.", "S", "Rolf Lassgård", "🔫🦌🌲👮", ""],
+["Hälsoresan", "1999", "Lasse Åberg", "En tafatt svensk checkar in på ett spa där man ska äta lite och må bra.", "S", "Lasse Åberg", "🧖🥕⚖️🇸🇪", "en smal film av stor vikt"],
+["Tsatsiki, morsan och polisen", "1999", "Ella Lemhagen", "En pojke med rockbasist till mamma drömmer om sin pappa, en grekisk bläckfiskfiskare.", "S", "", "👦🐙👮🇬🇷", "tsatsiki"],
+["Livvakterna", "2001", "Anders Nilsson", "Polisen Johan Falk skyddar en företagare från utpressare i Göteborg.", "S", "Jakob Eklund", "🛡️🔫🚗👨", ""],
+["Masjävlar", "2004", "Maria Blom", "En Stockholmsbo åker hem till Dalarna för pappans sjuttioårsfest.", "S", "Sofia Helin", "🎂🏡🍺🇸🇪", ""],
+["Arn: Tempelriddaren", "2007", "Peter Flinth", "En västgötsk munkelev skickas till Jerusalem som straff för en förbjuden kärlek.", "S", "Joakim Nätterqvist", "⚔️✝️🐴🏜️", "arn"],
+["Sune i Grekland", "2012", "Hannes Holm", "En snål pappa tar familjen på all inclusive.", "S", "", "👨‍👩‍👧‍👦🇬🇷✈️☀️", "all inclusive"],
+["En underbar jävla jul", "2015", "Helena Bergström", "Två killar berättar vid julbordet att de väntar barn, och svärfar tappar fattningen.", "S", "Robert Gustafsson", "🎄👨❤️👨", ""],
+["Solsidan", "2017", "Felix Herngren och Måns Herngren", "En nyskild tandläkare i Saltsjöbaden firar en rörig jul, efter en tv-serie.", "S", "Felix Herngren", "🏡🦷🎄⛵", ""],
+["Doktor Caligaris kabinett", "1920", "Robert Wiene", "En hypnotisör skickar ut en sömngångare för att mörda i en stad med sneda hus.", "N", "Conrad Veidt", "🎪😴🔪🏚️", "das cabinet des dr caligari", "cabinet of dr caligari"],
+["Körkarlen", "1921", "Victor Sjöström", "Den som dör sist på nyårsafton måste köra dödens vagn i ett år.", "SN", "Victor Sjöström", "💀🐴🎆⛓️", "phantom carriage"],
+["Nosferatu", "1922", "F.W. Murnau", "En greve med långa naglar reser med råttor och kistor till en tysk stad.", "N", "Max Schreck", "🧛🐀⚰️🚢", "nosferatu eine symphonie des grauens"],
+["Pansarkryssaren Potemkin", "1925", "Sergej Eisenstein", "En barnvagn rullar nerför trapporna i Odessa.", "N", "", "🚢👶😱🇷🇺", "battleship potemkin", "potemkin"],
+["Generalen", "1926", "Buster Keaton och Clyde Bruckman", "En lokförare med stenansikte jagar sitt stulna lok i inbördeskriget.", "N", "Buster Keaton", "🚂😐🇺🇸💨", "the general"],
+["Metropolis", "1927", "Fritz Lang", "En robot i kvinnogestalt hetsar arbetarna under en jättestad.", "N", "Brigitte Helm", "🤖👩🏙️⚙️", ""],
+["En andalusisk hund", "1929", "Luis Buñuel", "Ett rakblad, ett öga och myror ur en hand på sexton minuter.", "N", "", "👁️🔪🐜🌙", "un chien andalou"],
+["M", "1931", "Fritz Lang", "En barnamördare visslar Grieg och jagas av både polis och undre värld.", "N", "Peter Lorre", "🎈👧🎶😨", "m eine stadt sucht einen mörder"],
+["Stadens ljus", "1931", "Charlie Chaplin", "En luffare skaffar pengar till en blind blomsterflicka.", "N", "Charlie Chaplin", "🎩🌸👩‍🦯🥊", "city lights"],
+["Den stora illusionen", "1937", "Jean Renoir", "Franska officerare planerar flykt från en tysk kommendant med nackkrage.", "N", "Jean Gabin", "🇫🇷🇩🇪🏰🏃", "la grande illusion", "grand illusion"],
+["Spelets regler", "1939", "Jean Renoir", "En jakthelg på ett franskt slott slutar med fel person skjuten.", "N", "Marcel Dalio", "🏰🐇🔫🎭", "la regle du jeu", "rules of the game"],
+["Cykeltjuven", "1948", "Vittorio De Sica", "En far och hans son letar genom Rom efter det han behöver för sitt jobb.", "N", "Lamberto Maggiorani", "🚲🇮🇹👨‍👦😢", "ladri di biciclette", "bicycle thieves", "bicycle thief"],
+["Den tredje mannen", "1949", "Carol Reed", "En författare söker en död vän i Wien till cittramusik.", "N", "Orson Welles", "🎡🐈🌃👞", "third man"],
+["Sunset Boulevard", "1950", "Billy Wilder", "En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.", "N", "Gloria Swanson", "🌇🏊💀🎬", "sunset blvd"],
+["Rashomon", "1950", "Akira Kurosawa", "Ett brott i skogen berättas på fyra olika sätt.", "N", "Toshiro Mifune", "🌲🗡️4️⃣🌧️", "demonernas port"],
+["Allt om Eva", "1950", "Joseph L. Mankiewicz", "En beundrarinna nästlar sig in hos en stjärna på Broadway.", "N", "Bette Davis", "🎭👩👩🏆", "all about eve"],
+["Tokyo Story", "1953", "Yasujiro Ozu", "Ett äldre par besöker sina barn i storstaden, men ingen har tid.", "N", "Chishu Ryu", "👴👵🚂🗼", "tokyo monogatari", "föräldrarna"],
+["De sju samurajerna", "1954", "Akira Kurosawa", "Fattiga bönder anlitar krigare mot rövare och betalar i ris.", "N", "Toshiro Mifune", "7️⃣⚔️🍚🌧️", "seven samurai", "sju samurajer"],
+["La strada", "1954", "Federico Fellini", "En stark man på motorcykel köper en flicka som spelar trumpet.", "N", "Giulietta Masina", "🎪💪🎺🏍️", "landsvägen"],
+["Storstadshamn", "1954", "Elia Kazan", "En före detta boxare vittnar mot facket på kajen och kunde ha blivit något.", "N", "Marlon Brando", "⚓🥊🕊️🧤", "on the waterfront"],
+["Förföljaren", "1956", "John Ford", "En bitter krigsveteran letar i åratal efter sin rövade brorsdotter.", "N", "John Wayne", "🤠🏜️👧🚪", "searchers"],
+["Ärans väg", "1957", "Stanley Kubrick", "Tre franska soldater ska avrättas för en anfallsorder ingen kunde lyda.", "N", "Kirk Douglas", "🇫🇷⚖️🔫💥", "paths of glory"],
+["Studie i brott", "1958", "Alfred Hitchcock", "En höjdrädd detektiv gör om en kvinna till en annan i San Francisco.", "N", "James Stewart", "🌀🗼👱‍♀️🌉", "vertigo"],
+["De 400 slagen", "1959", "François Truffaut", "En pojke i Paris skolkar, stjäl en skrivmaskin och springer till havet.", "N", "Jean-Pierre Léaud", "👦🇫🇷🏃🌊", "les quatre cents coups", "400 blows", "400 slagen"],
+["Till sista andetaget", "1960", "Jean-Luc Godard", "En biltjuv som vill vara Bogart gömmer sig hos en amerikansk tidningsflicka i Paris.", "N", "Jean-Paul Belmondo", "🚬🇫🇷🚗📰", "a bout de souffle", "breathless"],
+["Det ljuva livet", "1960", "Federico Fellini", "En skvallerjournalist driver genom Rom och en filmstjärna badar i en fontän.", "N", "Marcello Mastroianni", "⛲🇮🇹📸🌃", "la dolce vita", "dolce vita"],
+["Cléo från 5 till 7", "1962", "Agnès Varda", "En sångerska går runt i Paris i väntan på ett läkarbesked.", "N", "Corinne Marchand", "🇫🇷⏰👩🏥", "cleo de 5 a 7", "cleo from 5 to 7"],
+["8½", "1963", "Federico Fellini", "En regissör med skrivkramp fastnar i en bilkö och svävar iväg.", "N", "Marcello Mastroianni", "🎬😵🚗☁️", "8 1 2", "otto e mezzo", "8 och en halv", "8 5"],
+["Dr. Strangelove", "1964", "Stanley Kubrick", "En galen general skickar bombplan och en pilot rider på bomben.", "N", "Peter Sellers", "💣🤠☎️☢️", "doktor strangelove"],
+["Blow-Up", "1966", "Michelangelo Antonioni", "En modefotograf i London tror att han har plåtat ett mord i en park.", "N", "David Hemmings", "📷🌳🔍🇬🇧", "blowup", "förstoringen"],
+["Andrej Rubljov", "1966", "Andrej Tarkovskij", "En ikonmålare tystnar i medeltidens Ryssland och en pojke gjuter en klocka.", "N", "Anatolij Solonitsyn", "🎨✝️🔔🇷🇺", "andrei rublev"],
+["Playtime", "1967", "Jacques Tati", "En herre med hatt och paraply går vilse i ett Paris av glas och stål.", "N", "Jacques Tati", "🏢☂️🎩🇫🇷", ""],
+["Rosemary's Baby", "1968", "Roman Polanski", "Ett ungt par flyttar in i New York och grannarna är lite för hjälpsamma.", "N", "Mia Farrow", "🤰😈🏢🥤", "rosemarys baby"],
+["Harmonica - en hämnare", "1968", "Sergio Leone", "En namnlös man med munspel väntar in en blåögd mördare när järnvägen dras fram.", "N", "Henry Fonda", "🎶🚂🤠🔫", "once upon a time in the west", "cera una volta il west", "harmonica"],
+["Solaris", "1972", "Andrej Tarkovskij", "En psykolog på en rymdstation får besök av sin döda fru.", "N", "Donatas Banionis", "🚀🌊👩💭", ""],
+["Chinatown", "1974", "Roman Polanski", "En privatdetektiv får näsan uppskuren när han snokar i vattenaffärer i Los Angeles.", "N", "Jack Nicholson", "🕵️👃💧🌴", ""],
+["Avlyssningen", "1974", "Francis Ford Coppola", "En ensam expert spelar om samma band tills han hör vad paret i parken egentligen sa.", "N", "Gene Hackman", "🎧🎷📼😰", "conversation"],
+["Motorsågsmassakern", "1974", "Tobe Hooper", "Ungdomar stannar vid fel hus i Texas och möter en man med ansiktsmask.", "N", "Marilyn Burns", "🔨👺🚐🤠", "texas chain saw massacre", "texas chainsaw massacre"],
+["Suspiria", "1977", "Dario Argento", "En amerikansk elev börjar på en balettskola i Tyskland som styrs av häxor.", "N", "Jessica Harper", "💃🧙🔴🌧️", ""],
+["Eraserhead", "1977", "David Lynch", "En man med högt hår tar hand om ett gråtande missfoster.", "N", "Jack Nance", "👶😱💇🏭", ""],
+["Stalker", "1979", "Andrej Tarkovskij", "En guide leder en författare och en professor till ett rum som uppfyller önskningar.", "N", "Aleksandr Kajdanovskij", "🚧🌿🚪🐕", ""],
+["Tjuren från Bronx", "1980", "Martin Scorsese", "En svartsjuk boxare slår sig till toppen och äter sig därifrån.", "N", "Robert De Niro", "🐂🥊⚫🍝", "raging bull"],
+["Das Boot", "1981", "Wolfgang Petersen", "En tysk besättning svettas under ytan i Atlanten.", "N", "Jürgen Prochnow", "🌊🇩🇪💣😰", "ubåten"],
+["Brazil", "1985", "Terry Gilliam", "En kontorist drömmer om att flyga bort från pappersarbete och ventilationsrör.", "N", "Jonathan Pryce", "📄🔧👼🏢", ""],
+["Blue Velvet", "1986", "David Lynch", "En student hittar ett avskuret öra i gräset i en prydlig småstad.", "N", "Isabella Rossellini", "👂💙🎤🌹", ""],
+["Himmel över Berlin", "1987", "Wim Wenders", "En ängel lyssnar på människors tankar och blir kär i en trapetskonstnär.", "N", "Bruno Ganz", "👼🎪🇩🇪🧥", "der himmel über berlin", "wings of desire"],
+["Akira", "1988", "Katsuhiro Otomo", "Ett motorcykelgäng i framtidens Tokyo får en kompis med farliga krafter.", "N", "", "🏍️🔴🗼💥", ""],
+["Cinema Paradiso", "1988", "Giuseppe Tornatore", "En pojke på Sicilien blir vän med biografmaskinisten.", "N", "Philippe Noiret", "🎞️👦🇮🇹💋", "nuovo cinema paradiso"],
+["Do the Right Thing", "1989", "Spike Lee", "Den hetaste dagen på året kokar det över vid en pizzeria i Brooklyn.", "N", "Spike Lee", "🍕☀️📻🔥", ""],
+["Delicatessen", "1991", "Marc Caro och Jean-Pierre Jeunet", "En clown får jobb i ett hyreshus där slaktaren har dålig tillgång på vanligt kött.", "N", "Dominique Pinon", "🥩🤡🏚️🐌", ""],
+["Chungking Express", "1994", "Wong Kar-wai", "En polis i Hongkong köper ananasburkar med utgångsdatum första maj.", "N", "Tony Leung", "🍍👮🇭🇰💔", ""],
+["La haine", "1995", "Mathieu Kassovitz", "Tre kompisar i en parisisk förort driver runt ett dygn med en upphittad pistol.", "N", "Vincent Cassel", "🏙️🔫🐄⏰", "hat", "medan vi faller"],
+["De misstänkta", "1995", "Bryan Singer", "En haltande bedragare berättar för polisen om en mytisk brottskung.", "N", "Kevin Spacey", "👥☕🦵🚢", "usual suspects"],
+["Breaking the Waves", "1996", "Lars von Trier", "En troende ung kvinna på en skotsk ö offrar sig för sin förlamade man.", "N", "Emily Watson", "🌊⛪🔔💔", ""],
+["Boogie Nights", "1997", "Paul Thomas Anderson", "En diskare blir porrstjärna i San Fernando Valley.", "N", "Mark Wahlberg", "🕺🎥🌃⭐", ""],
+["Festen", "1998", "Thomas Vinterberg", "En son håller tal på pappas sextioårsdag och avslöjar en hemlighet.", "N", "Ulrich Thomsen", "🎂🥂🇩🇰😶", "celebration"],
+["Spring Lola", "1998", "Tom Tykwer", "En rödhårig kvinna har tjugo minuter på sig att skaffa hundratusen mark, tre gånger om.", "N", "Franka Potente", "🏃‍♀️🔴⏰💰", "lola rennt", "run lola run"],
+["Allt om min mamma", "1999", "Pedro Almodóvar", "En sjuksköterska reser till Barcelona efter sonens död för att hitta hans pappa.", "N", "Cecilia Roth", "👩‍👦🎭🇪🇸💔", "todo sobre mi madre", "all about my mother"],
+["Magnolia", "1999", "Paul Thomas Anderson", "Ensamma människor i Los Angeles hänger ihop och till slut regnar det groddjur.", "N", "Tom Cruise", "🌸🐸🌧️🌴", ""],
+["Being John Malkovich", "1999", "Spike Jonze", "En dockspelare hittar en lucka in i en skådespelares huvud.", "N", "John Cusack", "🚪🧠🎭🏢", ""],
+["In the Mood for Love", "2000", "Wong Kar-wai", "Två grannar i Hongkong förstår att deras äkta hälfter har en affär med varandra.", "N", "Maggie Cheung", "👗🍜🇭🇰🚬", ""],
+["Dancer in the Dark", "2000", "Lars von Trier", "En fabriksarbetare som håller på att bli blind drömmer sig bort i musikaler.", "N", "Björk", "👓🎶🏭⚖️", ""],
+["Sånger från andra våningen", "2000", "Roy Andersson", "En möbelhandlare har eldat upp sin butik i en stad där trafiken står still.", "SN", "Lars Nordh", "🛋️🔥🚗😐", "songs from the second floor"],
+["Spirited Away", "2001", "Hayao Miyazaki", "En flickas föräldrar blir grisar och hon får jobb i ett badhus för andar.", "N", "", "👧🐷🛁🐉", "sen to chihiro"],
+["Mulholland Drive", "2001", "David Lynch", "En hoppfull skådespelerska hjälper en kvinna med minnesförlust och en blå nyckel.", "N", "Naomi Watts", "🔑💙🚗🌴", ""],
+["Oldboy", "2003", "Park Chan-wook", "En man släpps efter femton år i ett låst rum och slåss med hammare i en korridor.", "N", "Choi Min-sik", "🔨🐙🍜🔒", ""],
+["Eternal Sunshine of the Spotless Mind", "2004", "Michel Gondry", "Ett par låter radera minnena av varandra.", "N", "Jim Carrey", "🧠❌❤️🍊", ""],
+["De andras liv", "2006", "Florian Henckel von Donnersmarck", "En Stasiofficer avlyssnar en dramatiker och börjar skydda honom.", "N", "Ulrich Mühe", "🎧🇩🇪✍️🎹", "das leben der anderen", "lives of others"],
+["Pans labyrint", "2006", "Guillermo del Toro", "En flicka i Francos Spanien får tre uppdrag av en faun.", "N", "Ivana Baquero", "👧🐐🇪🇸👁️", "el laberinto del fauno", "pans labyrinth"],
+["There Will Be Blood", "2007", "Paul Thomas Anderson", "En oljeletare krossar alla i sin väg och dricker upp din milkshake.", "N", "Daniel Day-Lewis", "🛢️🥤🎳⛪", ""],
+["Du levande", "2007", "Roy Andersson", "En tubaspelare och andra bleka Göteborgsbor drömmer och klagar i korta scener.", "SN", "Jessika Lundberg", "🎺😐🛏️🌧️", "you the living"],
+["Drive", "2011", "Nicolas Winding Refn", "En tystlåten stuntman med skorpion på jackan kör flyktbil.", "N", "Ryan Gosling", "🚗🦂🌃🔨", ""],
+["Melancholia", "2011", "Lars von Trier", "En deprimerad brud gifter sig medan en planet närmar sig.", "N", "Kirsten Dunst", "👰🌍😔🏰", ""],
+["Jakten", "2012", "Thomas Vinterberg", "En man på en dansk förskola anklagas falskt av en liten flicka.", "N", "Mads Mikkelsen", "🦌🇩🇰👧😡", "jagten", "hunt"],
+["Her", "2013", "Spike Jonze", "En ensam brevskrivare blir kär i sitt operativsystem.", "N", "Joaquin Phoenix", "📱❤️👓🗣️", ""],
+["Under the Skin", "2013", "Jonathan Glazer", "En utomjording i päls plockar upp män med skåpbil i Skottland.", "N", "Scarlett Johansson", "👽👩🚐⚫", ""],
+["Moonlight", "2016", "Barry Jenkins", "En pojke i Miami växer upp i tre delar.", "N", "Mahershala Ali", "🌙💙🌊👦", ""],
+["Arrival", "2016", "Denis Villeneuve", "En språkforskare tolkar cirklar från besökare i tolv skal.", "N", "Amy Adams", "🛸⭕🗣️⏳", ""],
+["Toni Erdmann", "2016", "Maren Ade", "En pappa med lösgaddar dyker upp på dotterns jobb i Bukarest.", "N", "Peter Simonischek", "😬👨‍👧🧀🇷🇴", ""],
+["Porträtt av en kvinna i brand", "2019", "Céline Sciamma", "En målare ska avbilda en blivande brud i smyg på en ö i Bretagne.", "N", "Adèle Haenel", "🎨👗🔥🌊", "portrait de la jeune fille en feu", "portrait of a lady on fire"],
+["En runda till", "2020", "Thomas Vinterberg", "Fyra lärare testar att ha en halv promille i blodet hela dagarna.", "N", "Mads Mikkelsen", "🍾🏫🇩🇰🕺", "druk", "another round"],
+["Drive My Car", "2021", "Ryusuke Hamaguchi", "En teaterregissör sätter upp Tjechov i Hiroshima och får en chaufför till sin röda Saab.", "N", "Hidetoshi Nishijima", "🚗🔴🇯🇵🎭", "doraibu mai ka"],
+["The Zone of Interest", "2023", "Jonathan Glazer", "En familj sköter sin trädgård med lägret Auschwitz på andra sidan muren.", "N", "Sandra Hüller", "🏡🧱🌷💨", ""],
+["Fallet", "2023", "Justine Triet", "En författare misstänks när mannen hittas död nedanför huset i Alperna.", "N", "Sandra Hüller", "🏔️⚖️🐕📉", "anatomie dune chute", "anatomy of a fall"]].map(r=>({t:r[0],y:+r[1],d:r[2],c:r[3],s:r[4].includes('S'),n:r[4].includes('N'),m:r[4].includes('M'),a:r[5],e:r[6],alt:r.slice(7)}));
 
 const app=document.getElementById('app'),K='premiaret-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const las=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},spara=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const FAM=new Set(['Bambi','Trollkarlen från Oz','Snövit och de sju dvärgarna','Lady och Lufsen','Pongo och de 101 dalmatinerna','Mary Poppins','Sound of Music','Djungelboken','Aristocats','Robin Hood','Stjärnornas krig','E.T.','Ghostbusters','Karate Kid','Ronja Rövardotter','Tillbaka till framtiden','Den lilla sjöjungfrun','Ensam hemma','Aladdin','Lejonkungen','Toy Story','Shrek','Harry Potter och de vises sten','Hitta Nemo','Pirates of the Caribbean','Råttatouille','Mamma Mia!','Upp','Frost','Insidan ut','Zootropolis','Barbie','Insidan ut 2','Pinocchio','Askungen','Peter Pan','Törnrosa','Emil i Lönneberga','Tjorven och Skrållan','Rasmus på luffen','Sunes sommar','Sune i Grekland','Tsatsiki, morsan och polisen','Pippi Långstrump på de sju haven','Bröderna Lejonhjärta','Goonies','Älskling, jag krympte barnen','Skönheten och odjuret','Välkommen Mrs. Doubtfire','Babe - den modiga lilla grisen','Mulan','Monsters, Inc.','Superhjältarna','WALL-E','Coco','Wicked','Sällskapsresan','Star Wars: The Force Awakens']);
-const PACK={alla:['Alla filmer',()=>1],nya:['Från 1980',f=>f.y>=1980],atti:['80- och 90-tal',f=>f.y>=1980&&f.y<2000],gamla:['Före 1980',f=>f.y<1980],sv:['Svenska',f=>f.s],fam:['Familj',f=>FAM.has(f.t)]};
+const PACK={alla:['Allt blandat',()=>1],kanda:['Kända filmer',f=>!f.n],nord:['Filmnörd',f=>f.n||f.m],sv:['Svenska',f=>f.s],fam:['Familj',f=>FAM.has(f.t)],atti:['80- och 90-tal',f=>f.y>=1980&&f.y<2000],gamla:['Före 1980',f=>f.y<1980]};
+const FARG_AR=['#c9b28a','#c9b28a','#b9b3a6','#7fc0b0','#e6ad45','#dd8250','#f075b4','#62a8f0','#7fd083','#a896f5','#f0736b'],farg=y=>FARG_AR[Math.min(10,Math.max(0,Math.floor(y/10)-192))];
 let S,sluta=0;
 const start=()=>({fas:'start',namn:['Lag 1','Lag 2'],mal:7,pack:'alla'});
 const blanda=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -426,8 +506,8 @@ const A={
   kop:()=>{P().stj-=3;S.kopt=true;avgor()},
   las:()=>{if(S.sp.some((p,i)=>i!==S.tur&&p.stj>0))S.fas='utmana';else avgor()},
   ut:i=>{S.ut=S.ut===+i?null:+i;S.utg=null},avgor,stj:()=>S.stj=!S.stj,nasta,
-  sluta:()=>{if(!sluta){sluta=1;return}sluta=0;S={...start(),namn:S.namn,mal:S.mal,pack:S.pack}},
-  igen:()=>{S={...start(),namn:S.namn,mal:S.mal,pack:S.pack}}};
+  sluta:()=>{if(!sluta){sluta=1;return}sluta=0;S={...start(),en:S.en,namn:S.namn,mal:S.mal,pack:S.pack}},
+  igen:()=>{S={...start(),en:S.en,namn:S.namn,mal:S.mal,pack:S.pack}}};
 
 const b=(a,t,o='')=>{const[f,v]=a.split(':');return`<button id="${a.replace(':','-')}" data-a="${f}" data-v="${v??''}" ${o}>${t}</button>`};
 const tryckt=x=>`aria-pressed="${!!x}"`;
@@ -436,23 +516,23 @@ const plats=(k,g)=>g===0?'Före '+F[k[0]].y:g===k.length?'Efter '+F[k[g-1]].y:F[
 function remsa(kort,lage){
   let h='';const val=S.fas==='utmana'?S.utg:S.g;
   const l=g=>lage?`<li>${b('lucka:'+g,S.fas==='utmana'&&g===S.g?plats(kort,g)+' (redan vald)':plats(kort,g),tryckt(val===g)+(S.fas==='utmana'&&g===S.g?' disabled':''))}</li>`:'';
-  kort.forEach((i,g)=>h+=l(g)+`<li class="kort${S.fas==='facit'&&i===S.nu?' ny':''}"><span class="ar">${F[i].y}</span><span>${esc(F[i].t)}</span></li>`);
+  kort.forEach((i,g)=>h+=l(g)+`<li class="kort${S.fas==='facit'&&i===S.nu?' ny':''}"><span class="ar" style="background:${farg(F[i].y)}">${F[i].y}</span><span>${esc(F[i].t)}</span></li>`);
   return`<ol class="remsa">${h}${l(kort.length)}</ol>`}
 const stallning=()=>`<div class="st">${S.sp.map((p,i)=>`<div class="${i===S.tur?'nu':''}"><b>${esc(p.n)}</b>${p.kort.length}${solo()?' filmer':' av '+S.mal}, ${stj(p.stj)}${solo()?', '+S.liv+' liv':''}</div>`).join('')}</div>`;
 const duk=h=>`<div class="scen"><div class="duk">${h}</div></div>`;
 const fot=h=>`<div class="fot">${h}</div>`;
 const avsl=()=>`<p>${b('sluta',sluta?'Tryck igen för att avsluta spelet':'Avsluta spelet','class="liten"')}</p>`;
 
-const V={
-start:()=>duk(`<h1>Premiäråret</h1><p>Vilken film är det, och när kom den?</p>`)+
- natHtml()+`<label>Vilka spelar?</label>${S.namn.map((n,i)=>`<div class="nam"><input id="n${i}" data-n="${i}" maxlength="16" aria-label="Namn ${i+1}" value="${esc(n)}">${S.namn.length>1?b('bort:'+i,'Ta bort'):''}</div>`).join('')}
+const enHtml=()=>(NAT?b('ater','Tillbaka','class="liten"'):'')+`<label>Vilka spelar?</label>${S.namn.map((n,i)=>`<div class="nam"><input id="n${i}" data-n="${i}" maxlength="16" aria-label="Namn ${i+1}" value="${esc(n)}">${S.namn.length>1?b('bort:'+i,'Ta bort'):''}</div>`).join('')}
  ${S.namn.length<6?b('till','Lägg till lag'):''}
  ${S.namn.length>1?`<label>Först till</label><div class="rad">${[5,7,10].map(m=>b('mal:'+m,m+' filmer',tryckt(S.mal===m))).join('')}</div>`:`<p>Ensam spelar du på tre liv. Bäst hittills: ${las(K+'-bast',0)} filmer.</p>`}
  <label>Filmer</label><div class="rad">${Object.entries(PACK).map(([k,[t,f]])=>b('pack:'+k,`${t} (${F.filter(f).length})`,tryckt(S.pack===k))).join('')}</div>
  <h2 style="margin-top:30px">Så går det till</h2>
  <p>Läs ledtråden högt och lägg filmen på rätt plats i din tidslinje. Ligger den rätt får du behålla den.</p>
  <p>Säg titeln innan facit visas så får du en stjärna. En stjärna byter film eller utmanar någon annans svar. Tre stjärnor köper kortet direkt.</p>
- <p class="liten">Åren är när filmen först hade premiär, inte när den kom till Sverige.</p>`+fot(b('borja','Börja spela','class="go"')),
+ <p class="liten">Åren är när filmen först hade premiär, inte när den kom till Sverige.</p>`+fot(b('borja','Börja spela','class="go"'));
+const V={
+start:()=>duk(`<h1>Premiäråret</h1><p>Vilken film är det, och när kom den?</p>`)+(NAT&&!S.en?natHtml():enHtml()),
 skicka:()=>stallning()+duk(`<p>Skicka mobilen till</p><h2>${esc(P().n)}</h2>`)+remsa(P().kort)+avsl()+fot(b('redo','Visa ledtråden','class="go"')),
 gissa:()=>{const f=F[S.nu],p=P();return stallning()+duk((S.visad?`<h2>${esc(f.t)}</h2>`:'')+`<p class="em">${f.e}</p><p>${esc(f.c)}</p>`+(S.mer?`<p class="mer">Regi: ${esc(f.d)}${f.a?'. Med '+esc(f.a):''}</p>`:''))+
  `<div class="rad liten">${S.mer?'':b('mer','Regissör och skådespelare')}${b('titel',S.visad?'Titeln visas':'Visa titeln, ingen stjärna',S.visad?'disabled':'')}${b('byt','Byt film, 1 stjärna',p.stj<1?'disabled':'')}${b('kop','Köp kortet, 3 stjärnor',p.stj<3?'disabled':'')}</div>
@@ -487,8 +567,12 @@ async function anslut(nr,pa){
 /* Titel: tål stavfel, men inte en annan film i listan */
 const norm=s=>s.toLowerCase().replace(/&/g,'och').normalize('NFD').replace(/[^a-z0-9 ]/g,' ').replace(/\b(the|och|and)\b/g,' ').replace(/\s+/g,' ').trim();
 const avst=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let f=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const x=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,f+(a[i-1]!==b[j-1]));f=x}}return r[b.length]};
-const ALT={'Stjärnornas krig':'star wars|a new hope','Rymdimperiet slår tillbaka':'empire strikes back','Härskarringen':'sagan om ringen|sagan om ringen härskarringen|lord of the rings|lord of the rings fellowship of the ring|fellowship of the ring','Hajen':'jaws','Baksmällan':'hangover','Gladiator II':'gladiator 2','Zootropolis':'zootopia','Borg':'borg mcenroe|borg vs mcenroe','Dum och dummare':'dumb and dumber|dum och dummare','Låt den rätte komma in':'let the right one in','Törnrosa':'sleeping beauty','Goonies':'dödskallegänget|the goonies','Pirates of the Caribbean':'pirates of the caribbean svarta pärlans förbannelse|svarta pärlan','Lady och Lufsen':'lady and the tramp','Fanny och Alexander':'fanny and alexander','Det sjunde inseglet':'sjunde inseglet','Hunger Games':'hungerspelen','Gudfadern':'godfather','Ensam hemma':'home alone','Lejonkungen':'lion king','Fönstret åt gården':'rear window','I hetaste laget':'some like it hot','Fåglarna':'birds','Mandomsprovet':'graduate','Apornas planet':'planet of the apes','Exorcisten':'exorcist','Blåsningen':'sting','Gökboet':'one flew over the cuckoos nest','Stålmannen':'superman','Tillbaka till framtiden':'back to the future','När lammen tystnar':'silence of the lambs','Måndag hela veckan':'groundhog day','Nyckeln till frihet':'shawshank redemption','Rädda menige Ryan':'saving private ryan','Sjätte sinnet':'sixth sense','Hitta Nemo':'finding nemo','Råttatouille':'ratatouille','Upp':'up','En oväntad vänskap':'intouchables','Frost':'frozen','Insidan ut':'inside out','Insidan ut 2':'inside out 2','Parasit':'parasite','Maffiabröder':'goodfellas','Djungelboken':'jungle book','Trollkarlen från Oz':'wizard of oz','Borta med vinden':'gone with the wind','Livet är underbart':'its a wonderful life','Den gode, den onde, den fule':'good bad ugly','Ett päron till farsa':'vacation','Life of Brian':'ett herrans liv','Jakten på den försvunna skatten':'raiders of the lost ark|indiana jones','E.T.':'et','Djävulen bär Prada':'devil wears prada','Män som hatar kvinnor':'girl with the dragon tattoo','Agent 007 med rätt att döda':'dr no','2001: Ett rymdäventyr':'space odyssey|2001','Seven':'se7en|7','Pongo och de 101 dalmatinerna':'101 dalmatiner|101 dalmatians','Harry Potter och de vises sten':'harry potter','Snövit och de sju dvärgarna':'snövit|snow white','En man som heter Ove':'ove','Hundraåringen som klev ut genom fönstret och försvann':'hundraåringen','Den siste mohikanen':'last of the mohicans','Den lilla sjöjungfrun':'little mermaid','Skönheten och odjuret':'beauty and the beast','Monty Pythons galna värld':'monty python|holy grail|den heliga graal','Snuten i Hollywood':'beverly hills cop','Ferris Bueller':'fira med ferris|ferris buellers day off','Döda poeters sällskap':'dead poets society','De hänsynslösa':'reservoir dogs','Välkommen Mrs. Doubtfire':'mrs doubtfire','Babe - den modiga lilla grisen':'babe','Will Hunting':'good will hunting','La vita è bella':'livet är underbart|life is beautiful','Det femte elementet':'fifth element|femte elementet','Den gröna milen':'green mile','Superhjältarna':'incredibles','Dagboken':'notebook','Guds stad':'city of god','Berättelsen om Pi':'life of pi','Monsters, Inc.':'monster ab|monsters inc','Star Wars: The Force Awakens':'force awakens|star wars 7','Dune: Part Two':'dune 2','Kill Bill':'kill bill 1|kill bill vol 1|kill bill volume 1','Pippi Långstrump på de sju haven':'pippi','Amelie från Montmartre':'amelie','Askungen':'cinderella','Prinsessa på vift':'roman holiday','Den stora flykten':'great escape','Top Gun: Maverick':'maverick|top gun 2','Avengers: Endgame':'endgame|avengers','Mad Max: Fury Road':'fury road|mad max 4','The Shining':'shining','Närkontakt av tredje graden':'close encounters','Jönssonligan och Dynamit-Harry':'jönssonligan','Sällskapsresan 2: Snowroller':'snowroller|sällskapsresan 2','S.O.S. En segelsällskapsresa':'sos|segelsällskapsresan','Indiana Jones och de fördömdas tempel':'temple of doom|indiana jones|indiana jones 2','Terminator 2':'judgment day','Sunes sommar':'sune','Sune i Grekland':'all inclusive','Varning för Jönssonligan':'jönssonligan','Jönssonligan får guldfeber':'jönssonligan','Jönssonligan på Mallorca':'jönssonligan','Hälsoresan':'en smal film av stor vikt','Tsatsiki, morsan och polisen':'tsatsiki','Arn: Tempelriddaren':'arn'};
-const titlar=F.map(f=>[f.t,...(f.t.includes(':')?[f.t.split(':')[0]]:[]),...(ALT[f.t]?.split('|')??[])].map(norm).filter(Boolean));
+const titlar=F.map(f=>[f.t,...(f.t.includes(':')?[f.t.split(':')[0]]:[]),...f.alt].map(norm).filter(Boolean));
+const regler=F.map(f=>f.d.replace(/ m\.fl\./,'').split(/ och |, /).map(norm));
+function rattRegi(i,g){g=norm(String(g??''));return g.length>2&&regler[i].some(d=>{const e=d.split(' ').pop();return d===g||d.endsWith(' '+g)||(/^(park|wong|bong) /.test(d)&&(d.split(' ')[0]===g||d.endsWith(' '+g)))||(g.length>4&&(avst(d,g)<=Math.floor(d.length/6)||avst(e,g)<=Math.floor(e.length/5)))})}
+const REGI=[...new Set([].concat(...F.map(f=>f.d.replace(/ m\.fl\./,'').split(/ och |, /))))];
+/* Förslag medan man skriver: titlar och regissörer */
+function forslag(q){q=norm(q);if(q.length<2)return[];const tr=t=>(' '+t).includes(' '+q);return[...F.map((f,i)=>[f,i]).filter(([,i])=>titlar[i].some(tr)).slice(0,3).map(([f])=>['t',f.t]),...REGI.filter(d=>tr(norm(d))).slice(0,2).map(d=>['r',d])].slice(0,4)}
 const siffror=s=>(s.match(/\d+/g)??[]).join();
 function rattTitel(i,g){g=norm(String(g??''));if(!g)return false;if(titlar[i].includes(g))return true;
   if(titlar.some((t,j)=>j!==i&&t.includes(g)))return false;
@@ -498,35 +582,42 @@ function rattTitel(i,g){g=norm(String(g??''));if(!g)return false;if(titlar[i].in
 const TV='premiaret-tv';
 const hKlar=p=>p.svar?.klar,borta=p=>Date.now()-p.sen>20000;
 function hDra(){if(!H.hog.length){H.hog=blanda(H.kast.filter(i=>!H.sp.some(p=>p.kort.includes(i))));H.kast=[]}return H.hog.pop()}
-const tomt=()=>({g:null,t:'',klar:false,tio:false,kop:false,dub:false,sno:''});
+const tomt=()=>({g:null,t:'',rg:'',klar:false,tio:false,kop:false,dub:false,sno:''});
 const akt=()=>H.sp.find(p=>p.id===H.akt);
 function hRunda(){const i=hDra();if(i==null){hSlut();return}
-  H.r++;H.nu=i;H.fas='gissa';H.paus=null;H.uppl=false;H.handelser=[];H.till=Date.now()+H.tid*1000;
+  H.r++;H.nu=i;H.fas='gissa';H.paus=null;H.uppl=false;H.vanta=false;H.handelser=[];H.till=Date.now()+H.tid*1000;
   if(H.lage==='tur'){for(let v=0;v<H.sp.length;v++){H.tur=((H.tur??-1)+1)%H.sp.length;if(!borta(H.sp[H.tur]))break}H.akt=H.sp[H.tur].id}else H.akt='';
   /* maskinisten har varit i YouTube och hunnit tystna: börja räkna om */
   const forra=H.sp.find(p=>p.id===H.mask);if(forra)forra.sen=Date.now();
   H.mask='';if(H.lage==='maskin'&&H.sp.filter(p=>!borta(p)).length>1){for(let v=0;v<H.sp.length;v++){H.tur=((H.tur??-1)+1)%H.sp.length;if(!borta(H.sp[H.tur]))break}H.mask=H.sp[H.tur].id;H.fas='ladda'}
   H.sp.forEach(p=>{p.svar=tomt();p.res=null});
   const sett=las(K+'-sett',[]).filter(x=>x!==i);sett.push(i);spara(K+'-sett',sett);ton([392,523])}
+const NASTA_MS=20000,nastaMs=()=>H.vanta?null:Math.max(0,NASTA_MS-(Date.now()-H.facitNar));
+/* Oavgjort i toppen ger en film till, men högst tre */
+function hAvgjort(){const l=H.sp.slice().sort((a,b)=>b.kort.length-a.kort.length||b.stj-a.stj),[a,b]=l;if(!a||a.kort.length<H.mal)return false;
+  return!b||a.kort.length>=H.mal+3||a.kort.length!==b.kort.length||a.stj!==b.stj}
+function hNasta(){if(hAvgjort())hSlut();else hRunda()}
+/* Filmer flera vill se, till nästa filmkväll */
+function villLista(){const m={};H.sp.forEach(p=>(p.vill||[]).forEach(i=>m[i]=(m[i]||0)+1));return Object.keys(m).map(i=>[+i,m[i]]).sort((a,b)=>b[1]-a[1]).slice(0,8)}
 function hSlut(){H.fas='slut';ton([523,659,784,1047])}
 /* Turordning: när svaret är låst får de andra utmana innan facit */
 function hLas(){const a=akt();if(H.fas==='gissa'&&a&&a.svar.g!=null&&!a.svar.kop&&H.sp.some(p=>p!==a&&p.stj>0&&!borta(p))){
     a.svar.klar=true;H.fas='utmana';H.till=Date.now()+20000;H.sp.forEach(p=>{if(p!==a)p.svar=Object.assign(tomt(),{klar:p.stj<1})});ton([587,440])}else hFacit()}
 function hFacit(){const f=F[H.nu],a=akt();let tagen=false;
   const med=H.lage==='tur'?(a?[a]:[]):H.sp.filter(p=>p.id!==H.mask),mk=H.mask&&H.sp.find(p=>p.id===H.mask);if(mk)mk.stj=Math.min(6,mk.stj+1);
-  for(const p of med){const s=p.svar??{},ok=!!s.kop||(s.g!=null&&ratt(p.kort,s.g,f.y)),ti=!s.kop&&rattTitel(H.nu,s.t),sagt=norm(String(s.t??''));
-    p.res={ok,ti,svar:s.g!=null||!!s.kop,t:!ti&&sagt?String(s.t).trim():''};
-    const q=p.st??(p.st={r:0,ti:0,rad:0,max:0});if(ok){q.r++;q.max=Math.max(q.max,++q.rad)}else q.rad=0;if(ti)q.ti++;
-    if(ok){stoppaIn(p.kort,H.nu);tagen=true}if(ti)p.stj=Math.min(6,p.stj+1)}
+  for(const p of med){const s=p.svar??{},ok=!!s.kop||(s.g!=null&&ratt(p.kort,s.g,f.y)),ti=!s.kop&&rattTitel(H.nu,s.t),re=!s.kop&&rattRegi(H.nu,s.rg),sagt=norm(String(s.t??''));
+    p.res={ok,ti,re,svar:s.g!=null||!!s.kop,t:!ti&&sagt&&s.t!==s.rg?String(s.t).trim():''};
+    const q=p.st??(p.st={r:0,ti:0,rad:0,max:0});if(ok){q.r++;q.max=Math.max(q.max,++q.rad)}else q.rad=0;if(ti)q.ti++;if(re)q.re=(q.re||0)+1;
+    if(ok){stoppaIn(p.kort,H.nu);tagen=true}p.stj=Math.min(6,p.stj+(ti?1:0)+(re?1:0))}
   if(H.lage==='tur'&&a){const u=H.sp.filter(p=>p!==a&&p.svar?.g!=null&&p.svar.klar).sort((x,y)=>(x.svar.nar||0)-(y.svar.nar||0)),kort=a.res.ok?a.kort.filter(i=>i!==H.nu):a.kort;
     for(const p of u){p.stj--;const ok=!tagen&&ratt(kort,p.svar.g,f.y);p.res={ok,ti:false,svar:true,t:''};if(ok){stoppaIn(p.kort,H.nu);tagen=true;H.handelser.push(p.n+' utmanade rätt och tar filmen')}}}
   /* dubbla och sno räknas när alla lagt sina kort */
   for(const p of med)if(p.svar.dub&&p.res.ok){const k=hDra();if(k!=null){stoppaIn(p.kort,k);H.kast.push(k);H.handelser.push(p.n+' dubblade och får även '+F[k].t+' ('+F[k].y+')')}else{p.stj=Math.min(6,p.stj+2);H.handelser.push('Leken är slut, '+p.n+' får tillbaka stjärnorna för dubblingen')}}
   for(const p of med){const o=p.svar.sno&&H.sp.find(q=>q.id===p.svar.sno);if(o){const kan=o.kort.filter(i=>i!==H.nu&&!p.kort.includes(i));
     if(kan.length&&o.kort.length>1){const k=slump(kan);o.kort=o.kort.filter(i=>i!==k);stoppaIn(p.kort,k);H.handelser.push(p.n+' snor '+F[k].t+' av '+o.n)}else{p.stj=Math.min(6,p.stj+4);H.handelser.push(o.n+' hade inget att sno, '+p.n+' får tillbaka sina stjärnor')}}}
-  H.kast.push(H.nu);H.fas='facit';H.facitNar=Date.now();setTimeout(()=>ton(tagen?[523,659,784]:[330,247]),1700)}
+  H.kast.push(H.nu);H.fas='facit';H.facitNar=Date.now();if(!hAvgjort()&&H.sp.some(p=>p.kort.length>=H.mal))H.handelser.push('Oavgjort i toppen, en film till');setTimeout(()=>ton(tagen?[523,659,784]:[330,247]),1700)}
 function hStart(){const sett=las(K+'-sett',[]),alla=blanda(F.map((f,i)=>i).filter(i=>PACK[H.pack][1](F[i])));
-  alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a));H.hog=alla;H.kast=[];H.tur=-1;H.handelser=[];H.sp.forEach(p=>{p.kort=[H.hog.pop()];p.stj=2;p.st={r:0,ti:0,rad:0,max:0}});hRunda()}
+  alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a));H.hog=alla;H.kast=[];H.tur=-1;H.handelser=[];H.sp.forEach(p=>{p.kort=[H.hog.pop()];p.stj=2;p.vill=[];p.st={r:0,ti:0,rad:0,max:0}});hRunda()}
 const FARG=['#ffd166','#7fe0d2','#ff9e80','#a7c7ff','#d3f07a','#f6a6d7','#c9b6ff','#ffffff','#ffb400','#6fd3ff'];
 const ledigFarg=()=>FARG.findIndex((_,i)=>!H.sp.some(p=>p.f===i));
 const bricka=p=>`<i class="bricka" style="background:${FARG[p.f]??FARG[0]}"></i>`;
@@ -551,7 +642,9 @@ function hTa(d){
   else if((H.fas==='gissa'||H.fas==='utmana')&&d.a==='paus'){if(typeof d.v!=='boolean'||d.v===(H.paus!=null))return;if(d.v)H.paus=Math.max(0,H.till-Date.now());else{H.till=Date.now()+H.paus;H.paus=null}}
   else if(H.paus!=null)return;
   else if(H.fas==='gissa'){const s=p.svar;if(s.klar||(H.akt&&H.akt!==id)||H.mask===id)return;
-    if(d.a==='val'||d.a==='klar'){const g=d.v?.g;s.g=Number.isInteger(g)&&g>=0&&g<=p.kort.length?g:null;s.t=String(d.v?.t??'').slice(0,60)}
+    if(d.a==='val'||d.a==='klar'){const g=d.v?.g;s.g=Number.isInteger(g)&&g>=0&&g<=p.kort.length?g:null;s.t=String(d.v?.t??'').slice(0,60);
+      /* regissören räknas bara innan ledtråden visar den */
+      if(kvarMs()>H.tid*250){const x=String(d.v?.rg??'').slice(0,60);s.rg=x||(!rattTitel(H.nu,s.t)&&rattRegi(H.nu,s.t)?s.t:'')}}
     if(d.a==='klar'&&s.g!=null){s.klar=true;ton([880])}
     if(d.a==='tio'&&!s.tio&&p.stj>=1){p.stj--;s.tio=true}
     if(d.a==='dub'&&!s.dub&&p.stj>=2){p.stj-=2;s.dub=true}
@@ -560,10 +653,12 @@ function hTa(d){
   else if(H.fas==='utmana'){const s=p.svar,a=akt();if(!a||p===a||s.klar||p.stj<1)return;
     if(d.a==='avsta'){s.g=null;s.klar=true}
     if(d.a==='klar'){const g=d.v?.g;if(Number.isInteger(g)&&g>=0&&g<=a.kort.length&&g!==a.svar.g){s.g=g;s.klar=true;s.nar=Date.now();ton([740])}}}
-  else if(H.fas==='facit'&&d.a==='nasta'){if(Date.now()-(H.facitNar||0)<1600)return;if(H.sp.some(q=>q.kort.length>=H.mal))hSlut();else hRunda()}
+  else if(H.fas==='facit'&&d.a==='nasta'){if(Date.now()-(H.facitNar||0)<1600)return;hNasta()}
+  else if(H.fas==='facit'&&d.a==='vanta')H.vanta=true;
+  else if(H.fas==='facit'&&d.a==='vill'&&typeof d.v==='boolean'){p.vill=(p.vill||[]).filter(i=>i!==H.nu);if(d.v)p.vill.push(H.nu)}
   else if(H.fas==='slut'&&d.a==='igen'){H.fas='lobby';H.sp.forEach(q=>{q.kort=[];q.res=null;q.stj=2})}
   hKolla();hUt()}
-function hKolla(){if(H.fas==='ladda'&&!H.sp.some(p=>p.id===H.mask)){H.kast.push(H.nu);hRunda();return true}if(!['gissa','utmana'].includes(H.fas)||H.paus!=null)return false;
+function hKolla(){if(H.fas==='facit'&&nastaMs()===0&&H.sp.some(p=>!borta(p))){hNasta();return true}if(H.fas==='ladda'&&!H.sp.some(p=>p.id===H.mask)){H.kast.push(H.nu);hRunda();return true}if(!['gissa','utmana'].includes(H.fas)||H.paus!=null)return false;
   if(H.akt&&!akt()){hRunda();return true}
   const slut=Date.now()>=H.till;
   if(H.fas==='gissa'&&H.akt){if(slut||hKlar(akt())||borta(akt())){hLas();return true}return false}
@@ -573,8 +668,8 @@ const kvarMs=()=>H.paus??Math.max(0,H.till-Date.now());
 function las_upp(t){if(!H.rost||!self.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t),r=speechSynthesis.getVoices().find(v=>/^sv/i.test(v.lang));if(!r)return;u.lang='sv-SE';u.voice=r;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
 function hUt(){
   spara(TV,Object.assign({},H,{nar:Date.now()}));
-  kopp?.publish(amne(H.kod,'tv'),JSON.stringify({fas:H.fas,lage:H.lage,akt:H.akt||'',mask:H.mask||'',hand:(H.handelser||[]).slice(0,4),r:H.r,nu:H.nu,mal:H.mal,pack:H.pack,tid:H.tid,kvar:kvarMs(),paus:H.paus!=null,rost:!!H.rost,
-    sp:H.sp.map(p=>({id:p.id,n:p.n,f:p.f,kort:p.kort,stj:p.stj,klar:!!hKlar(p),tio:!!p.svar?.tio,kop:!!p.svar?.kop,dub:!!p.svar?.dub,sno:p.svar?.sno||'',g:p.svar?.g??null,res:p.res}))}),{retain:true,qos:1});
+  kopp?.publish(amne(H.kod,'tv'),JSON.stringify({fas:H.fas,lage:H.lage,akt:H.akt||'',mask:H.mask||'',hand:(H.handelser||[]).slice(0,4),nasta:H.fas==='facit'?nastaMs():null,lista:H.fas==='slut'?villLista():[],r:H.r,nu:H.nu,mal:H.mal,pack:H.pack,tid:H.tid,kvar:kvarMs(),paus:H.paus!=null,rost:!!H.rost,
+    sp:H.sp.map(p=>({id:p.id,n:p.n,f:p.f,kort:p.kort,stj:p.stj,klar:!!hKlar(p),tio:!!p.svar?.tio,kop:!!p.svar?.kop,dub:!!p.svar?.dub,vill:(p.vill||[]).includes(H.nu),sno:p.svar?.sno||'',g:p.svar?.g??null,res:p.res}))}),{retain:true,qos:1});
   tvRita()}
 let ljud;
 function ton(l){if(!ljud)return;l.forEach((f,i)=>{const o=ljud.createOscillator(),g=ljud.createGain(),t=ljud.currentTime+i*.13;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ljud.destination);o.start(t);o.stop(t+.32)})}
@@ -590,50 +685,51 @@ async function tvStart(gammal){
     kopp=await anslut(nr,d=>hTa(d));break}catch{kopp=null}}
   if(!kopp){H=null;app.className='';natfel='Det gick inte att koppla upp. Kontrollera nätet och försök igen.';rita();return}
   if(gammal&&['gissa','utmana'].includes(H.fas)&&H.paus==null)H.till=Date.now()+Math.max(5000,H.till-(gammal.nar||0));
+  if(gammal&&H.fas==='facit')H.facitNar=Date.now();if(!PACK[H.pack])H.pack='alla';
   H.sp.forEach(p=>p.sen=Date.now());
   const pa=()=>{kopp.subscribe(amne(H.kod,'m'),{qos:1});hUt()};kopp.on('connect',pa);pa();
   let n=0,sist=-1;setInterval(()=>{const k=Math.ceil((H.till-Date.now())/1000);
     if(H.fas==='gissa'&&H.paus==null&&!H.uppl&&visaText(kvarMs())){H.uppl=true;if(!H.mask)las_upp(F[H.nu].c)}
     if(['gissa','utmana'].includes(H.fas)&&H.paus==null&&k<=5&&k>0&&k!==sist){sist=k;ton([440])}
     if(hKolla()||++n%16===0)hUt();tvTid()},250)}
-/* Rebusen först, sedan handlingen, regissören och skådespelaren */
+/* Rebusen först, sedan handlingen, skådespelaren och sist regissören */
 const TEXT_EFTER=8000,visaText=(kvar,tid=H.tid)=>kvar<tid*1000-TEXT_EFTER;
 /* Med trailer kommer ljudet först och rebusen senare */
 function trappa(d,kvar,maskin){const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana';
-  return maskin?{e:del<.6?f.e:'🔊',c:del<.4?f.c:'',m:[del<.25?'Regi: '+f.d:'',del<.12&&f.a?'Med '+f.a:'']}:{e:f.e,c:u||visaText(kvar,d.tid)?f.c:'',m:[u||del<.6?'Regi: '+f.d:'',(u||del<.3)&&f.a?'Med '+f.a:'']}}
+  return maskin?{e:del<.6?f.e:'🔊',c:del<.4?f.c:'',m:[del<.25?'Regi: '+f.d:'',del<.12&&f.a?'Med '+f.a:'']}:{e:f.e,c:u||visaText(kvar,d.tid)?f.c:'',m:[(u||del<.5)&&f.a?'Med '+f.a:'',u||del<.25?'Regi: '+f.d:'']}}
 function satt(id,t){const e=document.getElementById(id);if(e&&e.textContent!==t)e.textContent=t;return e}
-function tvTid(){if(!H||!['gissa','utmana'].includes(H.fas))return;const k=kvarMs(),hel=H.fas==='utmana'?20000:H.tid*1000,del=k/hel,e=document.getElementById('tvtid'),f=F[H.nu];
+function tvTid(){if(H&&H.fas==='facit'){const k=nastaMs();satt('tvnasta',k==null?'Väntar på er':'Nästa film om '+Math.ceil(k/1000)+' s')}if(!H||!['gissa','utmana'].includes(H.fas))return;const k=kvarMs(),hel=H.fas==='utmana'?20000:H.tid*1000,del=k/hel,e=document.getElementById('tvtid'),f=F[H.nu];
   if(e){e.style.width=Math.max(0,del*100)+'%';e.className=del<.2?'brast':''}
   const l=trappa(H,k,H.mask);if(H.mask)satt('tvem',l.e);satt('tvtext',l.c);satt('tvmer',l.m.filter(Boolean).join('. '));
   satt('tvsek',H.paus!=null?'Paus':Math.ceil(k/1000)+' s')}
 /* Årtalet rullar fram, sedan syns resten */
 function rulla(y){const e=document.getElementById('tvar');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=Date.now(),fran=y>1980?1930:2026;
-  const steg=()=>{if(!e.isConnected)return;const d=Math.min(1,(Date.now()-t0)/1500),k=1-(1-d)**3;e.textContent=Math.round(fran+(y-fran)*k);if(d<1)setTimeout(steg,40);else e.textContent=y};steg()}
+  const steg=()=>{if(!e.isConnected)return;const d=Math.min(1,(Date.now()-t0)/1500),k=1-(1-d)**3;e.textContent=Math.round(fran+(y-fran)*k);if(d<1)setTimeout(steg,40);else{e.textContent=y;e.style.color=farg(y)}};steg()}
 function konfetti(){const k=document.createElement('div');k.className='konf';k.setAttribute('aria-hidden','true');k.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${FARG[i%10]};animation-delay:${(Math.random()*2.5).toFixed(2)}s"></i>`).join('');app.append(k)}
 function qr(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch{return''}}
 const adress=()=>location.host+location.pathname.replace(/index\.html$/,'');
 const lank=()=>location.origin+location.pathname+location.search+'#'+H.kod;
 function priser(){const t=(k,min)=>{const m=Math.max(0,...H.sp.map(p=>p.st?.[k]??0));return m<min?null:[H.sp.filter(p=>(p.st?.[k]??0)===m).map(p=>esc(p.n)).join(' och '),m]};
-  const a=t('ti',1),s=t('max',2);return a||s?`<div class="tvregler">${a?`<p><b>Flest titlar</b>${a[0]}, ${a[1]} st</p>`:''}${s?`<p><b>Längsta svit</b>${s[0]}, ${s[1]} rätt i rad</p>`:''}</div>`:''}
+  const a=t('ti',1),s=t('max',2),g=t('re',1),v=villLista();return a||s||g||v.length?`<div class="tvregler">${a?`<p><b>Flest titlar</b>${a[0]}, ${a[1]} st</p>`:''}${g?`<p><b>Flest regissörer</b>${g[0]}, ${g[1]} st</p>`:''}${s?`<p><b>Längsta svit</b>${s[0]}, ${s[1]} rätt i rad</p>`:''}</div>${v.length?`<p class="tvvill"><b>Till nästa filmkväll</b> ${v.slice(0,5).map(([i,m])=>esc(F[i].t)+(m>1?' ('+m+')':'')).join(', ')}</p>`:''}`:''}
 const EMO=e=>{let l=[e];try{l=[...new Intl.Segmenter('sv').segment(e)].map(x=>x.segment)}catch{}return l.map((x,i)=>`<span style="animation-delay:${i*.35}s">${x}</span>`).join('')};
 /* Raderna ska alltid få plats: räkna ut hur stora de kan vara */
-function storlek(){const rader=Math.ceil(H.sp.length/2)||1,hand=H.fas==='facit'?Math.ceil((H.handelser?.length||0)/2)*5:H.fas==='slut'?9:0;
+function storlek(){const rader=Math.ceil(H.sp.length/2)||1,hand=H.fas==='facit'?Math.ceil((H.handelser?.length||0)/2)*5:H.fas==='slut'?15:0;
   const plats=(H.fas==='facit'||H.fas==='slut'?44:40)-hand;return Math.max(.5,Math.min(1.35,(plats/rader-1.4)/9.7)).toFixed(2)}
 function tvRita(){
   const f=F[H.nu],led=H.sp.slice().sort((a,b)=>b.kort.length-a.kort.length||b.stj-a.stj);
-  const rader=`<div class="tvsp" style="--z:${storlek()}">${(H.fas==='slut'?led:H.sp).map(p=>{const tur=H.akt===p.id,s=H.mask===p.id&&H.fas!=='slut'?'Maskinist':H.fas==='ladda'?'':H.fas==='gissa'?(H.akt?(tur?'Har turen':''):hKlar(p)?'Har svarat':borta(p)?'Borta':'Tänker'):H.fas==='utmana'?(tur?'Har svarat':!hKlar(p)?'Utmanar du?':p.svar.g!=null?'Utmanar':''):H.fas==='facit'?(!p.res?'':p.res.ok?'Rätt':p.res.svar?'Fel':'Inget svar')+(p.res?.ti?', titeln satt':p.res?.t?'. Gissade '+esc(p.res.t.slice(0,28)):''):p.kort.length+' filmer';
-    return`<div class="${H.fas==='gissa'||H.fas==='utmana'?(tur||(hKlar(p)&&!H.akt)||(H.fas==='utmana'&&p.svar.g!=null)?'j':''):p.res?.ok&&H.fas==='facit'?'j':''}"><b>${bricka(p)}${esc(p.n)}</b><span class="ruta">${p.kort.map(i=>`<i class="${H.fas==='facit'&&i===H.nu?'ny':''}">${F[i].y}</i>`).join('')}${H.fas==='slut'?'':'<i class="tom"></i>'.repeat(Math.max(0,H.mal-p.kort.length))}</span><em>${s}</em><small>${stj(p.stj)}</small></div>`}).join('')}</div>`;
+  const rader=`<div class="tvsp" style="--z:${storlek()}">${(H.fas==='slut'?led:H.sp).map(p=>{const tur=H.akt===p.id,s=H.mask===p.id&&H.fas!=='slut'?'Maskinist':H.fas==='ladda'?'':H.fas==='gissa'?(H.akt?(tur?'Har turen':''):hKlar(p)?'Har svarat':borta(p)?'Borta':'Tänker'):H.fas==='utmana'?(tur?'Har svarat':!hKlar(p)?'Utmanar du?':p.svar.g!=null?'Utmanar':''):H.fas==='facit'?(!p.res?'':p.res.ok?'Rätt':p.res.svar?'Fel':'Inget svar')+(p.res?.ti||p.res?.re?', '+[p.res.ti?'titel':'',p.res.re?'regi':''].filter(Boolean).join(' och '):p.res?.t?'. Gissade '+esc(p.res.t.slice(0,28)):''):p.kort.length+' filmer';
+    return`<div class="${H.fas==='gissa'||H.fas==='utmana'?(tur||(hKlar(p)&&!H.akt)||(H.fas==='utmana'&&p.svar.g!=null)?'j':''):p.res?.ok&&H.fas==='facit'?'j':''}"><b>${bricka(p)}${esc(p.n)}</b><span class="ruta">${p.kort.map(i=>`<i class="${H.fas==='facit'&&i===H.nu?'ny':''}" style="background:${farg(F[i].y)}">${F[i].y}</i>`).join('')}${H.fas==='slut'?'':'<i class="tom"></i>'.repeat(Math.max(0,H.mal-p.kort.length))}</span><em>${s}</em><small>${p.stj} ★</small></div>`}).join('')}</div>`;
   const hem=`<div class="tvkod">Gå till ${esc(adress())}, kod <b>${H.kod}</b></div>`;
   const h0={
   lobby:()=>`<div class="tvlobby"><div class="duk"><h1>Premiäråret</h1><p>Skanna med mobilen, eller gå till<br><b>${esc(adress())}</b></p><div class="kod">${H.kod}</div></div><div class="qr">${qr(lank())}</div></div>
    <div class="tvnamn">${H.sp.length?H.sp.map(p=>`<span style="background:${FARG[p.f]??FARG[0]}">${esc(p.n)}</span>`).join(''):'<p>Väntar på spelare</p>'}</div>
-   <div class="tvregler"><p><b>Lös rebusen</b>Först emojis, sedan handlingen, regissören och en skådespelare.</p><p><b>Lägg filmen rätt</b>Välj på mobilen var den hör hemma bland dina år. Rätt plats och den är din.</p><p><b>Skriv titeln</b>Rätt titel ger en stjärna. Stjärnor köper hjälp, dubblar eller snor en film av någon.</p></div>
-   <p class="tvinfo">${{tur:'En i taget, de andra får utmana.',maskin:'En är maskinist och spelar trailern, resten lyssnar.'}[H.lage]||'Alla svarar samtidigt.'} Först till ${H.mal} filmer. ${PACK[H.pack][0]}. ${H.tid} sekunder per film. Ni startar från mobilen.</p>`,
+   <div class="tvregler"><p><b>1. Vilken film?</b>Tv:n visar en rebus och sedan fler ledtrådar.</p><p><b>2. Före eller efter?</b>Svep på mobilen. Hamnar filmen rätt är den din.</p><p><b>3. Först till ${H.mal}</b>Kan du titeln eller regissören får du stjärnor att köpa hjälp för.</p></div>
+   <p class="tvinfo">${{tur:'En i taget, de andra får utmana.',maskin:'En är maskinist och spelar trailern, resten lyssnar.'}[H.lage]||'Alla svarar samtidigt.'} ${PACK[H.pack][0]}. ${H.tid} sekunder per film. Ni startar från mobilen.</p>`,
   gissa:()=>`<div class="scen"><div class="duk">${H.fas==='utmana'?`<h2>${esc(akt()?.n)} säger ${akt()?plats(akt().kort,akt().svar.g).toLowerCase():''}</h2>`:H.mask?`<p class="em" id="tvem"></p>`:`<p class="em">${EMO(f.e)}</p>`}<p id="tvtext"></p><p id="tvmer"></p></div></div><div class="tvklocka"><div class="tvbar"><div id="tvtid"></div></div><b id="tvsek"></b></div>${rader}${hem}`,
-  facit:()=>`<div class="scen"><div class="duk"><div class="ar" id="tvar">${f.y}</div><h2 class="sen">${esc(f.t)}</h2><p class="sen">Regi: ${esc(f.d)}${f.a?'. Med '+esc(f.a):''}</p></div></div>${H.handelser?.length?`<div class="tvhand">${H.handelser.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}${rader}${hem}`,
+  facit:()=>`<div class="scen"><div class="duk"><div class="ar" id="tvar">${f.y}</div><h2 class="sen">${esc(f.t)}</h2><p class="sen">Regi: ${esc(f.d)}${f.a?'. Med '+esc(f.a):''}</p></div></div><div class="tvkod hoger" id="tvnasta"></div>${H.handelser?.length?`<div class="tvhand">${H.handelser.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}${rader}${hem}`,
   slut:()=>{const v=led.filter(p=>p.kort.length===led[0]?.kort.length&&p.stj===led[0].stj);return`<div class="scen"><div class="duk"><p>${v.length>1?'Delad seger':'Vinnare'}</p><h1>${v.map(p=>esc(p.n)).join(' och ')}</h1></div></div>${priser()}${rader}${hem}`}};h0.utmana=h0.gissa;h0.ladda=()=>{const m=H.sp.find(p=>p.id===H.mask);return`<div class="scen"><div class="duk"><p>Kvällens maskinist</p><h1>${esc(m?.n)}</h1><p>letar upp trailern. Ingen kikar, alla lyssnar.</p></div></div><p class="tvinfo2">Starta klockan från en annan mobil när ljudet börjar.</p>${rader}${hem}`};const h=h0[H.fas]();
   if(h!==tvHtml){const samma=['gissa','utmana','facit'].includes(H.fas)&&app.dataset.rond===H.fas+H.r,sp=app.querySelector('.tvsp');tvHtml=h;
-    if(samma&&sp)sp.outerHTML=rader;else{app.innerHTML=h;app.className='tv '+H.fas;app.dataset.rond=H.fas+H.r;if(H.fas==='facit')rulla(F[H.nu].y);if(H.fas==='slut')konfetti()}}tvTid()}
+    if(samma&&sp)sp.outerHTML=rader;else{app.innerHTML=h;app.className='tv '+H.fas;app.dataset.rond=H.fas+H.r;if(H.fas==='facit'){rulla(F[H.nu].y)};if(H.fas==='slut')konfetti()}}tvTid()}
 
 /* --- Mobilen --- */
 const NAMN='premiaret-namn';
@@ -642,36 +738,55 @@ function mSkicka(a,v){kopp?.publish(amne(M.kod,'m'),JSON.stringify({id:M.id,a,v,
 /* Allt från nätet rensas till väntad form */
 function mTvatta(d){const i=x=>Number.isInteger(x)&&F[x]?x:0,t=x=>Math.max(0,Math.floor(Number(x))||0);
   if(!['lobby','ladda','gissa','utmana','facit','slut'].includes(d.fas)||!Array.isArray(d.sp))return null;
-  return{fas:d.fas,lage:['tur','maskin'].includes(d.lage)?d.lage:'alla',mask:String(d.mask||''),akt:String(d.akt||''),hand:(Array.isArray(d.hand)?d.hand:[]).slice(0,4).map(x=>String(x).slice(0,120)),r:t(d.r),nu:i(d.nu),mal:t(d.mal),pack:Object.prototype.hasOwnProperty.call(PACK,d.pack)?d.pack:'alla',tid:t(d.tid),kvar:t(d.kvar),paus:!!d.paus,rost:!!d.rost,
-    sp:d.sp.slice(0,10).map(p=>({id:String(p.id),n:String(p.n).slice(0,14),f:t(p.f)%10,kort:(Array.isArray(p.kort)?p.kort:[]).map(i),stj:t(p.stj),klar:!!p.klar,tio:!!p.tio,kop:!!p.kop,dub:!!p.dub,sno:String(p.sno||''),g:p.g==null?null:t(p.g),res:p.res?{ok:!!p.res.ok,ti:!!p.res.ti,svar:!!p.res.svar}:null}))}}
+  return{fas:d.fas,lage:['tur','maskin'].includes(d.lage)?d.lage:'alla',mask:String(d.mask||''),akt:String(d.akt||''),hand:(Array.isArray(d.hand)?d.hand:[]).slice(0,4).map(x=>String(x).slice(0,120)),r:t(d.r),nasta:d.nasta==null?null:t(d.nasta),lista:(Array.isArray(d.lista)?d.lista:[]).slice(0,8).filter(Array.isArray).map(x=>[i(x[0]),t(x[1])]),nu:i(d.nu),mal:t(d.mal),pack:Object.prototype.hasOwnProperty.call(PACK,d.pack)?d.pack:'alla',tid:t(d.tid),kvar:t(d.kvar),paus:!!d.paus,rost:!!d.rost,
+    sp:d.sp.slice(0,10).map(p=>({id:String(p.id),n:String(p.n).slice(0,14),f:t(p.f)%10,kort:(Array.isArray(p.kort)?p.kort:[]).map(i),stj:t(p.stj),klar:!!p.klar,tio:!!p.tio,kop:!!p.kop,dub:!!p.dub,sno:String(p.sno||''),g:p.g==null?null:t(p.g),vill:!!p.vill,res:p.res?{ok:!!p.res.ok,ti:!!p.res.ti,re:!!p.res.re,svar:!!p.res.svar}:null}))}}
 async function mStart(kod){
   mHtml='';
   let id=las('premiaret-id',null);if(!id){id=Math.random().toString(36).slice(2,12).padEnd(10,'0');spara('premiaret-id',id)}
-  M={kod,id,namn:las(NAMN,''),med:!!las('premiaret-rum',null)&&las('premiaret-rum','')===kod,d:null,sen:0,g:null,t:''};natfel='';mRita();
+  M={kod,id,namn:las(NAMN,''),med:!!las('premiaret-rum',null)&&las('premiaret-rum','')===kod,d:null,sen:0,g:null,t:'',q:'',rg:'',allt:!!las('premiaret-allt',false)};natfel='';mRita();
   try{if(servern(kod)<0)throw 0;kopp=await anslut(servern(kod),d=>{const n=mTvatta(d);if(!n)return;
       const ny=!M.d||n.r!==M.d.r||n.fas!==M.d.fas;M.d=n;M.sen=Date.now();M.till=Date.now()+n.kvar;
-      const jag=mJag();if(ny){M.g=n.fas==='gissa'?jag?.g??null:null;const t=las('premiaret-titel',null);M.t=n.fas==='gissa'&&t&&t.k===kod&&t.r===n.r?String(t.t):'';M.last=false;M.sno=false;scrollTo(0,0)}
+      const jag=mJag();if(ny){M.fnar=Date.now();M.g=n.fas==='gissa'?jag?.g??null:null;const t=las('premiaret-titel',null);const kvar=n.fas==='gissa'&&t&&t.k===kod&&t.r===n.r;['t','q','rg'].forEach(x=>M[x]=kvar?String(t[x]||''):'');M.last=false;M.sno=false;M.hj=false;M.hi=null;drag=null;scrollTo(0,0)}
       if(!jag&&M.med){if(!M.fanns)mSkicka('med',M.namn);else M.med=false}else if(jag)M.fanns=true;
       mRita()})}
   catch{natfel='Det gick inte att koppla upp. Kontrollera nätet och koden.';M=null;history.replaceState(null,'',location.pathname+location.search);rita();return}
   const pa=()=>{kopp.subscribe(amne(kod,'tv'),{qos:1});if(M.med)mSkicka('med',M.namn)};kopp.on('connect',pa);pa();
-  setInterval(()=>{if(!M.med||document.hidden)return;const p=mJag();if(M.last&&p&&!p.klar&&['gissa','utmana'].includes(M.d.fas)&&!M.d.paus)mSkicka(M.g==null?'avsta':'klar',{g:M.g,t:M.t});else mSkicka('ping')},5000);
+  setInterval(()=>{if(!M.med||document.hidden)return;const p=mJag();if(M.last&&p&&!p.klar&&['gissa','utmana'].includes(M.d.fas)&&!M.d.paus)mSkicka(M.g==null?'avsta':'klar',mSvar());else mSkicka('ping')},5000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M?.med){mSkicka('ping');vaken()}});
   setInterval(()=>{mRita();mTid()},1000)}
 const mTid=()=>{const d=M.d;if(!d)return;const k=M.till-Date.now(),kl=['gissa','utmana'].includes(d.fas);
-  satt('mtid',!kl?'':d.paus?'Paus':Math.max(0,Math.ceil(k/1000))+' s');const l=trappa(d,k,d.mask);satt('mled',l.c);if(d.mask)satt('mem',l.e)};
+  satt('mtid',!kl?'':d.paus?'Paus':Math.max(0,Math.ceil(k/1000))+' s');const l=trappa(d,k,d.mask);satt('mled',l.c);if(d.mask)satt('mem',l.e);
+  if(d.fas==='facit'&&d.nasta!=null)satt('mnasta','Nästa film, '+Math.max(0,Math.ceil((M.sen+d.nasta-Date.now())/1000))+' s')};
 const mJag=()=>M.d?.sp.find(p=>p.id===M.id);
+/* Ett kort i taget: varje svep halverar platserna som är kvar */
+const mKvar=p=>{const m=p.kort.length;if(M.hi==null||M.hi>m){M.lo=0;M.hi=m;M.steg=[];if(M.g!=null&&M.g<=m)M.lo=M.hi=M.g}return M.lo<M.hi?Math.floor((M.lo+M.hi)/2):-1};
+const mini=(p,k)=>`<div class="mini" aria-hidden="true">${p.kort.map((i,g)=>`<i class="${g===k?'nu':g>=M.lo&&g<M.hi?'':'ute'}" style="background:${farg(F[i].y)}">${F[i].y}</i>`).join('')}</div>`;
+function mSvep(p){const k=mKvar(p);
+  return mini(p,k)+(k<0?`<div class="kortet klart"><p>Du lägger filmen</p><h2>${plats(p.kort,M.lo)}</h2></div>`:
+    `<div class="kortet" id="svep" style="--f:${farg(F[p.kort[k]].y)}"><p>Kom filmen före eller efter</p><h2>${esc(F[p.kort[k]].t)}</h2><div class="ar">${F[p.kort[k]].y}</div></div>`)+
+    `<div class="rad liten tyst">${M.steg.length||k<0?b('mangra','Ångra'):''}${b('mlista','Visa hela tidslinjen')}</div>`}
+function mGissat(){return`<div class="nam"><input id="mtitel" maxlength="60" aria-label="Titel eller regissör" placeholder="${M.t||M.rg?'Något mer?':'Vet du titeln eller regissören?'}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div><div id="mforslag" class="rad"></div>${M.t||M.rg?`<div class="rad">${M.t?b('mbort:t',esc(M.t)+' ×','class="valt"'):''}${M.rg?b('mbort:rg','Regi: '+esc(M.rg)+' ×','class="valt"'):''}</div>`:''}`}
+function mVisaForslag(){const e=document.getElementById('mforslag');if(!e)return;const h=forslag(M.q||'').map(([s,t],i)=>b('mtag:'+i,(s==='r'?'Regi: ':'')+esc(t))).join('');if(e.innerHTML!==h&&e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}}
+const mSvar=()=>({g:M.g,t:M.t||M.q||'',rg:M.rg||''});
+const PRIS=[['mtio','tio',1,'Visa årtiondet'],['mdub','dub',2,'Dubbla: rätt ger två filmer'],['mkop','kop',3,'Köp filmen, svaret blir rätt'],['msno','sno',4,'Sno en film av någon']];
+function mHjalp(d,p,f){const oppen=M.hj||M.allt;
+  const redan={tio:p.tio&&`${Math.floor(f.y/10)*10}-talet`,dub:p.dub&&'Dubblar',sno:p.sno&&'Snor av '+esc(d.sp.find(q=>q.id===p.sno)?.n)};
+  return`${Object.keys(redan).filter(k=>redan[k]).map(k=>`<p class="fakta">${redan[k]}</p>`).join('')}${M.allt?'':`<div class="rad liten tyst">${b('mhj',oppen?'Dölj hjälpen':'Köp hjälp, du har '+stj(p.stj),`aria-expanded="${!!oppen}"`)}</div>`}
+  ${oppen?`<div class="hjalp">${PRIS.filter(x=>!redan[x[1]]).map(([a,,k,t])=>b(a,`<span>${t}</span><b>${stj(k)}</b>`,p.stj<k?'disabled':'')).join('')}</div>${M.sno&&!p.sno&&p.stj>3?`<p>Av vem?</p><div class="rad">${d.sp.filter(q=>q!==p&&q.kort.length>1).map(q=>b('mfran:'+d.sp.indexOf(q),`${bricka(q)}${esc(q.n)}`)).join('')||'<p>Ingen har något att sno än.</p>'}</div>`:''}${b('mpaus','<span>Pausa för alla</span>','class="liten"')}`:''}`}
 function mRemsa(p,lage){let h='';const l=g=>lage?`<li>${M.d.fas==='utmana'&&g===p.g?`<button disabled>${plats(p.kort,g)}</button>`:b('mlucka:'+g,plats(p.kort,g),tryckt(M.g===g))}</li>`:'';
-  p.kort.forEach((i,g)=>h+=l(g)+`<li class="kort${M.d.fas==='facit'&&i===M.d.nu&&p.res?.ok?' ny':''}"><span class="ar">${F[i].y}</span><span>${esc(F[i].t)}</span></li>`);return`<ol class="remsa">${h}${p.kort.length?l(p.kort.length):''}</ol>`}
+  p.kort.forEach((i,g)=>h+=l(g)+`<li class="kort${M.d.fas==='facit'&&i===M.d.nu&&p.res?.ok?' ny':''}"><span class="ar" style="background:${farg(F[i].y)}">${F[i].y}</span><span>${esc(F[i].t)}</span></li>`);return`<ol class="remsa">${h}${p.kort.length?l(p.kort.length):''}</ol>`}
 function mRita(){
   if(!M)return;const d=M.d,p=mJag();let h;
   const tyst=d&&Date.now()-M.sen>15000,topp=p?`<div class="mtopp">${bricka(p)}<b>${esc(p.n)}</b><span>${p.kort.length} av ${d.mal}, ${stj(p.stj)}</span><span id="mtid"></span></div>`:'';
   if(!d)h=duk(`<h2>${esc(M.kod)}</h2><p>Letar efter tv:n</p>`)+`<p>Står det så här länge är koden fel eller spelet inte igång på tv:n.</p>${b('mbyt','Skriv en annan kod')}`;
   else if(tyst)h=topp+duk('<h2>Tv:n svarar inte</h2><p>Kolla att spelet är öppet på tv:n. Det fortsätter av sig självt.</p>')+b('mbyt','Lämna spelet');
   else if(!p)h=duk('<h2>Vad heter du?</h2>')+(d.sp.length>=10?'<p>Rummet är fullt, tio kan vara med.</p>':`<div class="nam"><input id="mnamn" maxlength="14" aria-label="Ditt namn" autocomplete="off" placeholder="Namn"></div>`)+fot(b('mmed','Gå med','class="go"'));
-  else if(d.fas==='lobby')h=topp+duk(`<p>Med i spelet</p><h2>${d.sp.map(q=>esc(q.n)).join(', ')}</h2>`)+
-    `<label>Hur spelar ni?</label><div class="rad">${b('mlage:alla','Alla samtidigt',tryckt(d.lage==='alla'))}${b('mlage:tur','En i taget, med utmaningar',tryckt(d.lage==='tur'))}${b('mlage:maskin','Trailer, en är maskinist',tryckt(d.lage==='maskin'))}</div><label>Först till</label><div class="rad">${[5,7,10].map(m=>b('mmal:'+m,m+' filmer',tryckt(d.mal===m))).join('')}</div><label>Tid per film</label><div class="rad">${TIDER.map(m=>b('mtidv:'+m,m+' s',tryckt(d.tid===m))).join('')}</div>
-     <label>Filmer</label><div class="rad">${Object.entries(PACK).map(([k,[t]])=>b('mpack:'+k,t,tryckt(d.pack===k))).join('')}</div><label>Uppläsning</label><div class="rad">${b('mrost','Tv:n läser upp ledtråden',tryckt(d.rost))}</div><p>${b('mga','Lämna spelet','class="liten"')}</p>`+fot(b('mstart','Alla är med, starta','class="go"'));
+  else if(d.fas==='lobby'){const oppen=M.mer||M.allt;h=topp+`<div class="vilka">${d.sp.map(q=>`<span>${bricka(q)}${esc(q.n)}</span>`).join('')}</div>
+    <label>Så spelar ni</label><div class="val">${[['alla','Alla samtidigt','Enklast. Alla svarar på samma film'],['tur','En i taget','De andra får utmana och ta filmen'],['maskin','Med trailer','En spelar trailern, resten lyssnar']].map(([k,t,u])=>b('mlage:'+k,`<b>${t}</b><span>${u}</span>`,tryckt(d.lage===k))).join('')}</div>
+    <label>Filmer</label><div class="rad">${['alla','kanda','nord'].concat(oppen||!['alla','kanda','nord'].includes(d.pack)?['sv','fam','atti','gamla']:[]).map(k=>b('mpack:'+k,PACK[k][0],tryckt(d.pack===k))).join('')}</div>
+    ${M.allt?'':`<div class="rad liten tyst">${b('mmer',oppen?'Färre val':'Fler val',`aria-expanded="${!!oppen}"`)}</div>`}
+    ${oppen?`<label>Först till</label><div class="rad">${[5,7,10].map(m=>b('mmal:'+m,m+' filmer',tryckt(d.mal===m))).join('')}</div><label>Tid per film</label><div class="rad">${TIDER.map(m=>b('mtidv:'+m,m+' s',tryckt(d.tid===m))).join('')}</div><label>Uppläsning</label><div class="rad">${b('mrost','Tv:n läser upp ledtråden',tryckt(d.rost))}</div>`:''}
+    <div class="rad liten tyst">${b('mga','Lämna spelet')}</div>`+fot(b('mstart','Alla är med, starta','class="go"'))}
   else if((d.fas==='gissa'||d.fas==='utmana')&&d.paus)h=topp+duk('<h2>Paus</h2><p>Klockan står still för alla.</p>')+fot(b('mpaus','Fortsätt','class="go"'));
   else if((d.fas==='ladda'||d.fas==='gissa')&&d.mask===p.id){const f=F[d.nu];h=topp+duk(`<p>Du är maskinist. Vänd bort skärmen!</p><h2>${esc(f.t)}</h2><p>${f.y}</p>`)+(d.fas==='ladda'?`<p><a class="knapp" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(f.t+' '+f.y+' trailer')}">Öppna trailern på YouTube</a></p><p>Höj ljudet och låt bara de andra höra. Pausa innan någon säger titeln. Någon av de andra startar klockan.</p><div class="rad">${b('mny','Hittar ingen trailer, ny film')}</div>`+fot(b('mkor','Ljudet är igång, starta klockan','class="go"')):`<p>Klockan går. Du får en stjärna för jobbet och svarar igen nästa film.</p>`+mRemsa(p))}
   else if(d.fas==='ladda'){const m=d.sp.find(q=>q.id===d.mask);h=topp+duk(`<p>Maskinist</p><h2>${esc(m?.n)}</h2><p>letar upp trailern</p>`)+`<p>Tryck när du hör ljudet.</p>`+mRemsa(p)+`<p>${b('mhoppa','Hoppa över maskinisten','class="liten"')}</p>`+fot(b('mkor','Ljudet är igång, starta klockan','class="go"'))}
@@ -679,35 +794,51 @@ function mRita(){
   else if(d.fas==='utmana'){const a=d.sp.find(q=>q.id===d.akt);h=topp+(!a?'':p===a||p.klar||M.last?duk(`<p>${p===a?'Du sa':esc(a.n)+' sa'}</p><h2>${plats(a.kort,Math.min(a.g??0,a.kort.length))}</h2>`)+`<p>${p===a?'Nu får de andra utmana.':p.stj<1&&!M.last?'Du har inga stjärnor att utmana med.':'Vänta på facit.'}</p>`+mRemsa(a):
     `<p class="mled" id="mled"></p><h2 style="font-size:24px">${esc(a.n)} säger ${plats(a.kort,Math.min(a.g??0,a.kort.length)).toLowerCase()}</h2><p>Fel? Välj rätt plats och ta filmen. Det kostar en stjärna.</p>${mRemsa(a,1)}`+fot(M.g==null?b('mavsta','Nej, jag utmanar inte','class="go"'):b('mklar','Utmana: '+plats(a.kort,M.g).toLowerCase(),'class="go"')))}
   else if(d.fas==='gissa'){const f=F[d.nu];h=p.klar||M.last?topp+duk(`<p>${p.kop?'Du köpte filmen':'Ditt svar är inne'}</p><h2>${p.kop?'Titta på tv:n':plats(p.kort,p.klar&&p.g!=null&&p.g<=p.kort.length?p.g:M.g??0)}</h2>`)+mRemsa(p):
-    topp+`<div class="mled"><p class="em"${d.mask?' id="mem"':''}>${d.mask?'':f.e}</p><p id="mled"></p></div><div class="nam"><input id="mtitel" maxlength="60" aria-label="Filmens titel" placeholder="Titeln, om du vet, ger en stjärna" autocomplete="off" autocorrect="off" enterkeyhint="done"></div>
-    <div class="rad liten">${p.tio?`<button disabled>${Math.floor(f.y/10)*10}-talet</button>`:b('mtio','Årtiondet, 1',p.stj<1?'disabled':'')}${p.dub?'<button disabled>Dubblar</button>':b('mdub','Dubbla, 2',p.stj<2?'disabled':'')}${b('mkop','Köp filmen, 3',p.stj<3?'disabled':'')}${p.sno?`<button disabled>Snor av ${esc(d.sp.find(q=>q.id===p.sno)?.n)}</button>`:b('msno','Sno en film, 4',p.stj<4?'disabled':'')}</div>${M.sno&&!p.sno&&p.stj>3?`<p>Av vem?</p><div class="rad">${d.sp.filter(q=>q!==p&&q.kort.length>1).map((q,i)=>b('mfran:'+d.sp.indexOf(q),`${bricka(q)}${esc(q.n)}`)).join('')}</div>`:''}${mRemsa(p,1)}<p>${b('mpaus','Pausa för alla','class="liten"')}</p>`+
-    fot(b('mklar',M.g==null?'Välj var filmen ska ligga':'Lås: '+plats(p.kort,Math.min(M.g,p.kort.length)).toLowerCase(),'class="go"'+(M.g==null?' disabled':'')))}
-  else if(d.fas==='facit'){const f=F[d.nu],r=p.res;h='<div class="drojd">'+topp+duk(`<div class="ar">${f.y}</div><h2>${esc(f.t)}</h2>`)+`<h2>${!r?(d.mask===p.id?'Tack för visningen, en stjärna':d.akt?esc(d.sp.find(q=>q.id===d.akt)?.n??'')+(d.sp.find(q=>q.id===d.akt)?.res?.ok?' hade rätt':' hade fel'):'Nu är du med'):r.ok?'Rätt!':r.svar?'Fel plats':'Tiden gick ut'}</h2>${r?.ti?'<p>Titeln var rätt, en stjärna till.</p>':''}${d.hand.map(x=>`<p>${esc(x)}.</p>`).join('')}<p><a class="trailer" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(f.t+' '+f.y+' trailer')}">Se trailern på YouTube</a></p>${mRemsa(p)}<p>${b('mga','Lämna spelet','class="liten"')}</p>`+'</div>'+fot(b('mnasta','Nästa','class="go sen"'))}
-  else{const l=d.sp.slice().sort((a,b)=>b.kort.length-a.kort.length||b.stj-a.stj);h=topp+duk(`<p>Du kom på plats</p><div class="ar">${1+l.filter(q=>q.kort.length>p.kort.length||(q.kort.length===p.kort.length&&q.stj>p.stj)).length}</div>`)+mRemsa(p)+fot(b('migen','Spela igen','class="go"'))}
+    topp+`<div class="mled"><p class="em"${d.mask?' id="mem"':''}>${d.mask?'':f.e}</p><p id="mled"></p></div>`+
+    (M.allt?mGissat()+mHjalp(d,p,f)+mRemsa(p,1)+`<div class="rad liten tyst">${b('mlista','Visa ett kort i taget')}</div>`:mSvep(p)+(M.lo===M.hi?mGissat():'')+mHjalp(d,p,f))+
+    fot(!M.allt&&M.lo<M.hi?`<div class="tva">${b('mfore','Före','class="go"')}${b('mefter','Efter','class="go"')}</div>`:b('mklar',M.g==null?'Välj var filmen ska ligga':'Lås: '+plats(p.kort,Math.min(M.g,p.kort.length)).toLowerCase(),'class="go"'+(M.g==null?' disabled':'')))}
+  else if(d.fas==='facit'){const f=F[d.nu],r=p.res;const nyss=Date.now()-(M.fnar||0)<2000;h=`<div class="${nyss?'drojd':''}">`+topp+duk(`<div class="ar" style="color:${farg(f.y)}">${f.y}</div><h2>${esc(f.t)}</h2><p>${esc(f.d)}${f.a?', med '+esc(f.a):''}</p>`)+`<h2>${!r?(d.mask===p.id?'Tack för visningen, en stjärna':d.akt?esc(d.sp.find(q=>q.id===d.akt)?.n??'')+(d.sp.find(q=>q.id===d.akt)?.res?.ok?' hade rätt':' hade fel'):'Nu är du med'):r.ok?'Rätt!':r.svar?'Fel plats':'Tiden gick ut'}</h2>${r?.ti||r?.re?`<p>${r.ti&&r.re?'Både titeln och regissören, två stjärnor till':r.ti?'Titeln var rätt, en stjärna till':'Regissören var rätt, en stjärna till'}.</p>`:''}${d.hand.map(x=>`<p>${esc(x)}.</p>`).join('')}<div class="rad">${b('mvill',p.vill?'På listan':'Vill se den',tryckt(p.vill))}<a class="knapp" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(f.t+' '+f.y+' trailer')}">Trailern</a></div>${mRemsa(p)}<div class="rad liten tyst">${d.nasta==null?'':b('mvanta','Vänta, vi pratar')}${b('mga','Lämna spelet')}</div>`+'</div>'+fot(b('mnasta','Nästa film',`class="go${nyss?' sen':''}"`))}
+  else{const l=d.sp.slice().sort((a,b)=>b.kort.length-a.kort.length||b.stj-a.stj);h=topp+duk(`<p>Du kom på plats</p><div class="ar">${1+l.filter(q=>q.kort.length>p.kort.length||(q.kort.length===p.kort.length&&q.stj>p.stj)).length}</div>`)+(d.lista.length?`<h2>Till nästa filmkväll</h2><ul class="vlista">${d.lista.map(([i,m])=>`<li><b>${esc(F[i].t)}</b> ${F[i].y}${m>1?`<span>${m} vill se</span>`:''}</li>`).join('')}</ul>`:'')+`<h2>Din tidslinje</h2>`+mRemsa(p)+fot(b('migen','Spela igen','class="go"'))}
   if(h===mHtml)return;mHtml=h;app.innerHTML=h;
-  const n=document.getElementById('mnamn'),t=document.getElementById('mtitel');if(n)n.value=M.namn;if(t)t.value=M.t;mTid()}
-const mVal=()=>{spara('premiaret-titel',{k:M.kod,r:M.d?.r,t:M.t});clearTimeout(valT);valT=setTimeout(()=>{if(!M.last&&M.d?.fas==='gissa')mSkicka('val',{g:M.g,t:M.t})},300)};
+  const kort=document.querySelector('.kortet'),nyckel=kort?d.r+kort.textContent:'';if(kort&&nyckel!==M.kortet)kort.classList.add('in');M.kortet=nyckel;
+  const n=document.getElementById('mnamn'),t=document.getElementById('mtitel');if(n)n.value=M.namn;if(t)t.value=M.q||'';mVisaForslag();mTid()}
+const mVal=()=>{spara('premiaret-titel',{k:M.kod,r:M.d?.r,t:M.t,q:M.q,rg:M.rg});clearTimeout(valT);valT=setTimeout(()=>{if(!M.last&&M.d?.fas==='gissa')mSkicka('val',mSvar())},300)};
 const hemIgen=()=>{location.hash='';location.reload()};
+function mSteg(fore){const p=mJag();if(!p||M.d.fas!=='gissa'||M.last)return;const k=mKvar(p);if(k<0)return;M.steg.push([M.lo,M.hi]);if(fore)M.hi=k;else M.lo=k+1;if(M.lo===M.hi)M.g=M.lo;mVal()}
+/* Dra kortet åt vänster för före, åt höger för efter */
+let drag=null;
+app.addEventListener('pointerdown',e=>{const k=M&&e.target.closest('#svep');if(k){drag={k,x:e.clientX,d:0};try{k.setPointerCapture(e.pointerId)}catch{}}});
+app.addEventListener('pointermove',e=>{if(!drag)return;drag.d=e.clientX-drag.x;drag.k.style.transform=`translateX(${drag.d}px) rotate(${drag.d/24}deg)`;const v=Math.abs(drag.d)<60?'':drag.d<0?'mfore':'mefter';['mfore','mefter'].forEach(i=>document.getElementById(i)?.classList.toggle('mot',i===v))});
+const slapp=e=>{if(!drag)return;const{d,k}=drag;drag=null;if(e.type==='pointerup'&&Math.abs(d)>=60){mSteg(d<0);mRita();navigator.vibrate?.(8)}else{k.style.transform='';['mfore','mefter'].forEach(i=>document.getElementById(i)?.classList.remove('mot'))}};
+addEventListener('pointerup',slapp);addEventListener('pointercancel',slapp);
 const MA={
   mmed:()=>{M.namn=(document.getElementById('mnamn')?.value.trim()||'Spelare').slice(0,14);spara(NAMN,M.namn);spara('premiaret-rum',M.kod);M.med=true;M.fanns=false;vaken();mSkicka('med',M.namn)},
   mkor:()=>mSkicka('kor'),mny:()=>mSkicka('nyfilm'),mhoppa:()=>mSkicka('hoppa'),mlage:v=>mSkicka('lage',v),mdub:()=>mSkicka('dub'),msno:()=>{M.sno=!M.sno},mfran:v=>{M.sno=false;mSkicka('sno',M.d.sp[+v]?.id)},mavsta:()=>{M.last=true;mSkicka('avsta')},mmal:v=>mSkicka('mal',+v),mtidv:v=>mSkicka('tid',+v),mpack:v=>mSkicka('pack',v),mstart:()=>{vaken();mSkicka('start')},
-  mlucka:v=>{M.g=M.d.fas==='utmana'&&M.g===+v?null:+v;mVal()},mtio:()=>mSkicka('tio'),mkop:()=>mSkicka('kop'),
-  mklar:()=>{clearTimeout(valT);M.last=true;mSkicka('klar',{g:M.g,t:M.t})},
+  mlucka:v=>{M.g=M.d.fas==='utmana'&&M.g===+v?null:+v;if(M.d.fas==='gissa'){M.lo=M.hi=M.g;M.steg=[]}mVal()},
+  mfore:()=>mSteg(1),mefter:()=>mSteg(0),mangra:()=>{const s=M.steg.pop();if(s){M.lo=s[0];M.hi=s[1]}else{M.lo=0;M.hi=mJag().kort.length}M.g=null;mVal()},
+  mlista:()=>{M.allt=!M.allt;spara('premiaret-allt',M.allt)},mhj:()=>{M.hj=!M.hj;M.sno=false},mmer:()=>{M.mer=!M.mer},
+  mtag:v=>{const x=forslag(M.q||'')[+v];if(x)M[x[0]==='r'?'rg':'t']=x[1];M.q='';mVal()},mbort:v=>{M[v==='rg'?'rg':'t']='';mVal()},
+  mvill:()=>mSkicka('vill',!mJag().vill),mvanta:()=>mSkicka('vanta'),mtio:()=>mSkicka('tio'),mkop:()=>mSkicka('kop'),
+  mklar:()=>{clearTimeout(valT);M.last=true;mSkicka('klar',mSvar())},
   mpaus:()=>mSkicka('paus',!M.d.paus),mrost:()=>mSkicka('rost',!M.d.rost),mnasta:()=>mSkicka('nasta'),migen:()=>mSkicka('igen'),
   mga:()=>{mSkicka('ga');spara('premiaret-rum','');setTimeout(hemIgen,400)},mbyt:()=>{spara('premiaret-rum','');hemIgen()}};
 /* Claude-sidor får inte nå nätet, så där finns bara spelet på en mobil */
 const NAT=!window.claude&&!/claude/.test(location.hostname);
 A.tv=()=>{tvStart(null)};A.tvigen=()=>{const g=las(TV,null);g&&tvStart(g)};
 A.gamed=()=>{const k=(document.getElementById('kod')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');if(k.length===4){history.replaceState(null,'','#'+k);mStart(k)}else{natfel='Koden är fyra bokstäver och står på tv:n.';rita()}};
-const natHtml=()=>{if(!NAT)return'';const g=las(TV,null);return`${natfel?`<p role="alert"><b>${esc(natfel)}</b></p>`:''}<label for="kod">Med tv:n: varsin mobil</label><div class="nam"><input id="kod" maxlength="4" placeholder="Kod" autocapitalize="characters" autocomplete="off">${b('gamed','Gå med')}</div>
- <div class="rad">${b('tv','Den här skärmen är tv:n',innerWidth>1000?'class="go" autofocus':'')}${g&&g.sp?.length&&Date.now()-g.nar<216e5?b('tvigen','Fortsätt spelet '+esc(g.kod)):''}</div><h2 style="margin-top:30px">En mobil som går runt</h2>`};
+const natHtml=()=>{const g=las(TV,null),stor=innerWidth>1000;return`${natfel?`<p role="alert"><b>${esc(natfel)}</b></p>`:''}
+ <div class="val">${b('tv','<b>Den här skärmen är tv:n</b><span>Tv eller dator som alla ser</span>',stor?'class="stor" autofocus':'')}
+ ${g&&g.sp?.length&&Date.now()-g.nar<216e5?b('tvigen','<b>Fortsätt spelet '+esc(g.kod)+'</b><span>Det som var igång på den här skärmen</span>'):''}
+ <div class="gm"><label for="kod">Koden på tv:n</label><div class="nam"><input id="kod" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off">${b('gamed','Gå med')}</div></div>
+ ${b('en','<b>Spela på en mobil</b><span>Mobilen går runt i soffan, ingen tv behövs</span>')}</div>`};
+A.en=()=>{S.en=true};A.ater=()=>{S.en=false};
 
 function rita(){app.className='';app.innerHTML=V[S.fas]();spara(K,S)}
 app.addEventListener('click',e=>{const k=e.target.closest('[data-a]');if(!k||k.disabled)return;const f=S.fas,id=k.id;if(k.dataset.a!=='sluta')sluta=0;if(M){MA[k.dataset.a]?.(k.dataset.v);mRita();document.getElementById(id)?.focus({preventScroll:true});return}A[k.dataset.a](k.dataset.v);if(k.dataset.a.startsWith('tv')||M)return;rita();if(S.fas!==f)scrollTo(0,0);else document.getElementById(id)?.focus({preventScroll:true})});
-app.addEventListener('input',e=>{if(e.target.id==='mtitel'){M.t=e.target.value;mVal();return}if(e.target.id==='mnamn'){M.namn=e.target.value;return}if(e.target.dataset.n){S.namn[e.target.dataset.n]=e.target.value;spara(K,S)}});
-const kor=d=>{S=d?.S??las(K,null)??start();if(!V[S.fas])S=start();const k=location.hash.slice(1).toUpperCase();if(NAT&&/^[A-Z]{4}$/.test(k))mStart(k);else rita()};
+app.addEventListener('input',e=>{if(e.target.id==='mtitel'){M.q=e.target.value;mVisaForslag();mVal();return}if(e.target.id==='mnamn'){M.namn=e.target.value;return}if(e.target.dataset.n){S.namn[e.target.dataset.n]=e.target.value;spara(K,S)}});
+const kor=d=>{S=d?.S??las(K,null)??start();if(!V[S.fas])S=start();if(!PACK[S.pack])S.pack='alla';const k=location.hash.slice(1).toUpperCase();if(NAT&&/^[A-Z]{4}$/.test(k))mStart(k);else rita()};
 window.claude?.hot?.snapshot(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(kor):kor(window.claude?.hot?.data);
-window.__prov={F,get S(){return S},get H(){return H},get M(){return M},ratt,rattTitel};
+window.__prov={F,get S(){return S},get H(){return H},get M(){return M},ratt,rattTitel,rattRegi,forslag};
 }
 </script></body></html>
