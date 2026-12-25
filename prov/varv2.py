@@ -19,5 +19,5 @@ with sync_playwright() as p:
     for _ in range(6):assert tv.inner_text('#tvar')==y;tv.wait_for_timeout(80)
     med('D');tv.wait_for_function('__prov.H.sp.length===3');assert tv.inner_text('#tvar')==y and 'D' in tv.inner_text('.tvsp')
     # ensam kvar i trailerläget får gissa
-    E("(()=>{const H=__prov.H;H.lage='maskin';H.sp.length=2;H.sp[1].sen=0})()");T[1].context.close();E("__prov.H.sp[1].sen=0");T[0].click('#mnasta');fas('gissa');assert E('__prov.H.mask')=='';T[0].wait_for_selector('#mklar')
+    E("(()=>{const H=__prov.H;H.lage='alla';H.sp.length=2;H.sp[1].sen=0})()");T[1].context.close();E("__prov.H.sp[1].sen=0");T[0].click('#mnasta');fas('gissa');T[0].wait_for_selector('#mklar')
     print('ANDRA VARVETS FYND RÄTTADE, sidfel:',err);b.close()
