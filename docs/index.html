@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><title>Premiäråret</title>
+<meta name="claude:search" content="Ett sällskapsspel på svenska om film. Spelarna skickar runt en mobil, läser en ledtråd om en film och lägger den på rätt plats i sin tidslinje efter premiäråret. Stjärnor används för att byta film, köpa kort och utmana. Ser ut som en röd biosalong med en filmremsa. Kan också visas på tv med varsin mobil som handkontroll när sidan ligger på en egen adress. Filmquiz, partyspel, tidslinjespel, som musikspelet Hitster fast för filmer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root,
+:root[data-theme] {
+  color-scheme: dark;
+  --bg:#7d0f22;
+  --deep:#560815;
+  --ink:#fff4ee;
+  --duk:#fbf7f1;
+  --text:#24100f;
+  --acc:#7fe0d2;
+  --film:#1d1113;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.45 Figtree,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+main {
+  max-width: 560px;
+  margin: auto;
+  padding: 14px 16px 120px;
+}
+h1,
+h2,
+.ar {
+  font-family:
+    Limelight,
+    Georgia,
+    serif;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+}
+h1 {
+  font-size: 44px;
+}
+h2 {
+  font-size: 32px;
+}
+p {
+  margin: 8px 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  min-height: 48px;
+  border-radius: 10px;
+  border: 0;
+}
+button {
+  cursor: pointer;
+  background: var(--deep);
+  padding: 10px 16px;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+button.go {
+  background: var(--acc);
+  color: #06302b;
+  font-weight: 800;
+  width: 100%;
+  font-size: 19px;
+  min-height: 56px;
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.rad {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rad > button {
+  flex: 1 1 auto;
+}
+[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--text);
+}
+.liten {
+  font-size: 14px;
+}
+.fot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--deep);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.fot > * {
+  max-width: 528px;
+  margin: auto;
+  display: block;
+}
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.scen {
+  margin: 0 -16px 14px;
+  padding: 16px 40px 26px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #8f1429 0,
+      #8f1429 14px,
+      #6b0b1b 14px,
+      #6b0b1b 28px);
+}
+.duk {
+  background: var(--duk);
+  color: var(--text);
+  padding: 20px 18px;
+  min-height: 170px;
+  display: grid;
+  align-content: center;
+  box-shadow: 0 12px 0 -4px #3d050f;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.duk p {
+  margin: 0;
+}
+.duk .mer {
+  font-size: 16px;
+  margin-top: 8px;
+}
+.duk .ar {
+  font-size: 64px;
+  color: #a5122c;
+}
+.duk h2 {
+  font-size: 28px;
+  margin: 4px 0;
+}
+.mtopp {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding-bottom: 10px;
+}
+.mtopp b {
+  font-size: 19px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mtopp #mtid {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--acc);
+  font-size: 19px;
+  flex: none;
+}
+.mled {
+  background: var(--duk);
+  color: var(--text);
+  padding: 14px;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+main.tv {
+  position: relative;
+  max-width: none;
+  height: 100vh;
+  padding: 3vh 4vw;
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+  overflow: hidden;
+  font-size: 2.7vh;
+}
+.tv .scen {
+  margin: -3vh -4vw 0;
+  padding: 3vh 12vw 4vh;
+  flex: none;
+}
+.tv .duk {
+  min-height: 32vh;
+  font-size: 4.2vh;
+  padding: 2vh 4vw;
+}
+.tv h1 {
+  font-size: 9vh;
+}
+.tv .duk h2 {
+  font-size: 6vh;
+}
+.tv .duk .ar {
+  font-size: 14vh;
+}
+.tvmitt {
+  margin: auto;
+}
+.tvbar {
+  height: 1.6vh;
+  background: var(--deep);
+  flex: none;
+}
+#tvtid {
+  height: 100%;
+  background: var(--acc);
+}
+.tvklocka {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.tvklocka .tvbar {
+  flex: 1;
+}
+#tvsek {
+  font-size: 3.6vh;
+  width: 9vw;
+  text-align: right;
+}
+#tvtid.brast {
+  background: #ffb4a8;
+}
+#tvmer {
+  font-size: 3.4vh;
+  min-height: 1.4em;
+  margin-top: 1vh;
+}
+.tvsp {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2vh 2vw;
+  align-content: start;
+}
+.tvsp > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-gap: .6vh 1vw;
+  gap: .6vh 1vw;
+  align-items: baseline;
+  background: var(--film);
+  padding: 1vh 1.2vw;
+  border-left: 0;
+}
+.tvsp .j {
+  background: #0b4a43;
+}
+.tvsp b {
+  font-size: 3vh;
+}
+.tvsp em {
+  font-style: normal;
+  text-align: right;
+}
+.tvsp small {
+  font-size: 2.2vh;
+}
+.tvsp b {
+  order: 1;
+  max-width: 17vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tvsp small {
+  order: 2;
+}
+.tvsp em {
+  order: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tvsp .ruta {
+  order: 4;
+  grid-column: 1/-1;
+}
+.ruta {
+  display: flex;
+  gap: .3vw;
+}
+.ruta i {
+  font-style: normal;
+  font-size: 2vh;
+  background: #f0dccb;
+  color: var(--text);
+  padding: .4vh 0;
+  flex: 0 1 5.4vw;
+  text-align: center;
+  min-height: 3.4vh;
+}
+.ruta .tom {
+  background: none;
+  border: 1px dashed #a98a86;
+}
+.ruta .ny {
+  background: var(--acc);
+}
+.tvkod {
+  position: absolute;
+  left: 4vw;
+  bottom: .6vh;
+  font-size: 2.1vh;
+}
+.tvlobby {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) auto;
+  gap: 4vw;
+  align-items: stretch;
+}
+.qr {
+  background: #fff;
+  height: 56vh;
+  width: 56vh;
+}
+.qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.tv .kod {
+  font:
+    400 16vh/1 Limelight,
+    Georgia,
+    serif;
+  letter-spacing: .08em;
+  color: #a5122c;
+}
+.tvnamn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4vh;
+  font-size: 4vh;
+}
+.tvnamn span {
+  background: var(--ink);
+  color: var(--text);
+  padding: .6vh 1.6vw;
+  font-weight: 800;
+}
+.tvnamn p {
+  margin: 0;
+}
+.tvinfo {
+  margin: auto 0 0;
+}
+.tvsp > div {
+  zoom: var(--z);
+}
+.bricka {
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  border-radius: 50%;
+  margin-right: .45em;
+  flex: none;
+}
+.tvregler {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 3vw;
+  gap: 3vw;
+  flex: none;
+  font-size: 2.6vh;
+  line-height: 1.35;
+}
+.tvregler p {
+  margin: 0;
+}
+.tvregler b {
+  display: block;
+  font-size: 3vh;
+  color: var(--acc);
+}
+.duk .ar {
+  animation: fram .5s ease-out;
+}
+@keyframes fram {
+  from {
+    transform: rotateX(80deg);
+    opacity: 0;
+  }
+}
+.tv button {
+  font-size: 3vh;
+}
+.em {
+  font-size: 44px;
+  line-height: 1.25;
+}
+.duk .em span,
+.tv .em span {
+  display: inline-block;
+  margin: 0 .08em;
+  animation: pop .5s both;
+}
+.tv .duk .em {
+  font-size: 13vh;
+  line-height: 1.2;
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+.mled p {
+  margin: 0;
+}
+.mled .em {
+  text-align: center;
+}
+.tvhand {
+  flex: none;
+  font-size: 3vh;
+  color: var(--acc);
+}
+.tvhand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-gap: 0 2vw;
+}
+.tvhand p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trailer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--acc);
+  font-weight: 600;
+}
+#tvtext {
+  min-height: 1.35em;
+}
+.tvhand p:only-child {
+  grid-column: 1/-1;
+}
+.knapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+}
+.tvinfo2 {
+  margin: 0;
+  font-size: 3vh;
+  flex: none;
+}
+.sen,
+.tv.facit .tvsp,
+.tv.facit .tvhand,
+.drojd {
+  animation: tona .4s 1.6s both;
+}
+@keyframes tona {
+  from {
+    opacity: 0;
+  }
+}
+.tv .duk #tvar {
+  animation: none;
+}
+.konf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.konf i {
+  position: absolute;
+  top: -4vh;
+  width: 1.4vw;
+  height: 2.4vh;
+  animation: fall 3.5s linear both;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+.st {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.st div {
+  flex: 1 0 auto;
+  background: var(--deep);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.st .nu {
+  background: var(--ink);
+  color: var(--text);
+}
+.st b {
+  display: block;
+  font-size: 16px;
+  max-width: 9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.remsa {
+  background: var(--film);
+  padding: 12px 34px;
+  position: relative;
+  list-style: none;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+.remsa::before,
+.remsa::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background:
+    repeating-linear-gradient(
+      #0000 0,
+      #0000 8px,
+      #f3e6dc 8px,
+      #f3e6dc 20px,
+      #0000 20px,
+      #0000 24px);
+}
+.remsa::before {
+  left: 10px;
+}
+.remsa::after {
+  right: 10px;
+}
+.remsa .kort {
+  background: #f0dccb;
+  color: var(--text);
+  padding: 9px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  border-radius: 3px;
+}
+.kort .ar {
+  font-size: 23px;
+  flex: none;
+}
+.remsa button {
+  width: 100%;
+  background: none;
+  color: var(--ink);
+  border: 2px dashed #a98a86;
+  margin: 6px 0;
+  min-height: 44px;
+  padding: 6px;
+}
+.remsa button[aria-pressed=true] {
+  background: var(--acc);
+  color: #06302b;
+  border-color: var(--acc);
+}
+.remsa button:disabled {
+  opacity: 1;
+  border-color: #f3a0ac;
+  color: #f3a0ac;
+}
+.remsa .ny {
+  background: var(--acc);
+}
+.remsa .kort + .kort {
+  margin-top: 6px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+.nam {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.nam input {
+  flex: 1;
+  background: var(--ink);
+  color: var(--text);
+  padding: 0 14px;
+  font-size: 17px;
+}
+</style><script>(function(){try{var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';d.appendChild(document.createElement('i'));d.appendChild(document.createElement('i'));document.documentElement.appendChild(d);if(d.scrollHeight!==1)document.documentElement.className='nogap';d.parentNode.removeChild(d)}catch(e){}})()</script><style>.nogap main.tv>*{margin-bottom:2vh}.nogap .rad>*,.nogap .tvnamn>*,.nogap .st>*,.nogap .nam>*{margin:0 8px 8px 0}.nogap .mtopp>*,.nogap .kort>*{margin-right:12px}.nogap .ruta>*{margin-right:.3vw}</style></head><body><main id="app"></main>
+<script>
+var _a, _b, _c, _d, _e, _f;
+{
+  let dra2 = function() {
+    if (!S.hog.length) {
+      S.hog = blanda(S.kast);
+      S.kast = [];
+    }
+    if (!S.hog.length) return null;
+    const i = S.hog.pop(), sett = las(K + "-sett", []).filter((x) => x !== i);
+    sett.push(i);
+    spara(K + "-sett", sett);
+    return i;
+  }, nyttKort2 = function() {
+    const i = dra2();
+    if (i == null) {
+      S.fas = "slut";
+      return;
+    }
+    Object.assign(S, { nu: i, g: null, visad: false, mer: false, ut: null, utg: null, stj: false, kopt: false, fas: solo() ? "gissa" : "skicka" });
+  }, borja2 = function() {
+    const namn = S.namn.map((n, i) => n.trim() || "Lag " + (i + 1)), sett = las(K + "-sett", []);
+    let alla = blanda(F.map((f, i) => i).filter((i) => PACK[S.pack][1](F[i])));
+    alla.sort((a, b2) => sett.indexOf(b2) - sett.indexOf(a));
+    Object.assign(S, { namn, hog: alla, kast: [], tur: 0, liv: 3, sp: namn.map((n) => ({ n, kort: [], stj: 2 })) });
+    S.sp.forEach((p) => p.kort.push(dra2()));
+    nyttKort2();
+  }, avgor2 = function() {
+    const y = F[S.nu].y, p = P();
+    S.ok = S.kopt || ratt(p.kort, S.g, y);
+    S.stal = !S.ok && S.ut != null && ratt(p.kort, S.utg, y);
+    if (S.ut != null) S.sp[S.ut].stj--;
+    if (S.ok) stoppaIn(p.kort, S.nu);
+    else if (S.stal) stoppaIn(S.sp[S.ut].kort, S.nu);
+    else {
+      S.kast.push(S.nu);
+    }
+    if (solo() && !S.ok) S.liv--;
+    S.fas = "facit";
+  }, nasta2 = function() {
+    if (S.stj) P().stj = Math.min(5, P().stj + 1);
+    if (solo()) {
+      if (S.liv <= 0) {
+        const b2 = las(K + "-bast", 0), n = P().kort.length;
+        S.rekord = n > b2;
+        if (n > b2) spara(K + "-bast", n);
+        S.fas = "slut";
+        return;
+      }
+    } else if (S.sp.some((p) => p.kort.length >= S.mal)) {
+      S.fas = "slut";
+      return;
+    }
+    S.tur = (S.tur + 1) % S.sp.length;
+    nyttKort2();
+  }, remsa2 = function(kort, lage) {
+    let h = "";
+    const val = S.fas === "utmana" ? S.utg : S.g;
+    const l = (g) => lage ? `<li>${b("lucka:" + g, S.fas === "utmana" && g === S.g ? plats(kort, g) + " (redan vald)" : plats(kort, g), tryckt(val === g) + (S.fas === "utmana" && g === S.g ? " disabled" : ""))}</li>` : "";
+    kort.forEach((i, g) => h += l(g) + `<li class="kort${S.fas === "facit" && i === S.nu ? " ny" : ""}"><span class="ar">${F[i].y}</span><span>${esc(F[i].t)}</span></li>`);
+    return `<ol class="remsa">${h}${l(kort.length)}</ol>`;
+  }, rattTitel2 = function(i, g) {
+    g = norm(String(g != null ? g : ""));
+    if (!g) return false;
+    if (titlar[i].includes(g)) return true;
+    if (titlar.some((t, j) => j !== i && t.includes(g))) return false;
+    return titlar[i].some((t) => siffror(t) === siffror(g) && t.length > 3 && avst(t, g) <= Math.floor(t.length / 5));
+  }, hDra2 = function() {
+    if (!H.hog.length) {
+      H.hog = blanda(H.kast.filter((i) => !H.sp.some((p) => p.kort.includes(i))));
+      H.kast = [];
+    }
+    return H.hog.pop();
+  }, hRunda2 = function() {
+    var _a2, _b2;
+    const i = hDra2();
+    if (i == null) {
+      hSlut2();
+      return;
+    }
+    H.r++;
+    H.nu = i;
+    H.fas = "gissa";
+    H.paus = null;
+    H.uppl = false;
+    H.handelser = [];
+    H.till = Date.now() + H.tid * 1e3;
+    if (H.lage === "tur") {
+      for (let v = 0; v < H.sp.length; v++) {
+        H.tur = (((_a2 = H.tur) != null ? _a2 : -1) + 1) % H.sp.length;
+        if (!borta(H.sp[H.tur])) break;
+      }
+      H.akt = H.sp[H.tur].id;
+    } else H.akt = "";
+    const forra = H.sp.find((p) => p.id === H.mask);
+    if (forra) forra.sen = Date.now();
+    H.mask = "";
+    if (H.lage === "maskin" && H.sp.filter((p) => !borta(p)).length > 1) {
+      for (let v = 0; v < H.sp.length; v++) {
+        H.tur = (((_b2 = H.tur) != null ? _b2 : -1) + 1) % H.sp.length;
+        if (!borta(H.sp[H.tur])) break;
+      }
+      H.mask = H.sp[H.tur].id;
+      H.fas = "ladda";
+    }
+    H.sp.forEach((p) => {
+      p.svar = tomt();
+      p.res = null;
+    });
+    const sett = las(K + "-sett", []).filter((x) => x !== i);
+    sett.push(i);
+    spara(K + "-sett", sett);
+    ton2([392, 523]);
+  }, hSlut2 = function() {
+    H.fas = "slut";
+    ton2([523, 659, 784, 1047]);
+  }, hLas2 = function() {
+    const a = akt();
+    if (H.fas === "gissa" && a && a.svar.g != null && !a.svar.kop && H.sp.some((p) => p !== a && p.stj > 0 && !borta(p))) {
+      a.svar.klar = true;
+      H.fas = "utmana";
+      H.till = Date.now() + 2e4;
+      H.sp.forEach((p) => {
+        if (p !== a) p.svar = Object.assign(tomt(), { klar: p.stj < 1 });
+      });
+      ton2([587, 440]);
+    } else hFacit2();
+  }, hFacit2 = function() {
+    var _a2, _b2, _c2;
+    const f = F[H.nu], a = akt();
+    let tagen = false;
+    const med = H.lage === "tur" ? a ? [a] : [] : H.sp.filter((p) => p.id !== H.mask), mk = H.mask && H.sp.find((p) => p.id === H.mask);
+    if (mk) mk.stj = Math.min(6, mk.stj + 1);
+    for (const p of med) {
+      const s = (_a2 = p.svar) != null ? _a2 : {}, ok = !!s.kop || s.g != null && ratt(p.kort, s.g, f.y), ti = !s.kop && rattTitel2(H.nu, s.t), sagt = norm(String((_b2 = s.t) != null ? _b2 : ""));
+      p.res = { ok, ti, svar: s.g != null || !!s.kop, t: !ti && sagt ? String(s.t).trim() : "" };
+      const q = (_c2 = p.st) != null ? _c2 : p.st = { r: 0, ti: 0, rad: 0, max: 0 };
+      if (ok) {
+        q.r++;
+        q.max = Math.max(q.max, ++q.rad);
+      } else q.rad = 0;
+      if (ti) q.ti++;
+      if (ok) {
+        stoppaIn(p.kort, H.nu);
+        tagen = true;
+      }
+      if (ti) p.stj = Math.min(6, p.stj + 1);
+    }
+    if (H.lage === "tur" && a) {
+      const u = H.sp.filter((p) => {
+        var _a3;
+        return p !== a && ((_a3 = p.svar) == null ? void 0 : _a3.g) != null && p.svar.klar;
+      }).sort((x, y) => (x.svar.nar || 0) - (y.svar.nar || 0)), kort = a.res.ok ? a.kort.filter((i) => i !== H.nu) : a.kort;
+      for (const p of u) {
+        p.stj--;
+        const ok = !tagen && ratt(kort, p.svar.g, f.y);
+        p.res = { ok, ti: false, svar: true, t: "" };
+        if (ok) {
+          stoppaIn(p.kort, H.nu);
+          tagen = true;
+          H.handelser.push(p.n + " utmanade rätt och tar filmen");
+        }
+      }
+    }
+    for (const p of med) if (p.svar.dub && p.res.ok) {
+      const k = hDra2();
+      if (k != null) {
+        stoppaIn(p.kort, k);
+        H.kast.push(k);
+        H.handelser.push(p.n + " dubblade och får även " + F[k].t + " (" + F[k].y + ")");
+      } else {
+        p.stj = Math.min(6, p.stj + 2);
+        H.handelser.push("Leken är slut, " + p.n + " får tillbaka stjärnorna för dubblingen");
+      }
+    }
+    for (const p of med) {
+      const o = p.svar.sno && H.sp.find((q) => q.id === p.svar.sno);
+      if (o) {
+        const kan = o.kort.filter((i) => i !== H.nu && !p.kort.includes(i));
+        if (kan.length && o.kort.length > 1) {
+          const k = slump(kan);
+          o.kort = o.kort.filter((i) => i !== k);
+          stoppaIn(p.kort, k);
+          H.handelser.push(p.n + " snor " + F[k].t + " av " + o.n);
+        } else {
+          p.stj = Math.min(6, p.stj + 4);
+          H.handelser.push(o.n + " hade inget att sno, " + p.n + " får tillbaka sina stjärnor");
+        }
+      }
+    }
+    H.kast.push(H.nu);
+    H.fas = "facit";
+    H.facitNar = Date.now();
+    setTimeout(() => ton2(tagen ? [523, 659, 784] : [330, 247]), 1700);
+  }, hStart2 = function() {
+    const sett = las(K + "-sett", []), alla = blanda(F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])));
+    alla.sort((a, b2) => sett.indexOf(b2) - sett.indexOf(a));
+    H.hog = alla;
+    H.kast = [];
+    H.tur = -1;
+    H.handelser = [];
+    H.sp.forEach((p) => {
+      p.kort = [H.hog.pop()];
+      p.stj = 2;
+      p.st = { r: 0, ti: 0, rad: 0, max: 0 };
+    });
+    hRunda2();
+  }, hTa2 = function(d) {
+    var _a2, _b2, _c2, _d2, _e2, _f2;
+    const id = String((_a2 = d.id) != null ? _a2 : "").slice(0, 20);
+    if (!/^[a-z0-9]{6,20}$/.test(id)) return;
+    let p = H.sp.find((x) => x.id === id);
+    if (d.a === "med") {
+      const n = String((_b2 = d.v) != null ? _b2 : "").trim().slice(0, 14) || "Spelare";
+      if (p) {
+        p.n = n;
+        p.sen = Date.now();
+      } else {
+        if (H.sp.length >= 10) return;
+        p = { id, n, kort: [], stj: 2, sen: Date.now(), svar: tomt(), res: null, f: ledigFarg() };
+        if (H.fas !== "lobby" && H.fas !== "slut") {
+          const antal = Math.max(1, Math.min(...H.sp.map((q) => q.kort.length)));
+          for (let i = 0; i < antal; i++) {
+            const k = hDra2();
+            if (k != null) stoppaIn(p.kort, k);
+          }
+        }
+        H.sp.push(p);
+        ton2([659]);
+      }
+      return hUt2();
+    }
+    if (!p) return;
+    p.sen = Date.now();
+    if (d.a === "ping") return;
+    if (d.a === "ga") {
+      if (H.sp.indexOf(p) <= H.tur) H.tur--;
+      H.sp = H.sp.filter((x) => x !== p);
+      if (!H.sp.length) H.fas = "lobby";
+    } else if (H.fas === "lobby") {
+      if (d.a === "lage" && ["alla", "tur", "maskin"].includes(d.v)) H.lage = d.v;
+      if (d.a === "mal" && [5, 7, 10].includes(d.v)) H.mal = d.v;
+      if (d.a === "pack" && Object.prototype.hasOwnProperty.call(PACK, d.v)) H.pack = d.v;
+      if (d.a === "tid" && TIDER.includes(d.v)) H.tid = d.v;
+      if (d.a === "rost" && typeof d.v === "boolean") H.rost = d.v;
+      if (d.a === "start") hStart2();
+    } else if (d.r !== H.r) return;
+    else if (H.fas === "ladda") {
+      if (d.a === "kor") {
+        H.fas = "gissa";
+        H.till = Date.now() + H.tid * 1e3;
+      }
+      if (d.a === "nyfilm" && id === H.mask) {
+        const i = hDra2();
+        if (i != null) {
+          H.kast.push(H.nu);
+          H.nu = i;
+          H.r++;
+        }
+      }
+      if (d.a === "hoppa" && id !== H.mask) {
+        H.kast.push(H.nu);
+        hRunda2();
+      }
+    } else if ((H.fas === "gissa" || H.fas === "utmana") && d.a === "paus") {
+      if (typeof d.v !== "boolean" || d.v === (H.paus != null)) return;
+      if (d.v) H.paus = Math.max(0, H.till - Date.now());
+      else {
+        H.till = Date.now() + H.paus;
+        H.paus = null;
+      }
+    } else if (H.paus != null) return;
+    else if (H.fas === "gissa") {
+      const s = p.svar;
+      if (s.klar || H.akt && H.akt !== id || H.mask === id) return;
+      if (d.a === "val" || d.a === "klar") {
+        const g = (_c2 = d.v) == null ? void 0 : _c2.g;
+        s.g = Number.isInteger(g) && g >= 0 && g <= p.kort.length ? g : null;
+        s.t = String((_e2 = (_d2 = d.v) == null ? void 0 : _d2.t) != null ? _e2 : "").slice(0, 60);
+      }
+      if (d.a === "klar" && s.g != null) {
+        s.klar = true;
+        ton2([880]);
+      }
+      if (d.a === "tio" && !s.tio && p.stj >= 1) {
+        p.stj--;
+        s.tio = true;
+      }
+      if (d.a === "dub" && !s.dub && p.stj >= 2) {
+        p.stj -= 2;
+        s.dub = true;
+      }
+      if (d.a === "kop" && p.stj >= 3) {
+        p.stj -= 3;
+        s.kop = s.klar = true;
+        ton2([880]);
+      }
+      if (d.a === "sno" && !s.sno && p.stj >= 4 && d.v !== id && H.sp.some((q) => q.id === d.v && q.kort.length > 1)) {
+        p.stj -= 4;
+        s.sno = d.v;
+      }
+    } else if (H.fas === "utmana") {
+      const s = p.svar, a = akt();
+      if (!a || p === a || s.klar || p.stj < 1) return;
+      if (d.a === "avsta") {
+        s.g = null;
+        s.klar = true;
+      }
+      if (d.a === "klar") {
+        const g = (_f2 = d.v) == null ? void 0 : _f2.g;
+        if (Number.isInteger(g) && g >= 0 && g <= a.kort.length && g !== a.svar.g) {
+          s.g = g;
+          s.klar = true;
+          s.nar = Date.now();
+          ton2([740]);
+        }
+      }
+    } else if (H.fas === "facit" && d.a === "nasta") {
+      if (Date.now() - (H.facitNar || 0) < 1600) return;
+      if (H.sp.some((q) => q.kort.length >= H.mal)) hSlut2();
+      else hRunda2();
+    } else if (H.fas === "slut" && d.a === "igen") {
+      H.fas = "lobby";
+      H.sp.forEach((q) => {
+        q.kort = [];
+        q.res = null;
+        q.stj = 2;
+      });
+    }
+    hKolla2();
+    hUt2();
+  }, hKolla2 = function() {
+    if (H.fas === "ladda" && !H.sp.some((p) => p.id === H.mask)) {
+      H.kast.push(H.nu);
+      hRunda2();
+      return true;
+    }
+    if (!["gissa", "utmana"].includes(H.fas) || H.paus != null) return false;
+    if (H.akt && !akt()) {
+      hRunda2();
+      return true;
+    }
+    const slut = Date.now() >= H.till;
+    if (H.fas === "gissa" && H.akt) {
+      if (slut || hKlar(akt()) || borta(akt())) {
+        hLas2();
+        return true;
+      }
+      return false;
+    }
+    const kvar = H.sp.filter((p) => !borta(p) && p.id !== H.akt && p.id !== H.mask);
+    if (slut || kvar.length && kvar.every(hKlar)) {
+      hFacit2();
+      return true;
+    }
+    return false;
+  }, las_upp2 = function(t) {
+    if (!H.rost || !self.speechSynthesis) return;
+    try {
+      const u = new SpeechSynthesisUtterance(t), r = speechSynthesis.getVoices().find((v) => /^sv/i.test(v.lang));
+      if (!r) return;
+      u.lang = "sv-SE";
+      u.voice = r;
+      u.rate = 0.95;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch {
+    }
+  }, hUt2 = function() {
+    spara(TV, Object.assign({}, H, { nar: Date.now() }));
+    kopp == null ? void 0 : kopp.publish(amne(H.kod, "tv"), JSON.stringify({
+      fas: H.fas,
+      lage: H.lage,
+      akt: H.akt || "",
+      mask: H.mask || "",
+      hand: (H.handelser || []).slice(0, 4),
+      r: H.r,
+      nu: H.nu,
+      mal: H.mal,
+      pack: H.pack,
+      tid: H.tid,
+      kvar: kvarMs(),
+      paus: H.paus != null,
+      rost: !!H.rost,
+      sp: H.sp.map((p) => {
+        var _a2, _b2, _c2, _d2, _e2, _f2;
+        return { id: p.id, n: p.n, f: p.f, kort: p.kort, stj: p.stj, klar: !!hKlar(p), tio: !!((_a2 = p.svar) == null ? void 0 : _a2.tio), kop: !!((_b2 = p.svar) == null ? void 0 : _b2.kop), dub: !!((_c2 = p.svar) == null ? void 0 : _c2.dub), sno: ((_d2 = p.svar) == null ? void 0 : _d2.sno) || "", g: (_f2 = (_e2 = p.svar) == null ? void 0 : _e2.g) != null ? _f2 : null, res: p.res };
+      })
+    }), { retain: true, qos: 1 });
+    tvRita2();
+  }, ton2 = function(l) {
+    if (!ljud) return;
+    l.forEach((f, i) => {
+      const o = ljud.createOscillator(), g = ljud.createGain(), t = ljud.currentTime + i * 0.13;
+      o.type = "triangle";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.16, t);
+      g.gain.exponentialRampToValueAtTime(1e-3, t + 0.3);
+      o.connect(g).connect(ljud.destination);
+      o.start(t);
+      o.stop(t + 0.32);
+    });
+  }, trappa2 = function(d, kvar, maskin) {
+    const f = F[d.nu], del = kvar / (d.tid * 1e3), u = d.fas === "utmana";
+    return maskin ? { e: del < 0.6 ? f.e : "🔊", c: del < 0.4 ? f.c : "", m: [del < 0.25 ? "Regi: " + f.d : "", del < 0.12 && f.a ? "Med " + f.a : ""] } : { e: f.e, c: u || visaText(kvar, d.tid) ? f.c : "", m: [u || del < 0.6 ? "Regi: " + f.d : "", (u || del < 0.3) && f.a ? "Med " + f.a : ""] };
+  }, satt2 = function(id, t) {
+    const e = document.getElementById(id);
+    if (e && e.textContent !== t) e.textContent = t;
+    return e;
+  }, tvTid2 = function() {
+    if (!H || !["gissa", "utmana"].includes(H.fas)) return;
+    const k = kvarMs(), hel = H.fas === "utmana" ? 2e4 : H.tid * 1e3, del = k / hel, e = document.getElementById("tvtid"), f = F[H.nu];
+    if (e) {
+      e.style.width = Math.max(0, del * 100) + "%";
+      e.className = del < 0.2 ? "brast" : "";
+    }
+    const l = trappa2(H, k, H.mask);
+    if (H.mask) satt2("tvem", l.e);
+    satt2("tvtext", l.c);
+    satt2("tvmer", l.m.filter(Boolean).join(". "));
+    satt2("tvsek", H.paus != null ? "Paus" : Math.ceil(k / 1e3) + " s");
+  }, rulla2 = function(y) {
+    const e = document.getElementById("tvar");
+    if (!e || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const t0 = Date.now(), fran = y > 1980 ? 1930 : 2026;
+    const steg = () => {
+      if (!e.isConnected) return;
+      const d = Math.min(1, (Date.now() - t0) / 1500), k = 1 - (1 - d) ** 3;
+      e.textContent = Math.round(fran + (y - fran) * k);
+      if (d < 1) setTimeout(steg, 40);
+      else e.textContent = y;
+    };
+    steg();
+  }, konfetti2 = function() {
+    const k = document.createElement("div");
+    k.className = "konf";
+    k.setAttribute("aria-hidden", "true");
+    k.innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${FARG[i % 10]};animation-delay:${(Math.random() * 2.5).toFixed(2)}s"></i>`).join("");
+    app.append(k);
+  }, qr2 = function(t) {
+    try {
+      const q = qrcode(0, "M");
+      q.addData(t);
+      q.make();
+      return q.createSvgTag({ cellSize: 4, margin: 12, scalable: true });
+    } catch {
+      return "";
+    }
+  }, priser2 = function() {
+    const t = (k, min) => {
+      const m = Math.max(0, ...H.sp.map((p) => {
+        var _a2, _b2;
+        return (_b2 = (_a2 = p.st) == null ? void 0 : _a2[k]) != null ? _b2 : 0;
+      }));
+      return m < min ? null : [H.sp.filter((p) => {
+        var _a2, _b2;
+        return ((_b2 = (_a2 = p.st) == null ? void 0 : _a2[k]) != null ? _b2 : 0) === m;
+      }).map((p) => esc(p.n)).join(" och "), m];
+    };
+    const a = t("ti", 1), s = t("max", 2);
+    return a || s ? `<div class="tvregler">${a ? `<p><b>Flest titlar</b>${a[0]}, ${a[1]} st</p>` : ""}${s ? `<p><b>Längsta svit</b>${s[0]}, ${s[1]} rätt i rad</p>` : ""}</div>` : "";
+  }, storlek2 = function() {
+    var _a2;
+    const rader = Math.ceil(H.sp.length / 2) || 1, hand = H.fas === "facit" ? Math.ceil((((_a2 = H.handelser) == null ? void 0 : _a2.length) || 0) / 2) * 5 : H.fas === "slut" ? 9 : 0;
+    const plats2 = (H.fas === "facit" || H.fas === "slut" ? 44 : 40) - hand;
+    return Math.max(0.5, Math.min(1.35, (plats2 / rader - 1.4) / 9.7)).toFixed(2);
+  }, tvRita2 = function() {
+    const f = F[H.nu], led = H.sp.slice().sort((a, b2) => b2.kort.length - a.kort.length || b2.stj - a.stj);
+    const rader = `<div class="tvsp" style="--z:${storlek2()}">${(H.fas === "slut" ? led : H.sp).map((p) => {
+      var _a2, _b2, _c2;
+      const tur = H.akt === p.id, s = H.mask === p.id && H.fas !== "slut" ? "Maskinist" : H.fas === "ladda" ? "" : H.fas === "gissa" ? H.akt ? tur ? "Har turen" : "" : hKlar(p) ? "Har svarat" : borta(p) ? "Borta" : "Tänker" : H.fas === "utmana" ? tur ? "Har svarat" : !hKlar(p) ? "Utmanar du?" : p.svar.g != null ? "Utmanar" : "" : H.fas === "facit" ? (!p.res ? "" : p.res.ok ? "Rätt" : p.res.svar ? "Fel" : "Inget svar") + (((_a2 = p.res) == null ? void 0 : _a2.ti) ? ", titeln satt" : ((_b2 = p.res) == null ? void 0 : _b2.t) ? ". Gissade " + esc(p.res.t.slice(0, 28)) : "") : p.kort.length + " filmer";
+      return `<div class="${H.fas === "gissa" || H.fas === "utmana" ? tur || hKlar(p) && !H.akt || H.fas === "utmana" && p.svar.g != null ? "j" : "" : ((_c2 = p.res) == null ? void 0 : _c2.ok) && H.fas === "facit" ? "j" : ""}"><b>${bricka(p)}${esc(p.n)}</b><span class="ruta">${p.kort.map((i) => `<i class="${H.fas === "facit" && i === H.nu ? "ny" : ""}">${F[i].y}</i>`).join("")}${H.fas === "slut" ? "" : '<i class="tom"></i>'.repeat(Math.max(0, H.mal - p.kort.length))}</span><em>${s}</em><small>${stj(p.stj)}</small></div>`;
+    }).join("")}</div>`;
+    const hem = `<div class="tvkod">Gå till ${esc(adress())}, kod <b>${H.kod}</b></div>`;
+    const h0 = {
+      lobby: () => `<div class="tvlobby"><div class="duk"><h1>Premiäråret</h1><p>Skanna med mobilen, eller gå till<br><b>${esc(adress())}</b></p><div class="kod">${H.kod}</div></div><div class="qr">${qr2(lank())}</div></div>
+   <div class="tvnamn">${H.sp.length ? H.sp.map((p) => {
+        var _a2;
+        return `<span style="background:${(_a2 = FARG[p.f]) != null ? _a2 : FARG[0]}">${esc(p.n)}</span>`;
+      }).join("") : "<p>Väntar på spelare</p>"}</div>
+   <div class="tvregler"><p><b>Lös rebusen</b>Först emojis, sedan handlingen, regissören och en skådespelare.</p><p><b>Lägg filmen rätt</b>Välj på mobilen var den hör hemma bland dina år. Rätt plats och den är din.</p><p><b>Skriv titeln</b>Rätt titel ger en stjärna. Stjärnor köper hjälp, dubblar eller snor en film av någon.</p></div>
+   <p class="tvinfo">${{ tur: "En i taget, de andra får utmana.", maskin: "En är maskinist och spelar trailern, resten lyssnar." }[H.lage] || "Alla svarar samtidigt."} Först till ${H.mal} filmer. ${PACK[H.pack][0]}. ${H.tid} sekunder per film. Ni startar från mobilen.</p>`,
+      gissa: () => {
+        var _a2;
+        return `<div class="scen"><div class="duk">${H.fas === "utmana" ? `<h2>${esc((_a2 = akt()) == null ? void 0 : _a2.n)} säger ${akt() ? plats(akt().kort, akt().svar.g).toLowerCase() : ""}</h2>` : H.mask ? `<p class="em" id="tvem"></p>` : `<p class="em">${EMO(f.e)}</p>`}<p id="tvtext"></p><p id="tvmer"></p></div></div><div class="tvklocka"><div class="tvbar"><div id="tvtid"></div></div><b id="tvsek"></b></div>${rader}${hem}`;
+      },
+      facit: () => {
+        var _a2;
+        return `<div class="scen"><div class="duk"><div class="ar" id="tvar">${f.y}</div><h2 class="sen">${esc(f.t)}</h2><p class="sen">Regi: ${esc(f.d)}${f.a ? ". Med " + esc(f.a) : ""}</p></div></div>${((_a2 = H.handelser) == null ? void 0 : _a2.length) ? `<div class="tvhand">${H.handelser.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}${rader}${hem}`;
+      },
+      slut: () => {
+        const v = led.filter((p) => {
+          var _a2;
+          return p.kort.length === ((_a2 = led[0]) == null ? void 0 : _a2.kort.length) && p.stj === led[0].stj;
+        });
+        return `<div class="scen"><div class="duk"><p>${v.length > 1 ? "Delad seger" : "Vinnare"}</p><h1>${v.map((p) => esc(p.n)).join(" och ")}</h1></div></div>${priser2()}${rader}${hem}`;
+      }
+    };
+    h0.utmana = h0.gissa;
+    h0.ladda = () => {
+      const m = H.sp.find((p) => p.id === H.mask);
+      return `<div class="scen"><div class="duk"><p>Kvällens maskinist</p><h1>${esc(m == null ? void 0 : m.n)}</h1><p>letar upp trailern. Ingen kikar, alla lyssnar.</p></div></div><p class="tvinfo2">Starta klockan från en annan mobil när ljudet börjar.</p>${rader}${hem}`;
+    };
+    const h = h0[H.fas]();
+    if (h !== tvHtml) {
+      const samma = ["gissa", "utmana", "facit"].includes(H.fas) && app.dataset.rond === H.fas + H.r, sp = app.querySelector(".tvsp");
+      tvHtml = h;
+      if (samma && sp) sp.outerHTML = rader;
+      else {
+        app.innerHTML = h;
+        app.className = "tv " + H.fas;
+        app.dataset.rond = H.fas + H.r;
+        if (H.fas === "facit") rulla2(F[H.nu].y);
+        if (H.fas === "slut") konfetti2();
+      }
+    }
+    tvTid2();
+  }, mSkicka2 = function(a, v) {
+    var _a2;
+    kopp == null ? void 0 : kopp.publish(amne(M.kod, "m"), JSON.stringify({ id: M.id, a, v, r: (_a2 = M.d) == null ? void 0 : _a2.r }), { qos: 1 });
+  }, mTvatta2 = function(d) {
+    const i = (x) => Number.isInteger(x) && F[x] ? x : 0, t = (x) => Math.max(0, Math.floor(Number(x)) || 0);
+    if (!["lobby", "ladda", "gissa", "utmana", "facit", "slut"].includes(d.fas) || !Array.isArray(d.sp)) return null;
+    return {
+      fas: d.fas,
+      lage: ["tur", "maskin"].includes(d.lage) ? d.lage : "alla",
+      mask: String(d.mask || ""),
+      akt: String(d.akt || ""),
+      hand: (Array.isArray(d.hand) ? d.hand : []).slice(0, 4).map((x) => String(x).slice(0, 120)),
+      r: t(d.r),
+      nu: i(d.nu),
+      mal: t(d.mal),
+      pack: Object.prototype.hasOwnProperty.call(PACK, d.pack) ? d.pack : "alla",
+      tid: t(d.tid),
+      kvar: t(d.kvar),
+      paus: !!d.paus,
+      rost: !!d.rost,
+      sp: d.sp.slice(0, 10).map((p) => ({ id: String(p.id), n: String(p.n).slice(0, 14), f: t(p.f) % 10, kort: (Array.isArray(p.kort) ? p.kort : []).map(i), stj: t(p.stj), klar: !!p.klar, tio: !!p.tio, kop: !!p.kop, dub: !!p.dub, sno: String(p.sno || ""), g: p.g == null ? null : t(p.g), res: p.res ? { ok: !!p.res.ok, ti: !!p.res.ti, svar: !!p.res.svar } : null }))
+    };
+  }, mRemsa2 = function(p, lage) {
+    let h = "";
+    const l = (g) => lage ? `<li>${M.d.fas === "utmana" && g === p.g ? `<button disabled>${plats(p.kort, g)}</button>` : b("mlucka:" + g, plats(p.kort, g), tryckt(M.g === g))}</li>` : "";
+    p.kort.forEach((i, g) => {
+      var _a2;
+      return h += l(g) + `<li class="kort${M.d.fas === "facit" && i === M.d.nu && ((_a2 = p.res) == null ? void 0 : _a2.ok) ? " ny" : ""}"><span class="ar">${F[i].y}</span><span>${esc(F[i].t)}</span></li>`;
+    });
+    return `<ol class="remsa">${h}${p.kort.length ? l(p.kort.length) : ""}</ol>`;
+  }, mRita2 = function() {
+    var _a2, _b2, _c2, _d2, _e2, _f2, _g, _h;
+    if (!M) return;
+    const d = M.d, p = mJag();
+    let h;
+    const tyst = d && Date.now() - M.sen > 15e3, topp = p ? `<div class="mtopp">${bricka(p)}<b>${esc(p.n)}</b><span>${p.kort.length} av ${d.mal}, ${stj(p.stj)}</span><span id="mtid"></span></div>` : "";
+    if (!d) h = duk(`<h2>${esc(M.kod)}</h2><p>Letar efter tv:n</p>`) + `<p>Står det så här länge är koden fel eller spelet inte igång på tv:n.</p>${b("mbyt", "Skriv en annan kod")}`;
+    else if (tyst) h = topp + duk("<h2>Tv:n svarar inte</h2><p>Kolla att spelet är öppet på tv:n. Det fortsätter av sig självt.</p>") + b("mbyt", "Lämna spelet");
+    else if (!p) h = duk("<h2>Vad heter du?</h2>") + (d.sp.length >= 10 ? "<p>Rummet är fullt, tio kan vara med.</p>" : `<div class="nam"><input id="mnamn" maxlength="14" aria-label="Ditt namn" autocomplete="off" placeholder="Namn"></div>`) + fot(b("mmed", "Gå med", 'class="go"'));
+    else if (d.fas === "lobby") h = topp + duk(`<p>Med i spelet</p><h2>${d.sp.map((q) => esc(q.n)).join(", ")}</h2>`) + `<label>Hur spelar ni?</label><div class="rad">${b("mlage:alla", "Alla samtidigt", tryckt(d.lage === "alla"))}${b("mlage:tur", "En i taget, med utmaningar", tryckt(d.lage === "tur"))}${b("mlage:maskin", "Trailer, en är maskinist", tryckt(d.lage === "maskin"))}</div><label>Först till</label><div class="rad">${[5, 7, 10].map((m) => b("mmal:" + m, m + " filmer", tryckt(d.mal === m))).join("")}</div><label>Tid per film</label><div class="rad">${TIDER.map((m) => b("mtidv:" + m, m + " s", tryckt(d.tid === m))).join("")}</div>
+     <label>Filmer</label><div class="rad">${Object.entries(PACK).map(([k, [t2]]) => b("mpack:" + k, t2, tryckt(d.pack === k))).join("")}</div><label>Uppläsning</label><div class="rad">${b("mrost", "Tv:n läser upp ledtråden", tryckt(d.rost))}</div><p>${b("mga", "Lämna spelet", 'class="liten"')}</p>` + fot(b("mstart", "Alla är med, starta", 'class="go"'));
+    else if ((d.fas === "gissa" || d.fas === "utmana") && d.paus) h = topp + duk("<h2>Paus</h2><p>Klockan står still för alla.</p>") + fot(b("mpaus", "Fortsätt", 'class="go"'));
+    else if ((d.fas === "ladda" || d.fas === "gissa") && d.mask === p.id) {
+      const f = F[d.nu];
+      h = topp + duk(`<p>Du är maskinist. Vänd bort skärmen!</p><h2>${esc(f.t)}</h2><p>${f.y}</p>`) + (d.fas === "ladda" ? `<p><a class="knapp" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(f.t + " " + f.y + " trailer")}">Öppna trailern på YouTube</a></p><p>Höj ljudet och låt bara de andra höra. Pausa innan någon säger titeln. Någon av de andra startar klockan.</p><div class="rad">${b("mny", "Hittar ingen trailer, ny film")}</div>` + fot(b("mkor", "Ljudet är igång, starta klockan", 'class="go"')) : `<p>Klockan går. Du får en stjärna för jobbet och svarar igen nästa film.</p>` + mRemsa2(p));
+    } else if (d.fas === "ladda") {
+      const m = d.sp.find((q) => q.id === d.mask);
+      h = topp + duk(`<p>Maskinist</p><h2>${esc(m == null ? void 0 : m.n)}</h2><p>letar upp trailern</p>`) + `<p>Tryck när du hör ljudet.</p>` + mRemsa2(p) + `<p>${b("mhoppa", "Hoppa över maskinisten", 'class="liten"')}</p>` + fot(b("mkor", "Ljudet är igång, starta klockan", 'class="go"'));
+    } else if (d.fas === "gissa" && d.akt && d.akt !== p.id) {
+      const a = d.sp.find((q) => q.id === d.akt);
+      h = topp + duk(`<p>${esc(a == null ? void 0 : a.n)} funderar</p><p class="em">${F[d.nu].e}</p>`) + `<p>Säg inget! Sen får du chansen att utmana.</p>` + (a ? mRemsa2(a) : "");
+    } else if (d.fas === "utmana") {
+      const a = d.sp.find((q) => q.id === d.akt);
+      h = topp + (!a ? "" : p === a || p.klar || M.last ? duk(`<p>${p === a ? "Du sa" : esc(a.n) + " sa"}</p><h2>${plats(a.kort, Math.min((_a2 = a.g) != null ? _a2 : 0, a.kort.length))}</h2>`) + `<p>${p === a ? "Nu får de andra utmana." : p.stj < 1 && !M.last ? "Du har inga stjärnor att utmana med." : "Vänta på facit."}</p>` + mRemsa2(a) : `<p class="mled" id="mled"></p><h2 style="font-size:24px">${esc(a.n)} säger ${plats(a.kort, Math.min((_b2 = a.g) != null ? _b2 : 0, a.kort.length)).toLowerCase()}</h2><p>Fel? Välj rätt plats och ta filmen. Det kostar en stjärna.</p>${mRemsa2(a, 1)}` + fot(M.g == null ? b("mavsta", "Nej, jag utmanar inte", 'class="go"') : b("mklar", "Utmana: " + plats(a.kort, M.g).toLowerCase(), 'class="go"')));
+    } else if (d.fas === "gissa") {
+      const f = F[d.nu];
+      h = p.klar || M.last ? topp + duk(`<p>${p.kop ? "Du köpte filmen" : "Ditt svar är inne"}</p><h2>${p.kop ? "Titta på tv:n" : plats(p.kort, p.klar && p.g != null && p.g <= p.kort.length ? p.g : (_c2 = M.g) != null ? _c2 : 0)}</h2>`) + mRemsa2(p) : topp + `<div class="mled"><p class="em"${d.mask ? ' id="mem"' : ""}>${d.mask ? "" : f.e}</p><p id="mled"></p></div><div class="nam"><input id="mtitel" maxlength="60" aria-label="Filmens titel" placeholder="Titeln, om du vet, ger en stjärna" autocomplete="off" autocorrect="off" enterkeyhint="done"></div>
+    <div class="rad liten">${p.tio ? `<button disabled>${Math.floor(f.y / 10) * 10}-talet</button>` : b("mtio", "Årtiondet, 1", p.stj < 1 ? "disabled" : "")}${p.dub ? "<button disabled>Dubblar</button>" : b("mdub", "Dubbla, 2", p.stj < 2 ? "disabled" : "")}${b("mkop", "Köp filmen, 3", p.stj < 3 ? "disabled" : "")}${p.sno ? `<button disabled>Snor av ${esc((_d2 = d.sp.find((q) => q.id === p.sno)) == null ? void 0 : _d2.n)}</button>` : b("msno", "Sno en film, 4", p.stj < 4 ? "disabled" : "")}</div>${M.sno && !p.sno && p.stj > 3 ? `<p>Av vem?</p><div class="rad">${d.sp.filter((q) => q !== p && q.kort.length > 1).map((q, i) => b("mfran:" + d.sp.indexOf(q), `${bricka(q)}${esc(q.n)}`)).join("")}</div>` : ""}${mRemsa2(p, 1)}<p>${b("mpaus", "Pausa för alla", 'class="liten"')}</p>` + fot(b("mklar", M.g == null ? "Välj var filmen ska ligga" : "Lås: " + plats(p.kort, Math.min(M.g, p.kort.length)).toLowerCase(), 'class="go"' + (M.g == null ? " disabled" : "")));
+    } else if (d.fas === "facit") {
+      const f = F[d.nu], r = p.res;
+      h = '<div class="drojd">' + topp + duk(`<div class="ar">${f.y}</div><h2>${esc(f.t)}</h2>`) + `<h2>${!r ? d.mask === p.id ? "Tack för visningen, en stjärna" : d.akt ? esc((_f2 = (_e2 = d.sp.find((q) => q.id === d.akt)) == null ? void 0 : _e2.n) != null ? _f2 : "") + (((_h = (_g = d.sp.find((q) => q.id === d.akt)) == null ? void 0 : _g.res) == null ? void 0 : _h.ok) ? " hade rätt" : " hade fel") : "Nu är du med" : r.ok ? "Rätt!" : r.svar ? "Fel plats" : "Tiden gick ut"}</h2>${(r == null ? void 0 : r.ti) ? "<p>Titeln var rätt, en stjärna till.</p>" : ""}${d.hand.map((x) => `<p>${esc(x)}.</p>`).join("")}<p><a class="trailer" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(f.t + " " + f.y + " trailer")}">Se trailern på YouTube</a></p>${mRemsa2(p)}<p>${b("mga", "Lämna spelet", 'class="liten"')}</p></div>` + fot(b("mnasta", "Nästa", 'class="go sen"'));
+    } else {
+      const l = d.sp.slice().sort((a, b2) => b2.kort.length - a.kort.length || b2.stj - a.stj);
+      h = topp + duk(`<p>Du kom på plats</p><div class="ar">${1 + l.filter((q) => q.kort.length > p.kort.length || q.kort.length === p.kort.length && q.stj > p.stj).length}</div>`) + mRemsa2(p) + fot(b("migen", "Spela igen", 'class="go"'));
+    }
+    if (h === mHtml) return;
+    mHtml = h;
+    app.innerHTML = h;
+    const n = document.getElementById("mnamn"), t = document.getElementById("mtitel");
+    if (n) n.value = M.namn;
+    if (t) t.value = M.t;
+    mTid();
+  }, rita2 = function() {
+    app.className = "";
+    app.innerHTML = V[S.fas]();
+    spara(K, S);
+  };
+  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hSlut = hSlut2, hLas = hLas2, hFacit = hFacit2, hStart = hStart2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, satt = satt2, tvTid = tvTid2, rulla = rulla2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mRemsa = mRemsa2, mRita = mRita2, rita = rita2;
+  const SK = { "Casablanca": "Humphrey Bogart", "Citizen Kane": "Orson Welles", "Trollkarlen från Oz": "Judy Garland", "Borta med vinden": "Clark Gable", "Moderna tider": "Charlie Chaplin", "Livet är underbart": "James Stewart", "Singin' in the Rain": "Gene Kelly", "Fönstret åt gården": "Grace Kelly", "Det sjunde inseglet": "Max von Sydow", "Smultronstället": "Victor Sjöström", "12 edsvurna män": "Henry Fonda", "I hetaste laget": "Marilyn Monroe", "Ben-Hur": "Charlton Heston", "Psycho": "Anthony Perkins", "West Side Story": "Natalie Wood", "Lawrence av Arabien": "Peter O'Toole", "Agent 007 med rätt att döda": "Sean Connery", "Fåglarna": "Tippi Hedren", "Mary Poppins": "Julie Andrews", "Goldfinger": "Sean Connery", "Sound of Music": "Julie Andrews", "Den gode, den onde, den fule": "Clint Eastwood", "Mandomsprovet": "Dustin Hoffman", "2001: Ett rymdäventyr": "Keir Dullea", "Apornas planet": "Charlton Heston", "En kärlekshistoria": "Ann-Sofie Kylin", "Gudfadern": "Marlon Brando", "Exorcisten": "Linda Blair", "Blåsningen": "Paul Newman", "Gökboet": "Jack Nicholson", "Hajen": "Roy Scheider", "Rocky": "Sylvester Stallone", "Taxi Driver": "Robert De Niro", "Stjärnornas krig": "Harrison Ford", "Saturday Night Fever": "John Travolta", "Grease": "Olivia Newton-John", "Stålmannen": "Christopher Reeve", "Alien": "Sigourney Weaver", "Apocalypse Now": "Martin Sheen", "Ett päron till farsa": "Chevy Chase", "Life of Brian": "Graham Chapman", "Rymdimperiet slår tillbaka": "Mark Hamill", "The Shining": "Jack Nicholson", "Sällskapsresan": "Lasse Åberg", "Jakten på den försvunna skatten": "Harrison Ford", "E.T.": "Drew Barrymore", "Blade Runner": "Harrison Ford", "Fanny och Alexander": "Ewa Fröling", "G som i gemenskap": "Niclas Wahlgren", "Scarface": "Al Pacino", "Ghostbusters": "Bill Murray", "Terminator": "Arnold Schwarzenegger", "Karate Kid": "Ralph Macchio", "Ronja Rövardotter": "Hanna Zetterberg", "Tillbaka till framtiden": "Michael J. Fox", "Mitt liv som hund": "Anton Glanzelius", "Sällskapsresan 2: Snowroller": "Lasse Åberg", "Top Gun": "Tom Cruise", "Aliens": "Sigourney Weaver", "Dirty Dancing": "Patrick Swayze", "Die Hard": "Bruce Willis", "Rain Man": "Dustin Hoffman", "S.O.S. En segelsällskapsresa": "Lasse Åberg", "När Harry mötte Sally": "Meg Ryan", "Batman": "Michael Keaton", "Ensam hemma": "Macaulay Culkin", "Pretty Woman": "Julia Roberts", "Maffiabröder": "Ray Liotta", "Terminator 2": "Arnold Schwarzenegger", "När lammen tystnar": "Jodie Foster", "Den ofrivillige golfaren": "Lasse Åberg", "Änglagård": "Helena Bergström", "Jurassic Park": "Sam Neill", "Schindler's List": "Liam Neeson", "Måndag hela veckan": "Bill Murray", "Forrest Gump": "Tom Hanks", "Pulp Fiction": "John Travolta", "Nyckeln till frihet": "Morgan Freeman", "Dum och dummare": "Jim Carrey", "Seven": "Brad Pitt", "Braveheart": "Mel Gibson", "Fargo": "Frances McDormand", "Independence Day": "Will Smith", "Titanic": "Kate Winslet", "Men in Black": "Will Smith", "Adam & Eva": "Björn Kjellman", "The Big Lebowski": "Jeff Bridges", "Rädda menige Ryan": "Tom Hanks", "Fucking Åmål": "Rebecka Liljeberg", "Matrix": "Keanu Reeves", "Fight Club": "Edward Norton", "Sjätte sinnet": "Bruce Willis", "Notting Hill": "Hugh Grant", "Tomten är far till alla barnen": "Katarina Ewerlöf", "Gladiator": "Russell Crowe", "Tillsammans": "Michael Nyqvist", "Jalla! Jalla!": "Fares Fares", "Härskarringen": "Elijah Wood", "Harry Potter och de vises sten": "Daniel Radcliffe", "Ocean's Eleven": "George Clooney", "Catch Me If You Can": "Leonardo DiCaprio", "Spider-Man": "Tobey Maguire", "Grabben i graven bredvid": "Michael Nyqvist", "Pirates of the Caribbean": "Johnny Depp", "Love Actually": "Hugh Grant", "Kopps": "Torkel Petersson", "Ondskan": "Andreas Wilson", "Smala Sussie": "Tuva Novotny", "Så som i himmelen": "Michael Nyqvist", "Batman Begins": "Christian Bale", "Casino Royale": "Daniel Craig", "The Departed": "Leonardo DiCaprio", "Djävulen bär Prada": "Meryl Streep", "Superbad": "Jonah Hill", "Mamma Mia!": "Meryl Streep", "The Dark Knight": "Heath Ledger", "Iron Man": "Robert Downey Jr.", "Låt den rätte komma in": "Lina Leandersson", "Avatar": "Sam Worthington", "Baksmällan": "Bradley Cooper", "Inglourious Basterds": "Brad Pitt", "Män som hatar kvinnor": "Noomi Rapace", "Inception": "Leonardo DiCaprio", "The Social Network": "Jesse Eisenberg", "Snabba cash": "Joel Kinnaman", "En oväntad vänskap": "Omar Sy", "Django Unchained": "Jamie Foxx", "Skyfall": "Daniel Craig", "The Wolf of Wall Street": "Leonardo DiCaprio", "Gravity": "Sandra Bullock", "Hundraåringen som klev ut genom fönstret och försvann": "Robert Gustafsson", "Interstellar": "Matthew McConaughey", "Whiplash": "Miles Teller", "Turist": "Johannes Bah Kuhnke", "Mad Max: Fury Road": "Charlize Theron", "The Big Short": "Christian Bale", "En man som heter Ove": "Rolf Lassgård", "La La Land": "Emma Stone", "The Square": "Claes Bang", "Borg": "Sverrir Gudnason", "Get Out": "Daniel Kaluuya", "Black Panther": "Chadwick Boseman", "Bohemian Rhapsody": "Rami Malek", "Avengers: Endgame": "Robert Downey Jr.", "Joker": "Joaquin Phoenix", "Parasit": "Song Kang-ho", "Once Upon a Time in Hollywood": "Brad Pitt", "Tenet": "John David Washington", "Dune": "Timothée Chalamet", "No Time to Die": "Daniel Craig", "Top Gun: Maverick": "Tom Cruise", "Triangle of Sadness": "Harris Dickinson", "Barbie": "Margot Robbie", "Oppenheimer": "Cillian Murphy", "Gladiator II": "Paul Mescal", "King Kong": "Fay Wray", "Prinsessa på vift": "Audrey Hepburn", "Hon dansade en sommar": "Ulla Jacobsson", "Frukost på Tiffany's": "Audrey Hepburn", "Den stora flykten": "Steve McQueen", "Persona": "Liv Ullmann", "Bonnie och Clyde": "Warren Beatty", "Easy Rider": "Peter Fonda", "Utvandrarna": "Max von Sydow", "A Clockwork Orange": "Malcolm McDowell", "Den siste mohikanen": "Daniel Day-Lewis", "Viskningar och rop": "Harriet Andersson", "Emil i Lönneberga": "Allan Edwall", "Pippi Långstrump på de sju haven": "Inger Nilsson", "Bröderna Lejonhjärta": "Allan Edwall", "Monty Pythons galna värld": "John Cleese", "Barry Lyndon": "Ryan O'Neal", "Annie Hall": "Diane Keaton", "Närkontakt av tredje graden": "Richard Dreyfuss", "Mad Max": "Mel Gibson", "Göta kanal": "Janne Loffe Carlsson", "Jönssonligan och Dynamit-Harry": "Gösta Ekman", "Tootsie": "Dustin Hoffman", "Flashdance": "Jennifer Beals", "Snuten i Hollywood": "Eddie Murphy", "Indiana Jones och de fördömdas tempel": "Harrison Ford", "Breakfast Club": "Molly Ringwald", "Goonies": "Sean Astin", "Ferris Bueller": "Matthew Broderick", "Offret": "Erland Josephson", "Wall Street": "Michael Douglas", "Full Metal Jacket": "Matthew Modine", "Livet är en schlager": "Helena Bergström", "Döda poeters sällskap": "Robin Williams", "Älskling, jag krympte barnen": "Rick Moranis", "Edward Scissorhands": "Johnny Depp", "Thelma & Louise": "Susan Sarandon", "De hänsynslösa": "Harvey Keitel", "Wayne's World": "Mike Myers", "Välkommen Mrs. Doubtfire": "Robin Williams", "Philadelphia": "Tom Hanks", "Speed": "Keanu Reeves", "Léon": "Natalie Portman", "Heat": "Al Pacino", "Trainspotting": "Ewan McGregor", "Mission: Impossible": "Tom Cruise", "Will Hunting": "Matt Damon", "La vita è bella": "Roberto Benigni", "Det femte elementet": "Bruce Willis", "Truman Show": "Jim Carrey", "American Pie": "Jason Biggs", "American Beauty": "Kevin Spacey", "Den gröna milen": "Tom Hanks", "Cast Away": "Tom Hanks", "Memento": "Guy Pearce", "Bridget Jones dagbok": "Renée Zellweger", "Amelie från Montmartre": "Audrey Tautou", "Donnie Darko": "Jake Gyllenhaal", "Lilja 4-ever": "Oksana Akinsjina", "Kill Bill": "Uma Thurman", "Lost in Translation": "Scarlett Johansson", "Dagboken": "Ryan Gosling", "Brokeback Mountain": "Heath Ledger", "Borat": "Sacha Baron Cohen", "No Country for Old Men": "Javier Bardem", "Juno": "Elliot Page", "Slumdog Millionaire": "Dev Patel", "Twilight": "Kristen Stewart", "Black Swan": "Natalie Portman", "Bridesmaids": "Kristen Wiig", "Hunger Games": "Jennifer Lawrence", "Berättelsen om Pi": "Suraj Sharma", "Monica Z": "Edda Magnason", "Grand Budapest Hotel": "Ralph Fiennes", "Gone Girl": "Ben Affleck", "The Revenant": "Leonardo DiCaprio", "Spotlight": "Mark Ruffalo", "Star Wars: The Force Awakens": "Daisy Ridley", "Deadpool": "Ryan Reynolds", "Dunkirk": "Fionn Whitehead", "A Star Is Born": "Lady Gaga", "Gräns": "Eva Melander", "Knives Out": "Daniel Craig", "Everything Everywhere All at Once": "Michelle Yeoh", "Dune: Part Two": "Timothée Chalamet", "Wicked": "Ariana Grande", "Att angöra en brygga": "Monica Zetterlund", "Tjorven och Skrållan": "Maria Johansson", "Elvira Madigan": "Pia Degermark", "Äppelkriget": "Max von Sydow", "Nybyggarna": "Liv Ullmann", "Mannen på taket": "Carl-Gustaf Lindstedt", "Picassos äventyr": "Gösta Ekman", "Repmånad": "Janne Loffe Carlsson", "Varning för Jönssonligan": "Gösta Ekman", "Rasmus på luffen": "Allan Edwall", "Jönssonligan får guldfeber": "Gösta Ekman", "Morrhår och ärtor": "Gösta Ekman", "Jönssonligan på Mallorca": "Gösta Ekman", "Sunes sommar": "Peter Haber", "Drömkåken": "Björn Skifs", "Jägarna": "Rolf Lassgård", "Hälsoresan": "Lasse Åberg", "Livvakterna": "Jakob Eklund", "Masjävlar": "Sofia Helin", "Arn: Tempelriddaren": "Joakim Nätterqvist", "En underbar jävla jul": "Robert Gustafsson", "Solsidan": "Felix Herngren" };
+  const EM = { "Casablanca": "🍸🎹✈️💔", "Citizen Kane": "📰👑❄️🛷", "Bambi": "🦌🐰🌲🔥", "Trollkarlen från Oz": "🌪️👧🐕👠", "Borta med vinden": "👗🔥🏛️💨", "Snövit och de sju dvärgarna": "👸🍎⛏️👄", "Moderna tider": "🎩🔧⚙️🏭", "Livet är underbart": "👼🎄🔔💵", "Singin' in the Rain": "🌧️☂️🕺🎬", "Fönstret åt gården": "🏢👀🔭🔪", "Lady och Lufsen": "🐶🍝🐕❤️", "Det sjunde inseglet": "♟️💀⚔️🌊", "Smultronstället": "👴🚗🍓🎓", "12 edsvurna män": "⚖️👨🔪🗳️", "I hetaste laget": "🎷👗👨🚂", "Ben-Hur": "🏇🏛️⛓️🏆", "Psycho": "🚿🔪🏨👵", "Pongo och de 101 dalmatinerna": "🐶🐾🧥🚬", "West Side Story": "🗽💃🔪❤️", "Lawrence av Arabien": "🏜️🐫🇬🇧⚔️", "Agent 007 med rätt att döda": "🕵️🏝️👙🔫", "Fåglarna": "🐦🐦🏠😱", "Mary Poppins": "☂️👜🧒🎠", "Goldfinger": "🥇👩🚗💥", "Sound of Music": "🎶🏔️👧🇦🇹", "Den gode, den onde, den fule": "🤠💰⚰️🔫", "Djungelboken": "👦🐻🐍🐅", "Mandomsprovet": "🎓👩💍🚌", "2001: Ett rymdäventyr": "🐒🦴🚀🔴", "Apornas planet": "🐒🐴🧑‍🚀🗽", "Aristocats": "🐱🎹🇫🇷🥛", "En kärlekshistoria": "👦👧🛵☀️", "Gudfadern": "🌹🐴🔫🍊", "Exorcisten": "👧😈✝️🤮", "Blåsningen": "🎩🃏🏇💵", "Robin Hood": "🦊🏹🐻💰", "Gökboet": "🏥💊🤪🐦", "Hajen": "🏖️🦈🚤🎶", "Rocky": "🥊🥩🏃🏆", "Taxi Driver": "🚕🌃🔫👀", "Stjärnornas krig": "👸🤖⚔️🌌", "Saturday Night Fever": "🕺🌃🎨🎵", "Grease": "🚗💇👗🎤", "Stålmannen": "👓☎️🦸📰", "Alien": "🚀🥚👽🐈", "Apocalypse Now": "🚁🌴🌊🔥", "Ett päron till farsa": "👨‍👩‍👧‍👦🚗🎢🚫", "Life of Brian": "👶⭐✝️🎶", "Rymdimperiet slår tillbaka": "❄️🐸⚔️👨‍👦", "The Shining": "🏨❄️🚪🔪", "Sällskapsresan": "✈️🇪🇸🎄🍷", "Jakten på den försvunna skatten": "🤠🐍📦🔥", "E.T.": "👽🚲🌕☎️", "Blade Runner": "🤖🌧️🌃🔫", "Fanny och Alexander": "👦👧🎄⛪", "G som i gemenskap": "🎸🇸🇪👦🎤", "Scarface": "🇨🇺💵🔫🌴", "Ghostbusters": "👻🚫🚑🗽", "Terminator": "🤖🕶️🔫👶", "Karate Kid": "🥋🚗🧽🏆", "Ronja Rövardotter": "👧🌲🏰⚡", "Tillbaka till framtiden": "🚗⚡⏰🎸", "Mitt liv som hund": "👦🐕🚀🇸🇪", "Sällskapsresan 2: Snowroller": "⛷️🏔️🍻🇸🇪", "Top Gun": "✈️🕶️🏍️🏐", "Aliens": "👽👽👩🔫", "Dirty Dancing": "💃🍉🏨❤️", "Die Hard": "🏢🎄🦶🔫", "Rain Man": "🃏👬🚗🔢", "S.O.S. En segelsällskapsresa": "⛵🆘🏝️🇸🇪", "När Harry mötte Sally": "👨👩🥪😩", "Batman": "🦇🤡🌃🎈", "Ensam hemma": "👦🏠🎄😱", "Pretty Woman": "👠🛍️💵❤️", "Maffiabröder": "🔫🍝🚗💰", "Terminator 2": "🤖👍🔥👦", "När lammen tystnar": "🐑🤫🍷👮", "Den ofrivillige golfaren": "⛳🏌️😰🇸🇪", "Aladdin": "🧞🐒👳🏰", "Änglagård": "👼🏡🏍️🇸🇪", "Jurassic Park": "🦖🏝️🚙⚡", "Schindler's List": "🏭📝👧🕯️", "Måndag hela veckan": "⏰🔁🐿️❄️", "Sökarna": "🏙️👊🚔🇸🇪", "Lejonkungen": "🦁👑🐗🌅", "Forrest Gump": "🏃🍫🦐🌳", "Pulp Fiction": "🍔💼💃🔫", "Nyckeln till frihet": "⛓️🔨🖼️🌧️", "Dum och dummare": "🐶🚐💼⛷️", "Toy Story": "🤠🚀🧸👦", "Seven": "7️⃣😈📦🌧️", "Braveheart": "🔵⚔️🐴🇬🇧", "Fargo": "❄️🤰👮🚗", "Independence Day": "👽🛸🇺🇸💥", "Titanic": "🚢🧊🎻❤️", "Men in Black": "🕶️👽🔫🐶", "Adam & Eva": "💍👨👩💔", "The Big Lebowski": "🎳🥛🛋️🧔", "Rädda menige Ryan": "💣🏖️🔍👨", "Fucking Åmål": "👧❤️👧🚽", "Matrix": "💊🕶️🥄💻", "Fight Club": "👊🧼🏢💥", "Sjätte sinnet": "👦👻🥶🧠", "Notting Hill": "📚🍊🎬❤️", "Tomten är far till alla barnen": "🎅👨👨👶", "Gladiator": "⚔️🏛️🐅🌾", "Tillsammans": "☮️🏠⚽🎸", "Jalla! Jalla!": "💍🌳🐕😬", "Shrek": "👹🐴👸🏰", "Härskarringen": "💍🧙🌋🧝", "Harry Potter och de vises sten": "⚡👓🧙🚂", "Ocean's Eleven": "🎰💰1️⃣1️⃣", "Catch Me If You Can": "👨‍✈️💵🏃✈️", "Spider-Man": "🕷️🕸️🏙️💋", "Grabben i graven bredvid": "⚰️❤️🐄📚", "Hitta Nemo": "🐠🔍🌊🐢", "Pirates of the Caribbean": "🏴‍☠️🚢💀🌙", "Love Actually": "❤️🎄🇬🇧✈️", "Kopps": "👮🌭😴🇸🇪", "Ondskan": "🏫👊👑🏊", "Smala Sussie": "👱‍♀️🔍🌲💊", "Så som i himmelen": "🎶⛪👼❄️", "Batman Begins": "🦇🏔️👊🌃", "Casino Royale": "♠️🍸🔫👱", "The Departed": "🐀👮🔫🍀", "Djävulen bär Prada": "😈👠👜☕", "Göta kanal 2": "🚤🌊2️⃣🇸🇪", "Råttatouille": "🐀👨‍🍳🧀🇫🇷", "Superbad": "🍺👓🚓🎉", "Mamma Mia!": "👰🏝️👨👨👨", "The Dark Knight": "🦇🤡🔥🃏", "Iron Man": "🤖❤️🔧🚀", "Låt den rätte komma in": "👧💧❄️🚪", "Avatar": "🔵🌳🌌🐉", "Baksmällan": "🍾🐅👶🎰", "Upp": "🎈🏠👴🐕", "Inglourious Basterds": "🥛🇫🇷🔥🎬", "Män som hatar kvinnor": "👩‍💻🐉📰🏝️", "Inception": "😴🌀🏙️🔄", "The Social Network": "💻👍🎓💵", "Snabba cash": "💵❄️🏃🇸🇪", "En oväntad vänskap": "♿🤝🇫🇷🎶", "Django Unchained": "⛓️🤠🦷🔫", "Skyfall": "🕵️🏴󠁧󠁢󠁳󠁣󠁴󠁿🏚️🔥", "Palme": "🌹🇸🇪🎥🗳️", "Frost": "❄️👸⛄🏰", "The Wolf of Wall Street": "🐺💵🛥️💊", "Gravity": "👩‍🚀🌍🛰️😱", "Hundraåringen som klev ut genom fönstret och försvann": "💯👴💼🐘", "Interstellar": "🚀🌽⏳🕳️", "Whiplash": "🥁💧😡🎷", "Turist": "🏔️❄️🏃📱", "Mad Max: Fury Road": "🏜️🚛🎸🔥", "Insidan ut": "😀😢😡🧠", "The Big Short": "🏠📉💵🏦", "En man som heter Ove": "👴🚗🐈🏘️", "La La Land": "🎹💃🌃🌴", "Zootropolis": "🐰👮🦊🏙️", "The Square": "⬜🖼️📱🐒", "Borg": "🎾🧊🔥🇸🇪", "Get Out": "☕🥄🏡😨", "Black Panther": "🐆👑🌍💎", "Bohemian Rhapsody": "👑🎤🎸🎹", "Avengers: Endgame": "🦸⏳💎👌", "Joker": "🤡😂😢🚬", "Parasit": "🏠🍑☔🔪", "Once Upon a Time in Hollywood": "🎬🌴🐕🔥", "Tenet": "⏪🔫✈️⏩", "Dune": "🏜️🐛👁️🌙", "No Time to Die": "🕵️🏝️💉👧", "Top Gun: Maverick": "✈️👴🏍️🎯", "Triangle of Sadness": "🛥️🤮💃🏝️", "Barbie": "👱‍♀️💖👠🚗", "Oppenheimer": "🎩⚛️💥🏜️", "Insidan ut 2": "😰🧠🏒👧", "Gladiator II": "⚔️🦈🏛️2️⃣", "King Kong": "🦍🏙️✈️👱‍♀️", "Pinocchio": "🤥👃🐳🧚", "Askungen": "👠🎃🐭🕛", "Peter Pan": "🧚⏰🐊🏴‍☠️", "Prinsessa på vift": "👸🛵🇮🇹🍦", "Hon dansade en sommar": "💃☀️🏊⛪", "Törnrosa": "👸😴🌹🐉", "Frukost på Tiffany's": "💎🥐🐈🗽", "Den stora flykten": "🏍️🕳️⛓️🏃", "Persona": "👩👩🤐🌊", "Bonnie och Clyde": "👫🏦🔫🚗", "Easy Rider": "🏍️🇺🇸🌵🎶", "Utvandrarna": "👨‍👩‍👧‍👦🚢🇸🇪🇺🇸", "A Clockwork Orange": "🍊⏰🥛👁️", "Den siste mohikanen": "🏹🌲🔫❤️", "Viskningar och rop": "🔴👩👩👩", "Emil i Lönneberga": "👦🥣🔨🐷", "Pippi Långstrump på de sju haven": "👧🐒🏴‍☠️🌊", "Bröderna Lejonhjärta": "👬🌸🐉🔥", "Monty Pythons galna värld": "🥥🏰🐰🏆", "Barry Lyndon": "🕯️🇮🇪🃏🔫", "Annie Hall": "🗽👓🦞💔", "Närkontakt av tredje graden": "🛸🎶🏔️🥔", "Mad Max": "🚓🏍️🇦🇺😡", "Göta kanal": "🚤🏁🌊🇸🇪", "Jönssonligan och Dynamit-Harry": "🧨🍺🎩💰", "Tootsie": "👨👗📺🎭", "Flashdance": "👩‍🏭💃🔥💦", "Snuten i Hollywood": "👮🍌🌴😂", "Indiana Jones och de fördömdas tempel": "🤠🐒🧠🛤️", "Breakfast Club": "🏫5️⃣📚✊", "Goonies": "🗺️👦💀🚲", "Ferris Bueller": "🏫🚫🚗😎", "Offret": "🏠🔥🌳🌊", "Wall Street": "📈💵🐍📱", "Full Metal Jacket": "💣🗣️🚽🔫", "Livet är en schlager": "🎤👩🎶🏆", "Döda poeters sällskap": "📖🏫🕯️🧑‍🏫", "Älskling, jag krympte barnen": "🔬👧🐜🌱", "Edward Scissorhands": "✂️🖤🌳❄️", "Skönheten och odjuret": "👸🌹🦁🕰️", "Thelma & Louise": "👩👩🚗🏜️", "De hänsynslösa": "🔫👔💎👂", "Wayne's World": "🎸📺🚗🤘", "Välkommen Mrs. Doubtfire": "👨👵🧹🔥", "Philadelphia": "⚖️🎀🏥👨‍⚖️", "Speed": "🚌💣🏎️💥", "Léon": "🥛🌱👧🔫", "Heat": "🏦🔫☕🌃", "Babe - den modiga lilla grisen": "🐷🐑🏆👨‍🌾", "Trainspotting": "💉🚽🏃🚂", "Mission: Impossible": "💻🕶️💣🚄", "Will Hunting": "🧹➗🎓🛋️", "La vita è bella": "👨‍👦🇮🇹🎮😢", "Det femte elementet": "🚕👽🔥💎", "Truman Show": "📺👨🌅🎥", "Mulan": "👧⚔️🐉🇨🇳", "American Pie": "🥧😳🎓🇺🇸", "American Beauty": "🌹🛁🏡📹", "Den gröna milen": "⚡🐭🌙👮", "Cast Away": "🏝️🏐✈️🧔", "Memento": "📸🧠⏪💉", "Bridget Jones dagbok": "📔🍷🚬👙", "Amelie från Montmartre": "🇫🇷🥄🎠👩", "Monsters, Inc.": "👹🚪👧😱", "Donnie Darko": "🐰✈️💤⏳", "Lilja 4-ever": "👧👼🏢😢", "Guds stad": "🇧🇷📷🔫🐔", "Kill Bill": "👰🗡️💛💧", "Lost in Translation": "🇯🇵🥃🏨🎤", "Superhjältarna": "🦸👨‍👩‍👧‍👦💪🏝️", "Dagboken": "📔👴👵🌧️", "Brokeback Mountain": "🤠❤️🤠🐑", "Borat": "🇰🇿👍👙🇺🇸", "No Country for Old Men": "💰💇🔫🌵", "Juno": "🤰☎️🍔👟", "WALL-E": "🤖🌱❤️🚀", "Slumdog Millionaire": "🇮🇳❓💰🚂", "Twilight": "🧛❤️🍎🌲", "Black Swan": "🦢🖤💃👄", "Bridesmaids": "👰👗🤢💩", "Hunger Games": "🏹🔥👧🍞", "Berättelsen om Pi": "🐅🚣👦🌊", "Monica Z": "🎤🎷☎️🇸🇪", "Grand Budapest Hotel": "🏨💜🖼️🎂", "Gone Girl": "👩❓💍📔", "The Revenant": "🐻❄️🏹🧔", "Spotlight": "📰⛪🔦🤐", "Star Wars: The Force Awakens": "⚽🤖👩⚔️", "Deadpool": "🔴💀😂🦄", "Sameblod": "🦌👧📏🇸🇪", "Dunkirk": "🏖️💣⛵✈️", "Coco": "💀🎸👵🇲🇽", "A Star Is Born": "⭐🎤🍺❤️", "Gräns": "🛃👃🌲👹", "Knives Out": "🔪🍩🏰🕵️", "Everything Everywhere All at Once": "🥯👁️🧾🌭", "Dune: Part Two": "🏜️🐛⚔️2️⃣", "Wicked": "💚🧹💖🏰", "Att angöra en brygga": "⛵🏝️🦞😤", "Tjorven och Skrållan": "👧👶🐶🏝️", "Elvira Madigan": "🎪❤️🔫🎻", "Äppelkriget": "🍎🧙🇩🇪🇸🇪", "Nybyggarna": "🏡🌽🇺🇸🇸🇪", "Mannen på taket": "🏢🔫🚁👮", "Picassos äventyr": "🎨🇪🇸👨‍🎨🍷", "Repmånad": "💣🌲😩🇸🇪", "Varning för Jönssonligan": "🎩💰1️⃣🚔", "Rasmus på luffen": "👦🎶👣☀️", "Jönssonligan får guldfeber": "🎩🥇🚂💰", "Morrhår och ärtor": "🐈🥫🛒❤️", "Jönssonligan på Mallorca": "🎩🇪🇸💰☀️", "Macken": "⛽👬🔧🎶", "Sunes sommar": "🏕️🚗👨💰", "Drömkåken": "🏠🔨😱💸", "Jägarna": "🔫🦌🌲👮", "Hälsoresan": "🧖🥕⚖️🇸🇪", "Tsatsiki, morsan och polisen": "👦🐙👮🇬🇷", "Livvakterna": "🛡️🔫🚗👨", "Masjävlar": "🎂🏡🍺🇸🇪", "Arn: Tempelriddaren": "⚔️✝️🐴🏜️", "Sune i Grekland": "👨‍👩‍👧‍👦🇬🇷✈️☀️", "En underbar jävla jul": "🎄👨❤️👨", "Solsidan": "🏡🦷🎄⛵", "Den lilla sjöjungfrun": "🧜‍♀️🦀🐙🎵" };
+  const F = `Casablanca|1942|Michael Curtiz|En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.
+Citizen Kane|1941|Orson Welles|En reporter försöker förstå vad en tidningskungs sista ord betydde.
+Bambi|1942|David Hand|En rådjurskid växer upp i skogen och förlorar sin mamma.
+Trollkarlen från Oz|1939|Victor Fleming|En virvelstorm för en flicka från Kansas till ett land med en gul väg.
+Borta med vinden|1939|Victor Fleming|En bortskämd plantageägardotter kämpar sig genom amerikanska inbördeskriget.
+Snövit och de sju dvärgarna|1937|David Hand|En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.
+Moderna tider|1936|Charlie Chaplin|En luffare fastnar bland kugghjulen vid det löpande bandet.
+Livet är underbart|1946|Frank Capra|En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.
+Singin' in the Rain|1952|Stanley Donen och Gene Kelly|En stumfilmsstjärna dansar med paraply när Hollywood får ljud.
+Fönstret åt gården|1954|Alfred Hitchcock|En fotograf med benet i gips tror att grannen mitt emot är en mördare.
+Lady och Lufsen|1955|Clyde Geronimi m.fl.|En fin cockerspaniel och en gatuhund delar en tallrik spagetti.
+Det sjunde inseglet|1957|Ingmar Bergman|En riddare spelar schack mot döden under pesten.|S
+Smultronstället|1957|Ingmar Bergman|En gammal professor åker bil till Lund för att bli hedersdoktor och minns sin ungdom.|S
+12 edsvurna män|1957|Sidney Lumet|En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.
+I hetaste laget|1959|Billy Wilder|Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.
+Ben-Hur|1959|William Wyler|En judisk furste blir slav och hämnas i en hästkapplöpning med vagnar.
+Psycho|1960|Alfred Hitchcock|En kvinna på flykt med stulna pengar tar in på fel motell och duschar.
+Pongo och de 101 dalmatinerna|1961|Wolfgang Reitherman m.fl.|En modegalen skurk vill göra päls av prickiga valpar.
+West Side Story|1961|Robert Wise och Jerome Robbins|Romeo och Julia flyttas till två gatugäng i New York.
+Lawrence av Arabien|1962|David Lean|En brittisk officer leder ett uppror i öknen under första världskriget.
+Agent 007 med rätt att döda|1962|Terence Young|En brittisk spion skickas till Jamaica i sin allra första biofilm.
+Fåglarna|1963|Alfred Hitchcock|En kuststad attackeras av måsar och kråkor.
+Mary Poppins|1964|Robert Stevenson|En barnflicka landar med paraply hos en familj i London.
+Goldfinger|1964|Guy Hamilton|En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.
+Sound of Music|1965|Robert Wise|En nunna blir guvernant åt sju barn som lär sig sjunga i Österrike.
+Den gode, den onde, den fule|1966|Sergio Leone|Tre revolvermän jagar samma begravda guldskatt.
+Djungelboken|1967|Wolfgang Reitherman|En pojke uppfostrad av vargar får lära sig ta det lugnt av en björn.
+Mandomsprovet|1967|Mike Nichols|En nyutexaminerad ung man förförs av en äldre gift kvinna.
+2001: Ett rymdäventyr|1968|Stanley Kubrick|En skeppsdator vägrar öppna dörren på väg mot Jupiter.
+Apornas planet|1968|Franklin J. Schaffner|En astronaut kraschar där människan är boskap och hittar en förstörd staty.
+Aristocats|1970|Wolfgang Reitherman|En kattfamilj i Paris ska ärva allt, men betjänten vill annat.
+En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|S
+Gudfadern|1972|Francis Ford Coppola|Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.
+Exorcisten|1973|William Friedkin|Två präster försöker driva ut en demon ur en tolvårig flicka.
+Blåsningen|1973|George Roy Hill|Två lurendrejare bygger upp en falsk spelhåla för att lura en gangster.
+Robin Hood|1973|Wolfgang Reitherman|En räv stjäl från de rika i Disneys tecknade version.
+Gökboet|1975|Milos Forman|En fånge spelar galen och hamnar i krig med en iskall sjuksköterska.
+Hajen|1975|Steven Spielberg|En polischef på en badö inser att de skulle ha behövt en större båt.
+Rocky|1976|John G. Avildsen|En okänd boxare i Philadelphia får chansen mot världsmästaren.
+Taxi Driver|1976|Martin Scorsese|En sömnlös krigsveteran kör på nätterna i New York och pratar med spegeln.
+Stjärnornas krig|1977|George Lucas|En bondpojke från en ökenplanet räddar en prinsessa och spränger en rymdstation.
+Saturday Night Fever|1977|John Badham|Ett butiksbiträde i Brooklyn är kung på dansgolvet.
+Grease|1978|Randal Kleiser|En skötsam flicka och en raggare möts igen på high school efter sommarlovet.
+Stålmannen|1978|Richard Donner|En reporter i glasögon kan flyga och kommer från en sprängd planet.
+Alien|1979|Ridley Scott|Besättningen på ett fraktskepp får ombord något som kläcks ur ett bröst.
+Apocalypse Now|1979|Francis Ford Coppola|En kapten åker uppför en flod i Vietnamkriget för att döda en överste.
+Ett päron till farsa|1983|Harold Ramis|En familj bilar genom hela USA till en nöjespark som visar sig vara stängd.
+Life of Brian|1979|Terry Jones|En man föds i stallet bredvid och misstas för Messias.
+Rymdimperiet slår tillbaka|1980|Irvin Kershner|En hjälte tränar i ett träsk och får veta vem hans pappa är.
+The Shining|1980|Stanley Kubrick|En författare vaktar ett tomt hotell över vintern med sin fru och son.
+Sällskapsresan|1980|Lasse Åberg|En flygrädd man reser till Gran Canaria över jul.|S
+Jakten på den försvunna skatten|1981|Steven Spielberg|En arkeolog med piska tävlar med nazister om förbundsarken.
+E.T.|1982|Steven Spielberg|En pojke gömmer en utomjording som vill ringa hem.
+Blade Runner|1982|Ridley Scott|En polis jagar konstgjorda människor i ett regnigt Los Angeles.
+Fanny och Alexander|1982|Ingmar Bergman|Två syskon i Uppsala får en sträng biskop till styvfar.|S
+G som i gemenskap|1983|Staffan Hildebrand|Unga musiker i Stockholm väljer mellan bandet och karriären.|S
+Scarface|1983|Brian De Palma|En kubansk flykting blir knarkkung i Miami.
+Ghostbusters|1984|Ivan Reitman|Tre sparkade forskare startar en firma som fångar spöken i New York.
+Terminator|1984|James Cameron|En robot från framtiden skickas för att döda en servitris.
+Karate Kid|1984|John G. Avildsen|En mobbad tonåring lär sig slåss genom att vaxa bilar.
+Ronja Rövardotter|1984|Tage Danielsson|Två barn från fientliga klaner blir vänner i skogen.|S
+Tillbaka till framtiden|1985|Robert Zemeckis|En tonåring åker bil till sina föräldrars skoltid.
+Mitt liv som hund|1985|Lasse Hallström|En pojke skickas till släktingar i Småland och tänker på Lajka.|S
+Sällskapsresan 2: Snowroller|1985|Lasse Åberg|En tafatt svensk åker på skidsemester i Alperna.|S
+Top Gun|1986|Tony Scott|En kaxig stridspilot tävlar om att bli bäst på flygskolan.
+Aliens|1986|James Cameron|En överlevande återvänder med marinsoldater till en koloni full av monster.
+Dirty Dancing|1987|Emile Ardolino|En läkardotter lär sig dansa av hotellets instruktör på semestern.
+Die Hard|1988|John McTiernan|En barfota polis slåss mot tjuvar i en skyskrapa på julafton.
+Rain Man|1988|Barry Levinson|En bilhandlare reser genom USA med en bror han inte visste fanns.
+S.O.S. En segelsällskapsresa|1988|Lasse Åberg|En tafatt svensk ger sig ut med båt i skärgården.|S
+Den lilla sjöjungfrun|1989|Ron Clements och John Musker|En prinsessa byter bort sin röst mot ett par ben.
+När Harry mötte Sally|1989|Rob Reiner|Två vänner undrar i tolv år om män och kvinnor kan vara bara vänner.
+Batman|1989|Tim Burton|En miljardär i mask möter en skrattande gangster i den första stora filmen om honom.
+Ensam hemma|1990|Chris Columbus|En åttaåring glöms kvar över jul och riggar fällor mot inbrottstjuvar.
+Pretty Woman|1990|Garry Marshall|En affärsman anlitar en prostituerad för en vecka i Los Angeles.
+Maffiabröder|1990|Martin Scorsese|En kille har alltid drömt om att bli gangster och slutar som vittne.
+Terminator 2|1991|James Cameron|Roboten är tillbaka, men nu för att skydda pojken.
+När lammen tystnar|1991|Jonathan Demme|En FBI-elev tar hjälp av en kannibal för att hitta en mördare.
+Den ofrivillige golfaren|1991|Lasse Åberg|En nybörjare får en vecka på sig att lära sig spela arton hål.|S
+Aladdin|1992|Ron Clements och John Musker|En gatupojke hittar en lampa med en pratglad ande.
+Änglagård|1992|Colin Nutley|En kabaretartist ärver en gård i Västergötland och byn upprörs.|S
+Jurassic Park|1993|Steven Spielberg|En nöjespark med klonade urtidsdjur tappar strömmen.
+Schindler's List|1993|Steven Spielberg|En tysk fabrikör räddar över tusen judar undan Förintelsen.
+Måndag hela veckan|1993|Harold Ramis|En väderpresentatör vaknar till samma dag om och om igen.
+Sökarna|1993|Daniel Fridell och Peter Cartriers|Unga killar i Stockholmsförorten hamnar i brott och fängelse.|S
+Lejonkungen|1994|Roger Allers och Rob Minkoff|En unge på savannen flyr efter att hans farbror tagit makten.
+Forrest Gump|1994|Robert Zemeckis|En man på en bänk berättar om sitt liv och en ask choklad.
+Pulp Fiction|1994|Quentin Tarantino|Två yrkesmördare diskuterar hamburgare innan de hämtar en väska.
+Nyckeln till frihet|1994|Frank Darabont|En dömd bankman gräver sig ut bakom en affisch.
+Dum och dummare|1994|Peter Farrelly|Två korkade vänner kör till Aspen med en väska full av pengar.
+Toy Story|1995|John Lasseter|En cowboy blir svartsjuk på en ny rymdleksak.
+Seven|1995|David Fincher|Två poliser jagar en mördare som följer dödssynderna.
+Braveheart|1995|Mel Gibson|En skotte målar ansiktet blått och gör uppror mot England.
+Fargo|1996|Joel Coen|En gravid polischef utreder en misslyckad kidnappning i snön.
+Independence Day|1996|Roland Emmerich|Enorma rymdskepp spränger Vita huset i början av juli.
+Titanic|1997|James Cameron|En fattig konstnär och en överklassflicka förälskar sig på en båt mot New York.
+Men in Black|1997|Barry Sonnenfeld|En polis rekryteras till en hemlig byrå som håller koll på utomjordingar.
+Adam & Eva|1997|Måns Herngren och Hannes Holm|Ett gift par i Stockholm tröttnar efter några år och han är otrogen.|S
+The Big Lebowski|1998|Joel Coen|En bowlande slacker vill ha ersättning för sin matta.
+Rädda menige Ryan|1998|Steven Spielberg|Åtta soldater letar efter en enda man efter landstigningen i Normandie.
+Fucking Åmål|1998|Lukas Moodysson|Två tjejer blir kära i en liten stad i Dalsland.|S
+Matrix|1999|Wachowskis|En hackare väljer det röda pillret.
+Fight Club|1999|David Fincher|En uttråkad kontorist och en tvålförsäljare slåss i källare.
+Sjätte sinnet|1999|M. Night Shyamalan|En pojke ser döda människor och får hjälp av en psykolog.
+Notting Hill|1999|Roger Michell|En bokhandlare i London spiller juice på en filmstjärna.
+Tomten är far till alla barnen|1999|Kjell Sundvall|En kvinna bjuder alla sina ex och deras nya på julafton.|S
+Gladiator|2000|Ridley Scott|En romersk general blir slav och söker hämnd på arenan.
+Tillsammans|2000|Lukas Moodysson|En mamma flyttar in i ett kollektiv i Stockholm 1975.|S
+Jalla! Jalla!|2000|Josef Fares|En parkarbetare ska giftas bort men är redan kär i en svensk.|S
+Shrek|2001|Andrew Adamson och Vicky Jenson|Ett grönt troll räddar en prinsessa för att få sitt träsk tillbaka.
+Härskarringen|2001|Peter Jackson|Nio vänner ger sig av för att förstöra ett smycke, i trilogins första del.
+Harry Potter och de vises sten|2001|Chris Columbus|En föräldralös pojke får veta att han är trollkarl.
+Ocean's Eleven|2001|Steven Soderbergh|En nysläppt tjuv samlar ett gäng för att råna tre kasinon på en natt.
+Catch Me If You Can|2002|Steven Spielberg|En ung bedragare utger sig för att vara pilot, läkare och jurist.
+Spider-Man|2002|Sam Raimi|En blyg elev blir biten på studiebesök och klättrar på väggar, i den första av tre 2000-talsfilmer.
+Grabben i graven bredvid|2002|Kjell Sundvall|En bibliotekarie och en bonde möts på kyrkogården.|S
+Hitta Nemo|2003|Andrew Stanton|En orolig pappa simmar över havet för att få hem sin son.
+Pirates of the Caribbean|2003|Gore Verbinski|En vinglig kapten vill ha tillbaka sitt skepp från en förbannad besättning.
+Love Actually|2003|Richard Curtis|Tio kärlekshistorier i London veckorna före jul.
+Kopps|2003|Josef Fares|En liten polisstation hittar på brott för att slippa läggas ner.|S
+Ondskan|2003|Mikael Håfström|En slagskämpe hamnar på internatskola där äldre elever styr med våld.|S
+Smala Sussie|2003|Ulf Malmros|En kille åker hem till en värmländsk håla för att leta efter sin syster.|S
+Så som i himmelen|2004|Kay Pollak|En världsberömd dirigent flyttar hem och tar över kyrkokören.|S
+Batman Begins|2005|Christopher Nolan|En miljardär tränar hos en hemlig orden och blir maskerad hämnare när allt börjar om.
+Casino Royale|2006|Martin Campbell|En ny blond agent spelar poker mot en terroristbankir i Montenegro.
+The Departed|2006|Martin Scorsese|Polisen har en mullvad i maffian och maffian har en hos polisen i Boston.
+Djävulen bär Prada|2006|David Frankel|En nyutexaminerad journalist blir assistent åt en fruktad modechef.
+Göta kanal 2|2006|Pelle Seth|En båttävlan från åttiotalet får en fortsättning.|S
+Råttatouille|2007|Brad Bird|En gnagare lagar mat på en fin restaurang i Paris.
+Superbad|2007|Greg Mottola|Två skolkompisar ska skaffa sprit till festen med ett uselt falskt id.
+Mamma Mia!|2008|Phyllida Lloyd|En brud på en grekisk ö bjuder tre möjliga pappor till bröllopet.
+The Dark Knight|2008|Christopher Nolan|En clownsminkad anarkist sprider kaos i Gotham.
+Iron Man|2008|Jon Favreau|En vapenmiljardär bygger en flygande rustning i en grotta.
+Låt den rätte komma in|2008|Tomas Alfredson|En mobbad pojke i Blackeberg får en granne som bara kommer ut på natten.|S
+Avatar|2009|James Cameron|En förlamad soldat får en ny blå kropp på en främmande måne.
+Baksmällan|2009|Todd Phillips|Tre vänner vaknar i Las Vegas och har tappat bort brudgummen.
+Upp|2009|Pete Docter|En änkling fäster ballonger i huset och flyger till Sydamerika.
+Inglourious Basterds|2009|Quentin Tarantino|Judiska soldater jagar nazister i ockuperade Frankrike och en biograf brinner.
+Män som hatar kvinnor|2009|Niels Arden Oplev|En journalist och en hackare utreder ett fyrtio år gammalt försvinnande på en ö.|S
+Inception|2010|Christopher Nolan|Tjuvar tar sig in i drömmar för att plantera en tanke.
+The Social Network|2010|David Fincher|En student på Harvard startar en sajt och stäms av sin bästa vän.
+Snabba cash|2010|Daniel Espinosa|En student på Handels finansierar lyxlivet med kokain.|S
+En oväntad vänskap|2011|Olivier Nakache och Éric Toledano|En förlamad rik parisare anställer en kille från förorten som assistent.
+Django Unchained|2012|Quentin Tarantino|En befriad slav blir prisjägare och söker sin fru.
+Skyfall|2012|Sam Mendes|En agent försvarar sin chef i sitt barndomshem i Skottland.
+Palme|2012|Kristina Lindström och Maud Nycander|En dokumentär om en svensk statsminister från uppväxt till mord.|S
+Frost|2013|Chris Buck och Jennifer Lee|En drottning med iskrafter flyr och hennes syster letar efter henne.
+The Wolf of Wall Street|2013|Martin Scorsese|En börsmäklare säljer skräpaktier och festar på en lyxbåt.
+Gravity|2013|Alfonso Cuarón|En astronaut driver ensam i omloppsbana efter en olycka.
+Hundraåringen som klev ut genom fönstret och försvann|2013|Felix Herngren|En mycket gammal man rymmer från äldreboendet på sin födelsedag.|S
+Interstellar|2014|Christopher Nolan|En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.
+Whiplash|2014|Damien Chazelle|En ung trummis drivs till gränsen av sin lärare.
+Turist|2014|Ruben Östlund|En pappa springer ifrån familjen när en lavin närmar sig restaurangen.|S
+Mad Max: Fury Road|2015|George Miller|En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.
+Insidan ut|2015|Pete Docter|Känslorna i en elvaårings huvud tappar kontrollen efter en flytt.
+The Big Short|2015|Adam McKay|Några investerare satsar mot den amerikanska bostadsmarknaden.
+En man som heter Ove|2015|Hannes Holm|En butter änkling patrullerar sitt radhusområde och får nya grannar.|S
+La La Land|2016|Damien Chazelle|En skådespelerska och en jazzpianist dansar ovanför Los Angeles.
+Zootropolis|2016|Byron Howard och Rich Moore|En kaninpolis och en räv löser ett fall i en stad med bara djur.
+The Square|2017|Ruben Östlund|En museichef får sin mobil stulen och en konstfest spårar ur.|S
+Borg|2017|Janus Metz|En iskall svensk tennisspelare möter en hetlevrad amerikan i Wimbledon.|S
+Get Out|2017|Jordan Peele|En ung man följer med hem till flickvännens föräldrar och allt känns fel.
+Black Panther|2018|Ryan Coogler|En kung försvarar ett högteknologiskt land gömt i Afrika.
+Bohemian Rhapsody|2018|Bryan Singer|En sångare med stora framtänder tar sitt band till Live Aid.
+Avengers: Endgame|2019|Anthony och Joe Russo|Hjältar reser i tiden för att få tillbaka halva universum.
+Joker|2019|Todd Phillips|En ensam clown med skrattattacker blir symbol för ett uppror.
+Parasit|2019|Bong Joon-ho|En fattig familj nästlar sig in hos en rik i Seoul.
+Once Upon a Time in Hollywood|2019|Quentin Tarantino|En avdankad tv-skådis och hans stuntman är grannar med Sharon Tate.
+Tenet|2020|Christopher Nolan|En agent försöker stoppa ett krig där kulor går baklänges.
+Dune|2021|Denis Villeneuve|En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.
+No Time to Die|2021|Cary Joji Fukunaga|En pensionerad agent tar ett sista uppdrag från Jamaica.
+Top Gun: Maverick|2022|Joseph Kosinski|En åldrad stridspilot kommer tillbaka som lärare.
+Triangle of Sadness|2022|Ruben Östlund|Två modeller åker på lyxkryssning som slutar i sjösjuka och skeppsbrott.|S
+Barbie|2023|Greta Gerwig|En docka lämnar sin perfekta rosa värld för den riktiga.
+Oppenheimer|2023|Christopher Nolan|En fysiker leder arbetet med den första atombomben.
+Insidan ut 2|2024|Kelsey Mann|En tonåring får ångest som ny känsla i huvudet.
+Gladiator II|2024|Ridley Scott|En ny kämpe går in på Colosseum, med hajar i vattnet.
+King Kong|1933|Merian C. Cooper och Ernest B. Schoedsack|En jätteapa klättrar upp på en skyskrapa i New York.
+Pinocchio|1940|Ben Sharpsteen m.fl.|En trädocka får längre näsa när han ljuger.
+Askungen|1950|Clyde Geronimi m.fl.|En piga tappar skon när klockan slår tolv i Disneys tecknade version.
+Peter Pan|1953|Clyde Geronimi m.fl.|En pojke som aldrig vill bli vuxen slåss mot en kapten med krok, tecknat av Disney.
+Prinsessa på vift|1953|William Wyler|En kunglighet smiter ut och åker vespa genom Rom med en reporter.
+Hon dansade en sommar|1951|Arne Mattsson|En student och en bondflicka badar nakna och förälskar sig på landet.|S
+Törnrosa|1959|Clyde Geronimi m.fl.|En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.
+Frukost på Tiffany's|1961|Blake Edwards|En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.
+Den stora flykten|1963|John Sturges|Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.
+Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|S
+Bonnie och Clyde|1967|Arthur Penn|Ett kärlekspar rånar banker under depressionen.
+Easy Rider|1969|Dennis Hopper|Två män kör motorcykel genom USA för att hitta friheten.
+Utvandrarna|1971|Jan Troell|En fattig familj från Småland tar båten till Amerika.|S
+A Clockwork Orange|1971|Stanley Kubrick|En våldsam ungdom som älskar Beethoven tvingas se på film med uppspärrade ögon.
+Den siste mohikanen|1992|Michael Mann|En man uppfostrad av indianer räddar en officers döttrar 1757.
+Viskningar och rop|1972|Ingmar Bergman|Tre systrar i ett rött hus när en av dem ligger för döden.|S
+Emil i Lönneberga|1971|Olle Hellbom|En pojke fastnar med huvudet i en soppskål.|S
+Pippi Långstrump på de sju haven|1970|Olle Hellbom|Världens starkaste flicka räddar sin pappa från sjörövare.|S
+Bröderna Lejonhjärta|1977|Olle Hellbom|Två syskon möts efter döden i en körsbärsdal.|S
+Monty Pythons galna värld|1975|Terry Gilliam och Terry Jones|Riddare utan hästar slår kokosnötter mot varandra och letar efter en bägare.
+Barry Lyndon|1975|Stanley Kubrick|En irländsk äventyrare tar sig upp i 1700-talets överklass i levande ljus.
+Annie Hall|1977|Woody Allen|En neurotisk komiker i New York funderar på varför det tog slut.
+Närkontakt av tredje graden|1977|Steven Spielberg|En elektriker bygger ett berg av potatismos efter att ha sett ljus på himlen.
+Mad Max|1979|George Miller|En polis hämnas på ett motorcykelgäng i ett förfallet Australien.
+Göta kanal|1981|Hans Iveberg|Två båtföretag gör upp genom en kapplöpning mellan slussarna.|S
+Jönssonligan och Dynamit-Harry|1982|Mikael Ekman|En tjuv med perfekta planer får hjälp av en berusad sprängare.|S
+Tootsie|1982|Sydney Pollack|En arbetslös skådespelare klär sig till kvinna och blir såpastjärna.
+Flashdance|1983|Adrian Lyne|En svetsare drömmer om att komma in på balettskolan.
+Snuten i Hollywood|1984|Martin Brest|En pratglad polis från Detroit letar mördare bland de rika i Los Angeles.
+Indiana Jones och de fördömdas tempel|1984|Steven Spielberg|En äventyrare med hatt åker gruvvagn under ett palats i Indien.
+Breakfast Club|1985|John Hughes|Fem elever sitter kvarsittning en lördag.
+Goonies|1985|Richard Donner|Ett gäng barn hittar en piratkarta på vinden.
+Ferris Bueller|1986|John Hughes|En elev skolkar och lånar kompisens pappas röda Ferrari.
+Offret|1986|Andrej Tarkovskij|En man på Gotland lovar bränna ner sitt hus om kriget uteblir.|S
+Wall Street|1987|Oliver Stone|En ung mäklare får höra av en finanshaj att girighet är bra.
+Full Metal Jacket|1987|Stanley Kubrick|En skrikande sergeant drillar rekryter inför Vietnam.
+Livet är en schlager|2000|Susanne Bier|En schlagertokig mamma skickar in en låt till Melodifestivalen som inte är hennes.|S
+Döda poeters sällskap|1989|Peter Weir|En lärare får eleverna att ställa sig på katedern.
+Älskling, jag krympte barnen|1989|Joe Johnston|En uppfinnare råkar göra ungarna mindre än myror.
+Edward Scissorhands|1990|Tim Burton|En blek ung man med vassa verktyg som händer klipper häckar i en förort.
+Skönheten och odjuret|1991|Gary Trousdale och Kirk Wise|En bokälskande flicka bor i ett slott med talande porslin, i Disneys tecknade version.
+Thelma & Louise|1991|Ridley Scott|Två väninnor på flykt kör en öppen bil mot en ravin.
+De hänsynslösa|1992|Quentin Tarantino|Tjuvar med färger som namn misstänker en tjallare efter en kupp.
+Wayne's World|1992|Penelope Spheeris|Två hårdrockare sänder tv från källaren och sjunger Queen i bilen.
+Välkommen Mrs. Doubtfire|1993|Chris Columbus|En skild pappa klär ut sig till barnflicka för att träffa sina ungar.
+Philadelphia|1993|Jonathan Demme|En advokat med aids stämmer byrån som sparkat honom.
+Speed|1994|Jan de Bont|En buss sprängs om den kör för långsamt.
+Léon|1994|Luc Besson|En yrkesmördare som dricker mjölk tar hand om grannflickan.
+Heat|1995|Michael Mann|En polis och en rånare dricker kaffe innan de försöker döda varandra.
+Babe - den modiga lilla grisen|1995|Chris Noonan|En kulting på en bondgård lär sig valla får.
+Trainspotting|1996|Danny Boyle|En heroinist i Edinburgh försöker välja livet.
+Mission: Impossible|1996|Brian De Palma|En agent hänger i en vajer ovanför ett datarum.
+Will Hunting|1997|Gus Van Sant|En städare löser matteproblem på universitetets tavla.
+La vita è bella|1997|Roberto Benigni|En pappa låtsas att koncentrationslägret är en lek för sin son.
+Det femte elementet|1997|Luc Besson|En taxichaufför i framtiden får en orangehårig kvinna genom taket.
+Truman Show|1998|Peter Weir|En man upptäcker att hela hans liv är ett tv-program.
+Mulan|1998|Tony Bancroft och Barry Cook|En kinesisk flicka klär ut sig till soldat i tecknad version.
+American Pie|1999|Paul Weitz|Fyra killar lovar att bli av med oskulden före balen, och en bakelse får lida.
+American Beauty|1999|Sam Mendes|En medelålders förortspappa drömmer om dotterns kompis i rosenblad.
+Den gröna milen|1999|Frank Darabont|En jätte med helande händer väntar på elektriska stolen.
+Cast Away|2000|Robert Zemeckis|En man på en öde ö blir bästa vän med en volleyboll.
+Memento|2000|Christopher Nolan|En man utan närminne tatuerar in ledtrådar medan filmen går baklänges.
+Bridget Jones dagbok|2001|Sharon Maguire|En singel i London räknar kilon, cigaretter och män.
+Amelie från Montmartre|2001|Jean-Pierre Jeunet|En servitris i Paris gör i hemlighet andra människor lyckliga.
+Monsters, Inc.|2001|Pete Docter|Håriga varelser samlar skrik från barn, tills en flicka följer med in.
+Donnie Darko|2001|Richard Kelly|En tonåring får besked av en kanin att världen snart går under.
+Lilja 4-ever|2002|Lukas Moodysson|En övergiven flicka från forna Sovjet luras till Malmö.|S
+Guds stad|2002|Fernando Meirelles|En ung fotograf växer upp bland gäng i Rio de Janeiro.
+Kill Bill|2003|Quentin Tarantino|En brud i gul dräkt vaknar ur koma och skriver en dödslista, i första delen.
+Lost in Translation|2003|Sofia Coppola|En trött filmstjärna och en ung kvinna möts på ett hotell i Tokyo.
+Superhjältarna|2004|Brad Bird|En familj med hemliga krafter tvingas leva som en vanlig förortsfamilj.
+Dagboken|2004|Nick Cassavetes|En gammal man läser om en sommarkärlek för en kvinna som glömt.
+Brokeback Mountain|2005|Ang Lee|Två cowboys vallar får och blir kära 1963.
+Borat|2006|Larry Charles|En reporter från Kazakstan reser genom USA i grön baddräkt.
+No Country for Old Men|2007|Joel och Ethan Coen|En mördare med konstig frisyr singlar slant om folks liv i Texas.
+Juno|2007|Jason Reitman|En sextonåring blir gravid och väljer adoptivföräldrar ur en annons.
+WALL-E|2008|Andrew Stanton|En ensam städrobot blir kär i en vit och modern robot.
+Slumdog Millionaire|2008|Danny Boyle|En fattig kille i Mumbai misstänks för fusk i en frågesport.
+Twilight|2008|Catherine Hardwicke|En ny elev blir kär i en blek kille som glittrar i solen.
+Black Swan|2010|Darren Aronofsky|En ballerina tappar greppet när hon får huvudrollen.
+Bridesmaids|2011|Paul Feig|En vän till bruden förstör allt, bland annat en provning av klänningar.
+Hunger Games|2012|Gary Ross|En bågskytt anmäler sig frivilligt i systerns ställe till en dödlig tv-tävling.
+Berättelsen om Pi|2012|Ang Lee|En pojke delar livbåt med en tiger.
+Monica Z|2013|Per Fly|En telefonist från Hagfors blir jazzstjärna i New York och Stockholm.|S
+Grand Budapest Hotel|2014|Wes Anderson|En concierge i lila uniform anklagas för mord i rosa kulisser.
+Gone Girl|2014|David Fincher|En fru försvinner på bröllopsdagen och alla misstänker maken.
+The Revenant|2015|Alejandro G. Iñárritu|En pälsjägare överlever en björn och kryper genom snön efter hämnd.
+Spotlight|2015|Tom McCarthy|Reportrar i Boston avslöjar övergrepp inom kyrkan.
+Star Wars: The Force Awakens|2015|J.J. Abrams|En skrotsamlare och en avhoppad soldat hittar en rund robot.
+Deadpool|2016|Tim Miller|En hjälte i rött svär och pratar med publiken.
+Sameblod|2016|Amanda Kernell|En renskötarflicka lämnar allt för att bli svensk på trettiotalet.|S
+Dunkirk|2017|Christopher Nolan|Hundratusentals soldater väntar på småbåtar vid en fransk strand.
+Coco|2017|Lee Unkrich|En gitarrspelande pojke hamnar i de dödas land i Mexiko.
+A Star Is Born|2018|Bradley Cooper|En alkoholiserad rocksångare upptäcker en servitris som kan sjunga.
+Gräns|2018|Ali Abbasi|En tulltjänsteman kan lukta sig till skuld och möter någon som liknar henne.|S
+Knives Out|2019|Rian Johnson|En detektiv med sydstatsdialekt utreder en rik deckarförfattares död.
+Everything Everywhere All at Once|2022|Daniel Kwan och Daniel Scheinert|En tvättomatsägare deklarerar och räddar multiversum.
+Dune: Part Two|2024|Denis Villeneuve|En ung ledare rider sandmask och startar ett heligt krig.
+Wicked|2024|Jon M. Chu|En grön student delar rum med en populär blondin på trollkarlsskolan.
+Att angöra en brygga|1965|Tage Danielsson|Ett sällskap försöker lägga till vid en ö för att äta kräftor, men båten vill inte.|S
+Tjorven och Skrållan|1965|Olle Hellbom|En rund flicka på Saltkråkan får sällskap av ett litet barn.|S
+Elvira Madigan|1967|Bo Widerberg|En lindanserska rymmer med en löjtnant till Mozarts musik.|S
+Äppelkriget|1971|Tage Danielsson|Ett sällskap med trollkrafter stoppar en tysk nöjespark i Österlen.|S
+Nybyggarna|1972|Jan Troell|En småländsk familj röjer mark i Minnesota i den andra filmen om dem.|S
+Mannen på taket|1976|Bo Widerberg|En helikopter störtar på Odenplan när en prickskytt jagar poliser.|S
+Picassos äventyr|1978|Tage Danielsson|En helt påhittad levnadsteckning om en berömd spansk målare, nästan utan ord.|S
+Repmånad|1979|Lasse Åberg|Ett omaka gäng män kallas in till det militära för att öva i skogen.|S
+Varning för Jönssonligan|1981|Jonas Cornell|En tjuv med perfekta planer drar igång den första av många kupper med Vanheden och Rocky.|S
+Rasmus på luffen|1981|Olle Hellbom|En pojke rymmer från barnhemmet och träffar en man med dragspel.|S
+Jönssonligan får guldfeber|1984|Mikael Ekman|En kuppmakare ska stjäla guld från tåg, i den tredje filmen om honom.|S
+Morrhår och ärtor|1986|Gösta Ekman|En skvallrig mammas pojke ljuger ihop ett spännande liv för att imponera på en kvinna.|S
+Jönssonligan på Mallorca|1989|Mikael Ekman|Tre tjuvar åker på charter och jagar pengar i solen.|S
+Macken|1990|Claes Eriksson|Två bröder driver bensinstation med sång och skruvade kunder, efter en tv-serie.|S
+Sunes sommar|1993|Stephan Apelgren|En familj på semester med en pappa som till varje pris vill spara pengar.|S
+Drömkåken|1993|Peter Dalle|En familj köper ett fallfärdigt hus och hantverkarna blir aldrig klara.|S
+Jägarna|1996|Kjell Sundvall|En polis flyttar hem till Norrbotten och utreder tjuvskytte på renar.|S
+Hälsoresan|1999|Lasse Åberg|En tafatt svensk checkar in på ett spa där man ska äta lite och må bra.|S
+Tsatsiki, morsan och polisen|1999|Ella Lemhagen|En pojke med rockbasist till mamma drömmer om sin pappa, en grekisk bläckfiskfiskare.|S
+Livvakterna|2001|Anders Nilsson|Polisen Johan Falk skyddar en företagare från utpressare i Göteborg.|S
+Masjävlar|2004|Maria Blom|En Stockholmsbo åker hem till Dalarna för pappans sjuttioårsfest.|S
+Arn: Tempelriddaren|2007|Peter Flinth|En västgötsk munkelev skickas till Jerusalem som straff för en förbjuden kärlek.|S
+Sune i Grekland|2012|Hannes Holm|En snål pappa tar familjen på all inclusive.|S
+En underbar jävla jul|2015|Helena Bergström|Två killar berättar vid julbordet att de väntar barn, och svärfar tappar fattningen.|S
+Solsidan|2017|Felix Herngren och Måns Herngren|En nyskild tandläkare i Saltsjöbaden firar en rörig jul, efter en tv-serie.|S`.split("\n").map((r) => {
+    const [t, y, d, c, s] = r.split("|");
+    return { t, y: +y, d, c, s: !!s, a: SK[t] || "", e: EM[t] };
+  });
+  const app = document.getElementById("app"), K = "premiaret-v1";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt() + ";");
+  const las = (k, d) => {
+    var _a2;
+    try {
+      return (_a2 = JSON.parse(localStorage.getItem(k))) != null ? _a2 : d;
+    } catch {
+      return d;
+    }
+  }, spara = (k, v) => {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch {
+    }
+  };
+  const FAM = /* @__PURE__ */ new Set(["Bambi", "Trollkarlen från Oz", "Snövit och de sju dvärgarna", "Lady och Lufsen", "Pongo och de 101 dalmatinerna", "Mary Poppins", "Sound of Music", "Djungelboken", "Aristocats", "Robin Hood", "Stjärnornas krig", "E.T.", "Ghostbusters", "Karate Kid", "Ronja Rövardotter", "Tillbaka till framtiden", "Den lilla sjöjungfrun", "Ensam hemma", "Aladdin", "Lejonkungen", "Toy Story", "Shrek", "Harry Potter och de vises sten", "Hitta Nemo", "Pirates of the Caribbean", "Råttatouille", "Mamma Mia!", "Upp", "Frost", "Insidan ut", "Zootropolis", "Barbie", "Insidan ut 2", "Pinocchio", "Askungen", "Peter Pan", "Törnrosa", "Emil i Lönneberga", "Tjorven och Skrållan", "Rasmus på luffen", "Sunes sommar", "Sune i Grekland", "Tsatsiki, morsan och polisen", "Pippi Långstrump på de sju haven", "Bröderna Lejonhjärta", "Goonies", "Älskling, jag krympte barnen", "Skönheten och odjuret", "Välkommen Mrs. Doubtfire", "Babe - den modiga lilla grisen", "Mulan", "Monsters, Inc.", "Superhjältarna", "WALL-E", "Coco", "Wicked", "Sällskapsresan", "Star Wars: The Force Awakens"]);
+  const PACK = { alla: ["Alla filmer", () => 1], nya: ["Från 1980", (f) => f.y >= 1980], atti: ["80- och 90-tal", (f) => f.y >= 1980 && f.y < 2e3], gamla: ["Före 1980", (f) => f.y < 1980], sv: ["Svenska", (f) => f.s], fam: ["Familj", (f) => FAM.has(f.t)] };
+  let S, sluta = 0;
+  const start = () => ({ fas: "start", namn: ["Lag 1", "Lag 2"], mal: 7, pack: "alla" });
+  const blanda = (a) => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const ratt = (kort, g, y) => (g === 0 || F[kort[g - 1]].y <= y) && (g === kort.length || F[kort[g]].y >= y);
+  const stoppaIn = (kort, i) => {
+    let g = 0;
+    while (g < kort.length && F[kort[g]].y <= F[i].y) g++;
+    kort.splice(g, 0, i);
+  };
+  const P = () => S.sp[S.tur], solo = () => S.sp.length === 1;
+  const A = {
+    bort: (i) => S.namn.splice(i, 1),
+    till: () => S.namn.push("Lag " + (S.namn.length + 1)),
+    mal: (i) => S.mal = +i,
+    pack: (i) => S.pack = i,
+    borja: borja2,
+    redo: () => S.fas = "gissa",
+    lucka: (i) => {
+      if (S.fas === "utmana") S.utg = +i;
+      else S.g = +i;
+    },
+    titel: () => S.visad = true,
+    mer: () => S.mer = true,
+    byt: () => {
+      P().stj--;
+      const n = S.nu;
+      nyttKort2();
+      S.kast.push(n);
+      if (S.fas === "skicka") S.fas = "gissa";
+    },
+    kop: () => {
+      P().stj -= 3;
+      S.kopt = true;
+      avgor2();
+    },
+    las: () => {
+      if (S.sp.some((p, i) => i !== S.tur && p.stj > 0)) S.fas = "utmana";
+      else avgor2();
+    },
+    ut: (i) => {
+      S.ut = S.ut === +i ? null : +i;
+      S.utg = null;
+    },
+    avgor: avgor2,
+    stj: () => S.stj = !S.stj,
+    nasta: nasta2,
+    sluta: () => {
+      if (!sluta) {
+        sluta = 1;
+        return;
+      }
+      sluta = 0;
+      S = { ...start(), namn: S.namn, mal: S.mal, pack: S.pack };
+    },
+    igen: () => {
+      S = { ...start(), namn: S.namn, mal: S.mal, pack: S.pack };
+    }
+  };
+  const b = (a, t, o = "") => {
+    const [f, v] = a.split(":");
+    return `<button id="${a.replace(":", "-")}" data-a="${f}" data-v="${v != null ? v : ""}" ${o}>${t}</button>`;
+  };
+  const tryckt = (x) => `aria-pressed="${!!x}"`;
+  const stj = (n) => n === 1 ? "1 stjärna" : n + " stjärnor";
+  const plats = (k, g) => g === 0 ? "Före " + F[k[0]].y : g === k.length ? "Efter " + F[k[g - 1]].y : F[k[g - 1]].y === F[k[g]].y ? "Samma år, " + F[k[g]].y : `Mellan ${F[k[g - 1]].y} och ${F[k[g]].y}`;
+  const stallning = () => `<div class="st">${S.sp.map((p, i) => `<div class="${i === S.tur ? "nu" : ""}"><b>${esc(p.n)}</b>${p.kort.length}${solo() ? " filmer" : " av " + S.mal}, ${stj(p.stj)}${solo() ? ", " + S.liv + " liv" : ""}</div>`).join("")}</div>`;
+  const duk = (h) => `<div class="scen"><div class="duk">${h}</div></div>`;
+  const fot = (h) => `<div class="fot">${h}</div>`;
+  const avsl = () => `<p>${b("sluta", sluta ? "Tryck igen för att avsluta spelet" : "Avsluta spelet", 'class="liten"')}</p>`;
+  const V = {
+    start: () => duk(`<h1>Premiäråret</h1><p>Vilken film är det, och när kom den?</p>`) + natHtml() + `<label>Vilka spelar?</label>${S.namn.map((n, i) => `<div class="nam"><input id="n${i}" data-n="${i}" maxlength="16" aria-label="Namn ${i + 1}" value="${esc(n)}">${S.namn.length > 1 ? b("bort:" + i, "Ta bort") : ""}</div>`).join("")}
+ ${S.namn.length < 6 ? b("till", "Lägg till lag") : ""}
+ ${S.namn.length > 1 ? `<label>Först till</label><div class="rad">${[5, 7, 10].map((m) => b("mal:" + m, m + " filmer", tryckt(S.mal === m))).join("")}</div>` : `<p>Ensam spelar du på tre liv. Bäst hittills: ${las(K + "-bast", 0)} filmer.</p>`}
+ <label>Filmer</label><div class="rad">${Object.entries(PACK).map(([k, [t, f]]) => b("pack:" + k, `${t} (${F.filter(f).length})`, tryckt(S.pack === k))).join("")}</div>
+ <h2 style="margin-top:30px">Så går det till</h2>
+ <p>Läs ledtråden högt och lägg filmen på rätt plats i din tidslinje. Ligger den rätt får du behålla den.</p>
+ <p>Säg titeln innan facit visas så får du en stjärna. En stjärna byter film eller utmanar någon annans svar. Tre stjärnor köper kortet direkt.</p>
+ <p class="liten">Åren är när filmen först hade premiär, inte när den kom till Sverige.</p>` + fot(b("borja", "Börja spela", 'class="go"')),
+    skicka: () => stallning() + duk(`<p>Skicka mobilen till</p><h2>${esc(P().n)}</h2>`) + remsa2(P().kort) + avsl() + fot(b("redo", "Visa ledtråden", 'class="go"')),
+    gissa: () => {
+      const f = F[S.nu], p = P();
+      return stallning() + duk((S.visad ? `<h2>${esc(f.t)}</h2>` : "") + `<p class="em">${f.e}</p><p>${esc(f.c)}</p>` + (S.mer ? `<p class="mer">Regi: ${esc(f.d)}${f.a ? ". Med " + esc(f.a) : ""}</p>` : "")) + `<div class="rad liten">${S.mer ? "" : b("mer", "Regissör och skådespelare")}${b("titel", S.visad ? "Titeln visas" : "Visa titeln, ingen stjärna", S.visad ? "disabled" : "")}${b("byt", "Byt film, 1 stjärna", p.stj < 1 ? "disabled" : "")}${b("kop", "Köp kortet, 3 stjärnor", p.stj < 3 ? "disabled" : "")}</div>
+ ${remsa2(p.kort, 1)}${avsl()}` + fot(b("las", S.g == null ? "Välj var filmen ska ligga" : "Lås svaret: " + plats(p.kort, S.g).toLowerCase(), 'class="go"' + (S.g == null ? " disabled" : "")));
+    },
+    utmana: () => {
+      const p = P();
+      return stallning() + duk(`<p>${esc(p.n)} svarar</p><h2>${plats(p.kort, S.g)}</h2><p>${esc(F[S.nu].c)}</p>`) + `<p>Tror någon annat? Det kostar en stjärna, men är svaret fel och du har rätt tar du filmen.</p><div class="rad">${S.sp.map((q, i) => i === S.tur || q.stj < 1 ? "" : b("ut:" + i, esc(q.n) + " utmanar", tryckt(S.ut === i))).join("")}</div>${S.ut != null ? remsa2(p.kort, 1) : ""}` + fot(b("avgor", S.ut == null ? "Ingen utmanar, visa facit" : S.utg == null ? "Välj en annan plats" : "Visa facit", 'class="go"' + (S.ut != null && S.utg == null ? " disabled" : "")));
+    },
+    facit: () => {
+      const f = F[S.nu], p = P();
+      return stallning() + duk(`<div class="ar">${f.y}</div><h2>${esc(f.t)}</h2><p style="font-size:16px">Regi: ${esc(f.d)}</p>`) + `<h2>${S.kopt ? "Köpt!" : S.ok ? "Rätt!" : S.stal ? esc(S.sp[S.ut].n) + " tar filmen!" : "Fel plats"}</h2><p>${S.ok ? esc(p.n) + " behåller filmen." : S.stal ? "Utmaningen satt." : "Filmen läggs undan."}</p>
+ ${S.visad || S.kopt ? "" : b("stj", S.stj ? "Titeln var rätt, en stjärna till" : "Sa " + esc(p.n) + " rätt titel? Ge en stjärna", tryckt(S.stj))}${remsa2(S.stal ? S.sp[S.ut].kort : p.kort)}` + fot(b("nasta", "Nästa", 'class="go"'));
+    },
+    slut: () => {
+      const m = Math.max(...S.sp.map((p) => p.kort.length)), v = S.sp.filter((p) => p.kort.length === m);
+      return duk(solo() ? `<div class="ar">${m}</div><h2>filmer i rätt ordning</h2><p>${S.rekord ? "Nytt rekord!" : "Bäst hittills: " + las(K + "-bast", 0)}</p>` : `<p>${v.length > 1 ? "Delad seger" : "Vinnare"}</p><h2>${v.map((p) => esc(p.n)).join(" och ")}</h2>`) + S.sp.slice().sort((a, b2) => b2.kort.length - a.kort.length).map((p) => `<h2>${esc(p.n)}</h2>${remsa2(p.kort)}`).join("") + fot(b("igen", "Spela igen", 'class="go"'));
+    }
+  };
+  const HAMTA = (u) => new Promise((o, n) => {
+    const s = document.createElement("script");
+    s.src = u;
+    s.onload = o;
+    s.onerror = () => n(Error("nät"));
+    document.head.append(s);
+  });
+  const LOKAL = location.hostname === "127.0.0.1" && new URLSearchParams(location.search).get("b");
+  const SERVRAR = LOKAL ? [LOKAL, LOKAL, LOKAL] : ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://mqtt.eclipseprojects.io:443/mqtt"];
+  const BORJAN = ["ABCDEFGH", "KLMNPRST", "UVXY"], TECKEN = "ABCDEFGHKLMNPRSTUVXYZ";
+  const slump = (s) => s[Math.floor(Math.random() * s.length)];
+  const amne = (kod, d) => `premiaret-yv7/${kod}/${d}`;
+  const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
+  const TIDER = [30, 60, 90];
+  let H, M, kopp, tvHtml = "", natfel = "";
+  async function anslut(nr, pa) {
+    if (!self.mqtt) await HAMTA("mqtt.min.js");
+    return new Promise((o, n) => {
+      const k = mqtt.connect(SERVRAR[nr], { clientId: "pr" + Math.random().toString(36).slice(2, 14), connectTimeout: 7e3, reconnectPeriod: 2e3, keepalive: 20 });
+      const t = setTimeout(() => {
+        k.end(true);
+        n(Error("nät"));
+      }, 8e3);
+      k.on("message", (a, m) => {
+        let d;
+        try {
+          d = JSON.parse(m.toString());
+        } catch {
+          return;
+        }
+        if (d && typeof d === "object") try {
+          pa(d);
+        } catch (e) {
+          console.warn("hoppade över ett trasigt meddelande");
+        }
+      });
+      k.on("connect", () => {
+        clearTimeout(t);
+        o(k);
+      });
+      k.on("error", () => {
+      });
+    });
+  }
+  const norm = (s) => s.toLowerCase().replace(/&/g, "och").normalize("NFD").replace(/[^a-z0-9 ]/g, " ").replace(/\b(the|och|and)\b/g, " ").replace(/\s+/g, " ").trim();
+  const avst = (a, b2) => {
+    let r = [...Array(b2.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) {
+      let f = r[0];
+      r[0] = i;
+      for (let j = 1; j <= b2.length; j++) {
+        const x = r[j];
+        r[j] = Math.min(r[j] + 1, r[j - 1] + 1, f + (a[i - 1] !== b2[j - 1]));
+        f = x;
+      }
+    }
+    return r[b2.length];
+  };
+  const ALT = { "Stjärnornas krig": "star wars|a new hope", "Rymdimperiet slår tillbaka": "empire strikes back", "Härskarringen": "sagan om ringen|sagan om ringen härskarringen|lord of the rings|lord of the rings fellowship of the ring|fellowship of the ring", "Hajen": "jaws", "Baksmällan": "hangover", "Gladiator II": "gladiator 2", "Zootropolis": "zootopia", "Borg": "borg mcenroe|borg vs mcenroe", "Dum och dummare": "dumb and dumber|dum och dummare", "Låt den rätte komma in": "let the right one in", "Törnrosa": "sleeping beauty", "Goonies": "dödskallegänget|the goonies", "Pirates of the Caribbean": "pirates of the caribbean svarta pärlans förbannelse|svarta pärlan", "Lady och Lufsen": "lady and the tramp", "Fanny och Alexander": "fanny and alexander", "Det sjunde inseglet": "sjunde inseglet", "Hunger Games": "hungerspelen", "Gudfadern": "godfather", "Ensam hemma": "home alone", "Lejonkungen": "lion king", "Fönstret åt gården": "rear window", "I hetaste laget": "some like it hot", "Fåglarna": "birds", "Mandomsprovet": "graduate", "Apornas planet": "planet of the apes", "Exorcisten": "exorcist", "Blåsningen": "sting", "Gökboet": "one flew over the cuckoos nest", "Stålmannen": "superman", "Tillbaka till framtiden": "back to the future", "När lammen tystnar": "silence of the lambs", "Måndag hela veckan": "groundhog day", "Nyckeln till frihet": "shawshank redemption", "Rädda menige Ryan": "saving private ryan", "Sjätte sinnet": "sixth sense", "Hitta Nemo": "finding nemo", "Råttatouille": "ratatouille", "Upp": "up", "En oväntad vänskap": "intouchables", "Frost": "frozen", "Insidan ut": "inside out", "Insidan ut 2": "inside out 2", "Parasit": "parasite", "Maffiabröder": "goodfellas", "Djungelboken": "jungle book", "Trollkarlen från Oz": "wizard of oz", "Borta med vinden": "gone with the wind", "Livet är underbart": "its a wonderful life", "Den gode, den onde, den fule": "good bad ugly", "Ett päron till farsa": "vacation", "Life of Brian": "ett herrans liv", "Jakten på den försvunna skatten": "raiders of the lost ark|indiana jones", "E.T.": "et", "Djävulen bär Prada": "devil wears prada", "Män som hatar kvinnor": "girl with the dragon tattoo", "Agent 007 med rätt att döda": "dr no", "2001: Ett rymdäventyr": "space odyssey|2001", "Seven": "se7en|7", "Pongo och de 101 dalmatinerna": "101 dalmatiner|101 dalmatians", "Harry Potter och de vises sten": "harry potter", "Snövit och de sju dvärgarna": "snövit|snow white", "En man som heter Ove": "ove", "Hundraåringen som klev ut genom fönstret och försvann": "hundraåringen", "Den siste mohikanen": "last of the mohicans", "Den lilla sjöjungfrun": "little mermaid", "Skönheten och odjuret": "beauty and the beast", "Monty Pythons galna värld": "monty python|holy grail|den heliga graal", "Snuten i Hollywood": "beverly hills cop", "Ferris Bueller": "fira med ferris|ferris buellers day off", "Döda poeters sällskap": "dead poets society", "De hänsynslösa": "reservoir dogs", "Välkommen Mrs. Doubtfire": "mrs doubtfire", "Babe - den modiga lilla grisen": "babe", "Will Hunting": "good will hunting", "La vita è bella": "livet är underbart|life is beautiful", "Det femte elementet": "fifth element|femte elementet", "Den gröna milen": "green mile", "Superhjältarna": "incredibles", "Dagboken": "notebook", "Guds stad": "city of god", "Berättelsen om Pi": "life of pi", "Monsters, Inc.": "monster ab|monsters inc", "Star Wars: The Force Awakens": "force awakens|star wars 7", "Dune: Part Two": "dune 2", "Kill Bill": "kill bill 1|kill bill vol 1|kill bill volume 1", "Pippi Långstrump på de sju haven": "pippi", "Amelie från Montmartre": "amelie", "Askungen": "cinderella", "Prinsessa på vift": "roman holiday", "Den stora flykten": "great escape", "Top Gun: Maverick": "maverick|top gun 2", "Avengers: Endgame": "endgame|avengers", "Mad Max: Fury Road": "fury road|mad max 4", "The Shining": "shining", "Närkontakt av tredje graden": "close encounters", "Jönssonligan och Dynamit-Harry": "jönssonligan", "Sällskapsresan 2: Snowroller": "snowroller|sällskapsresan 2", "S.O.S. En segelsällskapsresa": "sos|segelsällskapsresan", "Indiana Jones och de fördömdas tempel": "temple of doom|indiana jones|indiana jones 2", "Terminator 2": "judgment day", "Sunes sommar": "sune", "Sune i Grekland": "all inclusive", "Varning för Jönssonligan": "jönssonligan", "Jönssonligan får guldfeber": "jönssonligan", "Jönssonligan på Mallorca": "jönssonligan", "Hälsoresan": "en smal film av stor vikt", "Tsatsiki, morsan och polisen": "tsatsiki", "Arn: Tempelriddaren": "arn" };
+  const titlar = F.map((f) => {
+    var _a2, _b2;
+    return [f.t, ...f.t.includes(":") ? [f.t.split(":")[0]] : [], ...(_b2 = (_a2 = ALT[f.t]) == null ? void 0 : _a2.split("|")) != null ? _b2 : []].map(norm).filter(Boolean);
+  });
+  const siffror = (s) => {
+    var _a2;
+    return ((_a2 = s.match(/\d+/g)) != null ? _a2 : []).join();
+  };
+  const TV = "premiaret-tv";
+  const hKlar = (p) => {
+    var _a2;
+    return (_a2 = p.svar) == null ? void 0 : _a2.klar;
+  }, borta = (p) => Date.now() - p.sen > 2e4;
+  const tomt = () => ({ g: null, t: "", klar: false, tio: false, kop: false, dub: false, sno: "" });
+  const akt = () => H.sp.find((p) => p.id === H.akt);
+  const FARG = ["#ffd166", "#7fe0d2", "#ff9e80", "#a7c7ff", "#d3f07a", "#f6a6d7", "#c9b6ff", "#ffffff", "#ffb400", "#6fd3ff"];
+  const ledigFarg = () => FARG.findIndex((_, i) => !H.sp.some((p) => p.f === i));
+  const bricka = (p) => {
+    var _a2;
+    return `<i class="bricka" style="background:${(_a2 = FARG[p.f]) != null ? _a2 : FARG[0]}"></i>`;
+  };
+  const kvarMs = () => {
+    var _a2;
+    return (_a2 = H.paus) != null ? _a2 : Math.max(0, H.till - Date.now());
+  };
+  let ljud;
+  const vaken = () => {
+    var _a2;
+    return (_a2 = navigator.wakeLock) == null ? void 0 : _a2.request("screen").catch(() => {
+    });
+  };
+  async function tvStart(gammal) {
+    var _a2, _b2;
+    try {
+      ljud = new AudioContext();
+    } catch {
+    }
+    (_b2 = (_a2 = document.documentElement).requestFullscreen) == null ? void 0 : _b2.call(_a2).catch(() => {
+    });
+    vaken();
+    app.className = "tv";
+    app.innerHTML = '<div class="tvmitt"><h1>Kopplar upp spelet</h1></div>';
+    const ordning = gammal ? [servern(gammal.kod)] : [0, 1, 2];
+    try {
+      await HAMTA("qrcode.js");
+    } catch {
+    }
+    for (const nr of ordning) {
+      try {
+        H = gammal != null ? gammal : { kod: slump(BORJAN[nr]) + slump(TECKEN) + slump(TECKEN) + slump(TECKEN), fas: "lobby", r: 0, mal: 7, lage: "alla", pack: "alla", tid: 60, till: 0, sp: [], hog: [], kast: [], nu: null };
+        kopp = await anslut(nr, (d) => hTa2(d));
+        break;
+      } catch {
+        kopp = null;
+      }
+    }
+    if (!kopp) {
+      H = null;
+      app.className = "";
+      natfel = "Det gick inte att koppla upp. Kontrollera nätet och försök igen.";
+      rita2();
+      return;
+    }
+    if (gammal && ["gissa", "utmana"].includes(H.fas) && H.paus == null) H.till = Date.now() + Math.max(5e3, H.till - (gammal.nar || 0));
+    H.sp.forEach((p) => p.sen = Date.now());
+    const pa = () => {
+      kopp.subscribe(amne(H.kod, "m"), { qos: 1 });
+      hUt2();
+    };
+    kopp.on("connect", pa);
+    pa();
+    let n = 0, sist = -1;
+    setInterval(() => {
+      const k = Math.ceil((H.till - Date.now()) / 1e3);
+      if (H.fas === "gissa" && H.paus == null && !H.uppl && visaText(kvarMs())) {
+        H.uppl = true;
+        if (!H.mask) las_upp2(F[H.nu].c);
+      }
+      if (["gissa", "utmana"].includes(H.fas) && H.paus == null && k <= 5 && k > 0 && k !== sist) {
+        sist = k;
+        ton2([440]);
+      }
+      if (hKolla2() || ++n % 16 === 0) hUt2();
+      tvTid2();
+    }, 250);
+  }
+  const TEXT_EFTER = 8e3, visaText = (kvar, tid = H.tid) => kvar < tid * 1e3 - TEXT_EFTER;
+  const adress = () => location.host + location.pathname.replace(/index\.html$/, "");
+  const lank = () => location.origin + location.pathname + location.search + "#" + H.kod;
+  const EMO = (e) => {
+    let l = [e];
+    try {
+      l = [...new Intl.Segmenter("sv").segment(e)].map((x) => x.segment);
+    } catch {
+    }
+    return l.map((x, i) => `<span style="animation-delay:${i * 0.35}s">${x}</span>`).join("");
+  };
+  const NAMN = "premiaret-namn";
+  let mHtml = "", valT;
+  async function mStart(kod) {
+    mHtml = "";
+    let id = las("premiaret-id", null);
+    if (!id) {
+      id = Math.random().toString(36).slice(2, 12).padEnd(10, "0");
+      spara("premiaret-id", id);
+    }
+    M = { kod, id, namn: las(NAMN, ""), med: !!las("premiaret-rum", null) && las("premiaret-rum", "") === kod, d: null, sen: 0, g: null, t: "" };
+    natfel = "";
+    mRita2();
+    try {
+      if (servern(kod) < 0) throw 0;
+      kopp = await anslut(servern(kod), (d) => {
+        var _a2;
+        const n = mTvatta2(d);
+        if (!n) return;
+        const ny = !M.d || n.r !== M.d.r || n.fas !== M.d.fas;
+        M.d = n;
+        M.sen = Date.now();
+        M.till = Date.now() + n.kvar;
+        const jag = mJag();
+        if (ny) {
+          M.g = n.fas === "gissa" ? (_a2 = jag == null ? void 0 : jag.g) != null ? _a2 : null : null;
+          const t = las("premiaret-titel", null);
+          M.t = n.fas === "gissa" && t && t.k === kod && t.r === n.r ? String(t.t) : "";
+          M.last = false;
+          M.sno = false;
+          scrollTo(0, 0);
+        }
+        if (!jag && M.med) {
+          if (!M.fanns) mSkicka2("med", M.namn);
+          else M.med = false;
+        } else if (jag) M.fanns = true;
+        mRita2();
+      });
+    } catch {
+      natfel = "Det gick inte att koppla upp. Kontrollera nätet och koden.";
+      M = null;
+      history.replaceState(null, "", location.pathname + location.search);
+      rita2();
+      return;
+    }
+    const pa = () => {
+      kopp.subscribe(amne(kod, "tv"), { qos: 1 });
+      if (M.med) mSkicka2("med", M.namn);
+    };
+    kopp.on("connect", pa);
+    pa();
+    setInterval(() => {
+      if (!M.med || document.hidden) return;
+      const p = mJag();
+      if (M.last && p && !p.klar && ["gissa", "utmana"].includes(M.d.fas) && !M.d.paus) mSkicka2(M.g == null ? "avsta" : "klar", { g: M.g, t: M.t });
+      else mSkicka2("ping");
+    }, 5e3);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && (M == null ? void 0 : M.med)) {
+        mSkicka2("ping");
+        vaken();
+      }
+    });
+    setInterval(() => {
+      mRita2();
+      mTid();
+    }, 1e3);
+  }
+  const mTid = () => {
+    const d = M.d;
+    if (!d) return;
+    const k = M.till - Date.now(), kl = ["gissa", "utmana"].includes(d.fas);
+    satt2("mtid", !kl ? "" : d.paus ? "Paus" : Math.max(0, Math.ceil(k / 1e3)) + " s");
+    const l = trappa2(d, k, d.mask);
+    satt2("mled", l.c);
+    if (d.mask) satt2("mem", l.e);
+  };
+  const mJag = () => {
+    var _a2;
+    return (_a2 = M.d) == null ? void 0 : _a2.sp.find((p) => p.id === M.id);
+  };
+  const mVal = () => {
+    var _a2;
+    spara("premiaret-titel", { k: M.kod, r: (_a2 = M.d) == null ? void 0 : _a2.r, t: M.t });
+    clearTimeout(valT);
+    valT = setTimeout(() => {
+      var _a3;
+      if (!M.last && ((_a3 = M.d) == null ? void 0 : _a3.fas) === "gissa") mSkicka2("val", { g: M.g, t: M.t });
+    }, 300);
+  };
+  const hemIgen = () => {
+    location.hash = "";
+    location.reload();
+  };
+  const MA = {
+    mmed: () => {
+      var _a2;
+      M.namn = (((_a2 = document.getElementById("mnamn")) == null ? void 0 : _a2.value.trim()) || "Spelare").slice(0, 14);
+      spara(NAMN, M.namn);
+      spara("premiaret-rum", M.kod);
+      M.med = true;
+      M.fanns = false;
+      vaken();
+      mSkicka2("med", M.namn);
+    },
+    mkor: () => mSkicka2("kor"),
+    mny: () => mSkicka2("nyfilm"),
+    mhoppa: () => mSkicka2("hoppa"),
+    mlage: (v) => mSkicka2("lage", v),
+    mdub: () => mSkicka2("dub"),
+    msno: () => {
+      M.sno = !M.sno;
+    },
+    mfran: (v) => {
+      var _a2;
+      M.sno = false;
+      mSkicka2("sno", (_a2 = M.d.sp[+v]) == null ? void 0 : _a2.id);
+    },
+    mavsta: () => {
+      M.last = true;
+      mSkicka2("avsta");
+    },
+    mmal: (v) => mSkicka2("mal", +v),
+    mtidv: (v) => mSkicka2("tid", +v),
+    mpack: (v) => mSkicka2("pack", v),
+    mstart: () => {
+      vaken();
+      mSkicka2("start");
+    },
+    mlucka: (v) => {
+      M.g = M.d.fas === "utmana" && M.g === +v ? null : +v;
+      mVal();
+    },
+    mtio: () => mSkicka2("tio"),
+    mkop: () => mSkicka2("kop"),
+    mklar: () => {
+      clearTimeout(valT);
+      M.last = true;
+      mSkicka2("klar", { g: M.g, t: M.t });
+    },
+    mpaus: () => mSkicka2("paus", !M.d.paus),
+    mrost: () => mSkicka2("rost", !M.d.rost),
+    mnasta: () => mSkicka2("nasta"),
+    migen: () => mSkicka2("igen"),
+    mga: () => {
+      mSkicka2("ga");
+      spara("premiaret-rum", "");
+      setTimeout(hemIgen, 400);
+    },
+    mbyt: () => {
+      spara("premiaret-rum", "");
+      hemIgen();
+    }
+  };
+  const NAT = !window.claude && !/claude/.test(location.hostname);
+  A.tv = () => {
+    tvStart(null);
+  };
+  A.tvigen = () => {
+    const g = las(TV, null);
+    g && tvStart(g);
+  };
+  A.gamed = () => {
+    var _a2;
+    const k = (((_a2 = document.getElementById("kod")) == null ? void 0 : _a2.value) || "").toUpperCase().replace(/[^A-Z]/g, "");
+    if (k.length === 4) {
+      history.replaceState(null, "", "#" + k);
+      mStart(k);
+    } else {
+      natfel = "Koden är fyra bokstäver och står på tv:n.";
+      rita2();
+    }
+  };
+  const natHtml = () => {
+    var _a2;
+    if (!NAT) return "";
+    const g = las(TV, null);
+    return `${natfel ? `<p role="alert"><b>${esc(natfel)}</b></p>` : ""}<label for="kod">Med tv:n: varsin mobil</label><div class="nam"><input id="kod" maxlength="4" placeholder="Kod" autocapitalize="characters" autocomplete="off">${b("gamed", "Gå med")}</div>
+ <div class="rad">${b("tv", "Den här skärmen är tv:n", innerWidth > 1e3 ? 'class="go" autofocus' : "")}${g && ((_a2 = g.sp) == null ? void 0 : _a2.length) && Date.now() - g.nar < 216e5 ? b("tvigen", "Fortsätt spelet " + esc(g.kod)) : ""}</div><h2 style="margin-top:30px">En mobil som går runt</h2>`;
+  };
+  app.addEventListener("click", (e) => {
+    var _a2, _b2, _c2;
+    const k = e.target.closest("[data-a]");
+    if (!k || k.disabled) return;
+    const f = S.fas, id = k.id;
+    if (k.dataset.a !== "sluta") sluta = 0;
+    if (M) {
+      (_a2 = MA[k.dataset.a]) == null ? void 0 : _a2.call(MA, k.dataset.v);
+      mRita2();
+      (_b2 = document.getElementById(id)) == null ? void 0 : _b2.focus({ preventScroll: true });
+      return;
+    }
+    A[k.dataset.a](k.dataset.v);
+    if (k.dataset.a.startsWith("tv") || M) return;
+    rita2();
+    if (S.fas !== f) scrollTo(0, 0);
+    else (_c2 = document.getElementById(id)) == null ? void 0 : _c2.focus({ preventScroll: true });
+  });
+  app.addEventListener("input", (e) => {
+    if (e.target.id === "mtitel") {
+      M.t = e.target.value;
+      mVal();
+      return;
+    }
+    if (e.target.id === "mnamn") {
+      M.namn = e.target.value;
+      return;
+    }
+    if (e.target.dataset.n) {
+      S.namn[e.target.dataset.n] = e.target.value;
+      spara(K, S);
+    }
+  });
+  const kor = (d) => {
+    var _a2, _b2;
+    S = (_b2 = (_a2 = d == null ? void 0 : d.S) != null ? _a2 : las(K, null)) != null ? _b2 : start();
+    if (!V[S.fas]) S = start();
+    const k = location.hash.slice(1).toUpperCase();
+    if (NAT && /^[A-Z]{4}$/.test(k)) mStart(k);
+    else rita2();
+  };
+  (_b = (_a = window.claude) == null ? void 0 : _a.hot) == null ? void 0 : _b.snapshot(() => ({ S }));
+  ((_d = (_c = window.claude) == null ? void 0 : _c.hot) == null ? void 0 : _d.ready) ? window.claude.hot.ready(kor) : kor((_f = (_e = window.claude) == null ? void 0 : _e.hot) == null ? void 0 : _f.data);
+  window.__prov = { F, get S() {
+    return S;
+  }, get H() {
+    return H;
+  }, get M() {
+    return M;
+  }, ratt, rattTitel: rattTitel2 };
+}
+</script></body></html>

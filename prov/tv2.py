@@ -1,0 +1,73 @@
+import random,sys
+from playwright.sync_api import sync_playwright
+U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899';random.seed(int(sys.argv[1]) if len(sys.argv)>1 else 1)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'));err=[]
+    def ny(w,h):
+        c=b.new_context(viewport={'width':w,'height':h});c.route('**/fonts.*/**',lambda r:r.abort())
+        g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+    tv=ny(1280,720);tv.goto(U);tv.screenshot(path='0.png');tv.click('#tv');tv.wait_for_selector('.kod');kod=tv.evaluate('__prov.H.kod')
+    T=[]
+    for n in (['Ada','Bo <b>x</b>','Cim','Didi','Eva']+(['Farmor','Gustavsson','Hilda','Ivar Wwwwww','Jojo'] if len(sys.argv)>2 else [])):
+        g=ny(390,844);T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
+    J=lambda g:g.evaluate('__prov.M.d.sp.find(p=>p.id===__prov.M.id)')
+    sett=set()
+    def kolla():
+        H=tv.evaluate('__prov.H')
+        for q in H['sp']:
+            ys=[tv.evaluate(f'__prov.F[{i}].y') for i in q['kort']];assert ys==sorted(ys);assert len(set(q['kort']))==len(q['kort']),'dubblett';assert 0<=q['stj']<=6
+        assert tv.evaluate('document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth'),'tv rullar'
+        m=tv.evaluate("[...document.querySelectorAll('main.tv>*')].filter(e=>e.getBoundingClientRect().bottom>innerHeight+1).map(e=>e.className)");
+        if m: sett.add('utanför tv '+H['fas']+str(m))
+        return H
+    for lage in ['alla','tur']:
+        T[0].click('#mlage-'+lage);T[0].click('#mmal-7');T[0].wait_for_selector(f'#mlage-{lage}[aria-pressed=true]');tv.wait_for_timeout(300)
+        if lage=='alla': tv.screenshot(path='a.png');T[0].screenshot(path='m0.png')
+        T[1].click('#mstart');rundor=0
+        while True:
+            tv.wait_for_timeout(120);H=kolla();f=H['fas'];sett.add(lage+':'+f)
+            if f=='slut':break
+            F=tv.evaluate('__prov.F[__prov.H.nu]')
+            if f=='gissa':
+                rundor+=1
+                vem=[g for g in T if not H['akt'] or J(g)['id']==H['akt']]
+                for g in vem: g.wait_for_selector('#mklar')
+                if rundor==2:
+                    vem[0].click('#mpaus');vem[0].wait_for_selector('text=Klockan står still');k=tv.evaluate('__prov.H.paus');tv.wait_for_timeout(700);assert tv.evaluate('__prov.H.paus')==k;vem[0].click('#mpaus');vem[0].wait_for_selector('#mklar')
+                if rundor==3 and lage=='alla': tv.reload();tv.click('#tvigen');tv.wait_for_selector('.tvbar')
+                for g in vem:
+                    me=J(g);k=me['kort'];s=me['stj'];r=random.random()
+                    if r<.5: g.fill('#mtitel',F['t'].lower())
+                    elif r<.7: g.fill('#mtitel','den där med båten')
+                    if s>=4 and random.random()<.8:
+                        g.click('#msno');v=g.query_selector('[data-a=mfran]')
+                        if v: v.click();g.wait_for_selector('text=Snor av');sett.add('sno')
+                    elif s>=3 and random.random()<.3: g.click('#mkop');sett.add('köp');continue
+                    elif s>=2 and random.random()<.5: g.click('#mdub');g.wait_for_selector('text=Dubblar');sett.add('dubbla')
+                    ok=[x for x in range(len(k)+1) if g.evaluate('([k,g,y])=>__prov.ratt(k,g,y)',[k,x,F['y']])][0]
+                    g.click(f'#mlucka-{ok if random.random()<.55 else random.randint(0,len(k))}')
+                    assert g.evaluate('document.documentElement.scrollWidth')<=390
+                    if rundor==5 and g is vem[0]:
+                        tv.evaluate('__prov.H.till=Date.now()+16000');tv.wait_for_timeout(700);tv.screenshot(path='c-'+lage+'.png');g.screenshot(path='m1-'+lage+'.png')
+                    g.click('#mklar')
+            elif f=='utmana':
+                for g in T:
+                    a=H['akt'];me=J(g)
+                    if me['id']==a or me['stj']<1: continue
+                    try: g.wait_for_selector('#mavsta',timeout=2500)
+                    except Exception: assert tv.evaluate('__prov.H.fas')!='utmana';break
+                    if random.random()<.5:
+                        x=g.query_selector_all('[data-a=mlucka]');random.choice(x).click()
+                        if rundor==4: tv.screenshot(path='u.png');g.screenshot(path='mu.png')
+                        g.click('#mklar');sett.add('utmaning')
+                    else: g.click('#mavsta')
+            elif f=='facit':
+                for x in H['handelser']: sett.add(' '.join(w for w in x.split() if w in('snor','dubblade','utmanade','tillbaka')))
+                if H['handelser'] or rundor==4: tv.screenshot(path='d-'+lage+'.png');T[0].screenshot(path='m2-'+lage+'.png')
+                r0=H['r'];T[2].wait_for_selector('#mnasta');(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[2].click('#mnasta'));T[4].evaluate("document.getElementById('mnasta')?.click()");tv.wait_for_timeout(250);assert tv.evaluate('__prov.H.r')<=r0+1
+        tv.screenshot(path='e-'+lage+'.png');print(lage,'rundor',rundor,[(q['n'],len(q['kort']),q['stj'],q['st']) for q in H['sp']])
+        T[0].click('#migen');T[0].wait_for_selector('#mstart')
+    # aktiv spelare lämnar mitt i sin tur
+    T[0].click('#mlage-tur');T[0].click('#mstart');tv.wait_for_function("__prov.H.fas==='gissa'");a=tv.evaluate('__prov.H.akt')
+    g=[g for g in T if J(g)['id']==a][0];g.evaluate("(()=>{})()");tv.evaluate("0");g.evaluate("[...document.querySelectorAll('button')].length")
+    print(sorted(sett));print('fel',err);b.close()
