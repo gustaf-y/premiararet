@@ -14,7 +14,7 @@ Tv:n är bordet, varje spelare har sin egen mobil som handkontroll. Inget konto.
 - Stjärnor köper hjälp: årtiondet (1), dubbla (2, rätt svar ger en film till), köp filmen (3), sno en film (4, sker vid facit, aldrig någons sista film, stjärnorna tillbaka om inget finns).
 - Läge Alla samtidigt: alla svarar på samma film.
 - Läge En i taget: när svaret låsts har de andra 20 sekunder att utmana med en annan plats för en stjärna. Hade den första fel får den första utmanaren med rätt plats filmen.
-- Räcker filmerna med klipp till ett helt parti (minst 30 i urvalet) används bara de. Annars blandas de med filmer som bara har ledtråd.
+- Räcker filmerna med klipp till ett helt parti (minst 30 i urvalet, och i En i taget minst antal spelare gånger målet) används bara de. Annars blandas de med filmer som bara har ledtråd.
 - Vid facit rullar årtalet fram på tv:n i 1,5 sekunder innan resultatet visas, även på mobilerna. Nästa film kommer av sig själv efter 20 sekunder om ingen trycker Vänta, vi pratar.
 - Vill se den: varje spelare kan spara filmen vid facit. På slutskärmen visas de filmer flest vill se, till nästa filmkväll.
 - Filmer: Allt blandat, Kända filmer eller Filmnörd (stumfilm, världsfilm och klassiker). Fler urval ligger under Fler val.
@@ -31,10 +31,10 @@ En statisk sida utan backend och nycklar. Tv:n är spelledare och all spelstatus
 Årtalet är första premiären i världen. Kontrollerade mot öppna filmlistor 25 december 2026, utom sexton som inte fanns där eller stod med ett senare lands premiär.
 
 ## Kontroll
-`npm run check` bygger och spelar hela partier i Chrome: en mobil (en_mobil.py), båda lägena med fem och tio mobiler (tv2.py), svepet, förslagen, regissören och vill se (svep.py), filmklippen med en låtsad YouTube-spelare (klipp.py) och granskarens fynd (fel.py, varv2.py). Provad en runda i Chrome 78 vid varje större version.
+`npm run check` bygger och spelar hela partier i Chrome: en mobil (en_mobil.py), båda lägena med fem och tio mobiler (tv2.py), svepet, förslagen, regissören och vill se (svep.py), filmklippen med en låtsad YouTube-spelare (klipp.py), listan med klipp (lista.py) och granskarens fynd (fel.py, varv2.py). Provad en runda i Chrome 78 vid varje större version.
 
 ## Filmklippen
-Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen kommer från filmbolagens kanaler och kanaler för licensierade klipp. YouTubes regler: spelaren är minst 480 gånger 270, syns hel, har inget ovanpå sig och är framme när den spelar. Titeln får aldrig täckas över, därför tittar man på mobilen i stället, och därför får klippets titel aldrig innehålla ett årtal om någon tjuvkikar. Klippet börjar 8 sekunder in och börjar om 12 sekunder före slutet. Alla klipp är provspelade från Sverige 25 december 2026. Bara klipp som var utan reklam vid minst två provspelningar är med. YouTube kan ändå lägga till reklam senare, då byter spelet film.
+Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen kommer från filmbolagens kanaler och kanaler för licensierade klipp. YouTubes regler: spelaren är minst 480 gånger 270, syns hel, har inget ovanpå sig och är framme när den spelar. Titeln får aldrig täckas över, därför tittar man på mobilen i stället, och därför får klippets titel aldrig innehålla ett årtal om någon tjuvkikar. Klippet börjar 8 sekunder in och börjar vid facit om 12 sekunder före slutet (5 för korta klipp). Alla klipp är provspelade från Sverige 25 december 2026. Bara klipp som var utan reklam vid minst två provspelningar är med. YouTube kan ändå lägga till reklam senare, då byter spelet film.
 
 ## Inte i v1
 Klipp på mobilen eller i läget med en mobil. Musik. Nedladdade klipp.

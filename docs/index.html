@@ -913,9 +913,7 @@ var _a, _b, _c, _d, _e, _f;
       p.svar = tomt();
       p.res = null;
     });
-    const sett = las(K + "-sett", []).filter((x) => x !== i);
-    sett.push(i);
-    spara(K + "-sett", sett);
+    hSett(i);
     ton2(H.klipp ? [523, 349] : [392, 523]);
   }, hKor2 = function() {
     H.fas = "gissa";
@@ -1019,7 +1017,7 @@ var _a, _b, _c, _d, _e, _f;
     const sett = las(K + "-sett", []);
     let alla = blanda(F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])));
     const bio = ytKlar ? alla.filter((i) => F[i].k.length) : [];
-    if (bio.length >= 30) alla = bio;
+    if (bio.length >= Math.max(30, H.lage === "tur" ? H.sp.length * H.mal : 0)) alla = bio;
     alla.sort((a, b2) => sett.indexOf(b2) - sett.indexOf(a));
     H.hog = alla;
     H.kast = [];
@@ -1262,13 +1260,14 @@ var _a, _b, _c, _d, _e, _f;
       if (i != null) {
         H.kast.push(H.nu);
         H.nu = i;
+        hSett(i);
         H.klipp = klippTill(i);
       }
     }
     if (H.klipp) H.laddar = Date.now() - NER_MS;
     else hKor2();
   }, utanKlipp2 = function() {
-    if (!ytRor && ++ytMiss > 1) ytKlar = false;
+    if (++ytMiss > 1) ytKlar = false;
     H.klipp = "";
     hKor2();
   }, bioSynk2 = function() {
@@ -1294,7 +1293,7 @@ var _a, _b, _c, _d, _e, _f;
       ytNu = H.r + H.klipp;
       ytTid = 0;
       ytNar = nu;
-      ytBytt = ytRor = false;
+      ytBytt = false;
       yt.setVolume(H.fas === "facit" ? 35 : 100);
       yt.loadVideoById({ videoId: H.klipp, startSeconds: BORJA });
       return;
@@ -1310,8 +1309,6 @@ var _a, _b, _c, _d, _e, _f;
         return;
       }
       if (s !== 1) ytBytt = true;
-      if (t !== ytSist && nu - ytNar > 2500) ytRor = true;
-      ytSist = t;
       if (s === -1 && t > 0.5 && t < BORJA - 2 && nu - ytNar > 1200) {
         bytKlipp2();
         hUt2();
@@ -1347,6 +1344,7 @@ var _a, _b, _c, _d, _e, _f;
       const k2 = nastaMs();
       satt2("tvnasta", k2 == null ? "Väntar på er" : "Nästa film om " + Math.ceil(k2 / 1e3) + " s");
     }
+    if (H && H.fas === "ladda") satt2("tvhjalp", !H.rull && Date.now() - H.laddar > 8500 ? "Händer inget? Tryck på rutan till vänster." : "");
     if (!H || !["gissa", "utmana"].includes(H.fas)) return;
     const k = kvarMs(), hel = H.fas === "utmana" ? 2e4 : H.tid * 1e3, del = k / hel, e = document.getElementById("tvtid"), f = F[H.nu];
     if (e) {
@@ -1428,7 +1426,7 @@ var _a, _b, _c, _d, _e, _f;
       },
       ladda: () => {
         var _a2;
-        return `${scen}<div class="duk"><p class="tvfraga">${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</p><h1>Titta ner på mobilen</h1><p class="mer">Lyssna på klippet. När det plingar får ni titta upp.</p></div></div>${rader}${hem}`;
+        return `${scen}<div class="duk"><p class="tvfraga">${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</p><h1>Titta ner på mobilen</h1><p class="mer">Lyssna på klippet. När det plingar får ni titta upp.</p><p class="mer" id="tvhjalp"></p></div></div>${rader}${hem}`;
       },
       facit: () => {
         var _a2;
@@ -2163,6 +2161,11 @@ var _a, _b, _c, _d, _e, _f;
   }, borta = (p) => Date.now() - p.sen > 2e4;
   const tomt = () => ({ g: null, t: "", rg: "", ar: "", klar: false, tio: false, kop: false, dub: false, sno: "" });
   const akt = () => H.sp.find((p) => p.id === H.akt);
+  const hSett = (i) => {
+    const sett = las(K + "-sett", []).filter((x) => x !== i);
+    sett.push(i);
+    spara(K + "-sett", sett);
+  };
   const NASTA_MS = 2e4, nastaMs = () => H.vanta ? null : Math.max(0, NASTA_MS - (Date.now() - H.facitNar));
   const FARG = ["#ffd166", "#7fe0d2", "#ff9e80", "#a7c7ff", "#d3f07a", "#f6a6d7", "#c9b6ff", "#ffffff", "#ffb400", "#6fd3ff"];
   const ledigFarg = () => FARG.findIndex((_, i) => !H.sp.some((p) => p.f === i));
@@ -2252,7 +2255,7 @@ var _a, _b, _c, _d, _e, _f;
     }, 250);
   }
   const BORJA = 8, NER_MS = 2500, TITEL_MS = 4e3;
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytRor = false, ytSist = 0;
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0;
   const ytFel = {};
   const klippTill = (i) => {
     const l = ytKlar ? F[i].k.filter((v) => !ytFel[v]) : [];
