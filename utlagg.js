@@ -7,7 +7,7 @@ h=h.replace(/<script>([\s\S]*?)<\/script>/g,(_,s)=>'<script>\n'+js(s)+'</script>
 h=h.replace('</head>',`<script>(function(){try{var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';d.appendChild(document.createElement('i'));d.appendChild(document.createElement('i'));document.documentElement.appendChild(d);if(d.scrollHeight!==1)document.documentElement.className='nogap';d.parentNode.removeChild(d)}catch(e){}})()</script><style>.nogap main.tv>*{margin-bottom:2vh}.nogap .rad>*,.nogap .tvnamn>*,.nogap .st>*,.nogap .nam>*{margin:0 8px 8px 0}.nogap .mtopp>*,.nogap .kort>*{margin-right:12px}.nogap .ruta>*{margin-right:.3vw}</style></head>`);
 fs.rmSync('docs',{recursive:true,force:true});fs.mkdirSync('docs');
 fs.writeFileSync('docs/index.html',h);
-fs.writeFileSync('docs/mqtt.min.js',js(fs.readFileSync('node_modules/mqtt/dist/mqtt.min.js','utf8'),1));
+fs.writeFileSync('docs/mqtt.min.js','self.globalThis=self.globalThis||self;'+js(fs.readFileSync('node_modules/mqtt/dist/mqtt.min.js','utf8'),1));
 fs.writeFileSync('docs/qrcode.js',js(fs.readFileSync('node_modules/qrcode-generator/qrcode.js','utf8'),1));
 const kvar=fs.readdirSync('docs').map(f=>[f,(fs.readFileSync('docs/'+f,'utf8').match(/\?\.[a-zA-Z_$([]|[^?]\?\?[^?]/g)||[]).slice(0,3)]);console.log(JSON.stringify(kvar));
 fs.writeFileSync('docs/.nojekyll','');

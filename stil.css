@@ -1,0 +1,67 @@
+/* Svart, vitt och ett typsnitt som i Filmkväll. Färg betyder årtionde, gult betyder stjärnor. */
+:root,:root[data-theme]{color-scheme:dark;--bg:#000;--deep:#1c1c1c;--ink:#f4f4f4;--dov:#a8a8a8;--text:#000;--linje:#3a3a3a;--gul:#f5c518}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Libre Franklin","Franklin Gothic Medium",system-ui,sans-serif;overflow-x:hidden}
+main{max-width:520px;margin:auto;padding:14px 16px 110px}
+h1,h2,.ar{font-weight:800;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:46px}h2{font-size:26px}p{margin:8px 0}
+button,input{font:inherit;color:inherit;min-height:48px;border-radius:12px;border:0}
+button{cursor:pointer;background:var(--deep);padding:10px 16px;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--ink);color:var(--text);font-weight:800;width:100%;font-size:19px;min-height:58px}
+:focus-visible{outline:3px solid var(--gul);outline-offset:2px}
+.rad{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rad>*{flex:1 1 auto}.rad>button{padding:10px 12px}
+[aria-pressed=true],.valt{background:var(--ink);color:var(--text)}
+.liten{font-size:15px}.tyst{justify-content:center}.tyst>button{flex:0 1 auto;background:none;color:var(--dov);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.fot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--linje);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.fot>*{max-width:488px;margin:auto;display:block}.fot>.tva{display:flex;gap:10px}.tva .go{flex:1;font-size:21px}.tva .mot{background:var(--gul)}
+label{display:block;font-weight:600;margin:18px 0 6px;color:var(--dov)}
+.nam{display:flex;gap:8px;margin:8px 0}.nam input{flex:1;background:var(--deep);border:1px solid var(--linje);padding:0 14px;font-size:17px}.nam input::placeholder{color:var(--dov)}
+.val{display:grid;grid-gap:8px;gap:8px}.val>button{text-align:left;padding:14px 16px}.val b{display:block;font-size:18px;font-weight:800}.val span{color:var(--dov);font-weight:400;font-size:15px}
+.val [aria-pressed=true] span{color:#444}.val .stor{background:var(--ink);color:var(--text)}.val .stor span{color:#444}.gm{background:var(--deep);border-radius:12px;padding:12px 16px}.gm label{margin:0}.gm .nam input{background:#000}
+.scen{margin:0}
+.duk{padding:18px 0;min-height:130px;display:grid;align-content:center;text-align:center;font-size:19px}
+.duk p{margin:4px 0}.duk .ar{font-size:76px}.duk h2{font-size:28px;margin:4px 0}.duk .mer{font-size:16px;color:var(--dov)}
+.em{font-size:42px;line-height:1.2;margin:0}
+.st{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}.st div{flex:1 0 auto;background:var(--deep);border-radius:10px;padding:6px 12px;font-size:14px}
+.st .nu{background:var(--ink);color:var(--text)}.st b{display:block;font-size:16px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.remsa{list-style:none;margin:12px 0;padding:0}
+.remsa .kort{background:var(--deep);border-radius:10px;padding:8px 12px 8px 8px;display:flex;align-items:center}.remsa .kort+.kort{margin-top:6px}
+.kort .ar{font-size:18px;letter-spacing:0;color:#000;border-radius:6px;padding:5px 8px;margin-right:12px;flex:none}
+.remsa button{width:100%;background:none;border:1px dashed #777;margin:6px 0;min-height:44px;padding:6px}
+.remsa button[aria-pressed=true]{background:var(--ink);color:var(--text);border-style:solid}
+.remsa .ny{background:var(--ink);color:var(--text)}
+/* mobilen i tv-läge */
+.mtopp{display:flex;align-items:baseline;padding-bottom:10px;color:var(--dov)}.mtopp>*{margin-right:10px}.mtopp b{font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}.mtopp #mtid{margin:0 0 0 auto;font-weight:800;color:var(--ink);font-size:19px;flex:none}
+.mled{text-align:center;min-height:104px}.mled p{margin:0}
+.mini{display:flex;margin:6px 0 12px}.mini i{flex:1 1 0;max-width:64px;margin:0 2px;font-style:normal;font-weight:700;font-size:13px;text-align:center;color:#000;border-radius:5px;padding:4px 0}.mini .ute{opacity:.28}.mini .nu{outline:2px solid #fff;outline-offset:1px}.mini{justify-content:center}
+.kortet{background:var(--f,#1c1c1c);color:#000;border-radius:20px;padding:22px 18px;text-align:center;min-height:176px;display:grid;align-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.kortet.in{animation:in .18s ease-out}.kortet p{margin:0 0 6px;font-weight:600}.kortet h2{font-size:27px}.kortet .ar{font-size:60px;margin-top:4px}
+.kortet.klart{background:var(--ink);cursor:default;min-height:120px}@keyframes in{from{transform:scale(.94);opacity:.3}}
+.hjalp{display:grid;grid-gap:6px;gap:6px}.hjalp button{display:flex;justify-content:space-between;align-items:center;text-align:left}.hjalp b{color:var(--gul);flex:none;margin-left:12px;font-size:15px}
+.fakta{text-align:center;font-weight:800;color:var(--gul)}
+.vilka{display:flex;flex-wrap:wrap}.vilka span{background:var(--deep);border-radius:20px;padding:6px 14px;margin:0 6px 6px 0;font-weight:600}
+.vlista{list-style:none;padding:0}.vlista li{padding:10px 0;border-bottom:1px solid var(--linje)}.vlista span{float:right;color:var(--gul);font-weight:600}
+.bricka{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.45em;flex:none}
+.knapp{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--deep);color:var(--ink);font-weight:600;text-decoration:none;padding:0 16px}
+.sent{color:var(--dov);text-align:center;font-size:15px}
+/* tv:n */
+main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:flex;flex-direction:column;gap:2vh;overflow:hidden;font-size:2.8vh}
+.tv .scen{flex:none}.tv .duk{min-height:36vh;font-size:4.6vh;padding:0 6vw}
+.tv h1{font-size:10vh}.tv .duk h2{font-size:6vh}.tv .duk .ar{font-size:19vh}
+.tvmitt{margin:auto}.tvbar{height:1vh;border-radius:1vh;overflow:hidden;background:var(--deep)}#tvtid{height:100%;background:var(--ink)}.tvklocka{display:flex;align-items:center;flex:none}.tvklocka .tvbar{flex:1}#tvsek{font-size:3.6vh;width:9vw;text-align:right}#tvtid.brast{background:#ff6b5e}#tvmer{font-size:3.6vh;color:var(--dov);min-height:1.4em}#tvtext{min-height:1.35em}
+.tvsp{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vh 2vw;align-content:start}
+.tvsp>div{zoom:var(--z);display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-gap:.6vh 1vw;gap:.6vh 1vw;align-items:baseline;background:#141414;border-radius:1.4vh;padding:1vh 1.2vw}
+.tvsp .j{background:var(--ink);color:#000}.tvsp b{font-size:3vh;order:1;max-width:17vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvsp small{order:2;white-space:nowrap;font-size:2.2vh;color:var(--gul)}.tvsp .j small{color:#555}.tvsp em{order:3;font-style:normal;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ruta{order:4;grid-column:1/-1;display:flex}.ruta i{margin-right:.3vw;font-style:normal;font-weight:700;font-size:2vh;color:#000;border-radius:.6vh;padding:.4vh 0;flex:0 1 5.4vw;text-align:center;min-height:3.4vh}.ruta .tom{border:1px dashed #777}.ruta .ny{outline:.4vh solid #000;outline-offset:-.4vh}
+.tvkod{position:absolute;left:4vw;bottom:.6vh;font-size:2.2vh;color:var(--dov)}.tvkod.hoger{left:auto;right:4vw}
+.tvlobby{display:grid;grid-template-columns:minmax(0,1.5fr) auto;grid-gap:4vw;gap:4vw;flex:none}.tvlobby .duk{text-align:left;padding:0}.qr{background:#fff;height:52vh;width:52vh;border-radius:2vh;overflow:hidden}.qr svg{width:100%;height:100%;display:block}
+.tv .kod{font-weight:900;font-size:18vh;line-height:1;letter-spacing:.06em}.tvnamn{display:flex;flex-wrap:wrap;gap:1.2vh;font-size:3.6vh}.tvnamn span{color:#000;border-radius:4vh;padding:.6vh 1.6vw;font-weight:800}.tvnamn p{margin:0;color:var(--dov)}
+.tvinfo{margin:auto 0 0;color:var(--dov)}.tvinfo2{margin:0;font-size:3vh;flex:none;text-align:center}
+.tvregler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:3vw;gap:3vw;flex:none;color:var(--dov);line-height:1.3}.tvregler p{margin:0}.tvregler b{display:block;font-size:3.2vh;color:var(--ink)}
+.tvvill{margin:0;flex:none;color:var(--dov);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvvill b{color:var(--gul);margin-right:1vw}
+.tvhand{flex:none;font-size:3vh;color:var(--gul);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 2vw}.tvhand p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvhand p:only-child{grid-column:1/-1}
+.tv button{font-size:3vh}
+.tv .em{font-size:14vh}.tv .em span{display:inline-block;margin:0 .08em;animation:pop .5s both}@keyframes pop{from{transform:scale(0)}}
+.sen,.tv.facit .tvsp,.tv.facit .tvhand,.drojd{animation:tona .4s 1.6s both}@keyframes tona{from{opacity:0}}
+.konf{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}.konf i{position:absolute;top:-4vh;width:1.4vw;height:2.4vh;animation:fall 3.5s linear both}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
