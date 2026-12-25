@@ -9,7 +9,7 @@ Tv:n är bordet, varje spelare har sin egen mobil som handkontroll. Inget konto.
 - Ledtråden byggs på: emoji-rebus, efter 8 sekunder handlingen, vid halva tiden en skådespelare, vid 25 procent kvar regissören.
 - Man svarar med ett kort i taget, som i Filmkväll: Kom filmen före eller efter den här? Svep åt vänster för före och åt höger för efter, eller tryck på knapparna. Varje svar halverar platserna, så högst fyra svar räcker. Ångra backar ett steg. Den som vill se hela tidslinjen slår på det, och valet sparas.
 - Rätt plats ger filmen. Samma år räknas som rätt på båda sidor.
-- Ett fält för titel eller regissör, med förslag medan man skriver. Rätt titel ger en stjärna och rätt regissör en till (högst 6 totalt). Efternamn räcker. Regissören räknas bara innan ledtråden visar den. Små stavfel går bra, en annan films titel gör det inte.
+- Ett fält för titel eller regissör, med förslag medan man skriver. Rätt titel ger en stjärna och rätt regissör en till (högst 6 totalt). Efternamn räcker. Både en vald tagg och det som står kvar i fältet prövas. Regissören räknas bara innan ledtråden visar den. Små stavfel går bra, en annan films titel gör det inte.
 - Stjärnor köper hjälp: årtiondet (1), dubbla (2, rätt svar ger en film till), köp filmen (3), sno en film (4, sker vid facit, aldrig någons sista film, stjärnorna tillbaka om inget finns).
 - Läge Alla samtidigt: alla svarar på samma film.
 - Läge En i taget: när svaret låsts har de andra 20 sekunder att utmana med en annan plats för en stjärna. Hade den första fel får den första utmanaren med rätt plats filmen.
