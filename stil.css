@@ -61,7 +61,7 @@ main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:fl
 .tvhand{flex:none;font-size:3vh;color:var(--gul);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 2vw}.tvhand p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvhand p:only-child{grid-column:1/-1}
 .tv button{font-size:3vh}
 #bio{position:fixed;left:4vw;top:3vh;visibility:hidden;background:var(--deep)}#bio.pa{visibility:visible}#bio iframe{display:block;width:100%;height:100%;border:0}
-.tv .bio .duk{height:100%;min-height:0;padding:0;text-align:left;font-size:3.6vh}.tv .bio .duk .ar{font-size:17vh}.tv .bio .duk h2{font-size:5vh}.tv .bio .mer{font-size:3vh}.tv .bio #tvtext{font-size:5.4vh;font-weight:800;line-height:1.1;min-height:2.2em}.tv .bio .tvfraga{font-size:3.6vh;color:var(--dov)}
+.tv .bio .duk{height:100%;min-height:0;padding:0;text-align:left;font-size:3.6vh}.tv .bio .duk .ar{font-size:17vh}.tv .bio .duk h2{font-size:5vh}.tv .bio .mer{font-size:3vh}.tv .bio h1{font-size:9vh;line-height:1}.tv .bio #tvtext{font-size:4vh;font-weight:700;line-height:1.2;min-height:3.6em}.tv .bio .tvfraga{font-size:3.6vh;color:var(--dov)}
 .sen,.tv.facit .tvsp,.tv.facit .tvhand,.drojd{animation:tona .4s 1.6s both}@keyframes tona{from{opacity:0}}
 .konf{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}.konf i{position:absolute;top:-4vh;width:1.4vw;height:2.4vh;animation:fall 3.5s linear both}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
