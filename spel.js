@@ -109,9 +109,9 @@ async function anslut(nr,pa){
 /* Titel: tål stavfel, men inte en annan film i listan */
 const norm=s=>s.toLowerCase().replace(/&/g,'och').normalize('NFD').replace(/[^a-z0-9 ]/g,' ').replace(/\b(the|och|and)\b/g,' ').replace(/\s+/g,' ').trim();
 const avst=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let f=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const x=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,f+(a[i-1]!==b[j-1]));f=x}}return r[b.length]};
-const titlar=F.map(f=>[f.t,...(f.t.includes(':')?[f.t.split(':')[0]]:[]),...f.alt].map(norm).filter(Boolean));
+const egna=new Set(F.map(f=>norm(f.t))),titlar=F.map(f=>[f.t,...(f.t.includes(':')&&!egna.has(norm(f.t.split(':')[0]))?[f.t.split(':')[0]]:[]),...f.alt].map(norm).filter(Boolean));
 const regler=F.map(f=>f.d.replace(/ m\.fl\./,'').split(/ och |, /).map(norm));
-function rattRegi(i,g){g=norm(String(g??''));return g.length>2&&regler[i].some(d=>{const e=d.split(' ').pop();return d===g||d.endsWith(' '+g)||(/^(park|wong|bong) /.test(d)&&(d.split(' ')[0]===g||d.endsWith(' '+g)))||(g.length>4&&(avst(d,g)<=Math.floor(d.length/6)||avst(e,g)<=Math.floor(e.length/5)))})}
+function rattRegi(i,g){g=norm(String(g??''));if(g.length<3||(!regler[i].includes(g)&&regler.some(l=>l.includes(g))))return false;return regler[i].some(d=>{const e=d.split(' ').pop();return d===g||d.endsWith(' '+g)||(/^(park|wong|bong) /.test(d)&&(d.split(' ')[0]===g||d.endsWith(' '+g)))||(g.length>4&&(avst(d,g)<=Math.floor(d.length/6)||avst(e,g)<=Math.floor(e.length/5)))})}
 const REGI=[...new Set([].concat(...F.map(f=>f.d.replace(/ m\.fl\./,'').split(/ och |, /))))];
 /* Förslag medan man skriver: titlar och regissörer */
 function forslag(q){q=norm(q);if(q.length<2)return[];const tr=t=>(' '+t).includes(' '+q);return[...F.map((f,i)=>[f,i]).filter(([,i])=>titlar[i].some(tr)).slice(0,3).map(([f])=>['t',f.t]),...REGI.filter(d=>tr(norm(d))).slice(0,2).map(d=>['r',d])].slice(0,4)}
@@ -137,8 +137,8 @@ function hRunda(){const i=hDra();if(i==null){hSlut();return}
 const NASTA_MS=20000,nastaMs=()=>H.vanta?null:Math.max(0,NASTA_MS-(Date.now()-H.facitNar));
 /* Oavgjort i toppen ger en film till, men högst tre */
 function hAvgjort(){const l=H.sp.slice().sort((a,b)=>b.kort.length-a.kort.length||b.stj-a.stj),[a,b]=l;if(!a||a.kort.length<H.mal)return false;
-  return!b||a.kort.length>=H.mal+3||a.kort.length!==b.kort.length||a.stj!==b.stj}
-function hNasta(){if(hAvgjort())hSlut();else hRunda()}
+  return!b||(H.extra||0)>=3||a.kort.length!==b.kort.length||a.stj!==b.stj}
+function hNasta(){if(hAvgjort())return hSlut();if(H.sp.some(p=>p.kort.length>=H.mal))H.extra=(H.extra||0)+1;hRunda()}
 /* Filmer flera vill se, till nästa filmkväll */
 function villLista(){const m={};H.sp.forEach(p=>(p.vill||[]).forEach(i=>m[i]=(m[i]||0)+1));return Object.keys(m).map(i=>[+i,m[i]]).sort((a,b)=>b[1]-a[1]).slice(0,8)}
 function hSlut(){H.fas='slut';ton([523,659,784,1047])}
@@ -159,7 +159,7 @@ function hFacit(){const f=F[H.nu],a=akt();let tagen=false;
     if(kan.length&&o.kort.length>1){const k=slump(kan);o.kort=o.kort.filter(i=>i!==k);stoppaIn(p.kort,k);H.handelser.push(p.n+' snor '+F[k].t+' av '+o.n)}else{p.stj=Math.min(6,p.stj+4);H.handelser.push(o.n+' hade inget att sno, '+p.n+' får tillbaka sina stjärnor')}}}
   H.kast.push(H.nu);H.fas='facit';H.facitNar=Date.now();if(!hAvgjort()&&H.sp.some(p=>p.kort.length>=H.mal))H.handelser.push('Oavgjort i toppen, en film till');setTimeout(()=>ton(tagen?[523,659,784]:[330,247]),1700)}
 function hStart(){const sett=las(K+'-sett',[]),alla=blanda(F.map((f,i)=>i).filter(i=>PACK[H.pack][1](F[i])));
-  alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a));H.hog=alla;H.kast=[];H.tur=-1;H.handelser=[];H.sp.forEach(p=>{p.kort=[H.hog.pop()];p.stj=2;p.vill=[];p.st={r:0,ti:0,rad:0,max:0}});hRunda()}
+  alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a));H.hog=alla;H.kast=[];H.tur=-1;H.extra=0;H.handelser=[];H.sp.forEach(p=>{p.kort=[H.hog.pop()];p.stj=2;p.vill=[];p.st={r:0,ti:0,rad:0,max:0}});hRunda()}
 const FARG=['#ffd166','#7fe0d2','#ff9e80','#a7c7ff','#d3f07a','#f6a6d7','#c9b6ff','#ffffff','#ffb400','#6fd3ff'];
 const ledigFarg=()=>FARG.findIndex((_,i)=>!H.sp.some(p=>p.f===i));
 const bricka=p=>`<i class="bricka" style="background:${FARG[p.f]??FARG[0]}"></i>`;
@@ -184,9 +184,10 @@ function hTa(d){
   else if((H.fas==='gissa'||H.fas==='utmana')&&d.a==='paus'){if(typeof d.v!=='boolean'||d.v===(H.paus!=null))return;if(d.v)H.paus=Math.max(0,H.till-Date.now());else{H.till=Date.now()+H.paus;H.paus=null}}
   else if(H.paus!=null)return;
   else if(H.fas==='gissa'){const s=p.svar;if(s.klar||(H.akt&&H.akt!==id)||H.mask===id)return;
-    if(d.a==='val'||d.a==='klar'){const g=d.v?.g;s.g=Number.isInteger(g)&&g>=0&&g<=p.kort.length?g:null;s.t=String(d.v?.t??'').slice(0,60);
+    if(d.a==='val'||d.a==='klar'){const g=d.v?.g;s.g=Number.isInteger(g)&&g>=0&&g<=p.kort.length?g:null;const[t,rg,q]=['t','rg','q'].map(k=>String(d.v?.[k]??'').slice(0,60)),ratt1=(f,l)=>l.find(x=>f(H.nu,x));
+      s.t=ratt1(rattTitel,[t,q])||t||q;
       /* regissören räknas bara innan ledtråden visar den */
-      if(kvarMs()>H.tid*250){const x=String(d.v?.rg??'').slice(0,60);s.rg=x||(!rattTitel(H.nu,s.t)&&rattRegi(H.nu,s.t)?s.t:'')}}
+      if(kvarMs()>H.tid*250)s.rg=ratt1(rattRegi,[rg,q,t])||rg}
     if(d.a==='klar'&&s.g!=null){s.klar=true;ton([880])}
     if(d.a==='tio'&&!s.tio&&p.stj>=1){p.stj--;s.tio=true}
     if(d.a==='dub'&&!s.dub&&p.stj>=2){p.stj-=2;s.dub=true}
@@ -297,7 +298,7 @@ async function mStart(kod){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M?.med){mSkicka('ping');vaken()}});
   setInterval(()=>{mRita();mTid()},1000)}
 const mTid=()=>{const d=M.d;if(!d)return;const k=M.till-Date.now(),kl=['gissa','utmana'].includes(d.fas);
-  satt('mtid',!kl?'':d.paus?'Paus':Math.max(0,Math.ceil(k/1000))+' s');const l=trappa(d,k,d.mask);satt('mled',l.c);if(d.mask)satt('mem',l.e);
+  satt('mtid',!kl?'':d.paus?'Paus':Math.max(0,Math.ceil(k/1000))+' s');const l=trappa(d,k,d.mask);satt('mled',l.c);mVisaForslag();if(d.mask)satt('mem',l.e);
   if(d.fas==='facit'&&d.nasta!=null)satt('mnasta','Nästa film, '+Math.max(0,Math.ceil((M.sen+d.nasta-Date.now())/1000))+' s')};
 const mJag=()=>M.d?.sp.find(p=>p.id===M.id);
 /* Ett kort i taget: varje svep halverar platserna som är kvar */
@@ -308,8 +309,9 @@ function mSvep(p){const k=mKvar(p);
     `<div class="kortet" id="svep" style="--f:${farg(F[p.kort[k]].y)}"><p>Kom filmen före eller efter</p><h2>${esc(F[p.kort[k]].t)}</h2><div class="ar">${F[p.kort[k]].y}</div></div>`)+
     `<div class="rad liten tyst">${M.steg.length||k<0?b('mangra','Ångra'):''}${b('mlista','Visa hela tidslinjen')}</div>`}
 function mGissat(){return`<div class="nam"><input id="mtitel" maxlength="60" aria-label="Titel eller regissör" placeholder="${M.t||M.rg?'Något mer?':'Vet du titeln eller regissören?'}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div><div id="mforslag" class="rad"></div>${M.t||M.rg?`<div class="rad">${M.t?b('mbort:t',esc(M.t)+' ×','class="valt"'):''}${M.rg?b('mbort:rg','Regi: '+esc(M.rg)+' ×','class="valt"'):''}</div>`:''}`}
-function mVisaForslag(){const e=document.getElementById('mforslag');if(!e)return;const h=forslag(M.q||'').map(([s,t],i)=>b('mtag:'+i,(s==='r'?'Regi: ':'')+esc(t))).join('');if(e.innerHTML!==h&&e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}}
-const mSvar=()=>({g:M.g,t:M.t||M.q||'',rg:M.rg||''});
+const mSent=()=>M.d&&!M.d.paus&&M.till-Date.now()<M.d.tid*250,mForslag=()=>forslag(M.q||'').filter(([s])=>s==='t'||!mSent());
+function mVisaForslag(){const e=document.getElementById('mforslag');if(!e)return;const h=mForslag().map(([s,t],i)=>b('mtag:'+i,(s==='r'?'Regi: ':'')+esc(t))).join('')+(mSent()&&!M.rg?'<p class="sent">För sent för regissören, titeln går bra.</p>':'');if(e.innerHTML!==h&&e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}}
+const mSvar=()=>({g:M.g,t:M.t||'',rg:M.rg||'',q:M.q||''});
 const PRIS=[['mtio','tio',1,'Visa årtiondet'],['mdub','dub',2,'Dubbla: rätt ger två filmer'],['mkop','kop',3,'Köp filmen, svaret blir rätt'],['msno','sno',4,'Sno en film av någon']];
 function mHjalp(d,p,f){const oppen=M.hj||M.allt;
   const redan={tio:p.tio&&`${Math.floor(f.y/10)*10}-talet`,dub:p.dub&&'Dubblar',sno:p.sno&&'Snor av '+esc(d.sp.find(q=>q.id===p.sno)?.n)};
@@ -346,12 +348,12 @@ function mRita(){
   const n=document.getElementById('mnamn'),t=document.getElementById('mtitel');if(n)n.value=M.namn;if(t)t.value=M.q||'';mVisaForslag();mTid()}
 const mVal=()=>{spara('premiaret-titel',{k:M.kod,r:M.d?.r,t:M.t,q:M.q,rg:M.rg});clearTimeout(valT);valT=setTimeout(()=>{if(!M.last&&M.d?.fas==='gissa')mSkicka('val',mSvar())},300)};
 const hemIgen=()=>{location.hash='';location.reload()};
-function mSteg(fore){const p=mJag();if(!p||M.d.fas!=='gissa'||M.last)return;const k=mKvar(p);if(k<0)return;M.steg.push([M.lo,M.hi]);if(fore)M.hi=k;else M.lo=k+1;if(M.lo===M.hi)M.g=M.lo;mVal()}
+function mSteg(fore){const p=mJag();if(!p||M.d.fas!=='gissa'||M.last)return;const k=mKvar(p);if(k<0)return;M.steg.push([M.lo,M.hi]);if(fore)M.hi=k;else M.lo=k+1;if(M.lo===M.hi){M.g=M.lo;M.lasFran=Date.now()+500}mVal()}
 /* Dra kortet åt vänster för före, åt höger för efter */
 let drag=null;
-app.addEventListener('pointerdown',e=>{const k=M&&e.target.closest('#svep');if(k){drag={k,x:e.clientX,d:0};try{k.setPointerCapture(e.pointerId)}catch{}}});
-app.addEventListener('pointermove',e=>{if(!drag)return;drag.d=e.clientX-drag.x;drag.k.style.transform=`translateX(${drag.d}px) rotate(${drag.d/24}deg)`;const v=Math.abs(drag.d)<60?'':drag.d<0?'mfore':'mefter';['mfore','mefter'].forEach(i=>document.getElementById(i)?.classList.toggle('mot',i===v))});
-const slapp=e=>{if(!drag)return;const{d,k}=drag;drag=null;if(e.type==='pointerup'&&Math.abs(d)>=60){mSteg(d<0);mRita();navigator.vibrate?.(8)}else{k.style.transform='';['mfore','mefter'].forEach(i=>document.getElementById(i)?.classList.remove('mot'))}};
+app.addEventListener('pointerdown',e=>{const k=M&&e.target.closest('#svep');if(k&&!drag){drag={id:e.pointerId,k,x:e.clientX,d:0};try{k.setPointerCapture(e.pointerId)}catch{}}});
+app.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;drag.d=e.clientX-drag.x;drag.k.style.transform=`translateX(${drag.d}px) rotate(${drag.d/24}deg)`;const v=Math.abs(drag.d)<60?'':drag.d<0?'mfore':'mefter';['mfore','mefter'].forEach(i=>document.getElementById(i)?.classList.toggle('mot',i===v))});
+const slapp=e=>{if(!drag||e.pointerId!==drag.id)return;const{d,k}=drag;drag=null;if(e.type==='pointerup'&&Math.abs(d)>=60){mSteg(d<0);mRita();navigator.vibrate?.(8)}else{k.style.transform='';['mfore','mefter'].forEach(i=>document.getElementById(i)?.classList.remove('mot'))}};
 addEventListener('pointerup',slapp);addEventListener('pointercancel',slapp);
 const MA={
   mmed:()=>{M.namn=(document.getElementById('mnamn')?.value.trim()||'Spelare').slice(0,14);spara(NAMN,M.namn);spara('premiaret-rum',M.kod);M.med=true;M.fanns=false;vaken();mSkicka('med',M.namn)},
@@ -359,9 +361,9 @@ const MA={
   mlucka:v=>{M.g=M.d.fas==='utmana'&&M.g===+v?null:+v;if(M.d.fas==='gissa'){M.lo=M.hi=M.g;M.steg=[]}mVal()},
   mfore:()=>mSteg(1),mefter:()=>mSteg(0),mangra:()=>{const s=M.steg.pop();if(s){M.lo=s[0];M.hi=s[1]}else{M.lo=0;M.hi=mJag().kort.length}M.g=null;mVal()},
   mlista:()=>{M.allt=!M.allt;spara('premiaret-allt',M.allt)},mhj:()=>{M.hj=!M.hj;M.sno=false},mmer:()=>{M.mer=!M.mer},
-  mtag:v=>{const x=forslag(M.q||'')[+v];if(x)M[x[0]==='r'?'rg':'t']=x[1];M.q='';mVal()},mbort:v=>{M[v==='rg'?'rg':'t']='';mVal()},
+  mtag:v=>{const x=mForslag()[+v];if(x)M[x[0]==='r'?'rg':'t']=x[1];M.q='';mVal()},mbort:v=>{M[v==='rg'?'rg':'t']='';mVal()},
   mvill:()=>mSkicka('vill',!mJag().vill),mvanta:()=>mSkicka('vanta'),mtio:()=>mSkicka('tio'),mkop:()=>mSkicka('kop'),
-  mklar:()=>{clearTimeout(valT);M.last=true;mSkicka('klar',mSvar())},
+  mklar:()=>{if(Date.now()<(M.lasFran||0))return;clearTimeout(valT);M.last=true;mSkicka('klar',mSvar())},
   mpaus:()=>mSkicka('paus',!M.d.paus),mrost:()=>mSkicka('rost',!M.d.rost),mnasta:()=>mSkicka('nasta'),migen:()=>mSkicka('igen'),
   mga:()=>{mSkicka('ga');spara('premiaret-rum','');setTimeout(hemIgen,400)},mbyt:()=>{spara('premiaret-rum','');hemIgen()}};
 /* Claude-sidor får inte nå nätet, så där finns bara spelet på en mobil */

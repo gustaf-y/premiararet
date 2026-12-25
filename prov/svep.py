@@ -37,7 +37,8 @@ with sync_playwright() as p:
                     if t:t[0].click()
                     if rond==3:g.screenshot(path='s4.png')
             if j==1:g.fill('#mtitel',f['d'].split(' och ')[0].replace(' m.fl.','').lower())
-            g.click('#mklar')
+            if rond==0 and j==2:g.click('#mklar');g.wait_for_timeout(100);assert not g.evaluate('__prov.M.last'),'dubbeltryck ska inte låsa'
+            g.wait_for_timeout(520);g.click('#mklar')
         fas('facit');S=E('__prov.H.sp');assert all(q['res']['ok'] for q in S),[q['res'] for q in S]
         assert S[1]['res']['re'],('regissören i fritext',f,S[1]['svar'])
         if x: assert S[0]['res']['re'],S[0]['svar']
@@ -52,6 +53,26 @@ with sync_playwright() as p:
     assert any('Oavgjort' in x for x in E('__prov.H.handelser')) and 'en film till' in tv.inner_text('.tvhand')
     E('__prov.H.sp[1].stj=0;0');A.click('#mnasta');fas('slut');A.wait_for_selector('.vlista');assert '2 vill se' in A.inner_text('.vlista') and 'Till nästa filmkväll' in tv.inner_text('.tvvill');tv.wait_for_timeout(1500);tv.screenshot(path='s7.png');A.screenshot(path='s8.png')
     # för sent att ta regissören när ledtråden visar den
-    A.click('#migen');A.wait_for_selector('#mstart');A.click('#mstart');fas('gissa');B.wait_for_selector('#svep');B.click('#mfore');E('__prov.H.till=Date.now()+14000');d=E('__prov.F[__prov.H.nu].d').split(' och ')[0];B.fill('#mtitel',d);B.click('#mklar');tv.wait_for_function("__prov.H.sp[1].svar.klar");assert E('__prov.H.sp[1].svar.rg')=='';assert d.split(' ')[-1] in tv.inner_text('#tvmer')
+    A.click('#migen');A.wait_for_selector('#mstart');A.click('#mstart');fas('gissa');B.wait_for_selector('#svep');B.click('#mfore');E('__prov.H.till=Date.now()+14000');d=E('__prov.F[__prov.H.nu].d').split(' och ')[0];B.wait_for_timeout(1300);B.fill('#mtitel',d);B.wait_for_selector('.sent');assert not B.query_selector('text=Regi: '+d);B.click('#mklar');tv.wait_for_function("__prov.H.sp[1].svar.klar");assert E('__prov.H.sp[1].svar.rg')=='';assert d.split(' ')[-1] in tv.inner_text('#tvmer')
     B.reload();B.wait_for_selector('text=Ditt svar är inne')
+    R=lambda t,g:E('([t,g])=>__prov.rattRegi(__prov.F.findIndex(f=>f.t===t),g)',[t,g])
+    Q=lambda t,g:E('([t,g])=>__prov.rattTitel(__prov.F.findIndex(f=>f.t===t),g)',[t,g])
+    for t,g in [('Parasit','Bong'),('Oldboy','park chan wook'),('Festen','vinterberg'),('Pans labyrint','del Toro'),('Gudfadern','coppola'),('Persona','Bergmann'),('La haine','kassovitz'),('Matrix','wachowski'),('Delicatessen','jeunet')]:assert R(t,g),(t,g)
+    for t,g in [('Persona','Hallström'),('Hajen','Scorsese'),('Festen','thomas'),('Her','spike'),('Doktor Caligaris kabinett','Robert Wise')]:assert not R(t,g),(t,g)
+    for t,g in [('Mad Max: Fury Road','Mad Max'),('Dune: Part Two','Dune'),('Top Gun: Maverick','Top Gun')]:assert not Q(t,g),(t,g)
+    assert Q('Mission: Impossible','mission impossible') and Q('Arn: Tempelriddaren','arn')
+    # det som står kvar i fältet räknas även när en tagg är vald
+    skriv=lambda x:(C.evaluate("f=>{const e=document.getElementById('mtitel');e.value=f;e.dispatchEvent(new Event('input',{bubbles:true}))}",x),C.wait_for_timeout(700))
+    C.wait_for_selector('#svep');C.click('#mfore');E('__prov.H.till=Date.now()+50000');C.wait_for_timeout(1300);f=E('__prov.F[__prov.H.nu]')
+    C.evaluate("__prov.M.t='Fel film'");skriv(f['t']);assert E('__prov.rattTitel(__prov.H.nu,__prov.H.sp[2].svar.t)'),E('__prov.H.sp[2].svar')
+    C.evaluate("f=>{__prov.M.t=f}",f['t']);skriv(f['d'].split(' och ')[0].replace(' m.fl.',''));s=E('__prov.H.sp[2].svar');assert s['t']==f['t'] and E('__prov.rattRegi(__prov.H.nu,__prov.H.sp[2].svar.rg)'),s
+    # oavgjort ger högst tre filmer till
+    lika="__prov.H.sp.forEach(p=>{p.stj=0;while(p.kort.length<7)p.kort.push(p.kort[0]);p.kort.length=7})";E(lika);extra=0
+    while E('__prov.H.fas')!='slut':
+        E("__prov.H.fas==='gissa'&&(__prov.H.till=0)");fas('facit');E(lika);tv.wait_for_timeout(1750);C.click('#mnasta');tv.wait_for_function("__prov.H.fas!=='facit'")
+        if E("__prov.H.fas==='gissa'"):extra+=1
+        assert extra<=3
+    assert extra==3,extra
+    A.click('#migen');A.wait_for_selector('#mstart');A.click('#mstart');fas('gissa')
+    C.wait_for_selector('#svep');C.click('#mhj');C.wait_for_selector('.hjalp');C.wait_for_timeout(300);C.screenshot(path='s9.png');tv.screenshot(path='s10.png')
     print('SVEPET OK, ronder',nr,'sidfel:',err);b.close()

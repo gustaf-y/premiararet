@@ -455,6 +455,11 @@ label {
   text-decoration: none;
   padding: 0 16px;
 }
+.sent {
+  color: var(--dov);
+  text-align: center;
+  font-size: 15px;
+}
 main.tv {
   position: relative;
   max-width: none;
@@ -823,7 +828,8 @@ var _a, _b, _c, _d, _e, _f;
     return `<ol class="remsa">${h}${l(kort.length)}</ol>`;
   }, rattRegi2 = function(i, g) {
     g = norm(String(g != null ? g : ""));
-    return g.length > 2 && regler[i].some((d) => {
+    if (g.length < 3 || !regler[i].includes(g) && regler.some((l) => l.includes(g))) return false;
+    return regler[i].some((d) => {
       const e = d.split(" ").pop();
       return d === g || d.endsWith(" " + g) || /^(park|wong|bong) /.test(d) && (d.split(" ")[0] === g || d.endsWith(" " + g)) || g.length > 4 && (avst(d, g) <= Math.floor(d.length / 6) || avst(e, g) <= Math.floor(e.length / 5));
     });
@@ -888,10 +894,11 @@ var _a, _b, _c, _d, _e, _f;
   }, hAvgjort2 = function() {
     const l = H.sp.slice().sort((a2, b3) => b3.kort.length - a2.kort.length || b3.stj - a2.stj), [a, b2] = l;
     if (!a || a.kort.length < H.mal) return false;
-    return !b2 || a.kort.length >= H.mal + 3 || a.kort.length !== b2.kort.length || a.stj !== b2.stj;
+    return !b2 || (H.extra || 0) >= 3 || a.kort.length !== b2.kort.length || a.stj !== b2.stj;
   }, hNasta2 = function() {
-    if (hAvgjort2()) hSlut2();
-    else hRunda2();
+    if (hAvgjort2()) return hSlut2();
+    if (H.sp.some((p) => p.kort.length >= H.mal)) H.extra = (H.extra || 0) + 1;
+    hRunda2();
   }, villLista2 = function() {
     const m = {};
     H.sp.forEach((p) => (p.vill || []).forEach((i) => m[i] = (m[i] || 0) + 1));
@@ -985,6 +992,7 @@ var _a, _b, _c, _d, _e, _f;
     H.hog = alla;
     H.kast = [];
     H.tur = -1;
+    H.extra = 0;
     H.handelser = [];
     H.sp.forEach((p) => {
       p.kort = [H.hog.pop()];
@@ -994,7 +1002,7 @@ var _a, _b, _c, _d, _e, _f;
     });
     hRunda2();
   }, hTa2 = function(d) {
-    var _a2, _b2, _c2, _d2, _e2, _f2, _g, _h;
+    var _a2, _b2, _c2, _d2;
     const id = String((_a2 = d.id) != null ? _a2 : "").slice(0, 20);
     if (!/^[a-z0-9]{6,20}$/.test(id)) return;
     let p = H.sp.find((x) => x.id === id);
@@ -1064,11 +1072,12 @@ var _a, _b, _c, _d, _e, _f;
       if (d.a === "val" || d.a === "klar") {
         const g = (_c2 = d.v) == null ? void 0 : _c2.g;
         s.g = Number.isInteger(g) && g >= 0 && g <= p.kort.length ? g : null;
-        s.t = String((_e2 = (_d2 = d.v) == null ? void 0 : _d2.t) != null ? _e2 : "").slice(0, 60);
-        if (kvarMs() > H.tid * 250) {
-          const x = String((_g = (_f2 = d.v) == null ? void 0 : _f2.rg) != null ? _g : "").slice(0, 60);
-          s.rg = x || (!rattTitel2(H.nu, s.t) && rattRegi2(H.nu, s.t) ? s.t : "");
-        }
+        const [t, rg, q] = ["t", "rg", "q"].map((k) => {
+          var _a3, _b3;
+          return String((_b3 = (_a3 = d.v) == null ? void 0 : _a3[k]) != null ? _b3 : "").slice(0, 60);
+        }), ratt1 = (f, l) => l.find((x) => f(H.nu, x));
+        s.t = ratt1(rattTitel2, [t, q]) || t || q;
+        if (kvarMs() > H.tid * 250) s.rg = ratt1(rattRegi2, [rg, q, t]) || rg;
       }
       if (d.a === "klar" && s.g != null) {
         s.klar = true;
@@ -1099,7 +1108,7 @@ var _a, _b, _c, _d, _e, _f;
         s.klar = true;
       }
       if (d.a === "klar") {
-        const g = (_h = d.v) == null ? void 0 : _h.g;
+        const g = (_d2 = d.v) == null ? void 0 : _d2.g;
         if (Number.isInteger(g) && g >= 0 && g <= a.kort.length && g !== a.svar.g) {
           s.g = g;
           s.klar = true;
@@ -1358,7 +1367,7 @@ var _a, _b, _c, _d, _e, _f;
   }, mVisaForslag2 = function() {
     const e = document.getElementById("mforslag");
     if (!e) return;
-    const h = forslag2(M.q || "").map(([s, t], i) => b("mtag:" + i, (s === "r" ? "Regi: " : "") + esc(t))).join("");
+    const h = mForslag().map(([s, t], i) => b("mtag:" + i, (s === "r" ? "Regi: " : "") + esc(t))).join("") + (mSent() && !M.rg ? '<p class="sent">För sent för regissören, titeln går bra.</p>' : "");
     if (e.innerHTML !== h && e.dataset.h !== h) {
       e.innerHTML = h;
       e.dataset.h = h;
@@ -1437,7 +1446,10 @@ var _a, _b, _c, _d, _e, _f;
     M.steg.push([M.lo, M.hi]);
     if (fore) M.hi = k;
     else M.lo = k + 1;
-    if (M.lo === M.hi) M.g = M.lo;
+    if (M.lo === M.hi) {
+      M.g = M.lo;
+      M.lasFran = Date.now() + 500;
+    }
     mVal();
   }, rita2 = function() {
     app.className = "";
@@ -1797,7 +1809,7 @@ var _a, _b, _c, _d, _e, _f;
     ["Cinema Paradiso", "1988", "Giuseppe Tornatore", "En pojke på Sicilien blir vän med biografmaskinisten.", "N", "Philippe Noiret", "🎞️👦🇮🇹💋", "nuovo cinema paradiso"],
     ["Do the Right Thing", "1989", "Spike Lee", "Den hetaste dagen på året kokar det över vid en pizzeria i Brooklyn.", "N", "Spike Lee", "🍕☀️📻🔥", ""],
     ["Delicatessen", "1991", "Marc Caro och Jean-Pierre Jeunet", "En clown får jobb i ett hyreshus där slaktaren har dålig tillgång på vanligt kött.", "N", "Dominique Pinon", "🥩🤡🏚️🐌", ""],
-    ["Chungking Express", "1994", "Wong Kar-wai", "En polis i Hongkong köper ananasburkar med utgångsdatum första maj.", "N", "Tony Leung", "🍍👮🇭🇰💔", ""],
+    ["Chungking Express", "1994", "Wong Kar-wai", "En polis i Hongkong köper ananasburkar med utgångsdatum första maj.", "N", "Takeshi Kaneshiro", "🍍👮🇭🇰💔", ""],
     ["La haine", "1995", "Mathieu Kassovitz", "Tre kompisar i en parisisk förort driver runt ett dygn med en upphittad pistol.", "N", "Vincent Cassel", "🏙️🔫🐄⏰", "hat", "medan vi faller"],
     ["De misstänkta", "1995", "Bryan Singer", "En haltande bedragare berättar för polisen om en mytisk brottskung.", "N", "Kevin Spacey", "👥☕🦵🚢", "usual suspects"],
     ["Breaking the Waves", "1996", "Lars von Trier", "En troende ung kvinna på en skotsk ö offrar sig för sin förlamade man.", "N", "Emily Watson", "🌊⛪🔔💔", ""],
@@ -2013,7 +2025,7 @@ var _a, _b, _c, _d, _e, _f;
     }
     return r[b2.length];
   };
-  const titlar = F.map((f) => [f.t, ...f.t.includes(":") ? [f.t.split(":")[0]] : [], ...f.alt].map(norm).filter(Boolean));
+  const egna = new Set(F.map((f) => norm(f.t))), titlar = F.map((f) => [f.t, ...f.t.includes(":") && !egna.has(norm(f.t.split(":")[0])) ? [f.t.split(":")[0]] : [], ...f.alt].map(norm).filter(Boolean));
   const regler = F.map((f) => f.d.replace(/ m\.fl\./, "").split(/ och |, /).map(norm));
   const REGI = [...new Set([].concat(...F.map((f) => f.d.replace(/ m\.fl\./, "").split(/ och |, /))))];
   const siffror = (s) => {
@@ -2191,6 +2203,7 @@ var _a, _b, _c, _d, _e, _f;
     satt2("mtid", !kl ? "" : d.paus ? "Paus" : Math.max(0, Math.ceil(k / 1e3)) + " s");
     const l = trappa2(d, k, d.mask);
     satt2("mled", l.c);
+    mVisaForslag2();
     if (d.mask) satt2("mem", l.e);
     if (d.fas === "facit" && d.nasta != null) satt2("mnasta", "Nästa film, " + Math.max(0, Math.ceil((M.sen + d.nasta - Date.now()) / 1e3)) + " s");
   };
@@ -2209,7 +2222,8 @@ var _a, _b, _c, _d, _e, _f;
     return M.lo < M.hi ? Math.floor((M.lo + M.hi) / 2) : -1;
   };
   const mini = (p, k) => `<div class="mini" aria-hidden="true">${p.kort.map((i, g) => `<i class="${g === k ? "nu" : g >= M.lo && g < M.hi ? "" : "ute"}" style="background:${farg(F[i].y)}">${F[i].y}</i>`).join("")}</div>`;
-  const mSvar = () => ({ g: M.g, t: M.t || M.q || "", rg: M.rg || "" });
+  const mSent = () => M.d && !M.d.paus && M.till - Date.now() < M.d.tid * 250, mForslag = () => forslag2(M.q || "").filter(([s]) => s === "t" || !mSent());
+  const mSvar = () => ({ g: M.g, t: M.t || "", rg: M.rg || "", q: M.q || "" });
   const PRIS = [["mtio", "tio", 1, "Visa årtiondet"], ["mdub", "dub", 2, "Dubbla: rätt ger två filmer"], ["mkop", "kop", 3, "Köp filmen, svaret blir rätt"], ["msno", "sno", 4, "Sno en film av någon"]];
   const mVal = () => {
     var _a2;
@@ -2227,8 +2241,8 @@ var _a, _b, _c, _d, _e, _f;
   let drag = null;
   app.addEventListener("pointerdown", (e) => {
     const k = M && e.target.closest("#svep");
-    if (k) {
-      drag = { k, x: e.clientX, d: 0 };
+    if (k && !drag) {
+      drag = { id: e.pointerId, k, x: e.clientX, d: 0 };
       try {
         k.setPointerCapture(e.pointerId);
       } catch {
@@ -2236,7 +2250,7 @@ var _a, _b, _c, _d, _e, _f;
     }
   });
   app.addEventListener("pointermove", (e) => {
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.id) return;
     drag.d = e.clientX - drag.x;
     drag.k.style.transform = `translateX(${drag.d}px) rotate(${drag.d / 24}deg)`;
     const v = Math.abs(drag.d) < 60 ? "" : drag.d < 0 ? "mfore" : "mefter";
@@ -2247,7 +2261,7 @@ var _a, _b, _c, _d, _e, _f;
   });
   const slapp = (e) => {
     var _a2;
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.id) return;
     const { d, k } = drag;
     drag = null;
     if (e.type === "pointerup" && Math.abs(d) >= 60) {
@@ -2333,7 +2347,7 @@ var _a, _b, _c, _d, _e, _f;
       M.mer = !M.mer;
     },
     mtag: (v) => {
-      const x = forslag2(M.q || "")[+v];
+      const x = mForslag()[+v];
       if (x) M[x[0] === "r" ? "rg" : "t"] = x[1];
       M.q = "";
       mVal();
@@ -2347,6 +2361,7 @@ var _a, _b, _c, _d, _e, _f;
     mtio: () => mSkicka2("tio"),
     mkop: () => mSkicka2("kop"),
     mklar: () => {
+      if (Date.now() < (M.lasFran || 0)) return;
       clearTimeout(valT);
       M.last = true;
       mSkicka2("klar", mSvar());

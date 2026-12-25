@@ -43,6 +43,7 @@ label{display:block;font-weight:600;margin:18px 0 6px;color:var(--dov)}
 .vlista{list-style:none;padding:0}.vlista li{padding:10px 0;border-bottom:1px solid var(--linje)}.vlista span{float:right;color:var(--gul);font-weight:600}
 .bricka{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.45em;flex:none}
 .knapp{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--deep);color:var(--ink);font-weight:600;text-decoration:none;padding:0 16px}
+.sent{color:var(--dov);text-align:center;font-size:15px}
 /* tv:n */
 main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:flex;flex-direction:column;gap:2vh;overflow:hidden;font-size:2.8vh}
 .tv .scen{flex:none}.tv .duk{min-height:36vh;font-size:4.6vh;padding:0 6vw}
