@@ -723,16 +723,28 @@ main.tv {
   left: 4vw;
   top: 3vh;
   visibility: hidden;
-  background: var(--deep);
+  pointer-events: none;
 }
 #bio.pa {
   visibility: visible;
 }
+#bio.vant {
+  opacity: 0;
+}
+#bio.stor {
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+#bio.oppen {
+  pointer-events: auto;
+}
 #bio iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
   border: 0;
+  transform-origin: 0 0;
 }
 .tv .bio .duk {
   height: 100%;
@@ -1293,7 +1305,8 @@ var _a, _b, _c, _d, _e, _f;
     const e = document.getElementById("bio");
     if (!e) return;
     const nu = Date.now(), [fran, till] = klTid(H.klipp || ""), pa = ytKlar && !!H.klipp && (["gissa", "utmana", "facit"].includes(H.fas) || H.fas === "ladda" && nu - H.laddar >= NER_MS);
-    e.className = pa ? "pa" : "";
+    const vant = H.fas === "ladda" && !H.rull, oppen = vant && H.tryck && ytTryckt > 0 && nu - ytTryckt > 2500, hp = bioHojd() * innerHeight / 100;
+    e.className = pa ? "pa " + (oppen ? "oppen" : vant ? "vant" : H.fas === "ladda" ? "liten" : "stor") : "";
     if (!pa) {
       if (ytNu) {
         ytNu = "";
@@ -1303,6 +1316,8 @@ var _a, _b, _c, _d, _e, _f;
     }
     e.style.height = bioHojd() + "vh";
     e.style.width = bioHojd() * 16 / 9 + "vh";
+    e.style.transform = H.fas === "ladda" ? "scale(" + LITEN / hp + ")" : "none";
+    e.querySelector("iframe").style.transform = "scale(" + hp / 1080 + ")";
     const c = app.querySelector(".scen.bio");
     if (c) {
       c.style.height = bioHojd() + "vh";
@@ -1313,6 +1328,7 @@ var _a, _b, _c, _d, _e, _f;
       ytTid = 0;
       ytNar = nu;
       ytBytt = false;
+      ytTryckt = 0;
       yt.setVolume(H.fas === "facit" ? 35 : 4);
       yt.loadVideoById({ videoId: H.klipp.slice(0, 11), startSeconds: fran });
       return;
@@ -1384,7 +1400,7 @@ var _a, _b, _c, _d, _e, _f;
       satt2("tvnasta", k2 == null ? "Väntar på er" : "Nästa film om " + Math.ceil(k2 / 1e3) + " s");
     }
     if (H && H.fas === "ladda") {
-      satt2("tvhjalp", H.tryck && !H.rull ? "Klippet väntar på ett tryck. Tryck på rutan till vänster eller på knappen." : !H.rull && Date.now() - H.laddar > 8500 ? "Händer inget? Tryck på rutan till vänster." : "");
+      satt2("tvhjalp", H.tryck && !H.rull ? ytTryckt && Date.now() - ytTryckt > 2500 ? "Hjälpte det inte? Tryck i den lilla rutan till vänster." : "Klippet väntar på ett tryck." : !H.rull && Date.now() - H.laddar > 8500 ? "Klippet laddar långsamt." : "");
       const k2 = document.getElementById("tvspela"), dold = !H.tryck || !!H.rull;
       if (k2 && k2.hidden !== dold) {
         k2.hidden = dold;
@@ -1464,7 +1480,7 @@ var _a, _b, _c, _d, _e, _f;
         var _a2;
         return `<span style="background:${(_a2 = FARG[p.f]) != null ? _a2 : FARG[0]}">${esc(p.n)}</span>`;
       }).join("") : "<p>Väntar på spelare</p>"}</div>
-   <div class="tvregler"><p><b>1. Lyssna, titta sen</b>Titta på mobilen när klippet börjar. Vid plinget får ni titta upp.</p><p><b>2. Före eller efter?</b>Svep på mobilen. Hamnar filmen rätt är den din.</p><p><b>3. Först till ${H.mal}</b>Kan du titeln, regissören eller exakta året får du stjärnor att köpa hjälp för.</p></div>
+   <div class="tvregler"><p><b>1. Titta och lyssna</b>Klippet är litet först. När det växer startar klockan.</p><p><b>2. Före eller efter?</b>Svep på mobilen. Hamnar filmen rätt är den din.</p><p><b>3. Först till ${H.mal}</b>Kan du titeln, regissören eller exakta året får du stjärnor att köpa hjälp för.</p></div>
    <p class="tvinfo">${H.lage === "tur" ? "En i taget, de andra får utmana." : "Alla svarar samtidigt."} ${PACK[H.pack][0]}. ${H.tid} sekunder per film. ${ytKlar ? "Slå på ljudet på tv:n." : "Utan filmklipp, tv:n når inte YouTube."} Ni startar från mobilen.</p>`,
       gissa: () => {
         var _a2, _b2;
@@ -1472,7 +1488,7 @@ var _a, _b, _c, _d, _e, _f;
       },
       ladda: () => {
         var _a2;
-        return `${scen}<div class="duk"><p class="tvfraga">${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</p><h1>Titta ner på mobilen</h1><p class="mer">Lyssna på klippet. När det plingar får ni titta upp.</p><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`;
+        return `${scen}<div class="duk"><p class="tvfraga">${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</p><h1>Titta och lyssna</h1><p class="mer">När bilden växer startar klockan.</p><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`;
       },
       facit: () => {
         var _a2;
@@ -1578,7 +1594,7 @@ var _a, _b, _c, _d, _e, _f;
     ${oppen ? `<label>Först till</label><div class="rad">${[5, 7, 10].map((m) => b("mmal:" + m, m + " filmer", tryckt(d.mal === m))).join("")}</div><label>Tid per film</label><div class="rad">${TIDER.map((m) => b("mtidv:" + m, m + " s", tryckt(d.tid === m))).join("")}</div><label>Uppläsning</label><div class="rad">${b("mrost", "Tv:n läser upp ledtråden", tryckt(d.rost))}</div>` : ""}
     <div class="rad liten tyst">${b("mga", "Lämna spelet")}</div>` + fot(b("mstart", "Alla är med, starta", 'class="go"'));
     } else if ((d.fas === "gissa" || d.fas === "utmana") && d.paus) h = topp + duk("<h2>Paus</h2><p>Klockan står still för alla.</p>") + fot(b("mpaus", "Fortsätt", 'class="go"'));
-    else if (d.fas === "ladda") h = topp + (d.tryck && d.upp == null ? duk("<h1>Tryck på klippet på tv:n</h1><p>Tv:n vill ha ett tryck innan den spelar ljud. Sedan startar klippen av sig själva.</p>") : duk('<h1>Titta hit!</h1><p>Lyssna på klippet. Titta upp på tv:n när det plingar.</p><div class="ar" id="mupp"></div>')) + (d.upp == null && Date.now() - M.fnar > 9e3 ? `<p>Händer inget?</p>${b("mutan", "Kör den här filmen utan klipp", 'class="liten"')}` : "");
+    else if (d.fas === "ladda") h = topp + (d.tryck && d.upp == null ? duk("<h1>Tryck på Starta klippet på tv:n</h1><p>Tv:n vill ha ett tryck innan den spelar ljud. Sedan startar klippen av sig själva.</p>") : duk('<h1>Titta på tv:n!</h1><p>Bilden är liten först. När den växer startar klockan.</p><div class="ar" id="mupp"></div>')) + (d.upp == null && Date.now() - M.fnar > 9e3 ? `<p>Händer inget?</p>${b("mutan", "Kör den här filmen utan klipp", 'class="liten"')}` : "");
     else if (d.fas === "gissa" && d.akt && d.akt !== p.id) {
       const a = d.sp.find((q) => q.id === d.akt);
       h = topp + duk(`<p>${esc(a == null ? void 0 : a.n)} funderar</p><h2 id="mled"></h2>`) + `<p>Säg inget! Sen får du chansen att utmana.</p>` + (a ? mRemsa2(a) : "");
@@ -2308,8 +2324,8 @@ var _a, _b, _c, _d, _e, _f;
       tvTid2();
     }, 250);
   }
-  const NER_MS = 2500, TITEL_MS = 4500, REKLAM = "premiaret-reklam";
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, ytFri = -1, bioPa = false;
+  const LITEN = 200, NER_MS = 600, TITEL_MS = 4500, REKLAM = "premiaret-reklam";
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, ytFri = -1, ytTryckt = 0, bioPa = false;
   const ytFel = Object.assign({}, las(REKLAM, {}));
   Object.keys(ytFel).forEach((k) => {
     if (!(Date.now() - ytFel[k] < 432e5)) delete ytFel[k];
@@ -2424,7 +2440,7 @@ var _a, _b, _c, _d, _e, _f;
     const k = M.till - Date.now(), kl = ["gissa", "utmana"].includes(d.fas);
     satt2("mtid", !kl ? "" : d.paus ? "Paus" : Math.max(0, Math.ceil(k / 1e3)) + " s");
     const l = trappa2(d, k);
-    satt2("mled", d.fas === "gissa" && d.klipp && k > d.tid * 1e3 - 3e3 ? "Titta upp!" : l.c || l.om);
+    satt2("mled", l.c || l.om);
     if (d.fas === "ladda") satt2("mupp", d.upp == null ? "…" : String(Math.max(1, Math.ceil((M.sen + d.upp - Date.now()) / 1e3))));
     mVisaForslag2();
     if (d.fas === "facit" && d.nasta != null) satt2("mnasta", "Nästa film, " + Math.max(0, Math.ceil((M.sen + d.nasta - Date.now()) / 1e3)) + " s");
@@ -2607,6 +2623,7 @@ var _a, _b, _c, _d, _e, _f;
     tvStart(null);
   };
   A.tvspela = () => {
+    ytTryckt = Date.now();
     yt && yt.playVideo();
   };
   A.tvigen = () => {
