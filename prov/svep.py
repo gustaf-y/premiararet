@@ -65,7 +65,7 @@ with sync_playwright() as p:
         elif rond==1:E('__prov.H.facitNar-=9500')
         elif rond<4:C.click('#mnasta')
         nr+=1
-    assert 'Resultatet om' in tv.inner_text('#tvnasta');A.wait_for_selector('text=Visa resultatet');A.click('#mnasta');fas('slut');S=E('__prov.H.sp');assert max(S,key=lambda q:len(q['tagna']))['n'] in tv.inner_text('.duk') and len(A.query_selector_all('.tabell li'))==3;A.wait_for_selector('.vlista');assert '2 vill se' in A.inner_text('.vlista') and 'Till nästa filmkväll' in tv.inner_text('.tvvill');tv.wait_for_timeout(1500);tv.screenshot(path='s7.png');A.screenshot(path='s8.png')
+    assert 'Resultatet om' in tv.inner_text('#tvnasta');A.wait_for_selector('text=Visa resultatet');A.click('#mnasta');fas('slut');S=E('__prov.H.sp');assert max(S,key=lambda q:len(q['tagna']))['n'] in tv.inner_text('.duk') and len(A.query_selector_all('.tabell li'))==3;A.wait_for_selector('.vlista');assert '2 vill se' in A.inner_text('.vlista') and 'Till nästa filmkväll' in tv.inner_text('#app') and 'Kvällens ställning' in tv.inner_text('#app');tv.wait_for_timeout(1500);tv.screenshot(path='s7.png');A.screenshot(path='s8.png')
     # när regissören ger filmen visas den aldrig som ledtråd, och samma regler gås inte igenom två gånger
     A.click('#migen');A.wait_for_selector('#mstart');A.click('#mstart');fas('gissa');B.wait_for_selector('#svep');E('__prov.H.till=Date.now()+12000');tv.wait_for_timeout(700);assert 'Regi:' not in tv.inner_text('.scen')
     # det man hunnit skriva räknas när tiden går ut, även utan Klar
