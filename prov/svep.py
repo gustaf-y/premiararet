@@ -43,7 +43,7 @@ with sync_playwright() as p:
                 if rond==3:g.screenshot(path='s4.png')
             if j==1:g.fill('#mf-t',f['t'].lower())
             if j==1 and rond!=3:g.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.','').lower())
-            if j==2:g.wait_for_selector('text=Skriv båda för att ta filmen.')
+            if j==2:g.wait_for_selector('text=/Skriv båda för att ta filmen|Ada och Bo är klara. Du har/')
             if j==2 and rond==2:g.fill('#mf-t','fel film');g.fill('#mf-rg','fel person')
             if rond==0 and j==2:g.click('#mklar');g.wait_for_timeout(100);assert not g.evaluate('__prov.M.last'),'dubbeltryck ska inte låsa'
             g.wait_for_timeout(520)
