@@ -5,11 +5,11 @@ U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.route('**/fonts.*/**',lambda r:r.abort());g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/fonts.*/**',lambda r:r.abort());g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.screenshot(path='s0.png');tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     for n in ['Ada','Bo','Cim']:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
-    A,B,C=T;fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
+    E('__prov.H.due=false;0');A,B,C=T;fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
     A.screenshot(path='s1.png');tv.screenshot(path='s2.png')
     assert E('__prov.H.pack')=='kanda' and E('__prov.H.mal')==10 and E('__prov.H.niva')=='medel' and E('__prov.H.tid')==90;A.click('#mpack-nord');A.click('#mmal-5');A.click('#mniva-svar');tv.wait_for_function("__prov.H.pack==='nord'&&__prov.H.mal===5&&__prov.H.niva==='svar'&&__prov.H.tid===90")
     # reglerna gås igenom före första filmen, och den startar när alla har tryckt på Jag fattar
@@ -43,7 +43,7 @@ with sync_playwright() as p:
                 if rond==3:g.screenshot(path='s4.png')
             if j==1:g.fill('#mf-t',f['t'].lower())
             if j==1 and rond!=3:g.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.','').lower())
-            if j==2:g.wait_for_selector('text=Skriv båda för att ta filmen.')
+            if j==2:g.wait_for_selector('text=/Skriv båda för att ta filmen|Ada och Bo är klara. Du har/')
             if j==2 and rond==2:g.fill('#mf-t','fel film');g.fill('#mf-rg','fel person')
             if rond==0 and j==2:g.click('#mklar');g.wait_for_timeout(100);assert not g.evaluate('__prov.M.last'),'dubbeltryck ska inte låsa'
             g.wait_for_timeout(520)
@@ -65,7 +65,7 @@ with sync_playwright() as p:
         elif rond==1:E('__prov.H.facitNar-=9500')
         elif rond<4:C.click('#mnasta')
         nr+=1
-    assert 'Resultatet om' in tv.inner_text('#tvnasta');A.wait_for_selector('text=Visa resultatet');A.click('#mnasta');fas('slut');S=E('__prov.H.sp');assert max(S,key=lambda q:len(q['tagna']))['n'] in tv.inner_text('.duk') and len(A.query_selector_all('.tabell li'))==3;A.wait_for_selector('.vlista');assert '2 vill se' in A.inner_text('.vlista') and 'Till nästa filmkväll' in tv.inner_text('.tvvill');tv.wait_for_timeout(1500);tv.screenshot(path='s7.png');A.screenshot(path='s8.png')
+    assert 'Resultatet om' in tv.inner_text('#tvnasta');A.wait_for_selector('text=Visa resultatet');A.click('#mnasta');fas('slut');S=E('__prov.H.sp');assert max(S,key=lambda q:len(q['tagna']))['n'] in tv.inner_text('.duk') and len(A.query_selector_all('.tabell li'))==3;A.wait_for_selector('.vlista');assert '2 vill se' in A.inner_text('.vlista') and 'Till nästa filmkväll' in tv.inner_text('#app') and 'Kvällens ställning' in tv.inner_text('#app');tv.wait_for_timeout(1500);tv.screenshot(path='s7.png');A.screenshot(path='s8.png')
     # när regissören ger filmen visas den aldrig som ledtråd, och samma regler gås inte igenom två gånger
     A.click('#migen');A.wait_for_selector('#mstart');A.click('#mstart');fas('gissa');B.wait_for_selector('#svep');E('__prov.H.till=Date.now()+12000');tv.wait_for_timeout(700);assert 'Regi:' not in tv.inner_text('.scen')
     # det man hunnit skriva räknas när tiden går ut, även utan Klar

@@ -4,7 +4,7 @@ U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899';random.seed(int(sys.argv[1]) if
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'));err=[]
     def ny(w,h):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");c.route('**/fonts.*/**',lambda r:r.abort())
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");c.route('**/fonts.*/**',lambda r:r.abort())
         g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.screenshot(path='0.png');tv.click('#tv');tv.wait_for_selector('.kod');kod=tv.evaluate('__prov.H.kod')
     T=[]
@@ -46,6 +46,11 @@ with sync_playwright() as p:
                     if rundor==5 and g is vem[0]:
                         tv.evaluate('__prov.H.till=Date.now()+16000');tv.wait_for_timeout(700);tv.screenshot(path='c-'+lage+'.png');g.screenshot(path='m1-'+lage+'.png')
                     g.click('#mklar')
+            elif f=='duell':
+                sett.add('duell')
+                for g in T:
+                    if J(g)['id'] in H['duell'] and random.random()<.8 and g.query_selector('#mf-ar'):g.fill('#mf-ar',str(F['y']+random.randint(-4,4)));g.query_selector('#mklar') and g.click('#mklar')
+                if tv.evaluate("__prov.H.fas==='duell'"):tv.evaluate('__prov.H.till=Math.min(__prov.H.till,Date.now()+700);0')
             elif f=='utmana':
                 for g in T:
                     a=H['akt'];me=J(g)

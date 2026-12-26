@@ -3,7 +3,7 @@ U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'));err=[]
     def ny(w=390,h=844):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");c.route('**/fonts.*/**',lambda r:r.abort());g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");c.route('**/fonts.*/**',lambda r:r.abort());g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     for n in 'ABCD':
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
@@ -20,7 +20,7 @@ with sync_playwright() as p:
     for g in T[1:]:g.click('#mavsta')
     fas('facit')
     # 2 ordning när någon lämnar: A har spelat och går, B ska stå på tur
-    T[0].click('#mga');tv.wait_for_function("__prov.H.sp.length===3");(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[1].click('#mnasta'));fas('gissa');assert namn()=='B',namn()
+    T[0].click('#mga');T[0].click('#mga');tv.wait_for_function("__prov.H.sp.length===3");(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[1].click('#mnasta'));fas('gissa');assert namn()=='B',namn()
     # 8 trasigt meddelande
     T[2].evaluate("0");E("0")
     tv.evaluate("""k=>new Promise(r=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>{c.publish('premiaret-yv7/'+k+'/m',JSON.stringify({id:__prov.H.akt,a:'klar',r:__prov.H.r,v:{g:0,t:{toString:1}}}));setTimeout(r,500)})})""",kod)

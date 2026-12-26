@@ -9,12 +9,12 @@ YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},spelstopp:false,n
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.route('**/fonts.*/**',lambda r:r.abort());c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/fonts.*/**',lambda r:r.abort());c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     tv.wait_for_selector('text=Slå på ljudet')
     for n in ['Ada','Bo','Cim']:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
-    A,B,C=T;fas=lambda f,t=12000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t);tv.screenshot(path='f0.png')
+    E('__prov.H.due=false;0');A,B,C=T;fas=lambda f,t=12000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t);tv.screenshot(path='f0.png')
     syns=lambda:E("(c=>c.visibility==='visible'&&c.opacity==='1')(getComputedStyle(document.querySelector('#bio')))")
     def synlig(liten=False): # inget får ligga ovanpå spelaren. Den är minst 200 punkter hög när den är liten, annars minst 480 gånger 270, och titeln (16 punkter hög i 3840 gånger 2160) blir aldrig läsbar
         if not liten:tv.wait_for_timeout(800)
