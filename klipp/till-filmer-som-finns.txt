@@ -1,0 +1,255 @@
+3|Pretty Woman|Qj9MTcXHdlE
+4|Pretty Woman|wOPzHBdKTYg
+5|Harry Potter och de vises sten|NSz34P9rWjM
+6|Harry Potter och de vises sten|UeZB8JHfpQQ
+8|Mamma Mia!|qefnmCJI8IM
+9|John Wick|mCr-wFRGq5M
+10|John Wick|4o4o4wgQvRI
+11|Drive|vdqbdEKeJ_4
+12|Drive|D7dG83L80nQ
+13|Superbad|EsOkC_YHQ6k
+14|Superbad|vlom-P3cRTE
+15|Men in Black|e_r3ULoXuMY
+16|Men in Black|fTqxFIpc1j4
+18|Notting Hill|-EDVxC-Emrs
+20|Love Actually|aUm2K6eDuMU
+21|Iron Man|LoaTCRtMJH0
+22|Iron Man|E3PY5FGqBSk
+23|Spider-Man|I2p--Pcf4SI
+24|Spider-Man|-ppZDBIgHcE
+25|The Departed|yicP7ZEEz1k
+26|The Departed|b66y1LHixqY
+27|Inglourious Basterds|krtnt191Drg
+28|Inglourious Basterds|coS2CdNd7Io
+29|Django Unchained|C64ulH6lTAw
+30|Django Unchained|hxMSGjepw30
+31|En oväntad vänskap|rNIiO6_o8Gs
+32|En oväntad vänskap|vHi5z4U0Zlg
+33|Avengers: Endgame|oLddEUg6opA
+34|Avengers: Endgame|C0zw4uxU2b0
+35|No Time to Die|fYPgDb5nJpM
+36|No Time to Die|8vFaGWdJZdw
+37|No Country for Old Men|ZY0DG8rUnCA
+38|No Country for Old Men|BqMdQBox15s
+39|Heat|LUy2Wx_r0_w
+40|Heat|kyrI8Uh1mzg
+41|Trainspotting|xCtPBFHKSNg
+42|Trainspotting|SaP7qmsQbSI
+43|Mission: Impossible|yDs8li2_AO8
+46|American Beauty|8orMfZ5ceLE
+47|Den gröna milen|2c2NxzfnitI
+48|Den gröna milen|4uDhwFU9unc
+49|Cast Away|jksVWiELekY
+50|Cast Away|GGp03lY3_pc
+51|Memento|XSSwl1ousyM
+52|Memento|jKMuAp9_CBQ
+53|Lost in Translation|XElQLXXyblk
+54|Lost in Translation|vaqbcYGTfLg
+57|WALL-E|Uj20iZ3bjLo
+59|Hunger Games|e3PJ3Du_zDc
+60|Hunger Games|cJAYby_y5dc
+61|8 Mile|kwZglqQpwcA
+62|8 Mile|oewOOucIO-I
+63|Elf|Kh3bbC_CbAk
+66|Shaun of the Dead|MeJzHSxRq40
+67|Troja|_ygRholyh5g
+68|Troja|xPUDDbciTXo
+69|The Holiday|syyyCiCgzJ0
+70|The Holiday|FWs1O4-BG5U
+71|Gran Torino|XTqJ9_-IIgk
+72|Gran Torino|rbpVqNhTXmM
+73|District 9|5KDXZWUb3R0
+74|District 9|Mq4i8XlWilQ
+75|Zombieland|8xTJJ2632lE
+76|Zombieland|V1YoGo3tdFc
+77|Dumma mej|faXmrkJejFc
+78|Dumma mej|4kYB3Oe1tus
+80|Ted|xn3w-uMf6tQ
+81|Les Misérables|otZKdoHs06g
+82|Les Misérables|JXbght65YO4
+83|Pitch Perfect|weqDCGg0GYs
+84|Pitch Perfect|BdeGD3Nh4oE
+85|The Conjuring|cZfeDbToqLk
+86|The Conjuring|ghSk8mewwZk
+88|Captain Phillips|IJMDdT24_98
+89|Edge of Tomorrow|xamUEqVebGo
+90|Edge of Tomorrow|DVkAC4b6SWQ
+92|Jurassic World|EAq-xW7t67k
+93|Baby Driver|eyOiB-NR5Wc
+94|Baby Driver|kV4Y3yDiKKs
+95|Jumanji: Welcome to the Jungle|8mT96z6x9a8
+96|Jumanji: Welcome to the Jungle|bMW3YYtlx7M
+97|Encanto|EFM7RCiAd0c
+98|Encanto|dqb1Rm4AMRQ
+99|The Super Mario Bros. Movie|8RKKcpzswHQ
+100|The Super Mario Bros. Movie|CIBAlz_JXU8
+101|Beetlejuice Beetlejuice|qr1_pEcYmi0
+102|Beetlejuice Beetlejuice|YlOc9eV0dbs
+103|Den nakna pistolen|9_TprYlgb7s
+104|Den nakna pistolen|XIaJV-XD8sE
+105|Män som hatar kvinnor|Peh1ly3VJhE
+107|Så som i himmelen|MjywvC6Yh0o
+108|Fucking Åmål|OjKTHBlOxhQ
+109|Fucking Åmål|xHWF7ifYco8
+110|Tillsammans|_lcs039PL0U
+111|Tillsammans|xVeWSCZ-SMg
+112|Kopps|_WHrPMqav08
+113|Kopps|MuCH5x98rxg
+115|Alien|1flrUTItNPE
+116|The Shining|d-ABIIZV3vA
+118|Taxi Driver|cUBfzq8ysdg
+119|Taxi Driver|dB_5XEMH3mc
+120|Terminator|-CvG5Ll-A3o
+121|Terminator|nqWCUWNn5As
+122|Ghostbusters|9ZVzT0zx_pk
+123|Ghostbusters|12DRtpf2JyI
+124|2001: Ett rymdäventyr|ARJ8cAGm6JE
+125|2001: Ett rymdäventyr|dSIKBliboIo
+126|Breakfast Club|leCzo-rOsK8
+127|Breakfast Club|WRCCGWEE0JQ
+128|Batman|yjD9X2mPIXY
+129|Batman|67h06JkUbp4
+130|När Harry mötte Sally|w0EJizabcXg
+131|När Harry mötte Sally|g4ODPyUxLNw
+132|Sjätte sinnet|QUYKSWQmkrg
+133|Sjätte sinnet|8GyWUgLfS9A
+134|Råttatouille|ZtXMyoDDPzQ
+135|Råttatouille|lsEPqUmHDTo
+136|Insidan ut 2|wZFww62w4Wc
+138|Skönheten och odjuret|MDf7RHqH_sc
+139|Skönheten och odjuret|afzmwAKUppU
+140|De hänsynslösa|sn9nnOkASDg
+141|De hänsynslösa|wrwQ9G4epys
+142|Välkommen Mrs. Doubtfire|r-3BVXFBRsM
+143|Välkommen Mrs. Doubtfire|MAp8j4c2LGs
+144|Philadelphia|DwRHwKZSu-w
+145|Philadelphia|ecgmQKCPjPU
+146|Léon|SI3CsQyE9JI
+147|Léon|elx5n_uIEEM
+150|La vita è bella|ZlxmLQuA7eQ
+151|La vita è bella|QYLZB2txAeE
+152|Mulan|j9MfuWSQoWc
+153|Mulan|CfkM1zj1xMI
+154|Amelie från Montmartre|a16c1ZsTtAg
+155|Amelie från Montmartre|MOD11gnTKyA
+156|Monsters, Inc.|O8qKaC9KY30
+158|Guds stad|ASPvpdaQpRQ
+160|Spotlight|VR8Z64v7-mU
+161|Spotlight|_olEhwbXQ90
+162|Star Wars: The Force Awakens|9hkFXWyyvok
+164|The Fast and the Furious|WK7ig5eVBwI
+165|The Fast and the Furious|VqgZaaW9F1M
+166|The 40-Year-Old Virgin|Tvzs75qHicQ
+167|The 40-Year-Old Virgin|6CTSUjT4Xuk
+168|Madagaskar|1okAt2sOmNg
+169|Madagaskar|j-VZb8KOqrk
+170|Jakten på lycka|5GYP-HSmtFY
+171|Jakten på lycka|zlktElzuvGQ
+172|Sing|PvlP3yuiw10
+173|Sing|gMgz9L-pj18
+174|Train to Busan|JG1vj6YXMVs
+175|Train to Busan|bRRfZRwG6nM
+176|Spider-Man: No Way Home|V0dtdik05r4
+177|Spider-Man: No Way Home|q2BLYlxUNSM
+178|Den siste mohikanen|hZHzg381xy8
+179|Den siste mohikanen|Hvxlg1FL5Ok
+180|Edward Scissorhands|J6xzL0TrsRY
+181|Edward Scissorhands|_H880XljGv0
+182|Måndag hela veckan|7JEryd3Y_G8
+183|Måndag hela veckan|6VF5P7qLaEQ
+184|Änglagård|4bztheSiL3U
+185|Änglagård|BLYxtd7pMFE
+186|Den ofrivillige golfaren|ISoWPnT4sJs
+187|Den ofrivillige golfaren|EOvWqjNuz8c
+188|Jalla! Jalla!|gywrYrpwV5Q
+189|Jalla! Jalla!|DbzPL0sHXic
+190|Ondskan|54QQNrOuQdw
+191|Ondskan|mIs4ur747w8
+192|Smala Sussie|3h3iWMGBaaE
+193|Smala Sussie|8qf9_aLZXyU
+194|Grabben i graven bredvid|KNk69qBtnWc
+195|Grabben i graven bredvid|A-fxCpVxD2k
+196|Göta kanal|WV-h-Ry4c7Y
+197|Göta kanal|HGs03xBbNb0
+198|Sällskapsresan 2: Snowroller|SnR4btDAAAk
+199|Sällskapsresan 2: Snowroller|YItv6Wi5iVQ
+200|S.O.S. En segelsällskapsresa|oEYLoT66Z6Q
+201|S.O.S. En segelsällskapsresa|XceBhlwS0yo
+203|Adam & Eva|U7aGjoHtGbw
+204|Monica Z|L5zzZkNZluE
+205|Monica Z|vQna7DagG9M
+206|Masjävlar|3jYjTDUrwEs
+208|Jägarna|HN9pu8AjFuk
+209|Jägarna|4kMbzr-imew
+210|Sunes sommar|q8wkhw13Xx4
+211|Sunes sommar|h0JolqmmMk0
+212|Livet är en schlager|DKG4VOsY_OU
+213|Livet är en schlager|ygL7yEorsaw
+214|Jönssonligan och Dynamit-Harry|L9bk__Q_Gxg
+216|Tomten är far till alla barnen|0J7FYP3oPMA
+217|Tomten är far till alla barnen|iu8WGmsFUko
+218|Emil i Lönneberga|gLpqgrh61uA
+220|Det sjunde inseglet|f4yXBIigZbg
+221|Det sjunde inseglet|Z96IXEZWyw0
+222|Ronja Rövardotter|66l9LRUFXAg
+223|Ronja Rövardotter|S0gdez98oi8
+225|Pippi Långstrump på de sju haven|7qxTnni0Hp0
+227|Easy Rider|RXBAgAxn1x4
+228|Tootsie|kBBPFkMG1hY
+229|Tootsie|s4LS6q_h3Fo
+230|Bambi|gSh1eLrxiqs
+231|Bambi|Pi8f9g8-Wpc
+232|Barry Lyndon|JAfXjh6GZRk
+233|Barry Lyndon|_GTpOkoZGTw
+234|Annie Hall|sXJ8tKRlW3E
+235|Annie Hall|us-eob6rX-c
+237|Aristocats|VjQwxqyyd1k
+240|Snövit och de sju dvärgarna|HI0x0KYChq4
+242|Gökboet|C9jAsPwvgms
+243|Gökboet|XI_4HtIJYDM
+244|Rymdimperiet slår tillbaka|RgDPi5WvC8M
+245|Rymdimperiet slår tillbaka|VUkWr0lUhiQ
+246|Life of Brian|9foi342LXQE
+247|Life of Brian|IIAdHEwiAy8
+248|Monty Pythons galna värld|Apt9HIg2wEU
+249|Monty Pythons galna värld|UijhbHvxWrA
+250|Karate Kid|3PycZtfns_U
+251|Karate Kid|_N7HuhacP2c
+252|Goonies|L0NPo1iJYok
+253|Goonies|yIoRvVG6bFM
+254|Full Metal Jacket|WdpsfOBHmzc
+255|Full Metal Jacket|bgnYp9PNUnc
+256|Döda poeters sällskap|3X81np_9QlE
+257|Döda poeters sällskap|TmCXNMGkFho
+259|Älskling, jag krympte barnen|lgNQ6QpwlYU
+262|Flashdance|l0o8rAhAj_w
+263|Flashdance|oVD3fwcG5X4
+264|Närkontakt av tredje graden|AphKxQ2NsQo
+265|Närkontakt av tredje graden|MLiRnvppAaM
+266|Stålmannen|I3GBsJBcB1Q
+267|Stålmannen|OsB_829I3jc
+268|Saturday Night Fever|t-5qIk-W7xY
+269|Saturday Night Fever|yqE5xbAcF34
+270|A Clockwork Orange|G63UNtPt9p0
+272|Apornas planet|w0MN-0i4yW4
+274|Mary Poppins|2Yq9Ebipbb8
+276|Djungelboken|CNV4KQMVOTk
+277|Djungelboken|S1b8qGfS29Q
+278|Fåglarna|JOGC3sNJJxs
+280|12 edsvurna män|lhUoMSahX58
+281|12 edsvurna män|KhnmAwiHtzo
+282|Citizen Kane|Q3hfQ2IOc8s
+284|Moderna tider|mVUVPen3xNQ
+285|Moderna tider|NT-mVVprnbs
+286|Borta med vinden|UTeLONufiAk
+287|Borta med vinden|FTxAqO4U4Fc
+288|Den lilla sjöjungfrun|DXrioyTtua4
+289|Den lilla sjöjungfrun|jgA2xo0HYrE
+290|Lawrence av Arabien|9sKhcy34UDc
+291|Lawrence av Arabien|z7TnY94x_mI
+292|King Kong|vlXQJHZJuv8
+293|King Kong|R33Uc0DcTaw
+294|Fifty Shades of Grey|OMIgPjXcgp0
+295|Fifty Shades of Grey|LufKcZ29Oe0
+297|The Super Mario Galaxy Movie|Dp35l6vjAKM
+298|Utvandrarna|mQEeMni6x48

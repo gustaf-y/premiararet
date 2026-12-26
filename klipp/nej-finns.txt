@@ -1,0 +1,43 @@
+1|Jurassic Park|fcbHwS_hDBk|storyboardteckningar i klippet, inte bara filmscenen
+2|Jurassic Park|h_9MxI1RPDg|bilen med texten Jurassic Park syns
+7|Mamma Mia!|AxeveVCofg8|bildspel med stillbilder och effekter
+17|Notting Hill|mtSMI2Qe8eE|textrad ligger ovanför bilden
+19|Love Actually|EQwl5vSLS8c|egeninspelad parodi, inte filmen
+44|Mission: Impossible|Gr7Ygm-jeIw|osäker: rätt film, men ser avfilmad och beskuren ut
+45|American Beauty|Qssvnjj5Moo|porträttfoto på skådespelare i slutet
+55|Juno|CMy3UmqbC2Y|avfilmad skärm, annars rätt film
+56|Juno|IZG2I2K5e9Q|filmens namn Juno står i bild
+58|WALL-E|2lkffSsImXc|avfilmad skärm med felaktiga färger, annars rätt film
+64|Elf|gFp_Mm_zamQ|skoluppsättning, inte filmen
+65|Shaun of the Dead|wr4Y1lL8r3E|egeninspelad fanversion, inte filmen
+79|Ted|gBC49Um9eIo|avfilmad skärm, annars rätt film
+87|Captain Phillips|Wiy7SrnbQn8|uppladdarens text mitt i bilden
+91|Jurassic World|KZENCzCvxQw|texten World ur filmens namn syns på varor i bakgrunden
+106|Så som i himmelen|AViTjRuBpg0|naturbilder med text, inte filmen
+114|Alien|Njrk3Xu6JzY|osäker: kan vara en nyinspelning, skådespelarna går inte att känna igen säkert
+117|The Shining|cBE9fC8eYdc|egeninspelad fanversion, inte filmen
+137|Insidan ut 2|tZWvyZb8zLc|ser avfilmad ut, krokig överkant, annars rätt film
+148|Det femte elementet|_Vjss1nbJ2U|grönskärmsversion, inte den färdiga scenen
+149|Det femte elementet|XuBU-i75kFs|fanredigerad bakgrund bakom divan, inte scenen ur filmen
+157|Monsters, Inc.|XJkZR6OzXIA|avfilmad skärm med felaktiga färger, annars rätt film
+159|Guds stad|RoNATPsOsZk|börjar med filmens förtexter, titeln riskerar att synas
+163|Star Wars: The Force Awakens|jgCW0TSagjc|osäker: rätt scen, men fanredigering och titeln tyder på utbytt musik
+202|Adam & Eva|WaEGxjkR21s|avfilmad skärm, annars rätt film
+207|Masjävlar|8ZMDbRMb9m8|hemvideo med texten Masjävlar, inte filmen
+215|Jönssonligan och Dynamit-Harry|qmG6yZGCS4c|osäker: kan vara ur en annan Jönssonligan-film
+219|Emil i Lönneberga|OrHgDDLzsJM|osäker: scenen med flugfångaren kan vara ur en av de andra Emilfilmerna
+224|Pippi Långstrump på de sju haven|FJgiLnIKWyw|bara dvd-omslaget med titeln
+226|Easy Rider|jcvwENRqujo|titeln Easy Rider syns i bild
+236|Aristocats|h4guRiNZLGQ|ihopklippt av flera scener ur filmen, inte själva sångscenen
+238|Lady och Lufsen|1nWNXO3CZkU|foto på en efterrätt i slutet
+239|Lady och Lufsen|ilWLsJd_6IU|filmens namn står längst ner i bild
+241|Snövit och de sju dvärgarna|WQ0nwdaa320|bilden är skev och förvrängd
+258|Älskling, jag krympte barnen|szB24PK4RVY|avfilmad skärm med felaktiga färger, annars rätt film
+260|Wall Street|PF_iorX_MAw|reklambanner i bild
+261|Wall Street|7Yv4bbOBo-U|uppföljaren Wall Street: Money Never Sleeps från 2010
+271|A Clockwork Orange|8reswFXFhb8|regissörens namn Stanley Kubrick som vattenstämpel
+273|Apornas planet|fZgqecKaRGA|avfilmad skärm med felaktiga färger, annars rätt film
+275|Mary Poppins|DThMcRpiUOA|bildspel med stillbilder
+279|Fåglarna|19r7ctge2lI|titeln The Birds syns i början
+283|Citizen Kane|LZOzk7T93wE|titeln Citizen Kane syns i början
+296|The Super Mario Galaxy Movie|kfIkiViFQvo|osäker: liten copyrightrad längst ner, kan innehålla årtal
