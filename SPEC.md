@@ -6,7 +6,8 @@ Tv:n är bordet, varje spelare har sin egen mobil som handkontroll. Inget konto.
 
 ## Regler
 - Filmen är poängen. Alla får samma startfilmer, utspridda över urvalets år och olika från gång till gång. De räknas inte, och den som har tagit flest filmer när 5, 10 eller 15 filmer har visats vinner (förval 10). Inga stjärnor och inga andra poäng. Oavgjort i toppen ger en utslagsfilm, men högst tre.
-- Tre nivåer, valda på mobilen före start. Lätt: lägg filmen rätt i tidslinjen, en startfilm (förval, 60 sekunder). Medel: rätt plats och filmens namn, tre startfilmer (90 sekunder). Svår: rätt plats, namnet och regissören, sju startfilmer så att det bara är några år mellan luckorna, och inga ledtrådar så länge klippet går (90 sekunder).
+- Tre nivåer, valda på mobilen före start. Lätt: lägg filmen rätt i tidslinjen, en startfilm (60 sekunder). Medel: rätt plats och filmens namn, fem startfilmer (förval, 90 sekunder). Svår: rätt plats, namnet och regissören, sju startfilmer så att det bara är några år mellan luckorna, och inga ledtrådar så länge klippet går (90 sekunder).
+- Tv:n minns vad som valdes i förra spelet: spelsätt, nivå, filmer, antal, tid och uppläsning.
 - Före första partiet, och när spelsättet eller nivån har ändrats, visar tv:n och mobilerna reglerna i tre till fem korta steg med ett exempel. Spelet startar när alla har tryckt på Jag fattar, annars efter 45 sekunder.
 - Under varje film står det på tv:n vad som krävs, med märkena Plats, Namn och Regissör. Vid facit visar samma märken vad varje spelare hade rätt (gröna) och fel (överstrukna), och mobilen säger i klartext varför man fick eller inte fick filmen.
 - Tv:n spelar en scen ur filmen i YouTubes egen spelare. YouTube skriver titeln över klippet de första sekunderna, så varje film börjar som en liten bild där titeln är för liten för att läsas. När titeln är borta, fyra och en halv sekund efter att klippet börjat rulla, växer bilden, tv:n plingar och klockan startar. Hjälp kommer efter hand: handlingen vid 70 procent kvar, skådespelaren vid halva tiden och regissören vid 25 procent. På Svår kommer inga ledtrådar. Vid facit rullar klippet vidare med lägre ljud.
@@ -22,7 +23,7 @@ Tv:n är bordet, varje spelare har sin egen mobil som handkontroll. Inget konto.
 - Vill se den: varje spelare kan spara filmen vid facit. På slutskärmen visas de filmer flest vill se, till nästa filmkväll.
 - Filmer: Kända filmer (förval), Från 2000 och framåt, Allt blandat eller Filmnörd (stumfilm, världsfilm och klassiker). Fler urval ligger under Fler val.
 - Paus stoppar klockan för alla. Tappar tv:n eller en mobil kontakten eller laddas om fortsätter spelet. Den som varit borta i 20 sekunder väntar man inte på. En mobil som inte hört något på tio sekunder, till exempel för att den varit låst, öppnar en ny uppkoppling själv.
-- Det finns också ett läge för en mobil som går runt, utan nät. Det har kvar de gamla reglerna med stjärnor.
+- Det finns också ett läge för en mobil som går runt, utan tv och nät. Reglerna är desamma som i En i taget, med samma nivåer, startfilmer och märken: den som har turen läser ledtråden högt, lägger filmen och skriver namnet, och sedan får de andra lagen utmana. Där finns ingen klocka, och ledtråden visas från början i stället för ett klipp. Knappen En ledtråd till visar skådespelaren, och regissören utom på Svår. Lika många filmer till varje lag, och blir det oavgjort delar de på segern. Ensam spelar man på tre liv, och bästa resultatet sparas för varje nivå.
 
 ## Utseende
 Svart, vitt och ett typsnitt, som Filmkväll. Varje årtionde har sin färg, gult betyder antal filmer och grönt betyder rätt. Före och Efter syns alltid utan att rulla på en iPhone.
@@ -31,7 +32,7 @@ Svart, vitt och ett typsnitt, som Filmkväll. Varje årtionde har sin färg, gul
 En statisk sida utan backend och nycklar. Tv:n är spelledare och all spelstatus ligger där. Meddelanden går via öppna MQTT-förmedlare (broker.emqx.io, reserver broker.hivemq.com och mqtt.eclipseprojects.io). Därför: bara förnamn eller smeknamn, och allt från nätet tvättas och skrivs ut som text. Ska fungera i tv-webbläsare från Chrome 68.
 
 ## Filmerna
-Årtalet är första premiären i världen. De första 385 är kontrollerade mot öppna filmlistor 25 december 2026, utom sexton som inte fanns där eller stod med ett senare lands premiär. De som kom till 26 december är inte kontrollerade mot listor än.
+Årtalet är första premiären i världen. De första 385 är kontrollerade mot öppna filmlistor 25 december 2026, utom sexton som inte fanns där eller stod med ett senare lands premiär. Av de 93 som kom till 26 december stämmer 76 med samma listor och de andra 17, mest filmer från 2023 och framåt, med Wikipedia. Ex Machina visades först i december 2014 och gick upp på bio 2015.
 
 ## Kontroll
 `npm run check` bygger och spelar hela partier i Chrome: en mobil (en_mobil.py), båda lägena med fem och tio mobiler (tv2.py), svepet, nivåerna, reglerna, förslagen och vill se (svep.py), filmklippen med en låtsad YouTube-spelare (klipp.py), att webbläsaren släpper fram ljudet efter ett enda klick (ljud.py), mobilen som sovit (vila.py), listan med klipp (lista.py) och granskarens fynd (fel.py, varv2.py). Provad en runda i Chrome 78 vid varje större version.
@@ -44,7 +45,7 @@ Webbläsaren låter bara YouTubes ruta spela med ljud om någon har tryckt på s
 Alla 326 klipp (228 filmer, 19 svenska) är provspelade från Sverige 26 december 2026 och granskade i stillbilder (trailrar var tredje sekund, scener på tre ställen): rätt film, ingen titel och inget årtal i bild, ingen reklam vid minst två provspelningar. Av 235 nya klipp den kvällen kom bara de med som aldrig visade reklam på tre försök. Marvels egen kanal skriver filmens titel i bild och går inte. Ett klipp som visar reklam någon enda gång tas bort. Kanaler som nästan alltid har reklam ska inte användas: Warner Bros. Entertainment, Miramax, Movieclips, Binge Society och scenerna på Universal Pictures. SVT Humor och Star Wars skriver filmens titel i ett hörn hela tiden och går därför inte heller. YouTube kan ändra reklamen när som helst, då byter spelet film.
 
 ## Inte i v1
-Klipp på mobilen eller i läget med en mobil. Musik. Nedladdade klipp.
+Klipp på mobilen eller i läget för en mobil. Musik. Nedladdade klipp.
 
 ## Öppna frågor
 Känns tiden rätt på varje nivå? Kommer det för mycket reklam? Vilka klipp är för lätta eller för svåra? Test en vecka.

@@ -1,51 +1,96 @@
-import random,re
+# Läget för en mobil: hela partier på alla nivåer, med reglerna räknade för sig i Python
+import os,random,re
 from playwright.sync_api import sync_playwright
+random.seed(7)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'))
-    pg=b.new_page(viewport={'width':390,'height':844});err=[];pg.on('pageerror',lambda e:err.append(str(e)))
-    pg.goto('file://'+__import__('os').path.abspath('index.html')+'',wait_until='domcontentloaded')
-    pg.click('#en');F=pg.evaluate('__prov.F');print(len(F),'filmer',sum(f['s'] for f in F),'svenska','dubbletter',len(F)-len({f['t'] for f in F}),'trasiga',[f['t'] for f in F if not f['c'] or not 1930<f['y']<2027])
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME'))
+    pg=b.new_page(viewport={'width':390,'height':664});pg.set_default_timeout(9000);err=[];pg.on('pageerror',lambda e:err.append(str(e)));E=pg.evaluate
+    pg.route('**/fonts.*/**',lambda r:r.abort());U='file://'+os.path.abspath('index.html');pg.goto(U,wait_until='domcontentloaded')
+    # ett sparat spel från tiden med stjärnor går inte att fortsätta, men namnen följer med
+    E("localStorage.setItem('premiaret-v1',JSON.stringify({fas:'gissa',namn:['Ada','Bo'],mal:7,pack:'alla',en:true,sp:[{n:'Ada',kort:[1],stj:2}],tur:0,nu:3}))");pg.reload(wait_until='domcontentloaded');assert E('__prov.S.fas')=='start' and E('__prov.S.namn')==['Ada','Bo'] and E('__prov.S.niva')=='medel'
+    pg.click('#en');F=E('__prov.F');print(len(F),'filmer',sum(f['s'] for f in F),'svenska','dubbletter',len(F)-len({f['t'] for f in F}),'trasiga',[f['t'] for f in F if not f['c'] or not 1919<f['y']<2027])
     for f in F:
         w=[x for x in re.findall(r'\w{4,}',f['t'].lower()) if x in re.findall(r'\w+',f['c'].lower())]
         if w: print('läcker',f['t'],w)
-    pg.screenshot(path='1.png');seen={};
-    for game in range(12):
-        n=[2,3,6,1][game%4]
-        if game%3==2: pg.click('#pack-sv')
-        while pg.evaluate('__prov.S.namn.length')<n: pg.click('#till')
-        while pg.evaluate('__prov.S.namn.length')>n: pg.click('#bort-0')
-        pg.click('#borja')
-        for st in range(900):
-            s=pg.evaluate('__prov.S')
-            f=s['fas'];seen[f]=seen.get(f,0)+1
-            for q in s['sp']:
-                ys=[F[i]['y'] for i in q['kort']];assert ys==sorted(ys) and q['stj']>=0,s
-            u=[i for q in s['sp'] for i in q['kort']]+s['hog']+s['kast'];assert len(u)==len(set(u)),'dubbla kort'
-            assert pg.evaluate('document.documentElement.scrollWidth')<=390
+    assert 'stjärn' not in pg.inner_text('#app').lower();pg.screenshot(path='1.png',full_page=True)
+    seen={};START={'latt':1,'medel':5,'svar':7};ratt=lambda k,g,y:(g==0 or F[k[g-1]]['y']<=y) and (g==len(k) or F[k[g]]['y']>=y)
+    for parti in range(12):
+        n=[2,3,6,1][parti%4];niva=['latt','medel','svar'][parti%3];mal=[5,10][parti%2]
+        if parti%5==2:
+            if not pg.query_selector('#pack-sv'):pg.click('#fler')
+            pg.click('#pack-sv')
+        while E('__prov.S.namn.length')<n: pg.click('#till')
+        while E('__prov.S.namn.length')>n: pg.click('#bort-0')
+        pg.click('#niva-'+niva)
+        if n>1: pg.click(f'#mal-{mal}')
+        assert E('document.documentElement.scrollWidth')<=390
+        rekord=E(f"JSON.parse(localStorage.getItem('premiaret-v1-bast-{niva}')||'0')")
+        pg.click('#borja');s=E('__prov.S');kort=[q['kort'][:] for q in s['sp']];tagna=[[] for _ in range(n)];liv=3;film=0;start=kort[0][:]
+        assert len(start)==START[niva] and all(k==start for k in kort) and len({F[i]['y'] for i in start})==len(start),(niva,start)
+        antal=-(-mal//n)*n
+        while True:
+            s=E('__prov.S');f=s['fas'];seen[f]=seen.get(f,0)+1
+            assert [q['kort'] for q in s['sp']]==kort and [q['tagna'] for q in s['sp']]==tagna and (n>1 or s['liv']==liv),(parti,film,f)
+            for k in kort: ys=[F[i]['y'] for i in k];assert ys==sorted(ys)
+            u=set(start);alla=[i for t in tagna for i in t]+s['hog']+s['kast'];assert len(alla)==len(set(alla)) and not u&set(alla),'dubbla kort'
+            assert E('document.documentElement.scrollWidth')<=390
             if f=='slut': break
-            if f=='skicka': pg.click('#redo')
-            elif f=='gissa':
-                r=random.random();me=s['sp'][s['tur']]
-                if r<.1 and me['stj']>0: pg.click('#byt');continue
-                if me['stj']>=3 and r<.5: pg.click('#kop');continue
-                if r>.8 and not s['visad']: pg.click('#titel')
-                g=random.randint(0,len(me['kort']))
-                if random.random()<.6: g=[k for k in range(len(me['kort'])+1) if pg.evaluate('([k,g,y])=>__prov.ratt(k,g,y)',[me['kort'],k,F[s['nu']]['y']])][0]
-                pg.click(f'#lucka-{g}')
-                if game==1 and len(me['kort'])>2: pg.screenshot(path='2.png')
-                pg.click('#las')
-            elif f=='utmana':
-                c=pg.query_selector_all('[data-a=ut]')
-                if random.random()<.4:
-                    c[0].click();x=pg.query_selector_all('[data-a=lucka]:not([disabled])');random.choice(x).click()
-                    if game==1: pg.screenshot(path='3.png')
-                pg.click('#avgor')
+            if f=='skicka': pg.click('#redo');continue
+            assert f=='gissa';film+=1;t=s['tur'];nu=s['nu'];y=F[nu]['y'];assert t==(film-1)%n and s['film']==film and (n==1 or f'Film {film} av {antal}' in pg.inner_text('#app'))
+            if s.get('allt') or random.random()<.2: # hela tidslinjen
+                if not s.get('allt'): pg.click('#mlista')
+                ok=[g for g in range(len(kort[t])+1) if ratt(kort[t],g,y)];g=random.choice(ok) if random.random()<.7 else random.randint(0,len(kort[t]));pg.click(f'#lucka-{g}')
+                if random.random()<.5: pg.click('#mlista');assert not pg.query_selector('#svep')
             else:
-                if game==1: pg.screenshot(path='4.png')
-                if pg.query_selector('#stj') and random.random()<.4: pg.click('#stj')
-                if game==0 and st<9:
-                    pg.reload(wait_until='domcontentloaded');assert pg.evaluate('__prov.S.fas')=='facit'
-                pg.click('#nasta')
-        assert f=='slut';pg.click('#igen')
+                assert pg.locator('#svep').bounding_box()['y']<480;r=random.random()<.7;steg=0
+                if steg==0 and random.random()<.2: lo=E('[__prov.S.lo,__prov.S.hi]');pg.click('#mfore');pg.click('#mangra');assert E('[__prov.S.lo,__prov.S.hi]')==lo
+                while pg.query_selector('#svep'):
+                    fore=y<=int(pg.inner_text('#svep .ar'));fore=fore if r else not fore
+                    if steg%2: x=pg.locator('#svep').bounding_box();a=x['x']+x['width']/2;c=x['y']+60;pg.mouse.move(a,c);pg.mouse.down();pg.mouse.move(a+(-120 if fore else 120),c,steps=3);pg.mouse.up()
+                    else: pg.click('#mfore' if fore else '#mefter')
+                    steg+=1;assert steg<=6
+                g=E('__prov.S.g')
+            nr=ti=re_=False
+            if niva=='latt': assert not pg.query_selector('#mf-t')
+            else:
+                assert pg.inner_text('#msnart')==('Skriv namnet för att ta filmen.' if niva=='medel' else 'Skriv båda för att ta filmen.')
+                v=random.random();t0=F[nu]['t']
+                if v<.6: pg.fill('#mf-t',t0.lower());ti=True
+                elif v<.8: pg.fill('#mf-t','helt fel film')
+                elif v<.9:
+                    pg.type('#mf-t',t0[:5]);x=[e for e in pg.query_selector_all('#mfor-t [data-a=mtag]') if e.inner_text()==t0]
+                    if x: x[0].click();assert pg.input_value('#mf-t')==t0;ti=True
+                    else: ti=E('([i,g])=>__prov.rattTitel(i,g)',[nu,t0[:5]])
+                if niva=='svar' and random.random()<.7: pg.fill('#mf-rg',F[nu]['d'].split(' och ')[0].replace(' m.fl.',''));re_=True
+                if film==2: # det man skrivit och valt står kvar efter en omladdning
+                    w=[pg.input_value('#mf-t'),E('__prov.S.g')];pg.reload(wait_until='domcontentloaded');assert [pg.input_value('#mf-t'),E('__prov.S.g')]==w
+            if random.random()<.3 and pg.query_selector('#mer'):
+                x=F[nu]['a'] or F[nu]['d'];pg.click('#mer');x2=pg.inner_text('.duk');assert x in x2 and (niva!='svar' or 'Regi:' not in x2),(F[nu],x2)
+            pg.wait_for_timeout(510);pg.click('#las');plats=ratt(kort[t],g,y);tog=plats and (niva=='latt' or ti and (niva=='medel' or re_));kvar=kort[t][:];utm=None
+            if n>1:
+                assert E('__prov.S.fas')=='utmana';seen['utmana']=seen.get('utmana',0)+1;knappar=pg.query_selector_all('[data-a=ut]');assert len(knappar)==n-1
+                if random.random()<.5:
+                    e=random.choice(knappar);q=int(e.get_attribute('data-v'));e.click();x=pg.query_selector_all('[data-a=lucka]:not([disabled])');assert len(x)==len(kvar);e=random.choice(x);ug=int(e.get_attribute('data-v'));e.click();utm=(q,ratt(kvar,ug,y))
+                pg.click('#avgor')
+            def in_(k): # samma plats som spelet: efter andra filmer från samma år
+                z=0
+                while z<len(k) and F[k[z]]['y']<=y: z+=1
+                k.insert(z,nu)
+            if tog: in_(kort[t]);tagna[t].append(nu)
+            if utm:
+                q,rätt=utm
+                if rätt and not plats: in_(kort[q]);tagna[q].append(nu)
+                elif not rätt and tagna[q]: i=tagna[q].pop();kort[q].remove(i)
+            if n==1 and not tog: liv-=1
+            s=E('__prov.S');assert s['fas']=='facit';seen['facit']=seen.get('facit',0)+1
+            assert [q['kort'] for q in s['sp']]==kort and [q['tagna'] for q in s['sp']]==tagna and (n>1 or s['liv']==liv),(parti,film,niva,plats,ti,re_,utm,s['res'],s['utm'])
+            x=pg.inner_text('#app');assert str(y) in x and F[nu]['t'] in x and (('tar filmen' if utm and utm[1] and not plats else 'tog filmen' if tog else 'fick den inte') in x)
+            if parti==1: pg.screenshot(path='4.png',full_page=True)
+            if parti==0 and film<4: pg.reload(wait_until='domcontentloaded');assert E('__prov.S.fas')=='facit'
+            slut=liv==0 if n==1 else film==antal;assert pg.inner_text('#nasta')==('Visa resultatet' if slut else 'Nästa film');pg.click('#nasta');assert (E('__prov.S.fas')=='slut')==slut
+        x=pg.inner_text('.duk');m=max(map(len,tagna));v=[q['n'] for q,t in zip(s['sp'],tagna) if len(t)==m]
+        if n==1: assert str(m) in x and ('Nytt rekord' in x)==(m>rekord) and E(f"JSON.parse(localStorage.getItem('premiaret-v1-bast-{niva}')||'0')")==max(m,rekord)
+        else: assert all(q in x for q in v) and ('Delad seger' in x)==(len(v)>1)
+        pg.click('#igen');assert E('__prov.S.fas')=='start' and E('__prov.S.niva')==niva
     assert not err,err
     print(seen,'fel',err);b.close()

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><title>Premiäråret</title>
-<meta name="claude:search" content="Ett sällskapsspel på svenska om film. Spelarna skickar runt en mobil, läser en ledtråd om en film och lägger den på rätt plats i sin tidslinje efter premiäråret. Stjärnor används för att byta film, köpa kort och utmana. Svart och vitt utseende där varje årtionde har sin färg. Kan också visas på tv med varsin mobil som handkontroll när sidan ligger på en egen adress. Filmquiz, partyspel, tidslinjespel, som musikspelet Hitster fast för filmer.">
+<meta name="claude:search" content="Ett sällskapsspel på svenska om film. Spelarna skickar runt en mobil, läser en ledtråd om en film och lägger den på rätt plats i sin tidslinje efter premiäråret. Tre nivåer: rätt plats, filmens namn och regissören. Den som tar flest filmer vinner, och man får utmana när någon annan har fel. Svart och vitt utseende där varje årtionde har sin färg. Kan också visas på tv med varsin mobil som handkontroll när sidan ligger på en egen adress. Filmquiz, partyspel, tidslinjespel, som musikspelet Hitster fast för filmer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&display=swap">
 <style>
@@ -1087,37 +1087,42 @@ var _a, _b, _c, _d, _e, _f;
       S.fas = "slut";
       return;
     }
-    Object.assign(S, { nu: i, g: null, visad: false, mer: false, ut: null, utg: null, stj: false, kopt: false, fas: solo() ? "gissa" : "skicka" });
+    S.film++;
+    Object.assign(S, { nu: i, g: null, t: "", rg: "", lo: 0, hi: null, steg: [], mer: false, ut: null, utg: null, res: null, utm: null, fas: solo() ? "gissa" : "skicka" });
   }, borja2 = function() {
-    const namn = S.namn.map((n, i) => n.trim() || "Lag " + (i + 1)), sett = las(K + "-sett", []);
-    let alla = blanda(F.map((f, i) => i).filter((i) => PACK[S.pack][1](F[i])));
-    alla.sort((a, b2) => sett.indexOf(b2) - sett.indexOf(a));
-    Object.assign(S, { namn, hog: alla, kast: [], tur: 0, liv: 3, sp: namn.map((n) => ({ n, kort: [], stj: 2 })) });
-    S.sp.forEach((p) => p.kort.push(dra2()));
+    const namn = S.namn.map((n, i) => n.trim() || "Lag " + (i + 1)), alla = varva2(F.map((f, i) => i).filter((i) => PACK[S.pack][1](F[i])), las(K + "-sett", [])), forsta = startfilmer2(alla, alla, START[S.niva]);
+    Object.assign(S, { namn, hog: alla.filter((i) => !forsta.includes(i)).reverse(), kast: [], tur: 0, liv: 3, film: 0, antal: Math.ceil(S.mal / namn.length) * namn.length, sp: namn.map((n) => ({ n, kort: forsta.slice(), tagna: [] })) });
     nyttKort2();
   }, avgor2 = function() {
-    const y = F[S.nu].y, p = P();
-    S.ok = S.kopt || ratt(p.kort, S.g, y);
-    S.stal = !S.ok && S.ut != null && ratt(p.kort, S.utg, y);
-    if (S.ut != null) S.sp[S.ut].stj--;
-    if (S.ok) stoppaIn(p.kort, S.nu);
-    else if (S.stal) stoppaIn(S.sp[S.ut].kort, S.nu);
-    else {
-      S.kast.push(S.nu);
+    var _a2;
+    const f = F[S.nu], p = P(), kort = p.kort.slice(), ti = rattTitel2(S.nu, S.t), r = S.res = { ok: ratt(kort, S.g, f.y), ti, re: rattRegi2(S.nu, S.rg), svar: true, t: S.niva !== "latt" && !ti && norm(S.t) ? S.t.trim() : "" };
+    r.tog = tagit(S.niva, r);
+    if (r.tog) {
+      stoppaIn(p.kort, S.nu);
+      p.tagna.push(S.nu);
     }
-    if (solo() && !S.ok) S.liv--;
+    if (S.ut != null && S.utg != null) {
+      const q = S.sp[S.ut], u = S.utm = { ok: ratt(kort, S.utg, f.y), tog: false, miste: null };
+      if (u.ok && !r.ok) {
+        u.tog = true;
+        stoppaIn(q.kort, S.nu);
+        q.tagna.push(S.nu);
+      } else if (!u.ok && q.tagna.length) {
+        u.miste = q.tagna.pop();
+        q.kort = q.kort.filter((i) => i !== u.miste);
+        S.kast.push(u.miste);
+      }
+    }
+    if (!r.tog && !((_a2 = S.utm) == null ? void 0 : _a2.tog)) S.kast.push(S.nu);
+    if (solo() && !r.tog) S.liv--;
     S.fas = "facit";
   }, nasta2 = function() {
-    if (S.stj) P().stj = Math.min(5, P().stj + 1);
-    if (solo()) {
-      if (S.liv <= 0) {
-        const b2 = las(K + "-bast", 0), n = P().kort.length;
-        S.rekord = n > b2;
-        if (n > b2) spara(K + "-bast", n);
-        S.fas = "slut";
-        return;
+    if (sista()) {
+      if (solo()) {
+        const n = P().tagna.length;
+        S.rekord = n > bast();
+        if (S.rekord) spara(K + "-bast-" + S.niva, n);
       }
-    } else if (S.sp.some((p) => p.kort.length >= S.mal)) {
       S.fas = "slut";
       return;
     }
@@ -1295,26 +1300,28 @@ var _a, _b, _c, _d, _e, _f;
     const r = [];
     while (ut.length) r.push(...blanda(ut.splice(0, 10)));
     return r;
+  }, startfilmer2 = function(alla, fri, antalS) {
+    const ar = alla.map((i) => F[i].y).sort((a, b2) => a - b2), l = [];
+    for (let n = 1; n <= antalS; n++) {
+      const mal = ar[Math.min(ar.length - 1, Math.floor(ar.length * (antalS === 1 ? 0.25 + Math.random() * 0.5 : (n - 0.4 + Math.random() * 0.8) / (antalS + 1))))], kvar = fri.filter((i) => !l.includes(i) && !l.some((j) => F[j].y === F[i].y));
+      if (!kvar.length) break;
+      const avst2 = (i) => Math.abs(F[i].y - mal), minst = Math.min(...kvar.map(avst2));
+      l.push(slump(kvar.filter((i) => avst2(i) <= minst + 1)));
+    }
+    return l.sort((a, b2) => F[a].y - F[b2].y);
   }, hStart2 = function() {
     const sett = las(K + "-sett", []), klipp = (i) => ytKlar && F[i].k.some((v) => !ytFel[v]), pack = F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])), bio = pack.filter(klipp), utan = blanda(pack.filter((i) => !klipp(i)));
     const alla = bio.length >= 60 ? varva2(bio, sett) : [...varva2(bio, sett), ...varva2(utan, sett)];
-    const ar = alla.map((i) => F[i].y).sort((a, b2) => a - b2), fri = bio.length >= 60 ? utan : alla, antalS = START[H.niva], start2 = [];
-    for (let n = 1; n <= antalS; n++) {
-      const mal = ar[Math.min(ar.length - 1, Math.floor(ar.length * (antalS === 1 ? 0.25 + Math.random() * 0.5 : (n - 0.4 + Math.random() * 0.8) / (antalS + 1))))], kvar = fri.filter((i) => !start2.includes(i) && !start2.some((j) => F[j].y === F[i].y));
-      if (!kvar.length) break;
-      const avst2 = (i) => Math.abs(F[i].y - mal), minst = Math.min(...kvar.map(avst2));
-      start2.push(slump(kvar.filter((i) => avst2(i) <= minst + 1)));
-    }
-    start2.sort((a, b2) => F[a].y - F[b2].y);
-    H.start = start2;
+    const forsta = H.start = startfilmer2(alla, bio.length >= 60 ? utan : alla, START[H.niva]);
     H.sp.forEach((p) => {
-      p.kort = start2.slice();
+      p.kort = forsta.slice();
       p.vill = [];
       p.tagna = [];
       p.res = null;
       p.svar = tomt();
       p.st = { r: 0, ti: 0, rad: 0, max: 0 };
     });
+    spara(VAL, { lage: H.lage, niva: H.niva, pack: H.pack, mal: H.mal, tid: H.tid, rost: !!H.rost });
     H.hog = alla.filter((i) => !H.sp.some((p) => p.kort.includes(i))).reverse();
     H.kast = [];
     H.tur = -1;
@@ -1862,18 +1869,30 @@ var _a, _b, _c, _d, _e, _f;
       sp: d.sp.slice(0, 10).map((p) => ({ id: String(p.id), n: String(p.n).slice(0, 14), f: t(p.f) % 10, kort: (Array.isArray(p.kort) ? p.kort : []).map(i), tagna: t(p.tagna), klar: !!p.klar, borta: !!p.borta, g: p.g == null ? null : t(p.g), vill: !!p.vill, res: p.res ? { ok: !!p.res.ok, ti: !!p.res.ti, re: !!p.res.re, svar: !!p.res.svar, tog: !!p.res.tog, utm: !!p.res.utm, miste: !!p.res.miste } : null }))
     };
   }, mSvep2 = function(p, falt) {
-    const k = mKvar(p), tyst = b("mlista", "Hela tidslinjen") + b("mpaus", "Paus");
-    return k < 0 ? `<div class="lagd"><p>Du lägger filmen<b>${plats(p.kort, M.lo)}</b></p>${b("mangra", "Ändra")}</div>${falt}<div class="rad liten tyst">${tyst}</div>` : mini(p, k) + `<div class="kortet" id="svep" style="--f:${farg(F[p.kort[k]].y)}"><p>Kom den före eller efter</p><h2>${esc(F[p.kort[k]].t)}</h2><div class="ar">${F[p.kort[k]].y}</div></div><div class="rad liten tyst">${M.steg.length ? b("mangra", "Ångra") : ""}${tyst}</div>`;
+    const k = mKvar(p), tyst = b("mlista", "Hela tidslinjen") + (M ? b("mpaus", "Paus") : "");
+    return k < 0 ? `<div class="lagd"><p>Du lägger filmen<b>${plats(p.kort, Q().lo)}</b></p>${b("mangra", "Ändra")}</div>${falt}<div class="rad liten tyst">${tyst}</div>` : mini(p, k) + `<div class="kortet" id="svep" style="--f:${farg(F[p.kort[k]].y)}"><p>Kom den före eller efter</p><h2>${esc(F[p.kort[k]].t)}</h2><div class="ar">${F[p.kort[k]].y}</div></div><div class="rad liten tyst">${Q().steg.length ? b("mangra", "Ångra") : ""}${tyst}</div>`;
   }, mVisaForslag2 = function() {
     for (const f in FALT) {
       const e = document.getElementById("mfor-" + f);
       if (!e) continue;
-      const h = forslag2(f, M[f]).map((t, i) => b("mtag:" + f + i, esc(t))).join("");
+      const h = forslag2(f, Q()[f]).map((t, i) => b("mtag:" + f + i, esc(t))).join("");
       if (e.dataset.h !== h) {
         e.innerHTML = h;
         e.dataset.h = h;
       }
     }
+  }, svarsdel2 = function(p, n, knapp) {
+    const q = Q(), falt = n === "latt" ? "" : mFalt(n), fraga = '<h2 class="steg">1. När kom filmen?</h2>';
+    return (q.allt ? fraga + (M ? mRemsa2(p, 1) : remsa2(p.kort, 1)) + (q.g != null ? falt : "") + `<div class="rad liten tyst">${b("mlista", "Ett kort i taget")}${M ? b("mpaus", "Paus") : ""}</div>` : (mKvar(p) < 0 ? "" : fraga) + mSvep2(p, falt)) + fot(!q.allt && q.lo < q.hi ? `<p id="msnart"></p><div class="tva">${b("mfore", "Före", 'class="go"')}${b("mefter", "Efter", 'class="go"')}</div>` : '<p id="msnart"></p>' + b(knapp, q.g == null ? "Välj var filmen ska ligga" : "Klar", 'class="go"' + (q.g == null ? " disabled" : "")));
+  }, mFyll2 = function(rond) {
+    const q = Q(), kort = document.querySelector(".kortet"), nyckel = kort ? rond + kort.textContent : "";
+    if (kort && nyckel !== kortNu) kort.classList.add("in");
+    kortNu = nyckel;
+    for (const f in FALT) {
+      const e = document.getElementById("mf-" + f);
+      if (e) e.value = q[f] || "";
+    }
+    mVisaForslag2();
   }, mRemsa2 = function(p, lage) {
     let h = "";
     const l = (g) => lage ? `<li>${M.d.fas === "utmana" && g === p.g ? `<button disabled>${plats(p.kort, g)}</button>` : b("mlucka:" + g, plats(p.kort, g), tryckt(M.g === g))}</li>` : "";
@@ -1895,14 +1914,14 @@ var _a, _b, _c, _d, _e, _f;
       const oppen = M.mer || M.allt;
       h = topp + `<div class="vilka">${d.sp.map((q) => `<span>${bricka(q)}${esc(q.n)}</span>`).join("")}</div>
     <label>Så spelar ni</label><div class="val">${[["alla", "Alla samtidigt", "Alla svarar på samma film"], ["tur", "En i taget", "Turen går runt, och de andra får utmana och ta filmen"]].map(([k, t, u]) => b("mlage:" + k, `<b>${t}</b><span>${u}</span>`, tryckt(d.lage === k))).join("")}</div>
-    <label>Hur svårt?</label><div class="val">${Object.keys(NIVA).map((k) => b("mniva:" + k, `<b>${NIVA[k][0]}</b><span>${NIVA[k][1]}</span>`, tryckt(d.niva === k))).join("")}</div>
-    <label>Filmer</label><div class="rad">${["kanda", "nya", "alla", "nord"].concat(oppen || !["alla", "kanda", "nya", "nord"].includes(d.pack) ? ["sv", "fam", "atti", "gamla"] : []).map((k) => b("mpack:" + k, PACK[k][0], tryckt(d.pack === k))).join("")}</div>
+    <label>Hur svårt?</label><div class="val">${nivaval("mniva", d.niva)}</div>
+    <label>Filmer</label><div class="rad">${packval("mpack", d.pack, oppen)}</div>
     <label>Så många filmer</label><div class="rad">${MAL.map((m) => b("mmal:" + m, String(m), tryckt(d.mal === m))).join("")}</div>
     ${M.allt ? "" : `<div class="rad liten tyst">${b("mmer", oppen ? "Färre val" : "Fler val", `aria-expanded="${!!oppen}"`)}</div>`}
     ${oppen ? `<label>Tid per film</label><div class="rad">${TIDER.map((m) => b("mtidv:" + m, m + " s", tryckt(d.tid === m))).join("")}</div><label>Uppläsning</label><div class="rad">${b("mrost", "Tv:n läser upp ledtråden", tryckt(d.rost))}</div>` : ""}
     <p class="vet">Vill ni spela i lag? Ta en mobil per lag.</p><div class="rad liten tyst">${b("mga", "Lämna spelet")}</div>` + fot(b("mstart", "Alla är med, starta", 'class="go"'));
     } else if ((d.fas === "gissa" || d.fas === "utmana") && d.paus) h = topp + duk("<h2>Paus</h2><p>Klockan står still för alla.</p>") + fot(b("mpaus", "Fortsätt", 'class="go"'));
-    else if (d.fas === "regler") h = topp + `<h1 class="steg">Så tar du en film</h1><ol class="stegen">${stegen(d.niva, d.lage).map(([t, u]) => `<li><b>${t}</b><span>${u}</span></li>`).join("")}</ol>` + fot(p.klar || M.last ? `<p class="vet">${mVantar(d, "Nu kör vi")}</p>` : b("mklar", "Jag fattar", 'class="go"'));
+    else if (d.fas === "regler") h = topp + `<h1 class="steg">Så tar du en film</h1>${steglista(stegen(d.niva, d.lage))}` + fot(p.klar || M.last ? `<p class="vet">${mVantar(d, "Nu kör vi")}</p>` : b("mklar", "Jag fattar", 'class="go"'));
     else if (d.fas === "ladda") h = topp + (d.tryck && d.upp == null ? duk("<h1>Tryck på Starta klippet på tv:n</h1><p>Tv:n vill ha ett tryck innan den spelar ljud. Sedan startar klippen av sig själva.</p>") : duk('<h1>Titta på tv:n!</h1><p>Bilden är liten först. När den växer startar klockan.</p><div class="ar" id="mupp"></div>')) + (d.upp == null && Date.now() - M.fnar > 9e3 ? `<p>Händer inget?</p>${b("mutan", "Kör den här filmen utan klipp", 'class="liten"')}` : "");
     else if (d.fas === "gissa" && d.akt && d.akt !== p.id) {
       const a = d.sp.find((q) => q.id === d.akt);
@@ -1911,7 +1930,7 @@ var _a, _b, _c, _d, _e, _f;
       const a = d.sp.find((q) => q.id === d.akt);
       h = topp + (!a ? "" : p === a || p.klar || M.last ? duk(`<p>${p === a ? "Du sa" : esc(a.n) + " sa"}</p><h2>${plats(a.kort, Math.min((_a2 = a.g) != null ? _a2 : 0, a.kort.length))}</h2>`) + `<p class="vet">${p === a ? "Nu får de andra utmana." : mVantar(d)}</p>` + mRemsa2(a) : `<p class="mled" id="mled"></p><h2 style="font-size:24px">${esc(a.n)} säger ${plats(a.kort, Math.min((_b2 = a.g) != null ? _b2 : 0, a.kort.length)).toLowerCase()}</h2><p>Tror du att det är fel? Välj rätt plats. Har du rätt tar du filmen, har du fel lämnar du tillbaka din senaste.</p>${mRemsa2(a, 1)}` + fot(M.g == null ? b("mavsta", "Nej, jag utmanar inte", 'class="go"') : b("mklar", "Utmana: " + plats(a.kort, M.g).toLowerCase(), 'class="go"')));
     } else if (d.fas === "gissa") {
-      h = p.klar || M.last ? topp + duk(`<p>Ditt svar är inne</p><h2>${plats(p.kort, p.klar && p.g != null && p.g <= p.kort.length ? p.g : (_c2 = M.g) != null ? _c2 : 0)}</h2><p class="vet">${d.akt ? "Nu får de andra utmana" : mVantar(d)}</p>`) + mRemsa2(p) : topp + `<div class="mled"><p id="mled"></p></div>` + (M.allt ? '<h2 class="steg">1. När kom filmen?</h2>' + mRemsa2(p, 1) + (M.g != null && d.niva !== "latt" ? mFalt(d.niva) : "") + `<div class="rad liten tyst">${b("mlista", "Ett kort i taget")}${b("mpaus", "Paus")}</div>` : (mKvar(p) < 0 ? "" : '<h2 class="steg">1. När kom filmen?</h2>') + mSvep2(p, d.niva === "latt" ? "" : mFalt(d.niva))) + fot(!M.allt && M.lo < M.hi ? `<p id="msnart"></p><div class="tva">${b("mfore", "Före", 'class="go"')}${b("mefter", "Efter", 'class="go"')}</div>` : '<p id="msnart"></p>' + b("mklar", M.g == null ? "Välj var filmen ska ligga" : "Klar", 'class="go"' + (M.g == null ? " disabled" : "")));
+      h = p.klar || M.last ? topp + duk(`<p>Ditt svar är inne</p><h2>${plats(p.kort, p.klar && p.g != null && p.g <= p.kort.length ? p.g : (_c2 = M.g) != null ? _c2 : 0)}</h2><p class="vet">${d.akt ? "Nu får de andra utmana" : mVantar(d)}</p>`) + mRemsa2(p) : topp + `<div class="mled"><p id="mled"></p></div>` + svarsdel2(p, d.niva, "mklar");
     } else if (d.fas === "facit") {
       const f = F[d.nu], r = p.res;
       if (Date.now() - (M.fnar || 0) < FACIT_MS) h = duk("<h2>Titta på tv:n!</h2>");
@@ -1923,36 +1942,55 @@ var _a, _b, _c, _d, _e, _f;
     if (h === mHtml) return;
     mHtml = h;
     app.innerHTML = h;
-    const kort = document.querySelector(".kortet"), nyckel = kort ? d.r + kort.textContent : "";
-    if (kort && nyckel !== M.kortet) kort.classList.add("in");
-    M.kortet = nyckel;
     const n = document.getElementById("mnamn");
     if (n) n.value = M.namn;
-    for (const f in FALT) {
-      const e = document.getElementById("mf-" + f);
-      if (e) e.value = M[f] || "";
-    }
-    mVisaForslag2();
+    mFyll2(d == null ? void 0 : d.r);
     mTid();
   }, mSteg2 = function(fore) {
-    const p = mJag();
-    if (!p || M.d.fas !== "gissa" || M.last) return;
+    const p = spelare(), q = Q();
+    if (!p || (M ? M.d.fas : S.fas) !== "gissa" || q.last) return;
     const k = mKvar(p);
     if (k < 0) return;
-    M.steg.push([M.lo, M.hi]);
-    if (fore) M.hi = k;
-    else M.lo = k + 1;
-    if (M.lo === M.hi) {
-      M.g = M.lo;
-      M.lasFran = Date.now() + 500;
+    q.steg.push([q.lo, q.hi]);
+    if (fore) q.hi = k;
+    else q.lo = k + 1;
+    if (q.lo === q.hi) {
+      q.g = q.lo;
+      q.lasFran = Date.now() + 500;
     }
-    mVal();
+    if (M) mVal();
+  }, mAngra2 = function() {
+    const q = Q(), s = q.steg.pop();
+    if (s) {
+      q.lo = s[0];
+      q.hi = s[1];
+    } else {
+      q.lo = 0;
+      q.hi = spelare().kort.length;
+    }
+    q.g = null;
+    if (M) mVal();
+  }, mTag2 = function(v) {
+    const q = Q(), f = v.startsWith("rg") ? "rg" : "t", x = forslag2(f, q[f])[+v.slice(f.length)];
+    if (x) {
+      q[f] = x;
+      const e = document.getElementById("mf-" + f);
+      if (e) e.value = x;
+    }
+    mVisaForslag2();
+    if (M) {
+      mVal();
+      mTid();
+    }
+    scrollTo(0, 0);
   }, rita2 = function() {
     app.className = "";
     app.innerHTML = V[S.fas]();
+    mFyll2(S.film);
+    if (S.fas === "gissa") satt2("msnart", saknas(S.niva, S));
     spara(K, S);
   };
-  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, fornya = fornya2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hFacit = hFacit2, varva = varva2, hStart = hStart2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, taKlipp = taKlipp2, bioStart = bioStart2, bytKlipp = bytKlipp2, utanKlipp = utanKlipp2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, rulla = rulla2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSvep = mSvep2, mVisaForslag = mVisaForslag2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, rita = rita2;
+  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, fornya = fornya2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hFacit = hFacit2, varva = varva2, startfilmer = startfilmer2, hStart = hStart2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, taKlipp = taKlipp2, bioStart = bioStart2, bytKlipp = bytKlipp2, utanKlipp = utanKlipp2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, rulla = rulla2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSvep = mSvep2, mVisaForslag = mVisaForslag2, svarsdel = svarsdel2, mFyll = mFyll2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, mAngra = mAngra2, mTag = mTag2, rita = rita2;
   const F = [
     ["Casablanca", "1942", "Michael Curtiz", "En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.", "M", "Humphrey Bogart", "7SK6E49er2A@8-62", ""],
     ["Citizen Kane", "1941", "Orson Welles", "En reporter försöker förstå vad en tidningskungs sista ord betydde.", "M", "Orson Welles", "", ""],
@@ -2452,7 +2490,7 @@ var _a, _b, _c, _d, _e, _f;
   const PACK = { alla: ["Allt blandat", () => 1], kanda: ["Kända filmer", (f) => !f.n], nya: ["Från 2000 och framåt", (f) => f.y >= 2e3 && !f.n], nord: ["Filmnörd", (f) => f.n || f.m], sv: ["Svenska", (f) => f.s], fam: ["Familj", (f) => FAM.has(f.t)], atti: ["80- och 90-tal", (f) => f.y >= 1980 && f.y < 2e3], gamla: ["Före 1980", (f) => f.y < 1980] };
   const FARG_AR = ["#c9b28a", "#c9b28a", "#b9b3a6", "#7fc0b0", "#e6ad45", "#dd8250", "#f075b4", "#62a8f0", "#7fd083", "#a896f5", "#f0736b"], farg = (y) => FARG_AR[Math.min(10, Math.max(0, Math.floor(y / 10) - 192))];
   let S, sluta = 0;
-  const start = () => ({ fas: "start", namn: ["Lag 1", "Lag 2"], mal: 7, pack: "alla" });
+  const start = () => ({ v: 2, fas: "start", namn: ["Lag 1", "Lag 2"], mal: 10, pack: "kanda", niva: "medel" });
   const blanda = (a) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -2467,41 +2505,42 @@ var _a, _b, _c, _d, _e, _f;
     kort.splice(g, 0, i);
   };
   const P = () => S.sp[S.tur], solo = () => S.sp.length === 1;
+  const sista = () => solo() ? S.liv <= 0 : S.film >= S.antal, bast = () => las(K + "-bast-" + S.niva, 0);
+  const omstart = () => {
+    S = { ...start(), en: S.en, namn: S.namn, mal: S.mal, pack: S.pack, niva: S.niva, fler: S.fler, allt: S.allt };
+  };
   const A = {
     bort: (i) => S.namn.splice(i, 1),
     till: () => S.namn.push("Lag " + (S.namn.length + 1)),
     mal: (i) => S.mal = +i,
     pack: (i) => S.pack = i,
+    niva: (i) => S.niva = i,
+    fler: () => S.fler = !S.fler,
     borja: borja2,
     redo: () => S.fas = "gissa",
     lucka: (i) => {
       if (S.fas === "utmana") S.utg = +i;
-      else S.g = +i;
+      else {
+        S.g = S.lo = S.hi = +i;
+        S.steg = [];
+      }
     },
-    titel: () => S.visad = true,
+    mfore: () => mSteg2(1),
+    mefter: () => mSteg2(0),
+    mangra: () => mAngra2(),
+    mlista: () => S.allt = !S.allt,
+    mtag: (v) => mTag2(v),
     mer: () => S.mer = true,
-    byt: () => {
-      P().stj--;
-      const n = S.nu;
-      nyttKort2();
-      S.kast.push(n);
-      if (S.fas === "skicka") S.fas = "gissa";
-    },
-    kop: () => {
-      P().stj -= 3;
-      S.kopt = true;
-      avgor2();
-    },
     las: () => {
-      if (S.sp.some((p, i) => i !== S.tur && p.stj > 0)) S.fas = "utmana";
-      else avgor2();
+      if (S.g == null || Date.now() < (S.lasFran || 0)) return;
+      if (solo()) avgor2();
+      else S.fas = "utmana";
     },
     ut: (i) => {
       S.ut = S.ut === +i ? null : +i;
       S.utg = null;
     },
     avgor: avgor2,
-    stj: () => S.stj = !S.stj,
     nasta: nasta2,
     sluta: () => {
       if (!sluta) {
@@ -2509,51 +2548,49 @@ var _a, _b, _c, _d, _e, _f;
         return;
       }
       sluta = 0;
-      S = { ...start(), en: S.en, namn: S.namn, mal: S.mal, pack: S.pack };
+      omstart();
     },
-    igen: () => {
-      S = { ...start(), en: S.en, namn: S.namn, mal: S.mal, pack: S.pack };
-    }
+    igen: omstart
   };
   const b = (a, t, o = "") => {
     const [f, v] = a.split(":");
     return `<button id="${a.replace(":", "-")}" data-a="${f}" data-v="${v != null ? v : ""}" ${o}>${t}</button>`;
   };
   const tryckt = (x) => `aria-pressed="${!!x}"`;
-  const stj = (n) => n === 1 ? "1 stjärna" : n + " stjärnor";
   const plats = (k, g) => g === 0 ? "Före " + F[k[0]].y : g === k.length ? "Efter " + F[k[g - 1]].y : F[k[g - 1]].y === F[k[g]].y ? "Samma år, " + F[k[g]].y : `Mellan ${F[k[g - 1]].y} och ${F[k[g]].y}`;
-  const stallning = () => `<div class="st">${S.sp.map((p, i) => `<div class="${i === S.tur ? "nu" : ""}"><b>${esc(p.n)}</b>${p.kort.length}${solo() ? " filmer" : " av " + S.mal}, ${stj(p.stj)}${solo() ? ", " + S.liv + " liv" : ""}</div>`).join("")}</div>`;
+  const stallning = () => `<div class="st">${S.sp.map((p, i) => `<div class="${i === S.tur ? "nu" : ""}"><b>${esc(p.n)}</b>${filmer(p.tagna.length)}${solo() ? ", " + S.liv + " liv" : ""}</div>`).join("")}</div>`;
+  const filmnr = () => solo() ? "" : `<p class="mer">Film ${S.film} av ${S.antal}</p>`;
   const duk = (h) => `<div class="scen"><div class="duk">${h}</div></div>`;
   const fot = (h) => `<div class="fot">${h}</div>`;
-  const avsl = () => `<p>${b("sluta", sluta ? "Tryck igen för att avsluta spelet" : "Avsluta spelet", 'class="liten"')}</p>`;
+  const avsl = () => `<div class="rad liten tyst">${b("sluta", sluta ? "Tryck igen för att avsluta spelet" : "Avsluta spelet")}</div>`;
+  const nivaval = (a, v, en) => Object.keys(NIVA).map((k) => b(a + ":" + k, `<b>${NIVA[k][0]}</b><span>${en ? NIVA[k][1].replace(", inga ledtrådar", "") : NIVA[k][1]}</span>`, tryckt(v === k))).join("");
+  const packval = (a, v, oppen) => ["kanda", "nya", "alla", "nord"].concat(oppen || !["alla", "kanda", "nya", "nord"].includes(v) ? ["sv", "fam", "atti", "gamla"] : []).map((k) => b(a + ":" + k, PACK[k][0], tryckt(v === k))).join("");
+  const steglista = (l) => `<ol class="stegen">${l.map(([t, u]) => `<li><b>${t}</b><span>${u}</span></li>`).join("")}</ol>`;
   const enHtml = () => (NAT ? b("ater", "Tillbaka", 'class="liten"') : "") + `<label>Vilka spelar?</label>${S.namn.map((n, i) => `<div class="nam"><input id="n${i}" data-n="${i}" maxlength="16" aria-label="Namn ${i + 1}" value="${esc(n)}">${S.namn.length > 1 ? b("bort:" + i, "Ta bort") : ""}</div>`).join("")}
  ${S.namn.length < 6 ? b("till", "Lägg till lag") : ""}
- ${S.namn.length > 1 ? `<label>Först till</label><div class="rad">${[5, 7, 10].map((m) => b("mal:" + m, m + " filmer", tryckt(S.mal === m))).join("")}</div>` : `<p>Ensam spelar du på tre liv. Bäst hittills: ${las(K + "-bast", 0)} filmer.</p>`}
- <label>Filmer</label><div class="rad">${Object.entries(PACK).map(([k, [t, f]]) => b("pack:" + k, `${t} (${F.filter(f).length})`, tryckt(S.pack === k))).join("")}</div>
- <h2 style="margin-top:30px">Så går det till</h2>
- <p>Läs ledtråden högt och lägg filmen på rätt plats i din tidslinje. Ligger den rätt får du behålla den.</p>
- <p>Säg titeln innan facit visas så får du en stjärna. En stjärna byter film eller utmanar någon annans svar. Tre stjärnor köper kortet direkt.</p>
+ <label>Hur svårt?</label><div class="val">${nivaval("niva", S.niva, 1)}</div>
+ <label>Filmer</label><div class="rad">${packval("pack", S.pack, S.fler)}</div><div class="rad liten tyst">${b("fler", S.fler ? "Färre val" : "Fler val", `aria-expanded="${!!S.fler}"`)}</div>
+ ${S.namn.length > 1 ? `<label>Så många filmer</label><div class="rad">${MAL.map((m) => b("mal:" + m, String(m), tryckt(S.mal === m))).join("")}</div>` : `<p>Ensam spelar du på tre liv. Bäst hittills på ${NIVA[S.niva][0]}: ${filmer(bast())}.</p>`}
+ <h2 style="margin-top:30px">Så går det till</h2>${steglista(stegen(S.niva, S.namn.length > 1 ? "tur" : "alla", S.namn.length > 1 ? 1 : 2))}
  <p class="liten">Åren är när filmen först hade premiär, inte när den kom till Sverige.</p>` + fot(b("borja", "Börja spela", 'class="go"'));
   const V = {
     start: () => duk(`<h1>Premiäråret</h1><p>Vilken film är det, och när kom den?</p>`) + (NAT && !S.en ? natHtml() : enHtml()),
-    skicka: () => stallning() + duk(`<p>Skicka mobilen till</p><h2>${esc(P().n)}</h2>`) + remsa2(P().kort) + avsl() + fot(b("redo", "Visa ledtråden", 'class="go"')),
+    skicka: () => stallning() + duk(`${filmnr()}<p>Skicka mobilen till</p><h2>${esc(P().n)}</h2>`) + remsa2(P().kort) + avsl() + fot(b("redo", "Visa ledtråden", 'class="go"')),
     gissa: () => {
-      const f = F[S.nu], p = P();
-      return stallning() + duk((S.visad ? `<h2>${esc(f.t)}</h2>` : "") + `<h2>${esc(f.c)}</h2>` + (S.mer ? `<p class="mer">Regi: ${esc(f.d)}${f.a ? ". Med " + esc(f.a) : ""}</p>` : "")) + `<div class="rad liten">${S.mer ? "" : b("mer", "Regissör och skådespelare")}${b("titel", S.visad ? "Titeln visas" : "Visa titeln, ingen stjärna", S.visad ? "disabled" : "")}${b("byt", "Byt film, 1 stjärna", p.stj < 1 ? "disabled" : "")}${b("kop", "Köp kortet, 3 stjärnor", p.stj < 3 ? "disabled" : "")}</div>
- ${remsa2(p.kort, 1)}${avsl()}` + fot(b("las", S.g == null ? "Välj var filmen ska ligga" : "Lås svaret: " + plats(p.kort, S.g).toLowerCase(), 'class="go"' + (S.g == null ? " disabled" : "")));
+      const f = F[S.nu], mer = [f.a ? "Med " + f.a : "", S.niva === "svar" ? "" : "Regi: " + f.d].filter(Boolean).join(". ");
+      return stallning() + duk(`${filmnr()}<h2>${esc(f.c)}</h2>` + (S.mer ? `<p class="mer">${esc(mer)}</p>` : mer ? `<p>${b("mer", "En ledtråd till", 'class="liten"')}</p>` : "")) + svarsdel2(P(), S.niva, "las") + avsl();
     },
     utmana: () => {
       const p = P();
-      return stallning() + duk(`<p>${esc(p.n)} svarar</p><h2>${plats(p.kort, S.g)}</h2><p>${esc(F[S.nu].c)}</p>`) + `<p>Tror någon annat? Det kostar en stjärna, men är svaret fel och du har rätt tar du filmen.</p><div class="rad">${S.sp.map((q, i) => i === S.tur || q.stj < 1 ? "" : b("ut:" + i, esc(q.n) + " utmanar", tryckt(S.ut === i))).join("")}</div>${S.ut != null ? remsa2(p.kort, 1) : ""}` + fot(b("avgor", S.ut == null ? "Ingen utmanar, visa facit" : S.utg == null ? "Välj en annan plats" : "Visa facit", 'class="go"' + (S.ut != null && S.utg == null ? " disabled" : "")));
+      return stallning() + duk(`<p>${esc(p.n)} säger</p><h2>${plats(p.kort, S.g)}</h2><p>${esc(F[S.nu].c)}</p>`) + `<p>Tror någon att det är fel? Har du rätt tar du filmen, har du fel lämnar du tillbaka din senaste.</p><div class="rad">${S.sp.map((q, i) => i === S.tur ? "" : b("ut:" + i, esc(q.n) + " utmanar", tryckt(S.ut === i))).join("")}</div>${S.ut != null ? remsa2(p.kort, 1) : ""}` + fot(b("avgor", S.ut == null ? "Ingen utmanar, visa facit" : S.utg == null ? "Välj en annan plats" : "Visa facit", 'class="go"' + (S.ut != null && S.utg == null ? " disabled" : "")));
     },
     facit: () => {
-      const f = F[S.nu], p = P();
-      return stallning() + duk(`<div class="ar">${f.y}</div><h2>${esc(f.t)}</h2><p style="font-size:16px">Regi: ${esc(f.d)}</p>`) + `<h2>${S.kopt ? "Köpt!" : S.ok ? "Rätt!" : S.stal ? esc(S.sp[S.ut].n) + " tar filmen!" : "Fel plats"}</h2><p>${S.ok ? esc(p.n) + " behåller filmen." : S.stal ? "Utmaningen satt." : "Filmen läggs undan."}</p>
- ${S.visad || S.kopt ? "" : b("stj", S.stj ? "Titeln var rätt, en stjärna till" : "Sa " + esc(p.n) + " rätt titel? Ge en stjärna", tryckt(S.stj))}${remsa2(S.stal ? S.sp[S.ut].kort : p.kort)}` + fot(b("nasta", "Nästa", 'class="go"'));
+      const f = F[S.nu], p = P(), r = S.res, u = S.utm, q = S.sp[S.ut], vf = varfor(S.niva, r);
+      return stallning() + duk(`<div class="ar" style="color:${farg(f.y)}">${f.y}</div><h2>${esc(f.t)}</h2><p>${esc(f.d)}${f.a ? ", med " + esc(f.a) : ""}</p>`) + `<h2 class="plus${r.tog || (u == null ? void 0 : u.tog) ? " ja" : ""}">${(u == null ? void 0 : u.tog) ? esc(q.n) + " tar filmen" : esc(p.n) + (r.tog ? " tog filmen" : " fick den inte")}</h2><p class="delar">${u ? esc(p.n) + " " : ""}${delar(S.niva, r)}</p>${r.t ? `<p class="vet">Gissade ${esc(r.t)}</p>` : ""}${vf ? `<p class="vet">${vf}</p>` : ""}${u ? `<p class="vet">${esc(q.n)} utmanade ${u.ok ? "rätt" : "fel"}${u.miste != null ? " och lämnar tillbaka " + esc(F[u.miste].t) : u.ok && !u.tog ? ", men platsen var redan rätt" : ""}.</p>` : ""}${solo() && !r.tog ? `<p class="vet">${S.liv ? "Du har " + S.liv + " liv kvar." : "Det var sista livet."}</p>` : ""}${remsa2((u == null ? void 0 : u.tog) ? q.kort : p.kort)}` + avsl() + fot(b("nasta", sista() ? "Visa resultatet" : "Nästa film", 'class="go"'));
     },
     slut: () => {
-      const m = Math.max(...S.sp.map((p) => p.kort.length)), v = S.sp.filter((p) => p.kort.length === m);
-      return duk(solo() ? `<div class="ar">${m}</div><h2>filmer i rätt ordning</h2><p>${S.rekord ? "Nytt rekord!" : "Bäst hittills: " + las(K + "-bast", 0)}</p>` : `<p>${v.length > 1 ? "Delad seger" : "Vinnare"}</p><h2>${v.map((p) => esc(p.n)).join(" och ")}</h2>`) + S.sp.slice().sort((a, b2) => b2.kort.length - a.kort.length).map((p) => `<h2>${esc(p.n)}</h2>${remsa2(p.kort)}`).join("") + fot(b("igen", "Spela igen", 'class="go"'));
+      const l = S.sp.slice().sort((a, b2) => b2.tagna.length - a.tagna.length), m = l[0].tagna.length, v = l.filter((p) => p.tagna.length === m);
+      return duk(solo() ? `<div class="ar">${m}</div><h2>${m === 1 ? "film" : "filmer"} på ${NIVA[S.niva][0]}</h2><p>${S.rekord ? "Nytt rekord!" : "Bäst hittills: " + filmer(bast())}</p>` : `<p>${v.length > 1 ? "Delad seger" : "Vinnare"}</p><h1>${v.map((p) => esc(p.n)).join(" och ")}</h1><p>${filmer(m)}</p>`) + (solo() ? "" : `<ol class="tabell">${l.map((p) => `<li><span>${esc(p.n)}</span><b>${filmer(p.tagna.length)}</b></li>`).join("")}</ol>`) + l.map((p) => `<h2>${solo() ? "Din tidslinje" : esc(p.n)}</h2>${remsa2(p.kort)}`).join("") + fot(b("igen", "Spela igen", 'class="go"'));
     }
   };
   const HAMTA = (u) => new Promise((o, n) => {
@@ -2571,7 +2608,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "577d04a0";
+  const VER = "5cabcb71";
   async function anslut(nr, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     return new Promise((o, n) => {
@@ -2629,7 +2666,7 @@ var _a, _b, _c, _d, _e, _f;
     return (_a2 = p.svar) == null ? void 0 : _a2.klar;
   }, borta = (p) => Date.now() - p.sen > 2e4;
   const tomt = () => ({ g: null, t: "", rg: "", klar: false });
-  const NIVA = { latt: ["Lätt", "Lägg filmen rätt i tidslinjen"], medel: ["Medel", "Lägg rätt och skriv filmens namn"], svar: ["Svår", "Lägg rätt, skriv namn och regissör. Tätare årtal, inga ledtrådar"] }, START = { latt: 1, medel: 3, svar: 7 };
+  const NIVA = { latt: ["Lätt", "Lägg filmen rätt i tidslinjen"], medel: ["Medel", "Lägg rätt och skriv filmens namn"], svar: ["Svår", "Lägg rätt, skriv namn och regissör. Tätare årtal, inga ledtrådar"] }, START = { latt: 1, medel: 5, svar: 7 };
   const MAL = [5, 10, 15];
   const tagit = (n, r) => !!r && r.ok && (n === "latt" || r.ti && (n === "medel" || r.re));
   const skrivit = (n, s) => n === "latt" || !!(s.t && (n === "medel" || s.rg));
@@ -2639,13 +2676,17 @@ var _a, _b, _c, _d, _e, _f;
     const d = (t) => `<i class="del">${t}</i>`;
     return d("Plats") + (n === "latt" ? "" : n === "medel" ? " och " + d("Namn") : ", " + d("Namn") + " och " + d("Regissör"));
   };
-  const stegen = (n, l) => [
-    ["Titta på klippet", "Bilden är liten först. När den växer startar klockan."],
+  const stegen = (n, l, en) => [
+    en === 2 ? ["Läs ledtråden", "Den berättar vad filmen handlar om."] : en ? ["Läs ledtråden högt", "Den som har mobilen svarar. De andra säger inget än."] : ["Titta på klippet", "Bilden är liten först. När den växer startar klockan."],
     ["När kom filmen?", "Lägg den före eller efter filmerna du redan har."],
-    ...n === "latt" ? [] : [n === "medel" ? ["Vad heter den?", "Skriv filmens namn. Utan namnet får du inte filmen."] : ["Vad heter den?", "Skriv både filmens namn och regissören. Inga ledtrådar."]],
-    ["Då är filmen din", (n === "latt" ? "Ligger den rätt i tiden får du behålla den." : n === "medel" ? "Om både platsen och namnet är rätt." : "Om platsen, namnet och regissören är rätt.") + " Flest filmer vinner."],
+    ...n === "latt" ? [] : [n === "medel" ? ["Vad heter den?", "Skriv filmens namn. Utan namnet får du inte filmen."] : ["Vad heter den?", "Skriv både filmens namn och regissören." + (en ? "" : " Inga ledtrådar.")]],
+    ["Då är filmen din", (n === "latt" ? "Ligger den rätt i tiden får du behålla den." : n === "medel" ? "Om både platsen och namnet är rätt." : "Om platsen, namnet och regissören är rätt.") + (en === 2 ? " Du har tre liv." : " Flest filmer vinner.")],
     ...l === "tur" ? [["Har någon fel?", "Utmana och ta filmen. Har du själv fel lämnar du tillbaka en."]] : []
   ];
+  const VAL = "premiaret-val", valda = () => {
+    const v = las(VAL, null) || {}, ur = (l, x, d) => l.includes(x) ? x : d, niva = ur(Object.keys(NIVA), v.niva, "medel");
+    return { lage: ur(["alla", "tur"], v.lage, "alla"), niva, pack: ur(Object.keys(PACK), v.pack, "kanda"), mal: ur(MAL, v.mal, 10), tid: ur(TIDER, v.tid, niva === "latt" ? 60 : 90), rost: v.rost === true };
+  };
   const antal = () => H.lage === "tur" && H.sp.length ? Math.ceil(H.mal / H.sp.length) * H.sp.length : H.mal;
   const filmtext = (d) => d.extra ? "Utslagsfilm" : "Film " + d.film + " av " + d.antal;
   const akt = () => H.sp.find((p) => p.id === H.akt);
@@ -2694,7 +2735,7 @@ var _a, _b, _c, _d, _e, _f;
     }
     for (const nr of ordning) {
       try {
-        H = gammal != null ? gammal : { kod: slump(BORJAN[nr]) + slump(TECKEN) + slump(TECKEN) + slump(TECKEN), fas: "lobby", r: 0, mal: 10, spelade: 0, lage: "alla", niva: "latt", pack: "kanda", tid: 60, till: 0, sp: [], hog: [], kast: [], nu: null };
+        H = gammal != null ? gammal : { kod: slump(BORJAN[nr]) + slump(TECKEN) + slump(TECKEN) + slump(TECKEN), fas: "lobby", r: 0, ...valda(), spelade: 0, till: 0, sp: [], hog: [], kast: [], nu: null };
         kopp = await anslut(nr, (d) => hTa2(d));
         break;
       } catch {
@@ -2879,7 +2920,7 @@ var _a, _b, _c, _d, _e, _f;
     const l = trappa2(d, k);
     satt2("mled", l.c || l.om);
     const jg = mJag();
-    satt2("msnart", d.fas === "gissa" && d.frys != null && jg && !jg.klar && !M.last && !d.paus ? "Alla har svarat. Facit om " + Math.max(0, Math.ceil(k / 1e3)) + " s" : d.fas === "gissa" && M.g != null && !skrivit(d.niva, M) ? d.niva === "medel" ? "Skriv namnet för att ta filmen." : "Skriv båda för att ta filmen." : "");
+    satt2("msnart", d.fas === "gissa" && d.frys != null && jg && !jg.klar && !M.last && !d.paus ? "Alla har svarat. Facit om " + Math.max(0, Math.ceil(k / 1e3)) + " s" : d.fas === "gissa" ? saknas(d.niva, M) : "");
     if (d.fas === "ladda") satt2("mupp", d.upp == null ? "…" : String(Math.max(1, Math.ceil((M.sen + d.upp - Date.now()) / 1e3))));
     mVisaForslag2();
     if (d.fas === "facit" && d.nasta != null) satt2("mnasta", (d.slutar ? "Visa resultatet, " : "Nästa film, ") + Math.max(0, Math.ceil((M.sen + d.nasta - Date.now()) / 1e3)) + " s");
@@ -2888,19 +2929,22 @@ var _a, _b, _c, _d, _e, _f;
     var _a2;
     return (_a2 = M.d) == null ? void 0 : _a2.sp.find((p) => p.id === M.id);
   };
+  const Q = () => M || S, spelare = () => M ? mJag() : P();
   const mKvar = (p) => {
-    const m = p.kort.length;
-    if (M.hi == null || M.hi > m) {
-      M.lo = 0;
-      M.hi = m;
-      M.steg = [];
-      if (M.g != null && M.g <= m) M.lo = M.hi = M.g;
+    const q = Q(), m = p.kort.length;
+    if (q.hi == null || q.hi > m) {
+      q.lo = 0;
+      q.hi = m;
+      q.steg = [];
+      if (q.g != null && q.g <= m) q.lo = q.hi = q.g;
     }
-    return M.lo < M.hi ? Math.floor((M.lo + M.hi) / 2) : -1;
+    return q.lo < q.hi ? Math.floor((q.lo + q.hi) / 2) : -1;
   };
-  const mini = (p, k) => `<div class="mini" aria-hidden="true">${p.kort.map((i, g) => `<i class="${g === k ? "nu" : g >= M.lo && g < M.hi ? "" : "ute"}" style="background:${farg(F[i].y)}">${F[i].y}</i>`).join("")}</div>`;
+  const mini = (p, k) => `<div class="mini" aria-hidden="true">${p.kort.map((i, g) => `<i class="${g === k ? "nu" : g >= Q().lo && g < Q().hi ? "" : "ute"}" style="background:${farg(F[i].y)}">${F[i].y}</i>`).join("")}</div>`;
   const FALT = { t: "Filmens namn", rg: "Regissör" };
   const mFalt = (n) => `<h2 class="steg">2. Vad heter den?</h2><p class="vet">${n === "medel" ? "Utan namnet får du inte filmen." : "Båda måste vara rätt."}</p>` + (n === "medel" ? ["t"] : ["t", "rg"]).map((f) => `<div class="falt"><label for="mf-${f}">${FALT[f]}</label><input id="mf-${f}" data-f="${f}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Skriv de första bokstäverna"><div id="mfor-${f}" class="rad"></div></div>`).join("");
+  const saknas = (n, s) => s.g != null && !skrivit(n, s) ? n === "medel" ? "Skriv namnet för att ta filmen." : "Skriv båda för att ta filmen." : "";
+  let kortNu = "";
   const mSvar = () => ({ g: M.g, t: M.t || "", rg: M.rg || "" });
   const varfor = (n, r) => r.utm ? r.tog ? "Din utmaning var rätt." : r.ok ? "Din utmaning var rätt, men någon hann före." : "Din utmaning var fel." + (r.miste ? " Du lämnar tillbaka din senaste film." : "") : !r.svar ? "Du hann inte lägga filmen." : r.tog ? "" : !r.ok ? "Den låg på fel plats i tiden." : "Rätt plats, men " + (n === "medel" ? "du behövde filmens namn också." : !r.ti && !r.re ? "du behövde namnet och regissören också." : !r.ti ? "namnet blev fel." : "regissören blev fel.");
   const mVantar = (d, klart = "Strax kommer facit") => {
@@ -2922,7 +2966,7 @@ var _a, _b, _c, _d, _e, _f;
   };
   let drag = null;
   app.addEventListener("pointerdown", (e) => {
-    const k = M && e.target.closest("#svep");
+    const k = e.target.closest("#svep");
     if (k && !drag) {
       drag = { id: e.pointerId, k, x: e.clientX, d: 0 };
       try {
@@ -2948,7 +2992,8 @@ var _a, _b, _c, _d, _e, _f;
     drag = null;
     if (e.type === "pointerup" && Math.abs(d) >= 60) {
       mSteg2(d < 0);
-      mRita2();
+      if (M) mRita2();
+      else rita2();
       (_a2 = navigator.vibrate) == null ? void 0 : _a2.call(navigator, 8);
     } else {
       k.style.transform = "";
@@ -2995,18 +3040,7 @@ var _a, _b, _c, _d, _e, _f;
     },
     mfore: () => mSteg2(1),
     mefter: () => mSteg2(0),
-    mangra: () => {
-      const s = M.steg.pop();
-      if (s) {
-        M.lo = s[0];
-        M.hi = s[1];
-      } else {
-        M.lo = 0;
-        M.hi = mJag().kort.length;
-      }
-      M.g = null;
-      mVal();
-    },
+    mangra: () => mAngra2(),
     mlista: () => {
       M.allt = !M.allt;
       spara("premiaret-allt", M.allt);
@@ -3014,18 +3048,7 @@ var _a, _b, _c, _d, _e, _f;
     mmer: () => {
       M.mer = !M.mer;
     },
-    mtag: (v) => {
-      const f = v.startsWith("rg") ? "rg" : "t", x = forslag2(f, M[f])[+v.slice(f.length)];
-      if (x) {
-        M[f] = x;
-        const e = document.getElementById("mf-" + f);
-        if (e) e.value = x;
-      }
-      mVisaForslag2();
-      mVal();
-      mTid();
-      scrollTo(0, 0);
-    },
+    mtag: (v) => mTag2(v),
     mvill: () => mSkicka2("vill", !mJag().vill),
     mvanta: () => mSkicka2("vanta"),
     mklar: () => {
@@ -3127,10 +3150,15 @@ var _a, _b, _c, _d, _e, _f;
   });
   app.addEventListener("input", (e) => {
     if (e.target.dataset.f) {
-      M[e.target.dataset.f] = e.target.value;
+      Q()[e.target.dataset.f] = e.target.value;
       mVisaForslag2();
-      mVal();
-      mTid();
+      if (M) {
+        mVal();
+        mTid();
+      } else {
+        satt2("msnart", saknas(S.niva, S));
+        spara(K, S);
+      }
       return;
     }
     if (e.target.id === "mnamn") {
@@ -3145,8 +3173,9 @@ var _a, _b, _c, _d, _e, _f;
   const kor = (d) => {
     var _a2, _b2;
     S = (_b2 = (_a2 = d == null ? void 0 : d.S) != null ? _a2 : las(K, null)) != null ? _b2 : start();
-    if (!V[S.fas]) S = start();
-    if (!PACK[S.pack]) S.pack = "alla";
+    if (S.v !== 2 || !V[S.fas]) S = { ...start(), namn: Array.isArray(S.namn) && S.namn.length ? S.namn.slice(0, 6).map(String) : start().namn };
+    if (!PACK[S.pack]) S.pack = "kanda";
+    if (!NIVA[S.niva]) S.niva = "medel";
     const k = location.hash.slice(1).toUpperCase();
     if (NAT && /^[A-Z]{4}$/.test(k)) mStart(k);
     else {
