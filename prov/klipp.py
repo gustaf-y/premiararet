@@ -2,10 +2,10 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
-YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
- this.loadVideoById=a=>{v=a.videoId;y.start=a.startSeconds;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.allreklam||y.reklam[v]){ad=Date.now();return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
- this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
- this.pauseVideo=()=>{bas+=(Date.now()-t0)/1000;s=2};this.playVideo=()=>{if(s!==1){s=1;t0=Date.now()}};this.seekTo=x=>{y.seek++;bas=x;t0=Date.now()};setTimeout(()=>o.events.onReady({}),50)}};onYouTubeIframeAPIReady()'''
+YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},spelstopp:false,vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
+ this.loadVideoById=a=>{v=a.videoId;bas=a.startSeconds;y.start=a.startSeconds;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.spelstopp)return;if(y.allreklam||y.reklam[v]){ad=Date.now();return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
+ this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2||(s===-1&&y.spelstopp)?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
+ this.pauseVideo=()=>{bas+=(Date.now()-t0)/1000;s=2};this.playVideo=()=>{y.spelstopp=false;if(s!==1){s=1;t0=Date.now()}};this.seekTo=x=>{y.seek++;bas=x;t0=Date.now()};setTimeout(()=>o.events.onReady({}),50)}};onYouTubeIframeAPIReady()'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
@@ -27,8 +27,8 @@ with sync_playwright() as p:
     # först tittar alla ner, sedan börjar klippet, och först när titeln är borta startar klockan
     assert not syns() and 'Titta ner på mobilen' in tv.inner_text('.scen') and E('__yt.logg.length')==0
     A.wait_for_selector('text=Titta hit!');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1");synlig();assert E('__yt.vol')==4,'nästan tyst tills filmen rullar';t0=E('Date.now()')
-    A.wait_for_function("/^[1-4]$/.test(document.getElementById('mupp').textContent)");A.screenshot(path='f2.png');tv.screenshot(path='f1.png');titel=E('__prov.F[__prov.H.nu].t');assert titel not in tv.inner_text('#app') and titel not in A.inner_text('#app')
-    fas('gissa');assert E('__yt.vol')==100 and E('Date.now()')-t0>4200 and E('__prov.H.till-Date.now()')>58500;synlig()
+    A.wait_for_function("/^[1-5]$/.test(document.getElementById('mupp').textContent)");A.screenshot(path='f2.png');tv.screenshot(path='f1.png');titel=E('__prov.F[__prov.H.nu].t');assert titel not in tv.inner_text('#app') and titel not in A.inner_text('#app')
+    fas('gissa');assert E('__yt.vol')==100 and E('Date.now()')-t0>4700 and E('__prov.H.till-Date.now()')>58500;synlig()
     A.wait_for_selector('#svep');A.wait_for_selector('text=Titta upp!');A.screenshot(path='f3.png');tv.screenshot(path='f4.png')
     f=E('__prov.F[__prov.H.nu]');assert not E("document.getElementById('tvtext').textContent")
     E('__prov.H.till-=20000');tv.wait_for_function("t=>document.getElementById('tvtext').textContent===t",arg=f['c']);A.wait_for_function("t=>document.getElementById('mled').textContent===t",arg=f['c']);assert titel not in tv.inner_text('#app')
@@ -48,7 +48,8 @@ with sync_playwright() as p:
     # paus: spelaren tas bort, annars visar YouTube titeln
     B.wait_for_selector('#mhj');B.click('#mhj');B.click('#mpaus');tv.wait_for_function("__prov.H.paus!=null&&__prov.H.klipp===''");tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp';B.click('#mpaus');tv.wait_for_function('__prov.H.paus==null');assert E('__prov.F[__prov.H.nu].c')in tv.inner_text('#tvtext')
     # klippet stannar: medan alla tittar ner startas det om, under gissningen tas det bort eftersom YouTube visar titeln
-    nasta();fas('ladda');tv.wait_for_function('__prov.H.rull>0');E('__prov.yt().pauseVideo()');tv.wait_for_function('__prov.H.rull===0');tv.wait_for_function('__prov.H.rull>0');fas('gissa');assert syns()
+    E("window.__steg=0;window.__n=setInterval(()=>{const H=__prov.H;if(__steg===0&&H.fas==='ladda'&&H.rull){__prov.yt().pauseVideo();__steg=1}else if(__steg===1&&H.rull===0)__steg=2;else if(__steg===2&&H.rull>0){__steg=3;clearInterval(__n)}},20);0")
+    nasta();fas('gissa');assert E('__steg')==3 and syns(),E('JSON.stringify([__steg,__prov.H.fas,__prov.H.rull,__prov.H.klipp,__prov.yt().getPlayerState(),__yt.logg.slice(-4)])')
     E('__prov.yt().pauseVideo()');tv.wait_for_function("__prov.H.klipp===''");assert not syns() and E('__prov.H.fas')=='gissa'
     # klippet tar slut: ingen spolning, ledtråd i stället
     nasta();fas('gissa');n=E('__yt.seek');E('__yt.spol(139)');tv.wait_for_function("__prov.H.klipp===''");assert E('__yt.seek')==n and not syns() and E('__prov.H.fas')=='gissa'
@@ -67,10 +68,15 @@ with sync_playwright() as p:
     r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')||'[]');H.fas='lobby';H.pack='sv';H.lage='alla';return sett}''');A.wait_for_selector('#mstart');A.click('#mstart');fas('ladda')
     r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')).slice(0,-1),o=H.hog.concat(H.nu).reverse().map(i=>sett.includes(i)?2:F[i].k.length?0:1);return[o.every((x,n)=>!n||o[n-1]<=x),o.filter(x=>x===0).length,o.filter(x=>x===1).length]}''');assert r[0] and r[1]>=5 and r[2]>=20,r
     fas('gissa',30000)
-    # klippet kommer aldrig: klockan startar ändå, och efter två i rad stängs klippen av
+    # klippet kommer aldrig: klockan startar ändå, och efter två i rad vilar klippen
     E("__yt.segt=1e6");nasta();fas('ladda');tv.wait_for_timeout(3200);E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')=='' and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext')
-    nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska stänga av klippen'
-    tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()');tv.wait_for_timeout(500)
+    nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska vila klippen'
+    # efter fyra filmer utan klipp provas det igen av sig självt
+    E("__yt.segt=300");[nasta()or fas('gissa')for _ in range(3)];assert E('__prov.H.klipp')=='';nasta();fas('ladda');fas('gissa');assert E('__prov.H.klipp') and syns()
+    # webbläsaren stoppar ljudet: tv:n och mobilerna ber om ett tryck, tv:n väntar längre, och knappen startar klippet
+    E("__yt.spelstopp=true");nasta();fas('ladda');assert tv.is_hidden('#tvspela');A.wait_for_selector('text=Tryck på klippet på tv:n');tv.wait_for_selector('#tvspela');assert 'väntar på ett tryck' in tv.inner_text('#tvhjalp') and E("document.activeElement.id")=='tvspela';synlig();tv.screenshot(path='f10.png');A.screenshot(path='f11.png')
+    E('__prov.H.laddar-=20000');tv.wait_for_timeout(700);assert E('__prov.H.fas')=='ladda' and E('__prov.H.klipp');tv.keyboard.press('Enter');tv.wait_for_function('__prov.H.rull>0');tv.wait_for_selector('#tvspela',state='hidden');A.wait_for_selector('text=Titta hit!');fas('gissa');assert E('__prov.H.klipp') and syns()
+    nasta();fas('ladda');assert tv.is_hidden('#tvspela');tv.wait_for_timeout(4200);assert not E('__prov.H.tryck');fas('gissa')
     E("__prov.H.lage='tur'");nasta();fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
     while g.query_selector('#svep'):g.click('#mfore');g.wait_for_timeout(60)
     g.wait_for_timeout(520);E("__prov.H.sp.forEach(p=>p.stj=3)");g.click('#mklar');fas('utmana');synlig();tv.screenshot(path='f9.png');E("__prov.H.lage='alla'");nasta();fas('gissa')

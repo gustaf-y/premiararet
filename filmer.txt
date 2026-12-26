@@ -31,7 +31,7 @@ Mandomsprovet|1967|Mike Nichols|En nyutexaminerad ung man förförs av en äldre
 2001: Ett rymdäventyr|1968|Stanley Kubrick|En skeppsdator vägrar öppna dörren på väg mot Jupiter.|M|Keir Dullea||space odyssey|2001
 Apornas planet|1968|Franklin J. Schaffner|En astronaut kraschar där människan är boskap och hittar en förstörd staty.||Charlton Heston||planet of the apes
 Aristocats|1970|Wolfgang Reitherman|En kattfamilj i Paris ska ärva allt, men betjänten vill annat.||||
-En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|SM|Ann-Sofie Kylin||
+En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|SM|Ann-Sofie Kylin|Grr8-7bqOfA@8-60|
 Gudfadern|1972|Francis Ford Coppola|Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.||Marlon Brando|Ew9ngL1GZvs@8-35|godfather
 Exorcisten|1973|William Friedkin|Två präster försöker driva ut en demon ur en tolvårig flicka.||Linda Blair|VfqEvutzdiI|exorcist
 Blåsningen|1973|George Roy Hill|Två lurendrejare bygger upp en falsk spelhåla för att lura en gangster.||Paul Newman||sting
@@ -116,7 +116,7 @@ Ocean's Eleven|2001|Steven Soderbergh|En nysläppt tjuv samlar ett gäng för at
 Catch Me If You Can|2002|Steven Spielberg|En ung bedragare utger sig för att vara pilot, läkare och jurist.||Leonardo DiCaprio|XEDFvxcOniE|
 Spider-Man|2002|Sam Raimi|En blyg elev blir biten på studiebesök och klättrar på väggar, i den första av tre 2000-talsfilmer.||Tobey Maguire||
 Grabben i graven bredvid|2002|Kjell Sundvall|En bibliotekarie och en bonde möts på kyrkogården.|S|Michael Nyqvist||
-Hitta Nemo|2003|Andrew Stanton|En orolig pappa simmar över havet för att få hem sin son.|||y9FGsJ3PYVw|finding nemo
+Hitta Nemo|2003|Andrew Stanton|En orolig pappa simmar över havet för att få hem sin son.||||finding nemo
 Pirates of the Caribbean|2003|Gore Verbinski|En vinglig kapten vill ha tillbaka sitt skepp från en förbannad besättning.||Johnny Depp|mIisZi_e5UQ t-d-hRuASjk|pirates of the caribbean svarta pärlans förbannelse|svarta pärlan
 Love Actually|2003|Richard Curtis|Tio kärlekshistorier i London veckorna före jul.||Hugh Grant||
 Kopps|2003|Josef Fares|En liten polisstation hittar på brott för att slippa läggas ner.|S|Torkel Petersson||
@@ -146,7 +146,7 @@ En oväntad vänskap|2011|Olivier Nakache och Éric Toledano|En förlamad rik pa
 Django Unchained|2012|Quentin Tarantino|En befriad slav blir prisjägare och söker sin fru.||Jamie Foxx||
 Skyfall|2012|Sam Mendes|En agent försvarar sin chef i sitt barndomshem i Skottland.||Daniel Craig|LcgG_E9gQJM mGhAT72J2I4 l8s3vBRIT3o|
 Palme|2012|Kristina Lindström och Maud Nycander|En dokumentär om en svensk statsminister från uppväxt till mord.|S|||
-Frost|2013|Chris Buck och Jennifer Lee|En drottning med iskrafter flyr och hennes syster letar efter henne.|||moSFlvxnbgk|frozen
+Frost|2013|Chris Buck och Jennifer Lee|En drottning med iskrafter flyr och hennes syster letar efter henne.||||frozen
 The Wolf of Wall Street|2013|Martin Scorsese|En börsmäklare säljer skräpaktier och festar på en lyxbåt.||Leonardo DiCaprio|ViEjSgM4hIs|
 Gravity|2013|Alfonso Cuarón|En astronaut driver ensam i omloppsbana efter en olycka.||Sandra Bullock|zOufQR3JMiY|
 Hundraåringen som klev ut genom fönstret och försvann|2013|Felix Herngren|En mycket gammal man rymmer från äldreboendet på sin födelsedag.|S|Robert Gustafsson|pjiJ1cL3Uss@8-62 M2e6bX_7iS4@8-48|hundraåringen
@@ -164,7 +164,7 @@ Borg|2017|Janus Metz|En iskall svensk tennisspelare möter en hetlevrad amerikan
 Get Out|2017|Jordan Peele|En ung man följer med hem till flickvännens föräldrar och allt känns fel.||Daniel Kaluuya|s8p-OVSZj_A@8-32|
 Black Panther|2018|Ryan Coogler|En kung försvarar ett högteknologiskt land gömt i Afrika.||Chadwick Boseman|4MVQXdtrEQM PyY_tjhFNBg|
 Bohemian Rhapsody|2018|Bryan Singer|En sångare med stora framtänder tar sitt band till Live Aid.||Rami Malek|ojhKHe8sDtg 7954xNZcRUI@8-50|
-Avengers: Endgame|2019|Anthony och Joe Russo|Hjältar reser i tiden för att få tillbaka halva universum.||Robert Downey Jr.|9QbltzIUV6w TcMBFSGVi1c@8-40|endgame|avengers
+Avengers: Endgame|2019|Anthony och Joe Russo|Hjältar reser i tiden för att få tillbaka halva universum.||Robert Downey Jr.||endgame|avengers
 Joker|2019|Todd Phillips|En ensam clown med skrattattacker blir symbol för ett uppror.||Joaquin Phoenix|t433PEQGErc@8-62 xRjvmVaFHkk@8-62|
 Parasit|2019|Bong Joon-ho|En fattig familj nästlar sig in hos en rik i Seoul.|M|Song Kang-ho|ZNFdGfouBh0|parasite
 Once Upon a Time in Hollywood|2019|Quentin Tarantino|En avdankad tv-skådis och hans stuntman är grannar med Sharon Tate.||Brad Pitt|4EksMw2W7y0@8-37|
@@ -186,7 +186,7 @@ Hon dansade en sommar|1951|Arne Mattsson|En student och en bondflicka badar nakn
 Törnrosa|1959|Clyde Geronimi m.fl.|En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.||||sleeping beauty
 Frukost på Tiffany's|1961|Blake Edwards|En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.||Audrey Hepburn|KlZ4fYqjGJI@8-62|
 Den stora flykten|1963|John Sturges|Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.||Steve McQueen||great escape
-Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|SM|Liv Ullmann||
+Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|SM|Liv Ullmann|8ZO01M8k1mg@8-58|
 Bonnie och Clyde|1967|Arthur Penn|Ett kärlekspar rånar banker under depressionen.||Warren Beatty||
 Easy Rider|1969|Dennis Hopper|Två män kör motorcykel genom USA för att hitta friheten.|M|Peter Fonda||
 Utvandrarna|1971|Jan Troell|En fattig familj från Småland tar båten till Amerika.|S|Max von Sydow||
@@ -206,11 +206,11 @@ Jönssonligan och Dynamit-Harry|1982|Mikael Ekman|En tjuv med perfekta planer f�
 Tootsie|1982|Sydney Pollack|En arbetslös skådespelare klär sig till kvinna och blir såpastjärna.||Dustin Hoffman||
 Flashdance|1983|Adrian Lyne|En svetsare drömmer om att komma in på balettskolan.||Jennifer Beals||
 Snuten i Hollywood|1984|Martin Brest|En pratglad polis från Detroit letar mördare bland de rika i Los Angeles.||Eddie Murphy|1UV-lUZIyQk@8-62|beverly hills cop
-Indiana Jones och de fördömdas tempel|1984|Steven Spielberg|En äventyrare med hatt åker gruvvagn under ett palats i Indien.||Harrison Ford|yiEFbx2CZrw|temple of doom|indiana jones|indiana jones 2
+Indiana Jones och de fördömdas tempel|1984|Steven Spielberg|En äventyrare med hatt åker gruvvagn under ett palats i Indien.||Harrison Ford|WBdyLyijZhU@24-58|temple of doom|indiana jones|indiana jones 2
 Breakfast Club|1985|John Hughes|Fem elever sitter kvarsittning en lördag.||Molly Ringwald||
 Goonies|1985|Richard Donner|Ett gäng barn hittar en piratkarta på vinden.||Sean Astin||dödskallegänget|the goonies
 Ferris Bueller|1986|John Hughes|En elev skolkar och lånar kompisens pappas röda Ferrari.||Matthew Broderick|7VhlSmPNsDA|fira med ferris|ferris buellers day off
-Offret|1986|Andrej Tarkovskij|En man på Gotland lovar bränna ner sitt hus om kriget uteblir.|SM|Erland Josephson||
+Offret|1986|Andrej Tarkovskij|En man på Gotland lovar bränna ner sitt hus om kriget uteblir.|SM|Erland Josephson|ODJb2-PLu7Y@8-58 sPIU0V9sjwM@8-54|
 Wall Street|1987|Oliver Stone|En ung mäklare får höra av en finanshaj att girighet är bra.||Michael Douglas||
 Full Metal Jacket|1987|Stanley Kubrick|En skrikande sergeant drillar rekryter inför Vietnam.||Matthew Modine||
 Livet är en schlager|2000|Susanne Bier|En schlagertokig mamma skickar in en låt till Melodifestivalen som inte är hennes.|S|Helena Bergström||
@@ -267,7 +267,7 @@ The Revenant|2015|Alejandro G. Iñárritu|En pälsjägare överlever en björn o
 Spotlight|2015|Tom McCarthy|Reportrar i Boston avslöjar övergrepp inom kyrkan.||Mark Ruffalo||
 Star Wars: The Force Awakens|2015|J.J. Abrams|En skrotsamlare och en avhoppad soldat hittar en rund robot.||Daisy Ridley||force awakens|star wars 7
 Deadpool|2016|Tim Miller|En hjälte i rött svär och pratar med publiken.||Ryan Reynolds|ONHBaC-pfsk@26-62|
-Sameblod|2016|Amanda Kernell|En renskötarflicka lämnar allt för att bli svensk på trettiotalet.|SM|||
+Sameblod|2016|Amanda Kernell|En renskötarflicka lämnar allt för att bli svensk på trettiotalet.|SM||bfFY61scM5Q@8-58 4Y3xkshhwLM@8-58|
 Dunkirk|2017|Christopher Nolan|Hundratusentals soldater väntar på småbåtar vid en fransk strand.||Fionn Whitehead|F-eMt3SrfFU@8-62 T7O7BtBnsG4@8-62|
 Coco|2017|Lee Unkrich|En gitarrspelande pojke hamnar i de dödas land i Mexiko.|||xYUw8ESMXoc|
 A Star Is Born|2018|Bradley Cooper|En alkoholiserad rocksångare upptäcker en servitris som kan sjunga.||Lady Gaga|eWupm_cePX8 nSbzyEJ8X9E@8-62|
@@ -295,11 +295,11 @@ Drömkåken|1993|Peter Dalle|En familj köper ett fallfärdigt hus och hantverka
 Jägarna|1996|Kjell Sundvall|En polis flyttar hem till Norrbotten och utreder tjuvskytte på renar.|S|Rolf Lassgård||
 Hälsoresan|1999|Lasse Åberg|En tafatt svensk checkar in på ett spa där man ska äta lite och må bra.|S|Lasse Åberg||en smal film av stor vikt
 Tsatsiki, morsan och polisen|1999|Ella Lemhagen|En pojke med rockbasist till mamma drömmer om sin pappa, en grekisk bläckfiskfiskare.|S|||tsatsiki
-Livvakterna|2001|Anders Nilsson|Polisen Johan Falk skyddar en företagare från utpressare i Göteborg.|S|Jakob Eklund||
+Livvakterna|2001|Anders Nilsson|Polisen Johan Falk skyddar en företagare från utpressare i Göteborg.|S|Jakob Eklund|s2dh3Jyi2nQ@8-56|
 Masjävlar|2004|Maria Blom|En Stockholmsbo åker hem till Dalarna för pappans sjuttioårsfest.|S|Sofia Helin||
 Arn: Tempelriddaren|2007|Peter Flinth|En västgötsk munkelev skickas till Jerusalem som straff för en förbjuden kärlek.|S|Joakim Nätterqvist|3RgVW47nY_Y@8-62|arn
-Sune i Grekland|2012|Hannes Holm|En snål pappa tar familjen på all inclusive.|S|||all inclusive
-En underbar jävla jul|2015|Helena Bergström|Två killar berättar vid julbordet att de väntar barn, och svärfar tappar fattningen.|S|Robert Gustafsson||
+Sune i Grekland|2012|Hannes Holm|En snål pappa tar familjen på all inclusive.|S||TjWGrDbOkTI TWTUV4i32m4@34-58|all inclusive
+En underbar jävla jul|2015|Helena Bergström|Två killar berättar vid julbordet att de väntar barn, och svärfar tappar fattningen.|S|Robert Gustafsson|nQPFwuCeYwI|
 Solsidan|2017|Felix Herngren och Måns Herngren|En nyskild tandläkare i Saltsjöbaden firar en rörig jul, efter en tv-serie.|S|Felix Herngren|x0wpAYocn0o@8-62|
 Doktor Caligaris kabinett|1920|Robert Wiene|En hypnotisör skickar ut en sömngångare för att mörda i en stad med sneda hus.|N|Conrad Veidt||das cabinet des dr caligari|cabinet of dr caligari
 Körkarlen|1921|Victor Sjöström|Den som dör sist på nyårsafton måste köra dödens vagn i ett år.|SN|Victor Sjöström||phantom carriage
@@ -363,7 +363,7 @@ Magnolia|1999|Paul Thomas Anderson|Ensamma människor i Los Angeles hänger ihop
 Being John Malkovich|1999|Spike Jonze|En dockspelare hittar en lucka in i en skådespelares huvud.|N|John Cusack|R-aI39FC6XE|
 In the Mood for Love|2000|Wong Kar-wai|Två grannar i Hongkong förstår att deras äkta hälfter har en affär med varandra.|N|Maggie Cheung||
 Dancer in the Dark|2000|Lars von Trier|En fabriksarbetare som håller på att bli blind drömmer sig bort i musikaler.|N|Björk||
-Sånger från andra våningen|2000|Roy Andersson|En möbelhandlare har eldat upp sin butik i en stad där trafiken står still.|SN|Lars Nordh||songs from the second floor
+Sånger från andra våningen|2000|Roy Andersson|En möbelhandlare har eldat upp sin butik i en stad där trafiken står still.|SN|Lars Nordh|zxUNJ0d2ZNA|songs from the second floor
 Spirited Away|2001|Hayao Miyazaki|En flickas föräldrar blir grisar och hon får jobb i ett badhus för andar.|N||fDUFP7EeXLE@8-50|sen to chihiro
 Mulholland Drive|2001|David Lynch|En hoppfull skådespelerska hjälper en kvinna med minnesförlust och en blå nyckel.|N|Naomi Watts|3oa64ktrwKY@8-62|
 Oldboy|2003|Park Chan-wook|En man släpps efter femton år i ett låst rum och slåss med hammare i en korridor.|N|Choi Min-sik||
