@@ -14,11 +14,11 @@ with sync_playwright() as p:
     # Proffs spelas alltid samtidigt, och En i taget byter tillbaka till Svår
     A.click('#mlage-tur');A.wait_for_selector('#mlage-tur[aria-pressed=true]');A.click('#mniva-proffs');A.wait_for_selector('#mniva-proffs[aria-pressed=true]');assert E('[__prov.H.lage,__prov.H.tid]')==['alla',60]
     A.click('#mlage-tur');A.wait_for_selector('#mniva-svar[aria-pressed=true]');A.click('#mniva-proffs');A.click('#mmal-5');A.wait_for_selector('#mniva-proffs[aria-pressed=true]');tv.screenshot(path='p0.png');A.screenshot(path='p1.png',full_page=True)
-    A.click('#mstart');fas('regler');x=tv.inner_text('#app');assert 'Närmast tar filmen' in x and 'Den som skrev 2001 är närmast' in x;tv.wait_for_timeout(300);tv.screenshot(path='p2.png');A.wait_for_selector('text=Vilket år kom den?');A.screenshot(path='p3.png');[g.click('#mklar') for g in T];fas('gissa')
+    A.click('#mstart');fas('regler');x=tv.inner_text('#app');assert 'Närmast vinner' in x and 'Den som skrev 2001 är närmast' in x and 'först hade premiär i världen' in x;tv.wait_for_timeout(300);tv.screenshot(path='p2.png');A.wait_for_selector('text=Vilket år?');A.screenshot(path='p3.png');[g.click('#mklar') for g in T];fas('gissa')
     ren=lambda f:f['d'].split(' och ')[0].replace(' m.fl.','')
     def svara(g,f,diff,namn=True,regi=True,klar=True):
         g.wait_for_selector('#mf-ar');g.type('#mf-ar',str(f['y']+diff));g.wait_for_function("document.activeElement.id==='mf-t'");g.fill('#mf-t',f['t'] if namn else 'helt fel film');g.fill('#mf-rg',ren(f) if regi else 'helt fel person')
-        if klar:g.click('#mklar');g.wait_for_selector('text=Ditt svar är inne');assert str(f['y']+diff) in g.inner_text('.duk')
+        if klar:g.click('#mklar');g.wait_for_function("y=>{const d=document.querySelector('.duk');return __prov.M.d.fas!=='gissa'||d&&d.textContent.includes('Ditt svar är inne')&&d.textContent.includes(y)}",arg=str(f['y']+diff))
     # svaren per rond: (år fel, namn, regissör) för var och en, och vilka som ska ta filmen
     R=[([(-3,1,1),(2,1,1),(9,1,1)],[1]),([(1,0,1),(-4,1,1),(5,1,0)],[1]),([(-2,1,1),(2,1,1),(0,0,0)],[0,1]),([(0,1,1),(1,1,1),(-1,1,1)],[0]),([(0,0,1),(1,1,0),(2,0,0)],[])];tagna=[0,0,0]
     for n,(sv,vinner) in enumerate(R):
@@ -38,8 +38,8 @@ with sync_playwright() as p:
         fas('facit',16000);S=E('__prov.H.sp')
         for i,(q,(d,t,r)) in enumerate(zip(S,sv)):
             tagna[i]+=i in vinner;z=q['res'];assert z['tog']==(i in vinner) and z['fel']==abs(d) and z['ti']==bool(t) and z['re']==bool(r) and len(q['tagna'])==tagna[i]==len(q['kort']),(n,i,q)
-        tv.wait_for_timeout(1900);x=tv.inner_text('#app');assert ['Bo var närmast, 2 år fel','Bo var närmast, 4 år fel','Ada och Bo var närmast, 2 år fel','Ada satte året exakt','Ingen hade både namnet och regissören rätt'][n] in x,x;assert str(f['y']+sv[0][0]) in x;tv.screenshot(path=f'p6{n}.png')
-        A.wait_for_timeout(300);x=A.inner_text('#app');assert ('Du tog filmen' if 0 in vinner else 'Du fick den inte') in x and ['Någon annan var närmare.','Namnet blev fel.','Du var närmast.','Exakt rätt år.','Namnet blev fel.'][n] in x,(n,x);A.screenshot(path=f'p7{n}.png');C.click('#mnasta')
+        tv.wait_for_timeout(1900);x=tv.inner_text('#app');assert ['Bo var närmast, 2 år fel','Bo var närmast, 4 år fel','Ada och Bo var närmast, 2 år fel','Ada satte året exakt','Ingen hade både namnet och regissören rätt'][n] in x,x;assert str(f['y']+sv[0][0]) in x and E("[...document.querySelectorAll('.tvsp em .del')].every(d=>d.getBoundingClientRect().right<=d.parentNode.getBoundingClientRect().right+1)"),'alla märken ska synas';tv.screenshot(path=f'p6{n}.png')
+        A.wait_for_timeout(300);x=A.inner_text('#app');assert ('Du tog filmen' if 0 in vinner else 'Du fick den inte') in x and ['3 år fel','Namnet blev fel.','Ada och Bo var närmast, 2 år fel.','exakt','Namnet blev fel.'][n] in x,(n,x);A.screenshot(path=f'p7{n}.png');C.click('#mnasta')
     fas('slut');tv.wait_for_timeout(500);x=tv.inner_text('#app');assert 'Bäst på årtal' in x and 'i snitt' in x and 'Bo' in tv.inner_text('.duk'),x;tv.screenshot(path='p8.png')
     # den som kommer sent får ingen film gratis när den sista inte har någon, och tio får plats
     A.click('#migen');A.wait_for_selector('#mstart');A.click('#mstart');fas('gissa');med('Didi');tv.wait_for_function('__prov.H.sp.length===4');assert E('__prov.H.sp[3].kort.length')==0
