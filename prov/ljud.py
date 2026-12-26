@@ -35,6 +35,6 @@ with sync_playwright() as p:
     # utan klick får sidan inte spela: då kommer knappen, och den räcker för resten av spelet
     b,g,E,vanta=ny(0);g.goto(U);vanta("document.getElementById('tv')");E("document.getElementById('tv').click();0");vanta("document.querySelector('.kod')")
     c=b.new_context(viewport={'width':390,'height':664});c.route('**/fonts.*/**',lambda r:r.abort());m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');m.click('#mstart')
-    vanta('__prov.H.tryck',12);m.wait_for_selector('text=Tryck på klippet på tv:n');r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tvspela').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H.fas==='gissa'&&__prov.H.klipp",12)
+    vanta('__prov.H.tryck',12);m.wait_for_selector('text=Tryck på Starta klippet på tv:n');r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tvspela').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H.fas==='gissa'&&__prov.H.klipp",12)
     E('__prov.H.till=0;0');vanta("__prov.H.fas==='facit'");time.sleep(6);m.click('#mnasta');vanta("__prov.H.r===2&&__prov.H.fas==='gissa'&&__prov.H.klipp",12);assert not E('__prov.H.tryck');b.close()
     print('LJUDET OK')
