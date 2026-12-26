@@ -35,18 +35,19 @@ with sync_playwright() as p:
     A.wait_for_selector('#svep');A.screenshot(path='f3.png');tv.screenshot(path='f4.png')
     f=E('__prov.F[__prov.H.nu]');assert not E("document.getElementById('tvtext').textContent")
     E('__prov.H.till-=20000');tv.wait_for_function("t=>document.getElementById('tvtext').textContent===t",arg=f['c']);A.wait_for_function("t=>document.getElementById('mled').textContent===t",arg=f['c']);assert titel not in tv.inner_text('#app')
-    # medel: ett av namnen räcker
+    # medel: platsen och filmens namn eller regissören
+    assert 'och Namn eller Regissör' in tv.inner_text('.krav').replace('\n',' ')
     for g in T:
         while g.query_selector('#svep'):g.click('#mfore' if f['y']<=int(g.inner_text('#svep .ar')) else '#mefter');g.wait_for_timeout(60)
-    assert not A.query_selector('#mf-rg');A.fill('#mf-t',f['t']);A.screenshot(path='f5.png')
-    B.fill('#mf-t',f['t']);C.wait_for_timeout(500)
+    A.fill('#mf-t',f['t']);A.screenshot(path='f5.png')
+    B.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.',''));C.wait_for_selector('text=Skriv namnet eller regissören.');C.wait_for_timeout(500);assert not A.inner_text('#msnart') and not B.inner_text('#msnart')
     assert E('__yt.seek')==0
     for g in T:g.click('#mklar')
     fas('facit');S=E('__prov.H.sp');r=[q['res'] for q in S]
-    assert r[0]['ti'] and r[0]['tog'] and len(S[0]['kort'])==6,S[0]
-    assert r[1]['ok'] and r[1]['ti'] and r[1]['tog'] and len(S[1]['kort'])==6 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==5,r
-    C.wait_for_selector('text=Rätt plats, men du behövde filmens namn också.')
-    A.wait_for_selector('text=Du tog filmen');A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
+    assert r[0]['ti'] and not r[0]['re'] and r[0]['tog'] and len(S[0]['kort'])==6,S[0]
+    assert r[1]['ok'] and r[1]['re'] and not r[1]['ti'] and r[1]['tog'] and len(S[1]['kort'])==6 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==5,r
+    C.wait_for_selector('text=Rätt plats, men du behövde namnet eller regissören också.')
+    A.wait_for_selector('text=Du tog filmen');assert A.inner_text('.delar .matt')=='Regissör' and B.inner_text('.delar .matt')=='Namn' and not C.query_selector('.delar .matt'),'det som inte behövdes är varken rätt eller fel';A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
     E('__yt.spol(139)');tv.wait_for_timeout(600);assert E('__yt.seek')==1,'klippet börjar om under facit'
     A.click('#mnasta');fas('ladda');tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp','gamla klippet ska bort';fas('gissa')
     # svår: inga ledtrådar så länge klippet går, och både namnet och regissören måste vara rätt

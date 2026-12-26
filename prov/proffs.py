@@ -30,6 +30,12 @@ with sync_playwright() as p:
             A.fill('#mf-ar',str(f['y']-3));A.wait_for_timeout(500);assert E('__prov.H.sp[0].svar.ar')==f['y']-3;A.reload();A.wait_for_selector('#mf-ar');assert A.input_value('#mf-ar')==str(f['y']-3);A.fill('#mf-ar','')
             # ledtrådar kommer aldrig medan klippet går, och utan klipp bara handlingen
             E('__prov.H.till=Date.now()+9000');tv.wait_for_timeout(500);assert 'Regi:' not in tv.inner_text('.scen');E('__prov.H.till=Date.now()+60000')
+        if n==2:
+            # årtal, namn och regissör utan att leta efter nästa fält: valt förslag eller Enter går vidare till regissören
+            B.type('#mf-ar','1990');B.wait_for_function("document.activeElement.id==='mf-t'");B.keyboard.type(f['t'][:6],delay=20);x=[e for e in B.query_selector_all('#mfor-t [data-a=mtag]') if e.inner_text()==f['t']]
+            if x:x[0].click()
+            else:B.fill('#mf-t',f['t']);B.press('#mf-t','Enter')
+            B.wait_for_function("document.activeElement.id==='mf-rg'");assert B.input_value('#mf-t')==f['t'];B.keyboard.type(ren(f)[:2]);B.press('#mf-rg','Enter');assert B.evaluate("document.activeElement.id")!='mf-rg';[B.fill('#mf-'+i,'') for i in('ar','t','rg')]
         if n==1:
             # skriva i ett fält får aldrig rita om sidan, för då stängs tangentbordet
             C.evaluate("window.__falt=document.getElementById('mf-ar')");C.type('#mf-ar',str(f['y']+5),delay=250);C.wait_for_timeout(1300);assert C.evaluate("window.__falt===document.getElementById('mf-ar')");C.fill('#mf-ar','')
