@@ -26,7 +26,7 @@ with sync_playwright() as p:
     assert not A.query_selector('#mlage-maskin')
     E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");A.click('#mniva-medel');A.wait_for_selector('#mniva-medel[aria-pressed=true]');E('__prov.H.tid=60')
     A.click('#mstart');fas('ladda');assert E("__prov.H.hog.concat(__prov.H.nu).every(i=>__prov.F[i].k.length)"),'bara filmer med klipp'
-    assert E("__prov.H.sp.every(p=>!__prov.F[p.kort[0]].k.length)"),'startkorten tar inga klipp'
+    assert E("__prov.H.sp.every(p=>p.kort.length===3&&p.kort.join()===__prov.H.sp[0].kort.join()&&p.kort.every(i=>!__prov.F[i].k.length))"),'samma startkort till alla, och de tar inga klipp'
     # klippet syns inte förrän det rullar, sedan är det litet tills titeln är borta, och först då växer det och klockan startar
     assert not syns() and 'Titta och lyssna' in tv.inner_text('.scen')
     A.wait_for_selector('text=Bilden är liten först');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1&&!__prov.H.rull");assert not syns(),'stillbilden får inte synas';assert E('__yt.vol')==4,'nästan tyst tills filmen rullar';tv.wait_for_function('__prov.H.rull>0');t0=E('Date.now()');synlig(True)
@@ -38,15 +38,15 @@ with sync_playwright() as p:
     # medel: ett av namnen räcker
     for g in T:
         while g.query_selector('#svep'):g.click('#mfore' if f['y']<=int(g.inner_text('#svep .ar')) else '#mefter');g.wait_for_timeout(60)
-    A.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.',''));A.fill('#mf-t',f['t']);A.screenshot(path='f5.png')
+    assert not A.query_selector('#mf-rg');A.fill('#mf-t',f['t']);A.screenshot(path='f5.png')
     B.fill('#mf-t',f['t']);C.wait_for_timeout(500)
     assert E('__yt.seek')==0
     for g in T:g.click('#mklar')
     fas('facit');S=E('__prov.H.sp');r=[q['res'] for q in S]
-    assert r[0]['ti'] and r[0]['re'] and r[0]['tog'] and len(S[0]['kort'])==3,S[0]
-    assert r[1]['ok'] and r[1]['ti'] and not r[1]['re'] and r[1]['tog'] and len(S[1]['kort'])==3 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==2,r
-    C.wait_for_selector('text=Rätt plats, men du behövde namnet eller regissören också.')
-    A.wait_for_selector('text=Du tog filmen');A.wait_for_selector('text=Du har 3 filmer, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
+    assert r[0]['ti'] and r[0]['tog'] and len(S[0]['kort'])==4,S[0]
+    assert r[1]['ok'] and r[1]['ti'] and r[1]['tog'] and len(S[1]['kort'])==4 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==3,r
+    C.wait_for_selector('text=Rätt plats, men du behövde filmens namn också.')
+    A.wait_for_selector('text=Du tog filmen');A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
     E('__yt.spol(139)');tv.wait_for_timeout(600);assert E('__yt.seek')==1,'klippet börjar om under facit'
     A.click('#mnasta');fas('ladda');tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp','gamla klippet ska bort';fas('gissa')
     # svår: inga ledtrådar så länge klippet går, och både namnet och regissören måste vara rätt
@@ -102,6 +102,6 @@ with sync_playwright() as p:
     E("while(__prov.H.sp.length<10)__prov.H.sp.push(Object.assign(JSON.parse(JSON.stringify(__prov.H.sp[0])),{id:'x'+__prov.H.sp.length+'aaaaaa',n:'Spelare '+__prov.H.sp.length,f:__prov.H.sp.length,sen:Date.now()+1e6}));0");tv.wait_for_timeout(4500);synlig();q=E("[...document.querySelectorAll('.tvsp>div')].map(e=>e.getBoundingClientRect().bottom)");assert len(q)==10 and max(q)<=705,q;tv.screenshot(path='f8.png')
     E("document.fullscreenElement&&document.exitFullscreen()");tv.wait_for_timeout(200)
     tv.set_viewport_size({'width':960,'height':540});tv.wait_for_timeout(600);synlig();tv.set_viewport_size({'width':1280,'height':720})
-    E("__prov.H.sp.splice(3);__prov.H.sp[0].kort=Array(20).fill(__prov.H.sp[0].kort[0]);__prov.H.mal=10;__prov.H.film=10;0");E('__prov.H.till=0');fas('facit');tv.wait_for_timeout(1750);A.wait_for_selector('text=Visa resultatet');A.click('#mnasta');fas('slut');tv.wait_for_timeout(600);assert not syns() and E("__yt.logg.slice(-1)[0]")=='stopp'
+    E("__prov.H.sp.splice(3);__prov.H.sp[0].tagna=Array(20).fill(__prov.H.sp[0].kort[0]);__prov.H.mal=10;__prov.H.film=10;0");E('__prov.H.till=0');fas('facit');tv.wait_for_timeout(1750);A.wait_for_selector('text=Visa resultatet');A.click('#mnasta');fas('slut');tv.wait_for_timeout(600);assert not syns() and E("__yt.logg.slice(-1)[0]")=='stopp'
     assert not err,err
     print('KLIPPEN OK, sidfel:',err);b.close()

@@ -15,7 +15,7 @@ with sync_playwright() as p:
     def kolla():
         H=tv.evaluate('__prov.H')
         for q in H['sp']:
-            ys=[tv.evaluate(f'__prov.F[{i}].y') for i in q['kort']];assert ys==sorted(ys);assert len(set(q['kort']))==len(q['kort']),'dubblett';assert len(q['kort'])>=(H['fas']!='lobby') and (H['fas'] in('lobby','regler') or len(q['kort'])=={'latt':1,'medel':2,'svar':3}[H['niva']]+len(q.get('tagna',[])))
+            ys=[tv.evaluate(f'__prov.F[{i}].y') for i in q['kort']];assert ys==sorted(ys);assert len(set(q['kort']))==len(q['kort']),'dubblett';assert len(q['kort'])>=(H['fas']!='lobby') and (H['fas'] in('lobby','regler') or len(q['kort'])=={'latt':1,'medel':3,'svar':7}[H['niva']]+len(q.get('tagna',[])))
         assert tv.evaluate('document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth'),'tv rullar'
         m=tv.evaluate("[...document.querySelectorAll('main.tv>*')].filter(e=>e.getBoundingClientRect().bottom>innerHeight+1).map(e=>e.className)");
         if m: sett.add('utanför tv '+H['fas']+str(m))
@@ -41,7 +41,7 @@ with sync_playwright() as p:
                     g.click(f'#mlucka-{ok if random.random()<.55 else random.randint(0,len(k))}')
                     if r<.75: g.fill('#mf-t',F['t'].lower())
                     elif r<.9: g.fill('#mf-t','den där med båten')
-                    if random.random()<.7: g.fill('#mf-rg',F['d'].split(' och ')[0].replace(' m.fl.','').lower())
+                    if g.query_selector('#mf-rg') and random.random()<.7: g.fill('#mf-rg',F['d'].split(' och ')[0].replace(' m.fl.','').lower())
                     assert g.evaluate('document.documentElement.scrollWidth')<=390
                     if rundor==5 and g is vem[0]:
                         tv.evaluate('__prov.H.till=Date.now()+16000');tv.wait_for_timeout(700);tv.screenshot(path='c-'+lage+'.png');g.screenshot(path='m1-'+lage+'.png')
