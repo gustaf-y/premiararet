@@ -2,10 +2,10 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
-YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
- this.loadVideoById=a=>{v=a.videoId;y.start=a.startSeconds;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.allreklam||y.reklam[v]){ad=Date.now();return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
- this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
- this.pauseVideo=()=>{bas+=(Date.now()-t0)/1000;s=2};this.playVideo=()=>{if(s!==1){s=1;t0=Date.now()}};this.seekTo=x=>{y.seek++;bas=x;t0=Date.now()};setTimeout(()=>o.events.onReady({}),50)}};onYouTubeIframeAPIReady()'''
+YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},spelstopp:false,vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
+ this.loadVideoById=a=>{v=a.videoId;bas=a.startSeconds;y.start=a.startSeconds;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.spelstopp)return;if(y.allreklam||y.reklam[v]){ad=Date.now();return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
+ this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2||(s===-1&&y.spelstopp)?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
+ this.pauseVideo=()=>{bas+=(Date.now()-t0)/1000;s=2};this.playVideo=()=>{y.spelstopp=false;if(s!==1){s=1;t0=Date.now()}};this.seekTo=x=>{y.seek++;bas=x;t0=Date.now()};setTimeout(()=>o.events.onReady({}),50)}};onYouTubeIframeAPIReady()'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
@@ -72,16 +72,10 @@ with sync_playwright() as p:
     nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska vila klippen'
     # efter fyra filmer utan klipp provas det igen av sig självt
     E("__yt.segt=300");[nasta()or fas('gissa')for _ in range(3)];assert E('__prov.H.klipp')=='';nasta();fas('ladda');fas('gissa');assert E('__prov.H.klipp') and syns()
-    # ett klipp som fastnar laddas om en gång
-    E("__yt.segt=1e6");nasta();fas('ladda');n=E('__yt.logg.length');tv.wait_for_function('n=>__yt.logg.length>n',arg=n);n=E('__yt.logg.length');E("__yt.segt=300");fas('gissa',15000);assert E('__yt.logg.length')==n+1 and E('__yt.logg[__yt.logg.length-1]')==E('__yt.logg[__yt.logg.length-2]') and E('__prov.H.klipp')
-    # fönstret ligger bakom något annat: mobilerna säger till, det räknas inte, och klippet kommer när fönstret är framme
-    dold=lambda x:E("x=>Object.defineProperty(document,'hidden',{configurable:true,get:()=>x})",x)
-    E("__yt.segt=1e6");nasta();fas('ladda');dold(True);A.wait_for_selector('text=Ta fram spelet på tv:n');A.screenshot(path='f10.png');E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')==''
-    nasta();fas('ladda');E('__prov.H.laddar-=20000');fas('gissa');nasta();fas('ladda');assert E('__prov.H.klipp'),'fönster bakom något annat räknas inte som miss'
-    tv.wait_for_timeout(3200);dold(False);E("__yt.segt=300");A.wait_for_selector('text=Titta hit!');fas('gissa',9000);assert E('__prov.H.klipp') and syns()
-    # samma sak när webbläsaren bara ritar en bild i sekunden
-    E("window.__raf=requestAnimationFrame;window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),1000);0");tv.wait_for_function('__prov.H.bak===true');E("window.requestAnimationFrame=window.__raf;0");tv.wait_for_function('__prov.H.bak===false')
-    assert E('__prov.H.klipp') and syns() and E('__prov.H.fas')=='gissa','klippet som redan rullar rörs inte'
+    # webbläsaren stoppar ljudet: tv:n och mobilerna ber om ett tryck, tv:n väntar längre, och knappen startar klippet
+    E("__yt.spelstopp=true");nasta();fas('ladda');assert tv.is_hidden('#tvspela');A.wait_for_selector('text=Tryck på klippet på tv:n');tv.wait_for_selector('#tvspela');assert 'väntar på ett tryck' in tv.inner_text('#tvhjalp') and E("document.activeElement.id")=='tvspela';synlig();tv.screenshot(path='f10.png');A.screenshot(path='f11.png')
+    E('__prov.H.laddar-=20000');tv.wait_for_timeout(700);assert E('__prov.H.fas')=='ladda' and E('__prov.H.klipp');tv.keyboard.press('Enter');tv.wait_for_function('__prov.H.rull>0');tv.wait_for_selector('#tvspela',state='hidden');A.wait_for_selector('text=Titta hit!');fas('gissa');assert E('__prov.H.klipp') and syns()
+    nasta();fas('ladda');assert tv.is_hidden('#tvspela');tv.wait_for_timeout(4200);assert not E('__prov.H.tryck');fas('gissa')
     E("__prov.H.lage='tur'");nasta();fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
     while g.query_selector('#svep'):g.click('#mfore');g.wait_for_timeout(60)
     g.wait_for_timeout(520);E("__prov.H.sp.forEach(p=>p.stj=3)");g.click('#mklar');fas('utmana');synlig();tv.screenshot(path='f9.png');E("__prov.H.lage='alla'");nasta();fas('gissa')

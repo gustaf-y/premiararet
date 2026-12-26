@@ -916,6 +916,7 @@ var _a, _b, _c, _d, _e, _f;
     H.laddar = Date.now();
     H.rull = 0;
     H.byten = 0;
+    H.tryck = false;
     if (H.klipp) H.fas = "ladda";
     H.sp.forEach((p) => {
       p.svar = tomt();
@@ -1164,7 +1165,7 @@ var _a, _b, _c, _d, _e, _f;
       hRunda2();
       return true;
     }
-    if (H.fas === "ladda" && !H.rull && Date.now() - H.laddar > 2e4) {
+    if (H.fas === "ladda" && !H.rull && Date.now() - H.laddar > (H.tryck ? 45e3 : 2e4)) {
       utanKlipp2();
       return true;
     }
@@ -1203,7 +1204,7 @@ var _a, _b, _c, _d, _e, _f;
       lage: H.lage,
       akt: H.akt || "",
       klipp: !!H.klipp,
-      bak: !!H.bak,
+      tryck: !!H.tryck,
       upp: H.fas === "ladda" && H.rull ? Math.max(0, TITEL_MS - (Date.now() - H.rull)) : null,
       hand: (H.handelser || []).slice(0, 4),
       nasta: H.fas === "facit" ? nastaMs() : null,
@@ -1238,7 +1239,8 @@ var _a, _b, _c, _d, _e, _f;
     const f = F[d.nu], del = kvar / (d.tid * 1e3), u = d.fas === "utmana", c = !d.klipp || u || del < 0.7;
     return { c: c ? f.c : "", om: c ? "" : "Ledtråd om " + Math.max(1, Math.ceil((kvar - d.tid * 700) / 1e3)) + " s", m: [(u || del < 0.5) && f.a ? "Med " + f.a : "", u || del < 0.25 ? "Regi: " + f.d : ""] };
   }, bioStart2 = function() {
-    if (yt) return;
+    if (yt || bioPa) return;
+    bioPa = true;
     self.onYouTubeIframeAPIReady = () => {
       const e = document.createElement("div");
       e.id = "bio";
@@ -1247,7 +1249,7 @@ var _a, _b, _c, _d, _e, _f;
       yt = new YT.Player("yt", { width: "100%", height: "100%", playerVars: { controls: 0, rel: 0, playsinline: 1, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin }, events: {
         onReady: () => {
           ytKlar = true;
-          if (H) tvRita2();
+          if (H && kopp) tvRita2();
         },
         onError: () => {
           if (!H || !H.klipp || !ytNu) return;
@@ -1258,6 +1260,7 @@ var _a, _b, _c, _d, _e, _f;
       } });
     };
     HAMTA("https://www.youtube.com/iframe_api").catch(() => {
+      bioPa = false;
     });
   }, bytKlipp2 = function() {
     ytFel[H.klipp] = Date.now();
@@ -1276,29 +1279,12 @@ var _a, _b, _c, _d, _e, _f;
     if (H.klipp) H.laddar = Date.now() - NER_MS;
     else hKor2();
   }, utanKlipp2 = function() {
-    if (!H.bak && ++ytMiss > 1) {
+    if (++ytMiss > 1) {
       ytMiss = 1;
       ytVila = H.r + 4;
     }
     H.klipp = "";
     hKor2();
-  }, framme2 = function() {
-    const nu = Date.now();
-    if (!ritat) {
-      ritat = nu;
-      requestAnimationFrame(() => {
-        ritTrog = Date.now() - ritat > 600 ? ritTrog + 1 : 0;
-        ritat = 0;
-      });
-    }
-    const bak = document.hidden || ritTrog > 2 || ritat > 0 && nu - ritat > 2500;
-    if (bak === !!H.bak) return;
-    H.bak = bak;
-    if (!bak && H.fas === "ladda" && H.klipp && !H.rull) {
-      ytNu = "";
-      H.laddar = nu - NER_MS;
-    }
-    hUt2();
   }, bioSynk2 = function() {
     const e = document.getElementById("bio");
     if (!e) return;
@@ -1323,7 +1309,6 @@ var _a, _b, _c, _d, _e, _f;
       ytTid = 0;
       ytNar = nu;
       ytBytt = false;
-      ytOm = 0;
       yt.setVolume(H.fas === "facit" ? 35 : 4);
       yt.loadVideoById({ videoId: H.klipp.slice(0, 11), startSeconds: fran });
       return;
@@ -1354,11 +1339,11 @@ var _a, _b, _c, _d, _e, _f;
         return;
       }
       if (s === 2) yt.playVideo();
-      if ((s === -1 || s === 5) && !H.bak && !ytOm && nu - ytNar > 7e3) {
-        ytOm = 1;
-        ytNar = nu;
-        yt.loadVideoById({ videoId: H.klipp.slice(0, 11), startSeconds: fran });
-        return;
+      const tr = (s === -1 || s === 5) && t >= fran - 1 && nu - ytNar > 3500;
+      if (tr !== !!H.tryck) {
+        H.tryck = tr;
+        if (!tr) H.laddar = nu - NER_MS;
+        hUt2();
       }
       if (s === 1 && (ytBytt || nu - ytNar > 3e3) && nu - ytNar > 700 && ytTid >= fran - 3 && t > ytTid && t < fran + 20) {
         H.rull = nu;
@@ -1391,7 +1376,14 @@ var _a, _b, _c, _d, _e, _f;
       const k2 = nastaMs();
       satt2("tvnasta", k2 == null ? "Väntar på er" : "Nästa film om " + Math.ceil(k2 / 1e3) + " s");
     }
-    if (H && H.fas === "ladda") satt2("tvhjalp", !H.rull && Date.now() - H.laddar > 8500 ? "Händer inget? Tryck på rutan till vänster." : "");
+    if (H && H.fas === "ladda") {
+      satt2("tvhjalp", H.tryck && !H.rull ? "Klippet väntar på ett tryck. Tryck på rutan till vänster eller på knappen." : !H.rull && Date.now() - H.laddar > 8500 ? "Händer inget? Tryck på rutan till vänster." : "");
+      const k2 = document.getElementById("tvspela"), dold = !H.tryck || !!H.rull;
+      if (k2 && k2.hidden !== dold) {
+        k2.hidden = dold;
+        if (!dold) k2.focus();
+      }
+    }
     if (!H || !["gissa", "utmana"].includes(H.fas)) return;
     const k = kvarMs(), hel = H.fas === "utmana" ? 2e4 : H.tid * 1e3, del = k / hel, e = document.getElementById("tvtid"), f = F[H.nu];
     if (e) {
@@ -1473,7 +1465,7 @@ var _a, _b, _c, _d, _e, _f;
       },
       ladda: () => {
         var _a2;
-        return `${scen}<div class="duk"><p class="tvfraga">${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</p><h1>Titta ner på mobilen</h1><p class="mer">Lyssna på klippet. När det plingar får ni titta upp.</p><p class="mer" id="tvhjalp"></p></div></div>${rader}${hem}`;
+        return `${scen}<div class="duk"><p class="tvfraga">${H.akt ? esc((_a2 = akt()) == null ? void 0 : _a2.n) + " har turen" : "Nästa film"}</p><h1>Titta ner på mobilen</h1><p class="mer">Lyssna på klippet. När det plingar får ni titta upp.</p><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`;
       },
       facit: () => {
         var _a2;
@@ -1517,7 +1509,7 @@ var _a, _b, _c, _d, _e, _f;
       fas: d.fas,
       lage: d.lage === "tur" ? "tur" : "alla",
       klipp: !!d.klipp,
-      bak: !!d.bak,
+      tryck: !!d.tryck,
       upp: d.upp == null ? null : t(d.upp),
       akt: String(d.akt || ""),
       hand: (Array.isArray(d.hand) ? d.hand : []).slice(0, 4).map((x) => String(x).slice(0, 120)),
@@ -1572,14 +1564,14 @@ var _a, _b, _c, _d, _e, _f;
     else if (!p) h = duk("<h2>Vad heter du?</h2>") + (d.sp.length >= 10 ? "<p>Rummet är fullt, tio kan vara med.</p>" : `<div class="nam"><input id="mnamn" maxlength="14" aria-label="Ditt namn" autocomplete="off" placeholder="Namn"></div>`) + fot(b("mmed", "Gå med", 'class="go"'));
     else if (d.fas === "lobby") {
       const oppen = M.mer || M.allt;
-      h = topp + `<div class="vilka">${d.sp.map((q) => `<span>${bricka(q)}${esc(q.n)}</span>`).join("")}</div>${d.bak ? '<p class="fakta">Ta fram spelet på tv:n innan ni startar. Något annat ligger över det.</p>' : ""}
+      h = topp + `<div class="vilka">${d.sp.map((q) => `<span>${bricka(q)}${esc(q.n)}</span>`).join("")}</div>
     <label>Så spelar ni</label><div class="val">${[["alla", "Alla samtidigt", "Enklast. Alla svarar på samma film"], ["tur", "En i taget", "De andra får utmana och ta filmen"]].map(([k, t2, u]) => b("mlage:" + k, `<b>${t2}</b><span>${u}</span>`, tryckt(d.lage === k))).join("")}</div>
     <label>Filmer</label><div class="rad">${["alla", "kanda", "nord"].concat(oppen || !["alla", "kanda", "nord"].includes(d.pack) ? ["sv", "fam", "atti", "gamla"] : []).map((k) => b("mpack:" + k, PACK[k][0], tryckt(d.pack === k))).join("")}</div>
     ${M.allt ? "" : `<div class="rad liten tyst">${b("mmer", oppen ? "Färre val" : "Fler val", `aria-expanded="${!!oppen}"`)}</div>`}
     ${oppen ? `<label>Först till</label><div class="rad">${[5, 7, 10].map((m) => b("mmal:" + m, m + " filmer", tryckt(d.mal === m))).join("")}</div><label>Tid per film</label><div class="rad">${TIDER.map((m) => b("mtidv:" + m, m + " s", tryckt(d.tid === m))).join("")}</div><label>Uppläsning</label><div class="rad">${b("mrost", "Tv:n läser upp ledtråden", tryckt(d.rost))}</div>` : ""}
     <div class="rad liten tyst">${b("mga", "Lämna spelet")}</div>` + fot(b("mstart", "Alla är med, starta", 'class="go"'));
     } else if ((d.fas === "gissa" || d.fas === "utmana") && d.paus) h = topp + duk("<h2>Paus</h2><p>Klockan står still för alla.</p>") + fot(b("mpaus", "Fortsätt", 'class="go"'));
-    else if (d.fas === "ladda") h = topp + (d.bak && d.upp == null ? duk("<h1>Ta fram spelet på tv:n</h1><p>Något annat ligger över det. Klippet börjar när spelet syns igen.</p>") : duk('<h1>Titta hit!</h1><p>Lyssna på klippet. Titta upp på tv:n när det plingar.</p><div class="ar" id="mupp"></div>')) + (d.upp == null && Date.now() - M.fnar > 9e3 ? `<p>Händer inget?</p>${b("mutan", "Kör den här filmen utan klipp", 'class="liten"')}` : "");
+    else if (d.fas === "ladda") h = topp + (d.tryck && d.upp == null ? duk("<h1>Tryck på klippet på tv:n</h1><p>Tv:n vill ha ett tryck innan den spelar ljud. Sedan startar klippen av sig själva.</p>") : duk('<h1>Titta hit!</h1><p>Lyssna på klippet. Titta upp på tv:n när det plingar.</p><div class="ar" id="mupp"></div>')) + (d.upp == null && Date.now() - M.fnar > 9e3 ? `<p>Händer inget?</p>${b("mutan", "Kör den här filmen utan klipp", 'class="liten"')}` : "");
     else if (d.fas === "gissa" && d.akt && d.akt !== p.id) {
       const a = d.sp.find((q) => q.id === d.akt);
       h = topp + duk(`<p>${esc(a == null ? void 0 : a.n)} funderar</p><h2 id="mled"></h2>`) + `<p>Säg inget! Sen får du chansen att utmana.</p>` + (a ? mRemsa2(a) : "");
@@ -1626,7 +1618,7 @@ var _a, _b, _c, _d, _e, _f;
     app.innerHTML = V[S.fas]();
     spara(K, S);
   };
-  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hFacit = hFacit2, hStart = hStart2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, bioStart = bioStart2, bytKlipp = bytKlipp2, utanKlipp = utanKlipp2, framme = framme2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, rulla = rulla2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSvep = mSvep2, mGissat = mGissat2, mVisaForslag = mVisaForslag2, mHjalp = mHjalp2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, rita = rita2;
+  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hFacit = hFacit2, hStart = hStart2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, bioStart = bioStart2, bytKlipp = bytKlipp2, utanKlipp = utanKlipp2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, rulla = rulla2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSvep = mSvep2, mGissat = mGissat2, mVisaForslag = mVisaForslag2, mHjalp = mHjalp2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, rita = rita2;
   const F = [
     ["Casablanca", "1942", "Michael Curtiz", "En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.", "M", "Humphrey Bogart", "7SK6E49er2A@8-62", ""],
     ["Citizen Kane", "1941", "Orson Welles", "En reporter försöker förstå vad en tidningskungs sista ord betydde.", "M", "Orson Welles", "", ""],
@@ -2233,13 +2225,17 @@ var _a, _b, _c, _d, _e, _f;
     });
   };
   async function tvStart(gammal) {
-    var _a2, _b2;
     try {
       ljud = new AudioContext();
     } catch {
     }
-    (_b2 = (_a2 = document.documentElement).requestFullscreen) == null ? void 0 : _b2.call(_a2).catch(() => {
-    });
+    bioStart2();
+    (async () => {
+      var _a2, _b2;
+      for (let i = 0; i < 40 && !ytKlar; i++) await new Promise((r) => setTimeout(r, 100));
+      (_b2 = (_a2 = document.documentElement).requestFullscreen) == null ? void 0 : _b2.call(_a2).catch(() => {
+      });
+    })();
     vaken();
     app.className = "tv";
     app.innerHTML = '<div class="tvmitt"><h1>Kopplar upp spelet</h1></div>';
@@ -2299,14 +2295,13 @@ var _a, _b, _c, _d, _e, _f;
         sist = k;
         ton2([440]);
       }
-      framme2();
       bioSynk2();
       if (hKolla2() || ++n % 16 === 0) hUt2();
       tvTid2();
     }, 250);
   }
   const NER_MS = 2500, TITEL_MS = 4500, REKLAM = "premiaret-reklam";
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, ytOm = 0;
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, bioPa = false;
   const ytFel = Object.assign({}, las(REKLAM, {}));
   Object.keys(ytFel).forEach((k) => {
     if (!(Date.now() - ytFel[k] < 432e5)) delete ytFel[k];
@@ -2316,7 +2311,6 @@ var _a, _b, _c, _d, _e, _f;
     const l = ytKlar && H.r > ytVila ? F[i].k.filter((v) => !ytFel[v]) : [];
     return l.length ? slump(l) : "";
   };
-  let ritat = 0, ritTrog = 0;
   const bioHojd = () => Math.max(H.sp.length > 8 ? 40 : H.sp.length > 6 ? 46 : 56, 27200 / innerHeight);
   const adress = () => location.host + location.pathname.replace(/index\.html$/, "");
   const lank = () => location.origin + location.pathname + location.search + "#" + H.kod;
@@ -2604,6 +2598,9 @@ var _a, _b, _c, _d, _e, _f;
   A.tv = () => {
     tvStart(null);
   };
+  A.tvspela = () => {
+    yt && yt.playVideo();
+  };
   A.tvigen = () => {
     const g = las(TV, null);
     g && tvStart(g);
@@ -2693,7 +2690,10 @@ var _a, _b, _c, _d, _e, _f;
     if (!PACK[S.pack]) S.pack = "alla";
     const k = location.hash.slice(1).toUpperCase();
     if (NAT && /^[A-Z]{4}$/.test(k)) mStart(k);
-    else rita2();
+    else {
+      rita2();
+      if (NAT && Math.min(innerWidth, innerHeight) > 500) bioStart2();
+    }
   };
   (_b = (_a = window.claude) == null ? void 0 : _a.hot) == null ? void 0 : _b.snapshot(() => ({ S }));
   ((_d = (_c = window.claude) == null ? void 0 : _c.hot) == null ? void 0 : _d.ready) ? window.claude.hot.ready(kor) : kor((_f = (_e = window.claude) == null ? void 0 : _e.hot) == null ? void 0 : _f.data);
