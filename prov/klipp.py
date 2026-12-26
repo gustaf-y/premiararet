@@ -9,7 +9,7 @@ YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},spelstopp:false,n
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.route('**/fonts.*/**',lambda r:r.abort());c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/fonts.*/**',lambda r:r.abort());c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     tv.wait_for_selector('text=Slå på ljudet')
     for n in ['Ada','Bo','Cim']:

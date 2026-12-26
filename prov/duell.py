@@ -6,7 +6,7 @@ src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'klipp.py'),enc
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.route('**/fonts.*/**',lambda r:r.abort());c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/fonts.*/**',lambda r:r.abort());c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.wait_for_selector('text=Slå på ljudet');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     def med(n):
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');return g
@@ -43,6 +43,10 @@ with sync_playwright() as p:
     # 6 någon går mitt i duellen: den som är kvar tar filmen
     f=gissa();C.wait_for_selector('#svep');E('__prov.H.till=0;0');fas('duell');n=tal();B.evaluate("__prov.M&&0");C.click('#mpaus') if C.query_selector('#mpaus') else 0
     A.evaluate("document.body.dataset.x=1");E("__prov.H.sp.find(p=>p.n==='Ada').sen-=30000;0");ar(B,f['y']+9);fas('facit');assert tal()[1]==n[1]+1,tal();vidare()
+    # 6b tre har rätt och en har somnat: den som sover får inte filmen gratis, och ingen väntar på den
+    fas('gissa');f=film();n=tal()
+    for g in T:lagg(g,f);g.fill('#mf-t',f['t']);g.wait_for_timeout(400)
+    E("__prov.H.sp.find(p=>p.n==='Cim').sen=Date.now()-3e4;window.__sov=setInterval(()=>{const c=__prov.H.sp.find(p=>p.n==='Cim');if(c)c.sen=Date.now()-3e4},50);0");A.click('#mklar');B.click('#mklar');fas('duell');assert len(E('__prov.H.duell'))==3;ar(A,f['y']+8);ar(B,f['y']+1);fas('facit');E('clearInterval(__sov);0');assert [y-x for x,y in zip(n,tal())]==[0,1,0],(n,tal());vidare()
     # 7 tempot: när en av tre är klar händer inget, när två är det får den tredje 25 sekunder
     fas('gissa');f=film();lagg(A,f);A.fill('#mf-t',f['t']);A.click('#mklar');tv.wait_for_function('__prov.H.sp[0].svar.klar');tv.wait_for_timeout(500);assert E('__prov.H.frys')is None
     lagg(B,f,False);B.fill('#mf-t',f['t']);B.click('#mklar');tv.wait_for_function("__prov.H.press");k=E('__prov.H.till-Date.now()');assert 23000<k<=25000 and E('__prov.H.press')=='Ada och Bo är klara';tv.wait_for_timeout(400);assert 'Ada och Bo är klara, nu är det bråttom' in tv.inner_text('#tvmer');C.wait_for_selector('text=Ada och Bo är klara. Du har');assert E("[...document.querySelectorAll('.ruta i')].every(e=>e.scrollWidth<=e.clientWidth+1)"),'avklippta årtal';tv.screenshot(path='d7.png');C.screenshot(path='d8.png')
