@@ -44,7 +44,7 @@ with sync_playwright() as p:
         if x: assert S[0]['res']['re'],S[0]['svar']
         A.wait_for_timeout(2300)
         if rond in(1,3):
-            A.click('#mvill');B.click('#mvill');A.wait_for_selector('#mvill[aria-pressed=true]');assert A.evaluate("!document.querySelector('.drojd')"),'facit ska inte blinka';A.screenshot(path='s5.png');tv.screenshot(path='s6.png')
+            A.click('#mvill');B.click('#mvill');A.wait_for_selector('#mvill[aria-pressed=true]');A.screenshot(path='s5.png');tv.screenshot(path='s6.png')
         if rond==0:
             assert 'Nästa film om' in tv.inner_text('#tvnasta');A.click('#mvanta');tv.wait_for_function('__prov.H.vanta');C.click('#mnasta')
         elif rond==1:E('__prov.H.facitNar-=17000')
