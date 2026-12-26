@@ -20,23 +20,23 @@ with sync_playwright() as p:
     for g in T[1:]:g.click('#mavsta')
     fas('facit')
     # 2 ordning när någon lämnar: A har spelat och går, B ska stå på tur
-    T[0].click('#mga');T[0].click('#mga');tv.wait_for_function("__prov.H.sp.length===3");(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[1].click('#mnasta'));fas('gissa');assert namn()=='B',namn()
+    T[0].click('#mga');T[0].click('#mga');tv.wait_for_function("__prov.H.sp.length===3");(tv.wait_for_function("Date.now()-__prov.H.facitNar>3900"),T[1].click('#mnasta'));fas('gissa');assert namn()=='B',namn()
     # 8 trasigt meddelande
     T[2].evaluate("0");E("0")
     tv.evaluate("""k=>new Promise(r=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>{c.publish('premiaret-yv7/'+k+'/m',JSON.stringify({id:__prov.H.akt,a:'klar',r:__prov.H.r,v:{g:0,t:{toString:1}}}));setTimeout(r,500)})})""",kod)
     # 1 aktiv spelare borta: spelet går vidare efter 20 s, och borta hoppas över
-    T[1].context.close();tv.wait_for_function("__prov.H.fas==='utmana'",timeout=27000);[g.click('#mavsta') for g in T[2:]];fas('facit');(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[2].click('#mnasta'));fas('gissa');assert namn()=='C'
+    T[1].context.close();tv.wait_for_function("__prov.H.fas==='utmana'",timeout=27000);[g.click('#mavsta') for g in T[2:]];fas('facit');(tv.wait_for_function("Date.now()-__prov.H.facitNar>3900"),T[2].click('#mnasta'));fas('gissa');assert namn()=='C'
     # 7 utmaning: rätt tar filmen, fel lämnar tillbaka den senaste men aldrig startfilmen
     satt="(g=>{const H=__prov.H,F=__prov.F,p=H.sp.find(p=>p.id===H.akt);p.kort=p.kort.slice(0,1);p.tagna=[];const y=F[p.kort[0]].y,tagna=[].concat(...H.sp.map(q=>q.kort));H.nu=F.findIndex((f,i)=>(f.y>y+3||f.y<y-3)&&!tagna.includes(i));H.klipp='';H.till=Date.now()+60000;return F[H.nu].y<y?0:1})()"
     n0=E("__prov.H.sp.map(p=>p.kort.length)");r=E(satt);T[2].wait_for_timeout(4300);T[2].wait_for_selector(f'#mlucka-{1-r}')
     T[2].click(f'#mlucka-{1-r}');T[2].click('#mklar');fas('utmana');T[3].wait_for_selector(f'#mlucka-{r}');T[3].click(f'#mlucka-{r}');T[3].click('#mklar');fas('facit');x=E("__prov.H.sp.map(p=>[p.n,p.res&&p.res.tog,p.kort.length,(p.tagna||[]).length])");d=[y for y in x if y[0]=='D'][0];c=[y for y in x if y[0]=='C'][0];assert d[1] and d[2]==n0[-1]+1 and d[3]==1 and not c[1] and c[2]==1,(x,n0)
     T[3].wait_for_selector('text=Din utmaning var rätt.')
     # D är på tur och C utmanar fel med bara startfilmen: inget att lämna. Sedan utmanar D fel och lämnar tillbaka sin
-    tv.wait_for_function("Date.now()-__prov.H.facitNar>1700");T[2].click('#mnasta');fas('gissa');assert namn()=='D';E("__prov.H.sp.find(p=>p.n==='D').spar=__prov.H.sp.find(p=>p.n==='D').kort.slice();__prov.H.sp.find(p=>p.n==='D').spart=__prov.H.sp.find(p=>p.n==='D').tagna.slice();0")
+    tv.wait_for_function("Date.now()-__prov.H.facitNar>3900");T[2].click('#mnasta');fas('gissa');assert namn()=='D';E("__prov.H.sp.find(p=>p.n==='D').spar=__prov.H.sp.find(p=>p.n==='D').kort.slice();__prov.H.sp.find(p=>p.n==='D').spart=__prov.H.sp.find(p=>p.n==='D').tagna.slice();0")
     r=E(satt);T[3].wait_for_timeout(4300);T[3].wait_for_selector(f'#mlucka-{r}');T[3].click(f'#mlucka-{r}');T[3].click('#mklar');fas('utmana');T[2].wait_for_selector(f'#mlucka-{1-r}');T[2].click(f'#mlucka-{1-r}');T[2].click('#mklar');fas('facit');assert E("(p=>p.kort.length===1&&!p.res.tog&&!p.res.miste)(__prov.H.sp.find(p=>p.n==='C'))");T[2].wait_for_selector('text=Din utmaning var fel.')
     # rätt plats men inget namn på nivå medel: ingen får filmen
     assert not E("__prov.H.sp.find(p=>p.n==='D').res.tog");T[3].wait_for_selector('text=Rätt plats, men du behövde namnet eller regissören också.');E("(p=>{p.kort=p.spar;p.tagna=p.spart})(__prov.H.sp.find(p=>p.n==='D'));0")
-    tv.wait_for_function("Date.now()-__prov.H.facitNar>1700");T[2].click('#mnasta');fas('gissa');assert namn()=='C';n1=E("__prov.H.sp.find(p=>p.n==='D').kort.length");r=E(satt);T[2].wait_for_timeout(4300);T[2].wait_for_selector(f'#mlucka-{r}');T[2].click(f'#mlucka-{r}');T[2].click('#mklar');fas('utmana');T[3].wait_for_selector(f'#mlucka-{1-r}');T[3].click(f'#mlucka-{1-r}');T[3].click('#mklar');fas('facit');assert E("__prov.H.sp.find(p=>p.n==='D').kort.length")==n1-1 and E("__prov.H.sp.find(p=>p.n==='D').res.miste");T[3].wait_for_selector('text=Du lämnar tillbaka din senaste film.')
+    tv.wait_for_function("Date.now()-__prov.H.facitNar>3900");T[2].click('#mnasta');fas('gissa');assert namn()=='C';n1=E("__prov.H.sp.find(p=>p.n==='D').kort.length");r=E(satt);T[2].wait_for_timeout(4300);T[2].wait_for_selector(f'#mlucka-{r}');T[2].click(f'#mlucka-{r}');T[2].click('#mklar');fas('utmana');T[3].wait_for_selector(f'#mlucka-{1-r}');T[3].click(f'#mlucka-{1-r}');T[3].click('#mklar');fas('facit');assert E("__prov.H.sp.find(p=>p.n==='D').kort.length")==n1-1 and E("__prov.H.sp.find(p=>p.n==='D').res.miste");T[3].wait_for_selector('text=Du lämnar tillbaka din senaste film.')
     # 10 slutskärm kan fortsättas
     E("__prov.H.fas='slut'");T[3].evaluate("0");tv.wait_for_timeout(4500);tv.reload();tv.click('#tvigen');tv.wait_for_selector('.tvsp');T[3].wait_for_selector('#migen')
     # 6 titlar

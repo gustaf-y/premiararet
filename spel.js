@@ -66,13 +66,14 @@ const fot=h=>`<div class="fot">${h}</div>`;
 const avsl=()=>`<div class="rad liten tyst">${b('sluta',sluta?'Tryck igen för att avsluta spelet':'Avsluta spelet')}</div>`;
 
 /* Nivåerna och urvalen ser likadana ut i båda lägena */
-const nivaval=(a,v,en)=>Object.keys(NIVA).filter(k=>!en||k!=='proffs').map(k=>b(a+':'+k,`<b>${NIVA[k][0]}</b><span>${en?NIVA[k][1].replace(', inga ledtrådar',''):NIVA[k][1]}</span>`,tryckt(v===k))).join('');
+/* Knappar på en rad med en förklaring av den valda under, så att alla val syns på en gång */
+const nivaval=(a,v,en)=>`<div class="rad jamn">${Object.keys(NIVA).filter(k=>!en||k!=='proffs').map(k=>b(a+':'+k,NIVA[k][0],tryckt(v===k))).join('')}</div><p class="om">${en?NIVA[v][1].replace(', inga ledtrådar',''):NIVA[v][1]}.</p>`;
 const packval=(a,v,oppen)=>['kanda','nya','alla','nord'].concat(oppen||!['alla','kanda','nya','nord'].includes(v)?['sv','fam','atti','gamla']:[]).map(k=>b(a+':'+k,PACK[k][0],tryckt(v===k))).join('');
 const steglista=l=>`<ol class="stegen">${l.map(([t,u])=>`<li><b>${t}</b><span>${u}</span></li>`).join('')}</ol>`;
 
 const enHtml=()=>(NAT?b('ater','Tillbaka','class="liten"'):'')+`<label>Vilka spelar?</label>${S.namn.map((n,i)=>`<div class="nam"><input id="n${i}" data-n="${i}" maxlength="16" aria-label="Namn ${i+1}" value="${esc(n)}">${S.namn.length>1?b('bort:'+i,'Ta bort'):''}</div>`).join('')}
  ${S.namn.length<6?b('till','Lägg till lag'):''}
- <label>Hur svårt?</label><div class="val">${nivaval('niva',S.niva,1)}</div>
+ <label>Hur svårt?</label>${nivaval('niva',S.niva,1)}
  <label>Filmer</label><div class="rad">${packval('pack',S.pack,S.fler)}</div><div class="rad liten tyst">${b('fler',S.fler?'Färre val':'Fler val',`aria-expanded="${!!S.fler}"`)}</div>
  ${S.namn.length>1?`<label>Så många filmer</label><div class="rad">${MAL.map(m=>b('mal:'+m,String(m),tryckt(S.mal===m))).join('')}</div>`:`<p>Ensam spelar du på tre liv. Bäst hittills på ${NIVA[S.niva][0]}: ${filmer(bast())}.</p>`}
  <h2 style="margin-top:30px">Så går det till</h2>${steglista(stegen(S.niva,S.namn.length>1?'tur':'alla',S.namn.length>1?1:2))}
@@ -163,7 +164,11 @@ function hRunda(){const i=hDra();if(i==null){hSlut();return}
   H.sp.forEach(p=>{p.svar=tomt();p.res=null});
   hSett(i);ton(H.klipp?[523,349]:[392,523])}
 function hKor(){H.fas='gissa';H.till=Date.now()+H.tid*1000}
-const NASTA_MS=12000,SNART_MS=8000,PRESS_MS=25000,nastaMs=()=>H.vanta?null:Math.max(0,NASTA_MS-(Date.now()-H.facitNar));
+/* Facit i steg: först hur lagen svarade, sedan årtalet från vänster till höger, sist vem som tog filmen */
+const FACIT_STEG=[2000,2650,3300,3800],FACIT_MS=FACIT_STEG[3],facitSteg=()=>FACIT_STEG.filter(ms=>Date.now()-H.facitNar>=ms).length;let facitVisat='';
+function facitTick(){if(H.fas!=='facit')return;const n=facitSteg(),k=H.r+':'+n;if(k===facitVisat)return;facitVisat=k;tvRita();
+  if(n)ton(n<4?[[330],[392],[494]][n-1]:H.sp.some(p=>p.res?.tog)?[523,659,784]:[330,247])}
+const NASTA_MS=14000,SNART_MS=8000,PRESS_MS=25000,nastaMs=()=>H.vanta?null:Math.max(0,NASTA_MS-(Date.now()-H.facitNar));
 /* Har flera lag rätt gör de upp om filmen: exakt årtal på 20 sekunder, närmast tar den */
 const DUELL_MS=20000,iDuell=p=>(H.duell||[]).includes(p.id);
 /* Oavgjort i toppen ger en film till, men högst tre */
@@ -180,7 +185,7 @@ function hLas(){const a=akt();if(H.fas==='gissa'&&a&&a.svar.g!=null&&H.sp.some(p
 /* Hur matchen står när två lag spelar */
 function hStallning(fore){if(H.sp.length!==2)return;const[a,b]=H.sp,x=tal(a),y=tal(b),m=fore[0]-fore[1],n=x-y,st=Math.max(x,y)+' mot '+Math.min(x,y);if(x===fore[0]&&y===fore[1])return;
   const l=n>0?a:b;H.handelser.push(n===0?(m===0?'Fortfarande lika, ':(m>0?b:a).n+' kvitterar, ')+st:m===0||m>0!==n>0?l.n+' tar ledningen, '+st:Math.abs(n)===Math.abs(m)?l.n+' leder fortfarande, '+st:Math.abs(n)>Math.abs(m)?l.n+' drar ifrån, '+st:(l===a?b:a).n+' knappar in, '+st)}
-function hFacit(){const f=F[H.nu],a=akt();let tagen=false;
+function hFacit(){const f=F[H.nu],a=akt();let tagen=false;H.sp.forEach(p=>p.fore={kort:p.kort.slice(),n:tal(p)});
   let med=H.lage==='tur'?(a?[a]:[]):H.sp;const fore=H.sp.map(tal);
   if(H.fas!=='duell'){for(const p of med){const s=p.svar??{},ok=s.g!=null&&ratt(p.kort,s.g,f.y),ti=rattTitel(H.nu,s.t),re=rattRegi(H.nu,s.rg),sagt=norm(String(s.t??''));
     const r=p.res={ok,ti,re,svar:s.g!=null,t:H.niva!=='latt'&&!ti&&sagt?String(s.t).trim():''};
@@ -206,7 +211,7 @@ function hFacit(){const f=F[H.nu],a=akt();let tagen=false;
       if(ok){stoppaIn(p.kort,H.nu);tagen=true;H.handelser.push(p.n+' utmanade rätt och tar filmen')}
       else if(!r&&p.tagna?.length){const i=p.tagna.pop();p.kort=p.kort.filter(x=>x!==i);H.kast.push(i);p.res.miste=true}}}
   H.sp.forEach(p=>{if(p.res?.tog)(p.tagna=p.tagna||[]).push(H.nu)});hStallning(fore);
-  H.kast.push(H.nu);H.spelade=H.film;H.fas='facit';H.facitNar=Date.now();if(!hAvgjort()&&H.spelade>=antal())H.handelser.push('Oavgjort i toppen, en film till');setTimeout(()=>ton(tagen?[523,659,784]:[330,247]),1700)}
+  H.kast.push(H.nu);H.spelade=H.film;H.fas='facit';H.facitNar=Date.now();if(!hAvgjort()&&H.spelade>=antal())H.handelser.push('Oavgjort i toppen, en film till');FACIT_STEG.forEach(ms=>setTimeout(facitTick,ms+5))}
 /* Alla årtionden ska komma med, men sex av tio filmer är från 2000 eller senare. Osedda filmer först i varje grupp */
 const EROR=[[1960,.05],[1980,.09],[1990,.08],[2000,.13],[2010,.22],[2020,.24],[9999,.19]],era=i=>EROR.findIndex(([y])=>F[i].y<y);
 function varva(l,sett){const g=EROR.map(()=>[]);blanda(l).sort((a,b)=>sett.indexOf(a)-sett.indexOf(b)).forEach(i=>g[era(i)].push(i));
@@ -271,7 +276,7 @@ function hTa(d){
   else if(H.fas==='utmana'){const s=p.svar,a=akt();if(!a||p===a||s.klar)return;
     if(d.a==='avsta'){s.g=null;s.klar=true}
     if(d.a==='klar'){const g=d.v?.g;if(Number.isInteger(g)&&g>=0&&g<=a.kort.length&&g!==a.svar.g){s.g=g;s.klar=true;s.nar=Date.now();ton([740])}}}
-  else if(H.fas==='facit'&&d.a==='nasta'){if(Date.now()-(H.facitNar||0)<1600)return;hNasta()}
+  else if(H.fas==='facit'&&d.a==='nasta'){if(Date.now()-(H.facitNar||0)<FACIT_MS-100)return;hNasta()}
   else if(H.fas==='facit'&&d.a==='vanta')H.vanta=true;
   else if(H.fas==='facit'&&d.a==='vill'&&typeof d.v==='boolean'){p.vill=(p.vill||[]).filter(i=>i!==H.nu);if(d.v)p.vill.push(H.nu)}
   else if(H.fas==='slut'&&(d.a==='igen'||d.a==='revansch')){H.fas='lobby';H.sp.forEach(q=>{q.kort=[];q.res=null});if(d.a==='revansch')hStart()}
@@ -319,7 +324,7 @@ async function tvStart(gammal){
   let n=0,sist=-1;setInterval(()=>{const k=Math.ceil((H.till-Date.now())/1000);
     if(H.fas==='gissa'&&H.paus==null&&!H.uppl){H.uppl=true;if(!H.klipp)las_upp(F[H.nu].c)}
     if(['gissa','utmana','duell'].includes(H.fas)&&H.paus==null&&k<=5&&k>0&&k!==sist){sist=k;ton([440])}
-    bioSynk();if(hKolla()||++n%16===0)hUt();tvTid()},250)}
+    bioSynk();if(hKolla()||++n%16===0)hUt();facitTick();tvTid()},250)}
 /* Klippet först. Handlingen, skådespelaren och sist regissören kommer som hjälp, utan klipp finns handlingen från början */
 const LYSSNA_MS=15000,lyssnarNiva=n=>n==='svar'||n==='proffs',lyssna=()=>H.fas==='gissa'&&H.klipp&&lyssnarNiva(H.niva)&&H.frys==null&&H.paus==null?Math.max(0,LYSSNA_MS-(H.tid*1000-kvarMs())):0;
 function trappa(d,kvar){const svar=lyssnarNiva(d.niva);if(d.fas==='duell')return{c:d.klipp?'':F[d.nu].c,om:'',m:[]};if(svar&&d.klipp)return{c:'',om:'',m:[]};if(d.frys!=null)kvar=d.frys;const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana',c=!d.klipp||u||del<.7;
@@ -346,7 +351,9 @@ function bytKlipp(){ytFel[H.klipp]=Date.now();spara(REKLAM,ytFel);taKlipp(H.nu);
 /* Startar inget två filmer i rad når tv:n inte klippen: vila fyra filmer och prova igen */
 function utanKlipp(){if(++ytMiss>1){ytMiss=1;ytVila=H.r+4}H.klipp='';hKor()}
 /* YouTube vill ha minst 480 gånger 270 */
-const bioHojd=()=>Math.max(H.sp.length>8?40:H.sp.length>6?46:56,27200/innerHeight);
+/* Ett eller två lag får var sin rad i hela bredden, med filmernas namn under årtalen */
+const fa=()=>H.sp.length<3;
+const bioHojd=()=>Math.max(H.sp.length>8?40:H.sp.length>6?46:fa()?52:56,27200/innerHeight);
 function bioSynk(){const e=document.getElementById('bio');if(!e)return;const nu=Date.now(),[borjan,till]=klTid(H.klipp||''),fran=H.fran||borjan,pa=ytKlar&&!!H.klipp&&(['gissa','utmana','duell','facit'].includes(H.fas)||(H.fas==='ladda'&&nu-H.laddar>=NER_MS));
   /* Innan filmen rullar syns ingenting, för stillbilden har ofta titeln i sig. Hjälper inte knappen får man trycka i själva rutan */
   const sma=H.fas==='ladda'||lyssna()>0,vant=H.fas==='ladda'&&!H.rull,oppen=vant&&H.tryck&&ytTryckt>0&&nu-ytTryckt>2500,hp=bioHojd()*innerHeight/100;
@@ -371,13 +378,10 @@ function bioSynk(){const e=document.getElementById('bio');if(!e)return;const nu=
   ytStilla=s===2?ytStilla+1:0;
   if(slut||ytStilla>1||H.paus!=null){ytStilla=0;H.klipp='';hUt()}}
 function satt(id,t){const e=document.getElementById(id);if(e&&e.textContent!==t)e.textContent=t;return e}
-function tvTid(){if(H&&H.fas==='regler')satt('tvsek','Annars startar det om '+Math.max(0,Math.ceil((H.till-Date.now())/1000))+' s.');if(H&&H.fas==='facit'){const k=nastaMs();satt('tvnasta',k==null?'Väntar på er':(hAvgjort()?'Resultatet om ':'Nästa film om ')+Math.ceil(k/1000)+' s')}if(H&&H.fas==='ladda'){satt('tvhjalp',H.tryck&&!H.rull?(ytTryckt&&Date.now()-ytTryckt>2500?'Hjälpte det inte? Tryck i den lilla rutan till vänster.':'Klippet väntar på ett tryck.'):!H.rull&&Date.now()-H.laddar>8500?'Klippet laddar långsamt.':'');const k=document.getElementById('tvspela'),dold=!H.tryck||!!H.rull;if(k&&k.hidden!==dold){k.hidden=dold;if(!dold)k.focus()}}if(!H||!['gissa','utmana','duell'].includes(H.fas))return;const k=kvarMs(),ly=lyssna(),hel=H.fas==='utmana'?20000:H.fas==='duell'?DUELL_MS:H.tid*1000,del=k/hel,e=document.getElementById('tvtid'),f=F[H.nu];
+function tvTid(){if(H&&H.fas==='regler')satt('tvsek','Annars startar det om '+Math.max(0,Math.ceil((H.till-Date.now())/1000))+' s.');if(H&&H.fas==='facit'){const k=nastaMs(),n=facitSteg(),y=String(F[H.nu].y),e=satt('tvar',(y.slice(0,[0,2,3,4,4][n])+'????').slice(0,4));if(e)e.style.color=n>2?farg(+y):'';satt('tvtitel',n<4?'Så svarade ni':F[H.nu].t);satt('tvregi',n<4?'':'Regi: '+F[H.nu].d+(F[H.nu].a?'. Med '+F[H.nu].a:''));app.classList.toggle('visa',n>3);satt('tvnasta',n<4?'':k==null?'Väntar på er':(hAvgjort()?'Resultatet om ':'Nästa film om ')+Math.ceil(k/1000)+' s')}if(H&&H.fas==='ladda'){satt('tvhjalp',H.tryck&&!H.rull?(ytTryckt&&Date.now()-ytTryckt>2500?'Hjälpte det inte? Tryck i den lilla rutan till vänster.':'Klippet väntar på ett tryck.'):!H.rull&&Date.now()-H.laddar>8500?'Klippet laddar långsamt.':'');const k=document.getElementById('tvspela'),dold=!H.tryck||!!H.rull;if(k&&k.hidden!==dold){k.hidden=dold;if(!dold)k.focus()}}if(!H||!['gissa','utmana','duell'].includes(H.fas))return;const k=kvarMs(),ly=lyssna(),hel=H.fas==='utmana'?20000:H.fas==='duell'?DUELL_MS:H.tid*1000,del=k/hel,e=document.getElementById('tvtid'),f=F[H.nu];
   if(e){e.style.width=Math.max(0,del*100)+'%';e.className=del<.2?'brast':''}
   const l=trappa(H,k);satt('tvtext',l.c);satt('tvmer',ly>0?'Lyssna först. Bilden växer om '+Math.ceil(ly/1000)+' s':H.press&&H.fas==='gissa'?H.press+', nu är det bråttom':l.om||l.m.filter(Boolean).join('. ')||(H.frys!=null&&H.fas==='gissa'?'Alla har svarat, strax facit':''));
   satt('tvsek',H.paus!=null?'Paus':Math.ceil(k/1000)+' s')}
-/* Årtalet rullar fram, sedan syns resten */
-function rulla(y){const e=document.getElementById('tvar');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=Date.now(),fran=y>1980?1930:2026;
-  const steg=()=>{if(!e.isConnected)return;const d=Math.min(1,(Date.now()-t0)/1500),k=1-(1-d)**3;e.textContent=Math.round(fran+(y-fran)*k);if(d<1)setTimeout(steg,40);else{e.textContent=y;e.style.color=farg(y)}};steg()}
 function konfetti(){const k=document.createElement('div');k.className='konf';k.setAttribute('aria-hidden','true');k.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${FARG[i%10]};animation-delay:${(Math.random()*2.5).toFixed(2)}s"></i>`).join('');app.append(k)}
 function qr(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch{return''}}
 const adress=()=>location.host+location.pathname.replace(/index\.html$/,'');
@@ -385,21 +389,25 @@ const lank=()=>{const q=new URLSearchParams(location.search);q.set('v',VER);retu
 function priser(){const at=H.sp.filter(p=>p.st?.a).map(p=>[p.st.f/p.st.a,p.n]).sort((a,b)=>a[0]-b[0])[0];const t=(k,min)=>{const m=Math.max(0,...H.sp.map(p=>p.st?.[k]??0));return m<min?null:[esc(fler(H.sp.filter(p=>(p.st?.[k]??0)===m),2)),m]};
   const a=t('ti',1),s=t('max',2),g=t('re',1),v=villLista();return a||s||g||at||v.length?`<div class="tvregler${a&&s&&g&&at?' fyra':''}">${at?`<p><b>Bäst på årtal</b>${esc(at[1])}, i snitt ${at[0].toFixed(1).replace('.',',')} år fel</p>`:''}${a?`<p><b>Flest filmnamn</b>${a[0]}, ${a[1]} st</p>`:''}${g?`<p><b>Flest regissörer</b>${g[0]}, ${g[1]} st</p>`:''}${s?`<p><b>Längsta svit</b>${s[0]}, ${s[1]} filmer i rad</p>`:''}</div>${v.length?`<p class="tvvill"><b>Till nästa filmkväll</b> ${v.map(([i,m])=>esc(F[i].t)+(m>1?' ('+m+')':'')).join(', ')}</p>`:''}`:''}
 /* Raderna ska alltid få plats: räkna ut hur stora de kan vara */
-function storlek(){const rader=Math.ceil(H.sp.length/2)||1,hand=H.fas==='facit'?Math.ceil((H.handelser?.length||0)/2)*5:H.fas==='slut'?10:0;
-  const plats=(H.fas==='slut'?44:H.klipp?(H.fas==='facit'?88:H.fas==='ladda'?90:83)-bioHojd():H.fas==='facit'?44:40)-hand;return Math.max(.4,Math.min(1.35,(plats/rader-1.4)/9.7)).toFixed(2)}
+function storlek(){const rader=(fa()?H.sp.length:Math.ceil(H.sp.length/2))||1,hand=H.fas==='facit'?Math.ceil((H.handelser?.length||0)/2)*5:H.fas==='slut'?10:0;
+  const plats=(H.fas==='slut'?44:H.klipp?(H.fas==='facit'?88:H.fas==='ladda'?90:83)-bioHojd():H.fas==='facit'?44:40)-hand;return Math.max(.4,Math.min(1.35,(plats/rader-1.4)/(fa()?15.5:9.7))).toFixed(2)}
 /* Raderna får aldrig gå utanför skärmen: krymp tills de ryms */
 function krymp(){const e=app.querySelector('.tvsp');if(!e)return;let z=parseFloat(e.style.getPropertyValue('--z'))||1;for(let n=0;n<14&&z>.3&&e.scrollHeight>e.clientHeight+1;n++){z*=.93;e.style.setProperty('--z',z.toFixed(3))}}
 const fler=(l,n)=>l.length>n?l.slice(0,n-1).map(p=>p.n).join(', ')+' och '+(l.length-n+1)+' till':duellnamn(l);
 function tvRita(){
+  /* innan årtalet är framme visar raderna vad lagen svarade, med en ruta där de la filmen */
+  const dolt=H.fas==='facit'&&facitSteg()<4,korten=p=>!dolt?p.kort:p.fore?.kort||p.kort.filter(i=>i!==H.nu),rutan=p=>dolt&&p.res&&!p.res.utm&&H.niva!=='proffs'?p.svar?.g??null:null;
   const f=F[H.nu],led=H.sp.slice().sort((a,b)=>tal(b)-tal(a)),lage=p=>{const r=p.res,tur=H.akt===p.id;
     if(H.fas==='gissa')return H.akt?(tur?'Har turen':''):hKlar(p)?'Klar':borta(p)?'Borta':p.svar.g==null?'Tänker':skrivit(H.niva,p.svar)?'Har svarat':'Skriver';
     if(H.fas==='duell')return!iDuell(p)?'Inte med i duellen':hKlar(p)?'Klar':'Skriver ett år';
     if(H.fas==='utmana')return tur?'Har svarat':!hKlar(p)?'Utmanar du?':p.svar.g!=null?'Utmanar':'';
+    if(dolt)return!r?'':r.utm?'Utmanar: '+plats(akt()?.fore?.kort||p.kort,p.svar.g).toLowerCase():!r.svar?'Hann inte':r.duell?(r.ar==null?'Hann inte skriva':'Skrev '+r.ar):(H.niva==='proffs'?`<i class="del">${r.ar}</i> `:'')+(H.niva==='latt'?'':esc([p.svar.t,p.svar.rg].filter(Boolean).join(', ').slice(0,44))||'Skrev inget');
     if(H.fas==='facit')return!r?'':r.utm?(r.tog?'<strong>+1</strong> ':r.miste?'<strong>−1</strong> ':'')+'Utmanade '+(r.tog?'rätt':r.bada?'med en plats som också var rätt':r.ok?'rätt, men någon hann före':'fel'):!r.svar?'Hann inte':r.duell?`<i class="del ${r.tog?'ja':'matt'}">${r.ar??'Inget år'}</i>${r.fel==null?'':' '+(r.fel===0?'exakt rätt':arfel(r.fel))}`:delar(H.niva,r,1)+(r.t?' Gissade '+esc(r.t.slice(0,28)):'');
     return H.fas==='slut'?'Plats '+(1+led.filter(q=>tal(q)>tal(p)).length):''};
-  const z=storlek(),ryms=Math.floor(innerWidth*.42/z/(innerHeight*.058+innerWidth*.003));
-  const rader=`<div class="tvsp" style="--z:${z}">${(H.fas==='slut'?led:H.sp).map(p=>{const tur=H.akt===p.id,s=lage(p);
-    return`<div class="${H.fas==='duell'?(iDuell(p)&&hKlar(p)?'j':''):H.fas==='gissa'||H.fas==='utmana'?(tur||(hKlar(p)&&!H.akt)||(H.fas==='utmana'&&p.svar.g!=null)?'j':''):(p.res?.tog&&H.fas==='facit')?'j':''}"><b>${bricka(p)}${esc(p.n)}</b><span class="ruta">${p.kort.map(i=>`<i class="${H.fas==='facit'&&i===H.nu?'ny':(p.tagna||[]).includes(i)?'':'sk'}" style="background:${farg(F[i].y)}">${p.kort.length>ryms?'’'+String(F[i].y).slice(2):F[i].y}</i>`).join('')}</span><em>${s}</em><small>${tal(p)}<u>${tal(p)===1?'film':'filmer'}</u></small></div>`}).join('')}</div>`;
+  const z=storlek(),ryms=Math.floor(fa()?innerWidth*.89/z/(innerHeight*.07+innerWidth*.008):innerWidth*.42/z/(innerHeight*.058+innerWidth*.003));
+  const rader=`<div class="tvsp${fa()?' en':''}" style="--z:${z}">${(H.fas==='slut'?led:H.sp).map(p=>{const tur=H.akt===p.id,s=lage(p);
+    const ko=korten(p),ru=rutan(p),an=dolt&&p.fore?p.fore.n:tal(p),chip=ko.map(i=>`<i class="${H.fas==='facit'&&i===H.nu?'ny':(p.tagna||[]).includes(i)?'':'sk'}" style="background:${farg(F[i].y)}">${ko.length>ryms?'’'+String(F[i].y).slice(2):F[i].y}${fa()?`<span class="ti">${esc(F[i].t)}</span>`:''}</i>`);if(ru!=null)chip.splice(ru,0,p.res.duell&&p.res.ar!=null?`<i class="fraga">${p.res.ar}</i>`:'<i class="fraga tom">?</i>');
+    return`<div class="${H.fas==='duell'?(iDuell(p)&&hKlar(p)?'j':''):H.fas==='gissa'||H.fas==='utmana'?(tur||(hKlar(p)&&!H.akt)||(H.fas==='utmana'&&p.svar.g!=null)?'j':''):(p.res?.tog&&H.fas==='facit'&&!dolt)?'j':''}"><b>${bricka(p)}${esc(p.n)}</b><span class="ruta">${chip.join('')}</span><em>${s}</em><small>${an}<u>${an===1?'film':'filmer'}</u></small></div>`}).join('')}</div>`;
   const hem=`<div class="tvkod">Gå till ${esc(adress())}, kod <b>${H.kod}</b></div>`;
   const film=filmtext({film:H.film,antal:Math.max(antal(),H.film||0),extra:H.extra}),stegl=stegen(H.niva,H.lage),stegar=`<div class="tvregler${stegl.length===4?' fyra':''}">${stegl.map(([t,u],i)=>`<p><b>${i+1}. ${t}</b>${u}</p>`).join('')}</div>`,hojd=H.klipp?bioHojd():0,scen=H.klipp?`<div class="scen bio" style="height:${hojd}vh;padding-left:${(hojd*16/9+3).toFixed(1)}vh">`:'<div class="scen">';
   const h0={
@@ -412,17 +420,17 @@ function tvRita(){
    <div class="tvnamn mitt">${H.sp.map(p=>`<span class="${hKlar(p)?'':'an'}" style="${hKlar(p)?'background:':'color:'}${FARG[p.f]??FARG[0]}">${esc(p.n)}</span>`).join('')}</div>${hem}`,
   gissa:()=>`${scen}<div class="duk">${H.fas==='utmana'?`<h2>${esc(akt()?.n)} säger ${akt()?plats(akt().kort,akt().svar.g).toLowerCase():''}</h2><p class="krav">Fel? Utmana på mobilen och ta filmen.</p>`:H.fas==='duell'?`<h1 class="duell">Duell!</h1><p class="krav">${esc(duellnamn(H.sp.filter(iDuell)))} har rätt. Exakt vilket år? Närmast tar filmen.</p>`:`<p class="tvfraga">${film}${H.akt?'. '+esc(akt()?.n)+' har turen':''}</p><p class="krav">Ta filmen med ${krav(H.niva)}</p>${H.niva==='proffs'?'<p class="tvfraga">Närmast årtal tar filmen</p>':''}`}<p id="tvtext"></p><p id="tvmer"></p></div></div><div class="tvklocka"><div class="tvbar"><div id="tvtid"></div></div><b id="tvsek"></b></div>${rader}${hem}`,
   ladda:()=>`${scen}<div class="duk"><p class="tvfraga">${H.akt?esc(akt()?.n)+' har turen. ':''}${film}</p><h1>${lyssnarNiva(H.niva)?'Lyssna noga':'Titta och lyssna'}</h1><p class="mer">${lyssnarNiva(H.niva)?'Klockan startar strax. Bilden är liten en stund till.':'När bilden växer startar klockan.'}</p><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`,
-  facit:()=>`${scen}<div class="duk"><div class="ar" id="tvar">${f.y}</div><h2 class="sen">${esc(f.t)}</h2><p class="sen">Regi: ${esc(f.d)}${f.a?'. Med '+esc(f.a):''}</p></div></div><div class="tvkod hoger" id="tvnasta"></div>${H.handelser?.length?`<div class="tvhand">${H.handelser.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}${rader}${hem}`,
+  facit:()=>`${scen}<div class="duk"><div class="ar" id="tvar"></div><h2 id="tvtitel"></h2><p id="tvregi"></p></div></div><div class="tvkod hoger" id="tvnasta"></div>${H.handelser?.length?`<div class="tvhand">${H.handelser.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}${rader}${hem}`,
   slut:()=>{const v=led.filter(p=>tal(p)===tal(led[0]));return`<div class="scen"><div class="duk"><p>${v.length>1?'Delad seger':'Vinnare'}</p><h1${v.length>1?' class="manga"':''}>${esc(fler(v,4))}</h1><p>${filmer(led[0]?tal(led[0]):0)}</p></div></div>${H.sp.length>1?`<p class="tvvill"><b>Kvällens ställning</b> ${H.sp.slice().sort((a,b)=>segrar(b)-segrar(a)).map(p=>esc(p.n)+' '+segrar(p)).join(', ')}</p>`:''}${priser()}${rader}${hem}`}};h0.utmana=h0.duell=h0.gissa;const h=h0[H.fas]();
   if(h!==tvHtml){const samma=['ladda','gissa','utmana','duell','facit'].includes(H.fas)&&app.dataset.rond===H.fas+H.r+!!H.klipp,sp=app.querySelector('.tvsp');tvHtml=h;
-    if(samma&&sp)sp.outerHTML=rader;else{app.innerHTML=h;app.className='tv '+H.fas;app.dataset.rond=H.fas+H.r+!!H.klipp;if(H.fas==='facit'){rulla(F[H.nu].y)};if(H.fas==='slut')konfetti()}krymp()}bioSynk();tvTid()}
+    if(samma&&sp)sp.outerHTML=rader;else{app.innerHTML=h;app.className='tv '+H.fas;app.dataset.rond=H.fas+H.r+!!H.klipp;if(H.fas==='slut')konfetti()}krymp()}bioSynk();tvTid()}
 
 /* Ada och Bo, eller Ada, Bo och Cim */
 const duellnamn=l=>l.map(p=>p.n).join(', ').replace(/, ([^,]*)$/,' och $1');
 
 /* --- Mobilen --- */
 const NAMN='premiaret-namn';
-let mHtml='',valT;const FACIT_MS=1700;
+let mHtml='',valT;
 function mSkicka(a,v,lag){if(M.annan)return;kopp?.publish(amne(M.kod,'m'),JSON.stringify({id:M.id,a,v,r:M.d?.r,lag}),{qos:1})}
 /* Allt från nätet rensas till väntad form */
 const mId=x=>String(x??'').replace(/[^a-z0-9]/g,'').slice(0,20);
@@ -437,7 +445,7 @@ async function mStart(kod){
   M={ar:'',smuts:{},srv:{},kod,id,namn:las(NAMN,''),med:!!las('premiaret-rum',null)&&las('premiaret-rum','')===kod,d:null,sen:0,g:null,t:'',rg:'',allt:!!las('premiaret-allt',false)};natfel='';mRita();
   const mottag=d=>{fornya(/^[0-9a-f]{8}$/.test(d.ver)?d.ver:'');const n=mTvatta(d);if(!n||(n.ts&&M.d&&n.ts===M.d.ts))return; // servern minns tv:ns senaste läge, samma läge igen är inget livstecken
       const ny=!M.d||n.r!==M.d.r||n.fas!==M.d.fas;M.d=n;M.sen=Date.now();M.till=Date.now()+n.kvar;
-      const jag=mJag();if(ny){if(n.fas==='gissa'&&n.klipp&&M.med)navigator.vibrate?.([90,60,90]);M.fnar=Date.now();M.g=n.fas==='gissa'?jag?.g??null:null;const t=las('premiaret-titel',null);const kvar=(n.fas==='gissa'||n.fas==='duell')&&t&&t.k===kod&&t.r===n.r;['t','rg','ar'].forEach(x=>M[x]=kvar?String(t[x]||''):'');if(n.fas==='duell'){if(M.ar&&!arOk(M.ar))M.ar='';M.g=M.ar?0:null;if(n.duell.includes(jag?.id))navigator.vibrate?.([60,60,60,60,120])}M.last=false;M.ga=false;M.sakra=false;M.andras=0;M.smuts={};M.srv={};M.hi=null;drag=null;app.className='';scrollTo(0,0);if(n.fas==='facit')setTimeout(mRita,FACIT_MS+20)}
+      const jag=mJag();if(ny){if(n.fas==='gissa'&&n.klipp&&M.med)navigator.vibrate?.([90,60,90]);M.fnar=Date.now();M.g=n.fas==='gissa'?jag?.g??null:null;const t=las('premiaret-titel',null);const kvar=(n.fas==='gissa'||n.fas==='duell')&&t&&t.k===kod&&t.r===n.r;['t','rg','ar'].forEach(x=>M[x]=kvar?String(t[x]||''):'');if(n.fas==='duell'){if(M.ar&&!arOk(M.ar))M.ar='';M.g=M.ar?0:null;if(n.duell.includes(jag?.id))navigator.vibrate?.([60,60,60,60,120])}M.last=false;M.ga=false;M.sakra=false;M.andras=0;M.smuts={};M.srv={};M.hi=null;drag=null;app.className='';scrollTo(0,0);if(n.fas==='facit')setTimeout(()=>{mRita();if(M.d?.fas==='facit'&&mJag()?.res?.tog)navigator.vibrate?.([40,60,160])},FACIT_MS+20)}
       mSynka(jag);
       if(!jag&&M.med){if(!M.fanns)mSkicka('med',M.namn,M.lag);else M.med=false}else if(jag)M.fanns=true;
       mRita()};
@@ -514,11 +522,11 @@ function mRita(){
   else if(!d)h=duk(`<h2>${esc(M.kod)}</h2><p>Letar efter tv:n</p>`)+`<p>Står det så här länge är koden fel eller spelet inte igång på tv:n.</p>${b('mbyt','Skriv en annan kod')}`;
   else if(tyst)h=topp+duk('<h2>Tv:n svarar inte</h2><p>Kolla att spelet är öppet på tv:n. Det fortsätter av sig självt.</p>')+b('mbyt','Lämna spelet');
   else if(!p){const lagen=d.sp.filter(q=>q.m.length<7);h=duk('<h2>Vad heter du?</h2>')+(d.sp.length>=10?`<p>Tio lag är med redan. Var med i ett av dem:</p><div class="val">${lagen.map(q=>b('mlag:'+q.id,`<b>${bricka(q)}${esc(q.n)}</b>`)).join('')}</div>`:`<div class="nam"><input id="mnamn" maxlength="14" aria-label="Ditt namn" autocomplete="off" placeholder="Namn"></div>${lagen.length?`<label>Eller var med i ett lag som redan finns</label><div class="val">${lagen.map(q=>b('mlag:'+q.id,`<b>${bricka(q)}${esc(q.n)}</b><span>${q.m.length?q.m.length+1+' mobiler':'En mobil'}. Ni delar på svaret.</span>`)).join('')}</div>`:''}`)+(d.sp.length>=10?'':fot(b('mmed','Gå med','class="go"')))}
-  else if(d.fas==='lobby'){const oppen=M.mer||M.allt;h=topp+`<div class="vilka">${d.sp.map(q=>`<span>${bricka(q)}${esc(q.n)}</span>`).join('')}</div>
-    <label>Så spelar ni</label><div class="val">${[['alla','Alla samtidigt','Alla svarar på samma film'],['tur','En i taget','Turen går runt, och de andra får utmana och ta filmen']].map(([k,t,u])=>b('mlage:'+k,`<b>${t}</b><span>${u}</span>`,tryckt(d.lage===k))).join('')}</div>
-    <label>Hur svårt?</label><div class="val">${nivaval('mniva',d.niva)}</div>
+  else if(d.fas==='lobby'){const oppen=M.mer||M.allt;h=topp+`${d.sp.length>1?`<div class="vilka">${d.sp.filter(q=>q!==p).map(q=>`<span>${bricka(q)}${esc(q.n)}</span>`).join('')}</div>`:''}<div class="valen">
+    <label>Hur svårt?</label>${nivaval('mniva',d.niva)}
+    <label>Så spelar ni</label><div class="rad jamn">${b('mlage:alla','Alla samtidigt',tryckt(d.lage==='alla'))}${b('mlage:tur','En i taget',tryckt(d.lage==='tur'))}</div><p class="om">${d.lage==='tur'?'Turen går runt. De andra får utmana och ta filmen.':'Alla svarar på samma film.'+(d.niva==='proffs'?'':d.due?' Har flera rätt blir det duell.':' Alla som har rätt får den.')}</p>
     <label>Filmer</label><div class="rad">${packval('mpack',d.pack,oppen)}</div>
-    <label>Så många filmer</label><div class="rad">${MAL.map(m=>b('mmal:'+m,String(m),tryckt(d.mal===m))).join('')}</div>
+    <div class="rad jamn">${MAL.map(m=>b('mmal:'+m,m+' filmer',tryckt(d.mal===m))).join('')}</div></div>
     ${M.allt?'':`<div class="rad liten tyst">${b('mmer',oppen?'Färre val':'Fler val',`aria-expanded="${!!oppen}"`)}</div>`}
     ${oppen&&d.lage==='alla'&&d.niva!=='proffs'?`<label>När flera har rätt</label><div class="rad">${b('mdue:1','Duell om filmen',tryckt(d.due))}${b('mdue:0','Alla får den',tryckt(!d.due))}</div>`:''}
     ${oppen?`<label>Tid per film</label><div class="rad">${TIDER.map(m=>b('mtidv:'+m,m+' s',tryckt(d.tid===m))).join('')}</div><label>Uppläsning</label><div class="rad">${b('mrost','Tv:n läser upp ledtråden',tryckt(d.rost))}</div>`:''}

@@ -12,7 +12,7 @@ with sync_playwright() as p:
     E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");T[0].click('#mstart');fas('gissa')
     for g in T:g.click('#mlucka-0');g.click('#mklar')
     fas('facit');T[0].wait_for_selector('text=Titta på tv:n!');f=E('__prov.F[__prov.H.nu]');s=T[0].inner_text('#app');assert f['t'] not in s and str(f['y']) not in s and not T[0].query_selector('.mtopp,#mnasta'),'mobilen får inte avslöja facit före tv:n'
-    y=str(E('__prov.F[__prov.H.nu].y'));tv.wait_for_timeout(2300);assert tv.inner_text('#tvar')==y
+    y=str(E('__prov.F[__prov.H.nu].y'));tv.wait_for_timeout(3700);assert tv.inner_text('#tvar')==y
     T[2].evaluate("0");T[2].click('#mga');T[2].click('#mga');tv.wait_for_function('__prov.H.sp.length===2')
     for _ in range(6):assert tv.inner_text('#tvar')==y;tv.wait_for_timeout(80)
     med('D');tv.wait_for_function('__prov.H.sp.length===3');assert tv.inner_text('#tvar')==y and 'D' in tv.inner_text('.tvsp')
