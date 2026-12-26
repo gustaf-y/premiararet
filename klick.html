@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Klickprov</title><body style="font:20px Arial"><button id="kn" style="width:300px;height:120px">START</button><button id="ny" style="width:300px;height:120px">SPELA</button><pre id="l"></pre><div id="yy"></div>
+<script>
+const q=new URLSearchParams(location.search),v=q.get('v')||'A',l=document.getElementById('l'),log=t=>l.textContent+=t+'\n',vanta=t=>new Promise(r=>setTimeout(r,t));
+let p;const ny=()=>new Promise(r=>{const g=()=>{p=new YT.Player('yy',{width:640,height:360,playerVars:{controls:0,playsinline:1,origin:location.origin},events:{onReady:()=>{log('klar');r()},onError:e=>log('fel '+e.data)}})};if(window.YT&&YT.Player)g();else{window.onYouTubeIframeAPIReady=g;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}});
+const lage=()=>p.getPlayerState()+' t'+(p.getCurrentTime()||0).toFixed(1);
+async function spela(id,n){p.setVolume(4);p.loadVideoById({videoId:id,startSeconds:8});await vanta(6000);log(n+': '+lage())}
+const ak=()=>navigator.userActivation?navigator.userActivation.hasBeenActive+'/'+navigator.userActivation.isActive:'?';
+(async()=>{log('variant '+v+' '+ak());if(v==='D'){await ny();await vanta(1000);await spela('JYdCltjvrxg','utan klick');return}
+ let forst;if(v==='C'||v==='F')forst=ny();
+ document.getElementById('kn').onclick=async()=>{log('klick '+ak());if(v==='F'||v==='G')document.documentElement.requestFullscreen().then(()=>log('helskärm')).catch(e=>log('helskärm nej'));if(forst)await forst;else{await vanta(v==='B'?7000:2500);await ny()}await vanta(v==='C'?7000:500);log('laddar '+ak());await spela('JYdCltjvrxg','efter klick')}})();
+document.getElementById('ny').onclick=async()=>{log('spela-knapp '+ak());p.playVideo();await vanta(2500);log('efter knapp: '+lage());p.stopVideo();await vanta(7000);await spela('aFdxBKvXWy8','nästa av sig själv')};
+</script>
