@@ -401,7 +401,7 @@ function tvRita(){
     if(H.fas==='gissa')return H.akt?(tur?'Har turen':''):hKlar(p)?'Klar':borta(p)?'Borta':p.svar.g==null?'Tänker':skrivit(H.niva,p.svar)?'Har svarat':'Skriver';
     if(H.fas==='duell')return!iDuell(p)?'Inte med i duellen':hKlar(p)?'Klar':'Skriver ett år';
     if(H.fas==='utmana')return tur?'Har svarat':!hKlar(p)?'Utmanar du?':p.svar.g!=null?'Utmanar':'';
-    if(dolt)return!r?'':r.utm?'Utmanar: '+plats(akt()?.fore?.kort||p.kort,p.svar.g).toLowerCase():!r.svar?'Hann inte':r.duell?(r.ar==null?'Hann inte skriva':'Skrev '+r.ar):(H.niva==='proffs'?`<i class="del">${r.ar}</i> `:'')+(H.niva==='latt'?'':esc([p.svar.t,p.svar.rg].filter(Boolean).join(', ').slice(0,44))||'Skrev inget');
+    if(dolt)return!r?'':r.utm?'Utmanar: '+plats(akt()?.fore?.kort||p.kort,p.svar.g).toLowerCase():!r.svar?'Hann inte':r.duell?(r.ar==null?'Hann inte skriva':'Skrev '+r.ar):H.niva==='latt'?'':(H.niva==='proffs'?`<i class="del">${r.ar}</i> `:'')+esc([p.svar.t,p.svar.rg].filter(Boolean).join(', ').slice(0,44))||'Skrev inget';
     if(H.fas==='facit')return!r?'':r.utm?(r.tog?'<strong>+1</strong> ':r.miste?'<strong>−1</strong> ':'')+'Utmanade '+(r.tog?'rätt':r.bada?'med en plats som också var rätt':r.ok?'rätt, men någon hann före':'fel'):!r.svar?'Hann inte':r.duell?`<i class="del ${r.tog?'ja':'matt'}">${r.ar??'Inget år'}</i>${r.fel==null?'':' '+(r.fel===0?'exakt rätt':arfel(r.fel))}`:delar(H.niva,r,1)+(r.t?' Gissade '+esc(r.t.slice(0,28)):'');
     return H.fas==='slut'?'Plats '+(1+led.filter(q=>tal(q)>tal(p)).length):''};
   const z=storlek(),ryms=Math.floor(fa()?innerWidth*.89/z/(innerHeight*.07+innerWidth*.008):innerWidth*.42/z/(innerHeight*.058+innerWidth*.003));

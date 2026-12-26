@@ -2085,7 +2085,7 @@ var _a, _b, _c, _d, _e, _f;
       if (H.fas === "gissa") return H.akt ? tur ? "Har turen" : "" : hKlar(p) ? "Klar" : borta(p) ? "Borta" : p.svar.g == null ? "Tänker" : skrivit(H.niva, p.svar) ? "Har svarat" : "Skriver";
       if (H.fas === "duell") return !iDuell(p) ? "Inte med i duellen" : hKlar(p) ? "Klar" : "Skriver ett år";
       if (H.fas === "utmana") return tur ? "Har svarat" : !hKlar(p) ? "Utmanar du?" : p.svar.g != null ? "Utmanar" : "";
-      if (dolt) return !r ? "" : r.utm ? "Utmanar: " + plats(((_b2 = (_a2 = akt()) == null ? void 0 : _a2.fore) == null ? void 0 : _b2.kort) || p.kort, p.svar.g).toLowerCase() : !r.svar ? "Hann inte" : r.duell ? r.ar == null ? "Hann inte skriva" : "Skrev " + r.ar : (H.niva === "proffs" ? `<i class="del">${r.ar}</i> ` : "") + (H.niva === "latt" ? "" : esc([p.svar.t, p.svar.rg].filter(Boolean).join(", ").slice(0, 44)) || "Skrev inget");
+      if (dolt) return !r ? "" : r.utm ? "Utmanar: " + plats(((_b2 = (_a2 = akt()) == null ? void 0 : _a2.fore) == null ? void 0 : _b2.kort) || p.kort, p.svar.g).toLowerCase() : !r.svar ? "Hann inte" : r.duell ? r.ar == null ? "Hann inte skriva" : "Skrev " + r.ar : H.niva === "latt" ? "" : (H.niva === "proffs" ? `<i class="del">${r.ar}</i> ` : "") + esc([p.svar.t, p.svar.rg].filter(Boolean).join(", ").slice(0, 44)) || "Skrev inget";
       if (H.fas === "facit") return !r ? "" : r.utm ? (r.tog ? "<strong>+1</strong> " : r.miste ? "<strong>−1</strong> " : "") + "Utmanade " + (r.tog ? "rätt" : r.bada ? "med en plats som också var rätt" : r.ok ? "rätt, men någon hann före" : "fel") : !r.svar ? "Hann inte" : r.duell ? `<i class="del ${r.tog ? "ja" : "matt"}">${(_c2 = r.ar) != null ? _c2 : "Inget år"}</i>${r.fel == null ? "" : " " + (r.fel === 0 ? "exakt rätt" : arfel(r.fel))}` : delar(H.niva, r, 1) + (r.t ? " Gissade " + esc(r.t.slice(0, 28)) : "");
       return H.fas === "slut" ? "Plats " + (1 + led.filter((q) => tal(q) > tal(p)).length) : "";
     };
@@ -3011,7 +3011,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "70e6b850";
+  const VER = "b17c0272";
   async function anslut(nr, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     return new Promise((o, n) => {
