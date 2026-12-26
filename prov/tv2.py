@@ -46,6 +46,11 @@ with sync_playwright() as p:
                     if rundor==5 and g is vem[0]:
                         tv.evaluate('__prov.H.till=Date.now()+16000');tv.wait_for_timeout(700);tv.screenshot(path='c-'+lage+'.png');g.screenshot(path='m1-'+lage+'.png')
                     g.click('#mklar')
+            elif f=='duell':
+                sett.add('duell')
+                for g in T:
+                    if J(g)['id'] in H['duell'] and random.random()<.8 and g.query_selector('#mf-ar'):g.fill('#mf-ar',str(F['y']+random.randint(-4,4)));g.query_selector('#mklar') and g.click('#mklar')
+                if tv.evaluate("__prov.H.fas==='duell'"):tv.evaluate('__prov.H.till=Math.min(__prov.H.till,Date.now()+700);0')
             elif f=='utmana':
                 for g in T:
                     a=H['akt'];me=J(g)

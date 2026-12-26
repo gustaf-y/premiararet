@@ -14,7 +14,7 @@ with sync_playwright() as p:
     tv.wait_for_selector('text=Slå på ljudet')
     for n in ['Ada','Bo','Cim']:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
-    A,B,C=T;fas=lambda f,t=12000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t);tv.screenshot(path='f0.png')
+    E('__prov.H.due=false;0');A,B,C=T;fas=lambda f,t=12000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t);tv.screenshot(path='f0.png')
     syns=lambda:E("(c=>c.visibility==='visible'&&c.opacity==='1')(getComputedStyle(document.querySelector('#bio')))")
     def synlig(liten=False): # inget får ligga ovanpå spelaren. Den är minst 200 punkter hög när den är liten, annars minst 480 gånger 270, och titeln (16 punkter hög i 3840 gånger 2160) blir aldrig läsbar
         if not liten:tv.wait_for_timeout(800)

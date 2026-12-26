@@ -9,7 +9,7 @@ with sync_playwright() as p:
     tv=ny(1280,720);tv.goto(U);tv.screenshot(path='s0.png');tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     for n in ['Ada','Bo','Cim']:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
-    A,B,C=T;fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
+    E('__prov.H.due=false;0');A,B,C=T;fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
     A.screenshot(path='s1.png');tv.screenshot(path='s2.png')
     assert E('__prov.H.pack')=='kanda' and E('__prov.H.mal')==10 and E('__prov.H.niva')=='medel' and E('__prov.H.tid')==90;A.click('#mpack-nord');A.click('#mmal-5');A.click('#mniva-svar');tv.wait_for_function("__prov.H.pack==='nord'&&__prov.H.mal===5&&__prov.H.niva==='svar'&&__prov.H.tid===90")
     # reglerna gås igenom före första filmen, och den startar när alla har tryckt på Jag fattar
