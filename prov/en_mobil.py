@@ -61,7 +61,7 @@ with sync_playwright() as p:
             nr=ti=re_=False
             if niva=='latt': assert not pg.query_selector('#mf-t')
             else:
-                assert pg.inner_text('#msnart')==('Skriv namnet eller regissören för att ta filmen.' if niva=='medel' else 'Skriv båda för att ta filmen.')
+                assert pg.inner_text('#msnart')==('Skriv namnet eller regissören.' if niva=='medel' else 'Skriv båda för att ta filmen.')
                 v=random.random();t0=F[nu]['t']
                 if v<.6: pg.fill('#mf-t',t0.lower());ti=True
                 elif v<.8: pg.fill('#mf-t','helt fel film')

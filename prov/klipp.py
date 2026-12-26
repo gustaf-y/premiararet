@@ -40,7 +40,7 @@ with sync_playwright() as p:
     for g in T:
         while g.query_selector('#svep'):g.click('#mfore' if f['y']<=int(g.inner_text('#svep .ar')) else '#mefter');g.wait_for_timeout(60)
     A.fill('#mf-t',f['t']);A.screenshot(path='f5.png')
-    B.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.',''));C.wait_for_selector('text=Skriv namnet eller regissören för att ta filmen.');C.wait_for_timeout(500);assert not A.inner_text('#msnart') and not B.inner_text('#msnart')
+    B.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.',''));C.wait_for_selector('text=Skriv namnet eller regissören.');C.wait_for_timeout(500);assert not A.inner_text('#msnart') and not B.inner_text('#msnart')
     assert E('__yt.seek')==0
     for g in T:g.click('#mklar')
     fas('facit');S=E('__prov.H.sp');r=[q['res'] for q in S]

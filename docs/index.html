@@ -2671,7 +2671,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "67ab37c1";
+  const VER = "97747ecd";
   async function anslut(nr, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     return new Promise((o, n) => {
@@ -3008,7 +3008,7 @@ var _a, _b, _c, _d, _e, _f;
   const mini = (p, k) => `<div class="mini" aria-hidden="true">${p.kort.map((i, g) => `<i class="${g === k ? "nu" : g >= Q().lo && g < Q().hi ? "" : "ute"}" style="background:${farg(F[i].y)}">${F[i].y}</i>`).join("")}</div>`;
   const FALT = { t: "Filmens namn", rg: "Regissör" };
   const mFalt = (n) => `<h2 class="steg">2. Vad heter den?</h2><p class="vet">${n === "medel" ? "En av dem räcker." : "Båda måste vara rätt."}</p>` + ["t", "rg"].map((f) => `<div class="falt"><label for="mf-${f}">${FALT[f]}</label><input id="mf-${f}" data-f="${f}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Skriv de första bokstäverna"><div id="mfor-${f}" class="rad"></div></div>`).join("");
-  const saknas = (n, s) => n === "proffs" ? s.g == null ? "Skriv ett årtal med fyra siffror." : skrivit(n, s) ? "" : "Skriv båda för att ta filmen." : s.g != null && !skrivit(n, s) ? n === "medel" ? "Skriv namnet eller regissören för att ta filmen." : "Skriv båda för att ta filmen." : "";
+  const saknas = (n, s) => n === "proffs" ? s.g == null ? "Skriv ett årtal med fyra siffror." : skrivit(n, s) ? "" : "Skriv båda för att ta filmen." : s.g != null && !skrivit(n, s) ? n === "medel" ? "Skriv namnet eller regissören." : "Skriv båda för att ta filmen." : "";
   const proffsdel = () => `<h2 class="steg">1. Vilket år kom den?</h2><div class="falt"><input id="mf-ar" class="artal" data-f="ar" aria-label="Årtal" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="Årtal"></div>${mFalt("proffs")}<div class="rad liten tyst">${b("mpaus", "Paus")}</div>` + fot('<p id="msnart"></p>' + b("mklar", "Klar", 'class="go"'));
   let kortNu = "";
   const mSvar = () => ({ g: M.g, t: M.t || "", rg: M.rg || "", ar: M.ar || "" });
