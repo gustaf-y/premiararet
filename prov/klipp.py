@@ -26,7 +26,7 @@ with sync_playwright() as p:
     assert not A.query_selector('#mlage-maskin')
     E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");A.click('#mniva-medel');A.wait_for_selector('#mniva-medel[aria-pressed=true]');E('__prov.H.tid=60')
     A.click('#mstart');fas('ladda');assert E("__prov.H.hog.concat(__prov.H.nu).every(i=>__prov.F[i].k.length)"),'bara filmer med klipp'
-    assert E("__prov.H.sp.every(p=>p.kort.length===3&&p.kort.join()===__prov.H.sp[0].kort.join()&&p.kort.every(i=>!__prov.F[i].k.length))"),'samma startkort till alla, och de tar inga klipp'
+    assert E("__prov.H.sp.every(p=>p.kort.length===5&&p.kort.join()===__prov.H.sp[0].kort.join()&&p.kort.every(i=>!__prov.F[i].k.length))"),'samma startkort till alla, och de tar inga klipp'
     # klippet syns inte förrän det rullar, sedan är det litet tills titeln är borta, och först då växer det och klockan startar
     assert not syns() and 'Titta och lyssna' in tv.inner_text('.scen')
     A.wait_for_selector('text=Bilden är liten först');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1&&!__prov.H.rull");assert not syns(),'stillbilden får inte synas';assert E('__yt.vol')==4,'nästan tyst tills filmen rullar';tv.wait_for_function('__prov.H.rull>0');t0=E('Date.now()');synlig(True)
@@ -43,8 +43,8 @@ with sync_playwright() as p:
     assert E('__yt.seek')==0
     for g in T:g.click('#mklar')
     fas('facit');S=E('__prov.H.sp');r=[q['res'] for q in S]
-    assert r[0]['ti'] and r[0]['tog'] and len(S[0]['kort'])==4,S[0]
-    assert r[1]['ok'] and r[1]['ti'] and r[1]['tog'] and len(S[1]['kort'])==4 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==3,r
+    assert r[0]['ti'] and r[0]['tog'] and len(S[0]['kort'])==6,S[0]
+    assert r[1]['ok'] and r[1]['ti'] and r[1]['tog'] and len(S[1]['kort'])==6 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==5,r
     C.wait_for_selector('text=Rätt plats, men du behövde filmens namn också.')
     A.wait_for_selector('text=Du tog filmen');A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
     E('__yt.spol(139)');tv.wait_for_timeout(600);assert E('__yt.seek')==1,'klippet börjar om under facit'

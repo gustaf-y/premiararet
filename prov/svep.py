@@ -11,7 +11,7 @@ with sync_playwright() as p:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
     A,B,C=T;fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
     A.screenshot(path='s1.png');tv.screenshot(path='s2.png')
-    assert E('__prov.H.pack')=='kanda' and E('__prov.H.mal')==10 and E('__prov.H.niva')=='latt' and E('__prov.H.tid')==60;A.click('#mpack-nord');A.click('#mmal-5');A.click('#mniva-svar');tv.wait_for_function("__prov.H.pack==='nord'&&__prov.H.mal===5&&__prov.H.niva==='svar'&&__prov.H.tid===90")
+    assert E('__prov.H.pack')=='kanda' and E('__prov.H.mal')==10 and E('__prov.H.niva')=='medel' and E('__prov.H.tid')==90;A.click('#mpack-nord');A.click('#mmal-5');A.click('#mniva-svar');tv.wait_for_function("__prov.H.pack==='nord'&&__prov.H.mal===5&&__prov.H.niva==='svar'&&__prov.H.tid===90")
     # reglerna gås igenom före första filmen, och den startar när alla har tryckt på Jag fattar
     assert 'Skriv både filmens namn och regissören' in tv.inner_text('.tvregler');A.click('#mstart');fas('regler');assert 'Så tar du en film' in tv.inner_text('#app') and 'Vad heter den?' in tv.inner_text('.tvregler');A.wait_for_selector('text=Skriv både filmens namn och regissören');A.screenshot(path='s13.png');tv.screenshot(path='s14.png')
     A.click('#mklar');A.wait_for_selector('text=Väntar på Bo och Cim');B.click('#mklar');tv.wait_for_timeout(500);assert E('__prov.H.fas')=='regler';C.click('#mklar');fas('gissa');nr=0
@@ -96,5 +96,8 @@ with sync_playwright() as p:
         assert not g.query_selector('#mf-t')
     tv.wait_for_function('__prov.H.frys!=null');fas('facit',12000);assert E('__prov.H.sp.every(p=>p.res.tog&&p.kort.length===2)');tv.wait_for_timeout(1750);A.click('#mnasta');fas('gissa');E('__prov.H.till=Date.now()+9000');tv.wait_for_function("document.getElementById('tvmer').textContent.includes('Regi: ')")
     C.wait_for_selector('#svep');C.wait_for_timeout(300);C.screenshot(path='s9.png');tv.screenshot(path='s10.png')
+    # tv:n minns valen till nästa spel, och trasiga värden ger förvalen
+    val=lambda g:[g.evaluate('__prov.H.'+x) for x in('niva','pack','mal','tid','lage')];n2=tv.context.new_page();n2.set_default_timeout(9000);n2.goto(U);n2.click('#tv');n2.wait_for_selector('.kod');assert val(n2)==['latt','nord',5,60,'alla'],val(n2)
+    n2.evaluate("localStorage.setItem('premiaret-val','{\"niva\":\"x\",\"mal\":7,\"tid\":null,\"pack\":\"toString\"}')");n2.reload();n2.click('#tv');n2.wait_for_selector('.kod');assert val(n2)==['medel','kanda',10,90,'alla'],val(n2)
     assert not err,err
     print('SVEPET OK, ronder',nr,'sidfel:',err);b.close()
