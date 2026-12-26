@@ -20,7 +20,7 @@ with sync_playwright() as p:
     for g in T[1:]:g.click('#mavsta')
     fas('facit')
     # 2 ordning när någon lämnar: A har spelat och går, B ska stå på tur
-    T[0].click('#mga');tv.wait_for_function("__prov.H.sp.length===3");(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[1].click('#mnasta'));fas('gissa');assert namn()=='B',namn()
+    T[0].click('#mga');T[0].click('#mga');tv.wait_for_function("__prov.H.sp.length===3");(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[1].click('#mnasta'));fas('gissa');assert namn()=='B',namn()
     # 8 trasigt meddelande
     T[2].evaluate("0");E("0")
     tv.evaluate("""k=>new Promise(r=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>{c.publish('premiaret-yv7/'+k+'/m',JSON.stringify({id:__prov.H.akt,a:'klar',r:__prov.H.r,v:{g:0,t:{toString:1}}}));setTimeout(r,500)})})""",kod)
