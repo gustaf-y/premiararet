@@ -412,7 +412,7 @@ function tvRita(){
   const film=filmtext({film:H.film,antal:Math.max(antal(),H.film||0),extra:H.extra}),stegl=stegen(H.niva,H.lage),stegar=`<div class="tvregler${stegl.length===4?' fyra':''}">${stegl.map(([t,u],i)=>`<p><b>${i+1}. ${t}</b>${u}</p>`).join('')}</div>`,hojd=H.klipp?bioHojd():0,scen=H.klipp?`<div class="scen bio" style="height:${hojd}vh;padding-left:${(hojd*16/9+3).toFixed(1)}vh">`:'<div class="scen">';
   const h0={
   lobby:()=>`<div class="tvlobby"><div class="duk"><h1>Premiäråret</h1><p>Skanna med mobilen, eller gå till<br><b>${esc(adress())}</b></p><div class="kod">${H.kod}</div></div><div class="qr">${qr(lank())}</div></div>
-   <div class="tvnamn">${H.sp.length?H.sp.map(p=>`<span style="background:${FARG[p.f]??FARG[0]}">${esc(p.n)}${p.m?.length?` <small>${p.m.length+1} mobiler</small>`:''}</span>`).join(''):'<p>Väntar på spelare</p>'}</div>
+   <div class="tvnamn">${H.sp.length?H.sp.map(p=>`<span style="background:${FARG[p.f]??FARG[0]}">${esc(p.n)}${p.m?.length?` <small>${p.m.length+1} mobiler</small>`:''}</span>`).join('')+(H.sp.length<6?'<p class="tips">Är ni flera i laget? Skanna och tryck på lagets namn.</p>':''):'<p>Väntar på spelare</p>'}</div>
    ${stegar}
    <p class="tvinfo"><b>${NIVA[H.niva][0]}</b>, ${H.lage==='tur'?'en i taget':'alla svarar samtidigt'}, ${antal()} filmer${H.lage==='tur'&&H.sp.length>1?' ('+antal()/H.sp.length+' var)':''}, ${PACK[H.pack][0].toLowerCase()}. ${ytKlar?'Slå på ljudet på tv:n.':'Utan filmklipp, tv:n når inte YouTube.'} Ni startar från mobilen.</p>`,
   regler:()=>`<h1 class="tvrub">Så tar du en film</h1>${stegar}
@@ -471,7 +471,7 @@ function mSynka(jag){const d=M.d,duell=d.fas==='duell',nu=document.activeElement
   if(M.last&&!jag.klar&&ny.g===null&&!M.smuts.g)M.last=false;
   M.srv=ny}
 const mTid=()=>{const d=M.d;if(!d)return;const k=M.till-Date.now(),kl=['gissa','utmana','duell'].includes(d.fas);
-  satt('mtid',!kl?'':d.paus?'Paus':Math.max(0,Math.ceil(k/1000))+' s');const l=trappa(d,k);satt('mled',l.c||l.om);const jg=mJag();satt('msnart',d.fas==='duell'?(M.g==null?'Skriv ett årtal med fyra siffror.':''):d.fas==='gissa'&&d.frys!=null&&jg&&!jg.klar&&!M.last&&!d.paus?(d.press?d.press+'. '+ni(jg,'Du')+' har ':'Alla har svarat. Facit om ')+Math.max(0,Math.ceil(k/1000))+' s':d.fas==='gissa'?saknas(d.niva,M):'');if(d.fas==='ladda')satt('mupp',d.upp==null?'…':String(Math.max(1,Math.ceil((M.sen+d.upp-Date.now())/1000))));mVisaForslag();
+  satt('mtid',!kl?'':d.paus?'Paus':Math.max(0,Math.ceil(k/1000))+' s');const l=trappa(d,k);satt('mled',l.c||l.om);const jg=mJag();satt('msnart',d.fas==='duell'?(M.g==null?'Skriv ett årtal med fyra siffror.':''):d.fas==='gissa'&&d.frys!=null&&jg&&!jg.klar&&!M.last&&!d.paus?(d.press?d.press+'. '+ni(jg,'Du')+' har ':'Alla har svarat. Facit om ')+Math.max(0,Math.ceil(k/1000))+' s':d.fas==='gissa'?saknas(d.niva,M)||(M.sakra?'Någon i laget ändrade precis. Är ni klara?':''):'');if(d.fas==='ladda')satt('mupp',d.upp==null?'…':String(Math.max(1,Math.ceil((M.sen+d.upp-Date.now())/1000))));mVisaForslag();
   if(d.fas==='facit'&&d.nasta!=null)satt('mnasta',(d.slutar?'Visa resultatet, ':'Nästa film, ')+Math.max(0,Math.ceil((M.sen+d.nasta-Date.now())/1000))+' s')};
 const mJag=()=>M.d?.sp.find(p=>p.id===M.id||p.m.includes(M.id));
 /* Något är ifyllt men inte låst: det skickas om var femte sekund, ifall nätet tappade det */

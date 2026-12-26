@@ -1199,6 +1199,11 @@ h1.steg.duell {
   font-weight: 600;
   font-size: .7em;
 }
+.tvnamn .tips {
+  align-self: center;
+  font-size: 2.8vh;
+  margin-left: 1vw;
+}
 .jamn > button {
   flex: 1 1 0;
   padding: 10px 4px;
@@ -2099,7 +2104,7 @@ var _a, _b, _c, _d, _e, _f;
    <div class="tvnamn">${H.sp.length ? H.sp.map((p) => {
         var _a2, _b2;
         return `<span style="background:${(_a2 = FARG[p.f]) != null ? _a2 : FARG[0]}">${esc(p.n)}${((_b2 = p.m) == null ? void 0 : _b2.length) ? ` <small>${p.m.length + 1} mobiler</small>` : ""}</span>`;
-      }).join("") : "<p>Väntar på spelare</p>"}</div>
+      }).join("") + (H.sp.length < 6 ? '<p class="tips">Är ni flera i laget? Skanna och tryck på lagets namn.</p>' : "") : "<p>Väntar på spelare</p>"}</div>
    ${stegar}
    <p class="tvinfo"><b>${NIVA[H.niva][0]}</b>, ${H.lage === "tur" ? "en i taget" : "alla svarar samtidigt"}, ${antal()} filmer${H.lage === "tur" && H.sp.length > 1 ? " (" + antal() / H.sp.length + " var)" : ""}, ${PACK[H.pack][0].toLowerCase()}. ${ytKlar ? "Slå på ljudet på tv:n." : "Utan filmklipp, tv:n når inte YouTube."} Ni startar från mobilen.</p>`,
       regler: () => `<h1 class="tvrub">Så tar du en film</h1>${stegar}
@@ -3006,7 +3011,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "e3bf3fcd";
+  const VER = "70e6b850";
   async function anslut(nr, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     return new Promise((o, n) => {
@@ -3363,7 +3368,7 @@ var _a, _b, _c, _d, _e, _f;
     const l = trappa2(d, k);
     satt2("mled", l.c || l.om);
     const jg = mJag();
-    satt2("msnart", d.fas === "duell" ? M.g == null ? "Skriv ett årtal med fyra siffror." : "" : d.fas === "gissa" && d.frys != null && jg && !jg.klar && !M.last && !d.paus ? (d.press ? d.press + ". " + ni(jg, "Du") + " har " : "Alla har svarat. Facit om ") + Math.max(0, Math.ceil(k / 1e3)) + " s" : d.fas === "gissa" ? saknas(d.niva, M) : "");
+    satt2("msnart", d.fas === "duell" ? M.g == null ? "Skriv ett årtal med fyra siffror." : "" : d.fas === "gissa" && d.frys != null && jg && !jg.klar && !M.last && !d.paus ? (d.press ? d.press + ". " + ni(jg, "Du") + " har " : "Alla har svarat. Facit om ") + Math.max(0, Math.ceil(k / 1e3)) + " s" : d.fas === "gissa" ? saknas(d.niva, M) || (M.sakra ? "Någon i laget ändrade precis. Är ni klara?" : "") : "");
     if (d.fas === "ladda") satt2("mupp", d.upp == null ? "…" : String(Math.max(1, Math.ceil((M.sen + d.upp - Date.now()) / 1e3))));
     mVisaForslag2();
     if (d.fas === "facit" && d.nasta != null) satt2("mnasta", (d.slutar ? "Visa resultatet, " : "Nästa film, ") + Math.max(0, Math.ceil((M.sen + d.nasta - Date.now()) / 1e3)) + " s");

@@ -47,7 +47,7 @@ with sync_playwright() as p:
     assert r[0]['ti'] and not r[0]['re'] and r[0]['tog'] and len(S[0]['kort'])==6,S[0]
     assert r[1]['ok'] and r[1]['re'] and not r[1]['ti'] and r[1]['tog'] and len(S[1]['kort'])==6 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==5,r
     C.wait_for_selector('text=Rätt plats, men du behövde namnet eller regissören också.')
-    A.wait_for_selector('text=Du tog filmen');assert A.inner_text('.delar .matt')=='Regissör' and B.inner_text('.delar .matt')=='Namn' and not C.query_selector('.delar .matt'),'det som inte behövdes är varken rätt eller fel';A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
+    A.wait_for_selector('text=Du tog filmen');assert A.inner_text('.delar .matt')=='Regissör' and B.inner_text('.delar .matt')=='Namn' and not C.query_selector('.delar .matt'),'det som inte behövdes är varken rätt eller fel';A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(700);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
     E('__yt.spol(139)');tv.wait_for_timeout(600);assert E('__yt.seek')==1,'klippet börjar om under facit'
     A.click('#mnasta');fas('ladda');tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp','gamla klippet ska bort';fas('gissa')
     # svår: inga ledtrådar så länge klippet går, och både namnet och regissören måste vara rätt

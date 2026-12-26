@@ -87,6 +87,6 @@ h1.steg.duell{color:var(--gul);font-size:44px}
 /* liggande mobil: kortet ska synas utan att rulla */
 @media (max-height:480px) and (min-width:481px){main:not(.tv){padding-top:6px;padding-bottom:88px}main:not(.tv) .steg{display:none}main:not(.tv) .mled{min-height:0}.kortet{min-height:0;padding:10px}.kortet h2{font-size:20px}.kortet .ar{font-size:34px;margin:0}.kortet p{margin:0}.mini{margin:2px 0 6px}.fot{padding:8px 16px}button.go{min-height:48px}}
 .mini.tat i{font-size:10px;margin:0 1px;letter-spacing:-.02em}
-.tvnamn small{font-weight:600;font-size:.7em}
+.tvnamn small{font-weight:600;font-size:.7em}.tvnamn .tips{align-self:center;font-size:2.8vh;margin-left:1vw}
 /* Lobbyn: allt man väljer ska synas på en gång */
 .jamn>button{flex:1 1 0;padding:10px 4px}.om{margin:6px 0 0;font-size:15px;line-height:1.35;color:var(--dov);min-height:2.7em}.valen label{margin:10px 0 0}.valen .rad{margin:6px 0 0}

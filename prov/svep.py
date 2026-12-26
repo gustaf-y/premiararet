@@ -57,7 +57,7 @@ with sync_playwright() as p:
             z=q['res'];assert z['tog']==(z['ok'] and z['ti'] and z['re']) and len(q['tagna'])==p0+z['tog'] and len(q['kort'])==7+len(q['tagna']),(rond,p0,q)
         assert S[0]['res']['tog'] and S[1]['res']['tog']==(rond!=3) and not S[2]['res']['tog'];C.wait_for_selector('text=Rätt plats, men du behövde namnet och regissören också.');A.wait_for_selector('text=Du tog filmen')
         assert rond==3 or S[1]['res']['re'],('regissören i fritext',f,S[1]['svar'])
-        A.wait_for_timeout(2300)
+        A.wait_for_timeout(4200)
         if rond in(1,3):
             A.click('#mvill');B.click('#mvill');A.wait_for_selector('#mvill[aria-pressed=true]');A.screenshot(path='s5.png');tv.screenshot(path='s6.png')
         if rond==0:
