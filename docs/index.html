@@ -1285,7 +1285,8 @@ var _a, _b, _c, _d, _e, _f;
     const sett = las(K + "-sett", []), klipp = (i) => ytKlar && F[i].k.some((v) => !ytFel[v]), pack = F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])), bio = pack.filter(klipp), utan = blanda(pack.filter((i) => !klipp(i)));
     const alla = bio.length >= 60 ? varva2(bio, sett) : [...varva2(bio, sett), ...varva2(utan, sett)];
     H.sp.forEach((p) => {
-      p.kort = [bio.length >= 60 && utan.length > H.sp.length ? utan.pop() : alla.pop()];
+      p.kort = [];
+      for (let n = 0; n < START[H.niva]; n++) stoppaIn(p.kort, bio.length >= 60 && utan.length ? utan.pop() : alla.pop());
       p.vill = [];
       p.tagna = [];
       p.res = null;
@@ -1321,7 +1322,7 @@ var _a, _b, _c, _d, _e, _f;
         if (H.sp.length >= 10) return;
         p = { id, n, kort: [], sen: Date.now(), svar: tomt(), res: null, f: ledigFarg() };
         if (H.fas !== "lobby" && H.fas !== "slut") {
-          const fler = Math.max(1, Math.min(...H.sp.map((q) => q.kort.length)));
+          const fler = Math.max(START[H.niva], Math.min(...H.sp.map((q) => q.kort.length)));
           for (let i = 0; i < fler; i++) {
             const k = hDra2();
             if (k != null) stoppaIn(p.kort, k);
@@ -1514,6 +1515,7 @@ var _a, _b, _c, _d, _e, _f;
       o.stop(t + 0.32);
     });
   }, trappa2 = function(d, kvar) {
+    if (d.niva === "svar" && d.klipp) return { c: "", om: "", m: [] };
     if (d.frys != null) kvar = d.frys;
     const f = F[d.nu], del = kvar / (d.tid * 1e3), u = d.fas === "utmana", c = !d.klipp || u || del < 0.7;
     return { c: c ? f.c : "", om: c || d.frys != null ? "" : "Ledtråd om " + Math.max(1, Math.ceil((kvar - d.tid * 700) / 1e3)) + " s", m: [(u || del < 0.5) && f.a ? "Med " + f.a : "", d.niva === "latt" && (u || del < 0.25) ? "Regi: " + f.d : ""] };
@@ -2455,7 +2457,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "71559a1b";
+  const VER = "3d8ae237";
   async function anslut(nr, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     return new Promise((o, n) => {
@@ -2513,8 +2515,8 @@ var _a, _b, _c, _d, _e, _f;
     return (_a2 = p.svar) == null ? void 0 : _a2.klar;
   }, borta = (p) => Date.now() - p.sen > 2e4;
   const tomt = () => ({ g: null, t: "", rg: "", klar: false });
-  const NIVA = { latt: ["Lätt", "Lägg filmen rätt i tidslinjen"], medel: ["Medel", "Lägg rätt och skriv filmens namn eller regissören"], svar: ["Svår", "Lägg rätt och skriv både filmens namn och regissören"] };
-  const KRAV = { latt: "rätt plats i tidslinjen", medel: "rätt plats, och namnet eller regissören", svar: "rätt plats, namnet och regissören" }, MAL = [5, 10, 15];
+  const NIVA = { latt: ["Lätt", "Lägg filmen rätt i tidslinjen"], medel: ["Medel", "Lägg rätt och skriv filmens namn eller regissören"], svar: ["Svår", "Lägg rätt och skriv både namn och regissör. Inga ledtrådar"] }, START = { latt: 1, medel: 2, svar: 3 };
+  const MAL = [5, 10, 15];
   const tagit = (n, r) => !!r && r.ok && (n === "latt" || (n === "medel" ? r.ti || r.re : r.ti && r.re));
   const skrivit = (n, s) => n === "latt" || (n === "medel" ? !!(s.t || s.rg) : !!(s.t && s.rg));
   const filmer = (n) => n === 1 ? "1 film" : n + " filmer";
@@ -2526,7 +2528,7 @@ var _a, _b, _c, _d, _e, _f;
   const stegen = (n, l) => [
     ["Titta på klippet", "Bilden är liten först. När den växer startar klockan."],
     ["När kom filmen?", "Lägg den före eller efter filmerna du redan har."],
-    ...n === "latt" ? [] : [n === "medel" ? ["Vad heter den?", "Skriv filmens namn eller regissören. Ett av dem räcker."] : ["Vad heter den?", "Skriv både filmens namn och regissören."]],
+    ...n === "latt" ? [] : [n === "medel" ? ["Vad heter den?", "Skriv filmens namn eller regissören. Ett av dem räcker."] : ["Vad heter den?", "Skriv både filmens namn och regissören. Inga ledtrådar."]],
     ["Då är filmen din", (n === "latt" ? "Ligger den rätt i tiden får du behålla den." : n === "medel" ? "Om platsen stämmer och ett av namnen är rätt." : "Om platsen, namnet och regissören är rätt.") + " Flest filmer vinner."],
     ...l === "tur" ? [["Har någon fel?", "Utmana och ta filmen. Har du själv fel lämnar du tillbaka en."]] : []
   ];

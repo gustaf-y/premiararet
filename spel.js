@@ -131,8 +131,8 @@ const hKlar=p=>p.svar?.klar,borta=p=>Date.now()-p.sen>20000;
 function hDra(){if(!H.hog.length){H.hog=blanda(H.kast.filter(i=>!H.sp.some(p=>p.kort.includes(i))));H.kast=[]}return H.hog.pop()}
 const tomt=()=>({g:null,t:'',rg:'',klar:false});
 /* Filmen är poängen: flest filmer i tidslinjen vinner. Nivån säger vad som krävs för att ta en film */
-const NIVA={latt:['Lätt','Lägg filmen rätt i tidslinjen'],medel:['Medel','Lägg rätt och skriv filmens namn eller regissören'],svar:['Svår','Lägg rätt och skriv både filmens namn och regissören']};
-const KRAV={latt:'rätt plats i tidslinjen',medel:'rätt plats, och namnet eller regissören',svar:'rätt plats, namnet och regissören'},MAL=[5,10,15];
+const NIVA={latt:['Lätt','Lägg filmen rätt i tidslinjen'],medel:['Medel','Lägg rätt och skriv filmens namn eller regissören'],svar:['Svår','Lägg rätt och skriv både namn och regissör. Inga ledtrådar']},START={latt:1,medel:2,svar:3};
+const MAL=[5,10,15];
 const tagit=(n,r)=>!!r&&r.ok&&(n==='latt'||(n==='medel'?r.ti||r.re:r.ti&&r.re));
 const skrivit=(n,s)=>n==='latt'||(n==='medel'?!!(s.t||s.rg):!!(s.t&&s.rg));
 const filmer=n=>n===1?'1 film':n+' filmer';
@@ -142,7 +142,7 @@ const delar=(n,r)=>[['Plats',r.ok],...(n==='latt'?[]:[['Namn',r.ti],['Regissör'
 const krav=n=>{const d=t=>`<i class="del">${t}</i>`;return d('Plats')+(n==='latt'?'':n==='medel'?' och '+d('Namn')+' eller '+d('Regissör'):' och '+d('Namn')+' och '+d('Regissör'))};
 /* Reglerna i korta steg, samma på tv:n och mobilen */
 const stegen=(n,l)=>[['Titta på klippet','Bilden är liten först. När den växer startar klockan.'],['När kom filmen?','Lägg den före eller efter filmerna du redan har.'],
-  ...(n==='latt'?[]:[n==='medel'?['Vad heter den?','Skriv filmens namn eller regissören. Ett av dem räcker.']:['Vad heter den?','Skriv både filmens namn och regissören.']]),
+  ...(n==='latt'?[]:[n==='medel'?['Vad heter den?','Skriv filmens namn eller regissören. Ett av dem räcker.']:['Vad heter den?','Skriv både filmens namn och regissören. Inga ledtrådar.']]),
   ['Då är filmen din',(n==='latt'?'Ligger den rätt i tiden får du behålla den.':n==='medel'?'Om platsen stämmer och ett av namnen är rätt.':'Om platsen, namnet och regissören är rätt.')+' Flest filmer vinner.'],
   ...(l==='tur'?[['Har någon fel?','Utmana och ta filmen. Har du själv fel lämnar du tillbaka en.']]:[])];
 /* En i taget: alla ska få lika många filmer */
@@ -190,7 +190,7 @@ function hStart(){const sett=las(K+'-sett',[]),klipp=i=>ytKlar&&F[i].k.some(v=>!
   /* räcker filmerna med klipp till flera partier används bara de, annars kommer de först */
   const alla=bio.length>=60?varva(bio,sett):[...varva(bio,sett),...varva(utan,sett)];
   /* startkorten tas bland filmerna utan klipp, så att inga klipp går åt */
-  H.sp.forEach(p=>{p.kort=[bio.length>=60&&utan.length>H.sp.length?utan.pop():alla.pop()];p.vill=[];p.tagna=[];p.res=null;p.svar=tomt();p.st={r:0,ti:0,rad:0,max:0}});
+  H.sp.forEach(p=>{p.kort=[];for(let n=0;n<START[H.niva];n++)stoppaIn(p.kort,bio.length>=60&&utan.length?utan.pop():alla.pop());p.vill=[];p.tagna=[];p.res=null;p.svar=tomt();p.st={r:0,ti:0,rad:0,max:0}});
   H.hog=alla.filter(i=>!H.sp.some(p=>p.kort.includes(i))).reverse();H.kast=[];H.tur=-1;H.extra=0;H.spelade=0;H.film=0;H.handelser=[];
   /* genomgång av reglerna före första partiet och när ni bytt spelsätt eller nivå */
   if(H.visat!==H.lage+H.niva){H.fas='regler';H.till=Date.now()+45000;H.paus=null;H.r++;H.klipp='';ton([523])}else hRunda()}
@@ -202,7 +202,7 @@ function hTa(d){
   if(d.a==='med'){const n=String(d.v??'').trim().slice(0,14)||'Spelare';
     if(p){p.n=n;p.sen=Date.now()}
     else{if(H.sp.length>=10)return;p={id,n,kort:[],sen:Date.now(),svar:tomt(),res:null,f:ledigFarg()};
-      if(H.fas!=='lobby'&&H.fas!=='slut'){/* den som kommer sent börjar där den sista ligger */const fler=Math.max(1,Math.min(...H.sp.map(q=>q.kort.length)));for(let i=0;i<fler;i++){const k=hDra();if(k!=null)stoppaIn(p.kort,k)}}
+      if(H.fas!=='lobby'&&H.fas!=='slut'){/* den som kommer sent börjar där den sista ligger */const fler=Math.max(START[H.niva],Math.min(...H.sp.map(q=>q.kort.length)));for(let i=0;i<fler;i++){const k=hDra();if(k!=null)stoppaIn(p.kort,k)}}
       H.sp.push(p);ton([659])}return hUt()}
   if(!p)return;p.sen=Date.now();
   if(d.a==='ping')return;
@@ -273,7 +273,7 @@ async function tvStart(gammal){
     if(['gissa','utmana'].includes(H.fas)&&H.paus==null&&k<=5&&k>0&&k!==sist){sist=k;ton([440])}
     bioSynk();if(hKolla()||++n%16===0)hUt();tvTid()},250)}
 /* Klippet först. Handlingen, skådespelaren och sist regissören kommer som hjälp, utan klipp finns handlingen från början */
-function trappa(d,kvar){if(d.frys!=null)kvar=d.frys;const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana',c=!d.klipp||u||del<.7;
+function trappa(d,kvar){if(d.niva==='svar'&&d.klipp)return{c:'',om:'',m:[]};if(d.frys!=null)kvar=d.frys;const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana',c=!d.klipp||u||del<.7;
   return{c:c?f.c:'',om:c||d.frys!=null?'':'Ledtråd om '+Math.max(1,Math.ceil((kvar-d.tid*700)/1000))+' s',m:[(u||del<.5)&&f.a?'Med '+f.a:'',d.niva==='latt'&&(u||del<.25)?'Regi: '+f.d:'']}}
 /* Filmklippen spelas i YouTubes egen spelare, alltid hel och utan något ovanpå.
    YouTube skriver videons titel överst de första sekunderna. Titeln är alltid 16 punkter hög, hur stor spelaren än är. Därför är spelaren 3840 gånger 2160 och förminskad: först till 200 punkters höjd, och då är titeln en och en halv punkt hög och går inte att läsa.

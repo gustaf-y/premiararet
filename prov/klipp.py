@@ -24,7 +24,7 @@ with sync_playwright() as p:
     def nasta(): # facit och vidare till nästa film
         E('__prov.H.film=1;__prov.H.till=0');fas('facit');tv.wait_for_timeout(1750);A.click('#mnasta');tv.wait_for_function("__prov.H.fas!=='facit'")
     assert not A.query_selector('#mlage-maskin')
-    E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");A.click('#mniva-svar');A.wait_for_selector('#mniva-svar[aria-pressed=true]');E('__prov.H.tid=60')
+    E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");A.click('#mniva-medel');A.wait_for_selector('#mniva-medel[aria-pressed=true]');E('__prov.H.tid=60')
     A.click('#mstart');fas('ladda');assert E("__prov.H.hog.concat(__prov.H.nu).every(i=>__prov.F[i].k.length)"),'bara filmer med klipp'
     assert E("__prov.H.sp.every(p=>!__prov.F[p.kort[0]].k.length)"),'startkorten tar inga klipp'
     # klippet syns inte förrän det rullar, sedan är det litet tills titeln är borta, och först då växer det och klockan startar
@@ -35,7 +35,7 @@ with sync_playwright() as p:
     A.wait_for_selector('#svep');A.screenshot(path='f3.png');tv.screenshot(path='f4.png')
     f=E('__prov.F[__prov.H.nu]');assert not E("document.getElementById('tvtext').textContent")
     E('__prov.H.till-=20000');tv.wait_for_function("t=>document.getElementById('tvtext').textContent===t",arg=f['c']);A.wait_for_function("t=>document.getElementById('mled').textContent===t",arg=f['c']);assert titel not in tv.inner_text('#app')
-    # svår: både namnet och regissören
+    # medel: ett av namnen räcker
     for g in T:
         while g.query_selector('#svep'):g.click('#mfore' if f['y']<=int(g.inner_text('#svep .ar')) else '#mefter');g.wait_for_timeout(60)
     A.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.',''));A.fill('#mf-t',f['t']);A.screenshot(path='f5.png')
@@ -43,12 +43,19 @@ with sync_playwright() as p:
     assert E('__yt.seek')==0
     for g in T:g.click('#mklar')
     fas('facit');S=E('__prov.H.sp');r=[q['res'] for q in S]
-    assert r[0]['ti'] and r[0]['re'] and r[0]['tog'] and len(S[0]['kort'])==2,S[0]
-    assert r[1]['ok'] and r[1]['ti'] and not r[1]['re'] and not r[1]['tog'] and len(S[1]['kort'])==1 and r[2]['ok'] and not r[2]['tog'],r
-    B.wait_for_selector('text=Rätt plats, men regissören blev fel.');C.wait_for_selector('text=Rätt plats, men du behövde namnet och regissören också.')
-    A.wait_for_selector('text=Du tog filmen');A.wait_for_selector('text=Du har 2 filmer, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
+    assert r[0]['ti'] and r[0]['re'] and r[0]['tog'] and len(S[0]['kort'])==3,S[0]
+    assert r[1]['ok'] and r[1]['ti'] and not r[1]['re'] and r[1]['tog'] and len(S[1]['kort'])==3 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==2,r
+    C.wait_for_selector('text=Rätt plats, men du behövde namnet eller regissören också.')
+    A.wait_for_selector('text=Du tog filmen');A.wait_for_selector('text=Du har 3 filmer, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
     E('__yt.spol(139)');tv.wait_for_timeout(600);assert E('__yt.seek')==1,'klippet börjar om under facit'
     A.click('#mnasta');fas('ladda');tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp','gamla klippet ska bort';fas('gissa')
+    # svår: inga ledtrådar så länge klippet går, och både namnet och regissören måste vara rätt
+    E("__prov.H.niva='svar'");E('__prov.H.till-=50000');tv.wait_for_timeout(500);assert E("document.getElementById('tvtext').textContent+document.getElementById('tvmer').textContent")=='';f=E('__prov.F[__prov.H.nu]')
+    for g in T:
+        g.wait_for_selector('#svep')
+        while g.query_selector('#svep'):g.click('#mfore' if f['y']<=int(g.inner_text('#svep .ar')) else '#mefter');g.wait_for_timeout(60)
+    E('__prov.H.till=Date.now()+30000');assert A.inner_text('#mled')=='';A.fill('#mf-t',f['t']);A.fill('#mf-rg',f['d'].split(' och ')[0].replace(' m.fl.',''));B.fill('#mf-t',f['t']);B.fill('#mf-rg','Fel Person');C.wait_for_timeout(600);[g.click('#mklar') for g in T];fas('facit')
+    assert E('__prov.H.sp.map(p=>p.res.tog)')==[True,False,False];B.wait_for_selector('text=Rätt plats, men regissören blev fel.');C.wait_for_selector('text=Rätt plats, men du behövde namnet och regissören också.');E("__prov.H.niva='medel'");nr=E('__prov.H.r');A.click('#mnasta');tv.wait_for_function('n=>__prov.H.r>n',arg=nr);fas('gissa')
     # paus: spelaren tas bort, annars visar YouTube titeln
     B.wait_for_selector('#mpaus');B.click('#mpaus');tv.wait_for_function("__prov.H.paus!=null&&__prov.H.klipp===''");tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp';B.click('#mpaus');tv.wait_for_function('__prov.H.paus==null');assert E('__prov.F[__prov.H.nu].c')in tv.inner_text('#tvtext')
     # klippet stannar: medan bilden är liten startas det om, under gissningen tas det bort eftersom YouTube visar titeln

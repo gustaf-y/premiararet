@@ -15,7 +15,7 @@ with sync_playwright() as p:
     def kolla():
         H=tv.evaluate('__prov.H')
         for q in H['sp']:
-            ys=[tv.evaluate(f'__prov.F[{i}].y') for i in q['kort']];assert ys==sorted(ys);assert len(set(q['kort']))==len(q['kort']),'dubblett';assert len(q['kort'])>=(H['fas']!='lobby') and (H['fas'] in('lobby','regler') or len(q['kort'])==1+len(q.get('tagna',[])))
+            ys=[tv.evaluate(f'__prov.F[{i}].y') for i in q['kort']];assert ys==sorted(ys);assert len(set(q['kort']))==len(q['kort']),'dubblett';assert len(q['kort'])>=(H['fas']!='lobby') and (H['fas'] in('lobby','regler') or len(q['kort'])=={'latt':1,'medel':2,'svar':3}[H['niva']]+len(q.get('tagna',[])))
         assert tv.evaluate('document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth'),'tv rullar'
         m=tv.evaluate("[...document.querySelectorAll('main.tv>*')].filter(e=>e.getBoundingClientRect().bottom>innerHeight+1).map(e=>e.className)");
         if m: sett.add('utanför tv '+H['fas']+str(m))
