@@ -12,6 +12,14 @@ with sync_playwright() as p:
     for f in F:
         w=[x for x in re.findall(r'\w{4,}',f['t'].lower()) if x in re.findall(r'\w+',f['c'].lower())]
         if w: print('läcker',f['t'],w)
+    # ett dubbeltryck på den stora knappen hoppar inte över ett steg
+    pg.click('#niva-latt');pg.click('#borja');pg.wait_for_timeout(450);pg.click('#redo');pg.wait_for_timeout(450)
+    while pg.query_selector('#svep'): pg.click('#mfore')
+    pg.wait_for_timeout(510);r=pg.locator('#las').bounding_box();x,y=r['x']+90,r['y']+20;[pg.mouse.click(x,y) for _ in range(3)];assert E('__prov.S.fas')=='utmana';pg.wait_for_timeout(450);[pg.mouse.click(x,y) for _ in range(3)];assert E('__prov.S.fas')=='facit'
+    # trasiga sparade lägen ger startsidan, inte en tom sida, och två lag får aldrig samma namn
+    for v in ('{"v":2,"fas":"gissa"}','{"v":2,"fas":"facit","sp":[{}],"namn":3}','[]','7'):
+        pg.evaluate("v=>{localStorage.setItem('premiaret-v1',v);localStorage.setItem('premiaret-v1-sett','{}')}",v);pg.reload(wait_until='domcontentloaded');assert E('__prov.S.fas')=='start' and pg.query_selector('#en'),v
+    pg.click('#en');pg.click('#bort-0');pg.click('#till');assert sorted(E('__prov.S.namn'))==['Lag 1','Lag 2'];pg.click('#borja');assert E('__prov.S.fas')=='skicka';E("localStorage.removeItem('premiaret-v1')");om=lambda:(pg.reload(wait_until='domcontentloaded'),E('__prov.sparr(0)'));om();pg.click('#en')
     assert 'stjärn' not in pg.inner_text('#app').lower();pg.screenshot(path='1.png',full_page=True)
     seen={};START={'latt':1,'medel':5,'svar':7};ratt=lambda k,g,y:(g==0 or F[k[g-1]]['y']<=y) and (g==len(k) or F[k[g]]['y']>=y)
     for parti in range(12):
@@ -63,7 +71,7 @@ with sync_playwright() as p:
                     else: ti=E('([i,g])=>__prov.rattTitel(i,g)',[nu,t0[:5]])
                 if niva=='svar' and random.random()<.7: pg.fill('#mf-rg',F[nu]['d'].split(' och ')[0].replace(' m.fl.',''));re_=True
                 if film==2: # det man skrivit och valt står kvar efter en omladdning
-                    w=[pg.input_value('#mf-t'),E('__prov.S.g')];pg.reload(wait_until='domcontentloaded');assert [pg.input_value('#mf-t'),E('__prov.S.g')]==w
+                    w=[pg.input_value('#mf-t'),E('__prov.S.g')];om();assert [pg.input_value('#mf-t'),E('__prov.S.g')]==w
             if random.random()<.3 and pg.query_selector('#mer'):
                 x=F[nu]['a'] or F[nu]['d'];pg.click('#mer');x2=pg.inner_text('.duk');assert x in x2 and (niva!='svar' or 'Regi:' not in x2),(F[nu],x2)
             pg.wait_for_timeout(510);pg.click('#las');plats=ratt(kort[t],g,y);tog=plats and (niva=='latt' or ti and (niva=='medel' or re_));kvar=kort[t][:];utm=None
@@ -82,11 +90,11 @@ with sync_playwright() as p:
                 if rätt and not plats: in_(kort[q]);tagna[q].append(nu)
                 elif not rätt and tagna[q]: i=tagna[q].pop();kort[q].remove(i)
             if n==1 and not tog: liv-=1
-            s=E('__prov.S');assert s['fas']=='facit';seen['facit']=seen.get('facit',0)+1
+            s=E('__prov.S');assert s['fas']=='facit',(parti,film,s['fas']);seen['facit']=seen.get('facit',0)+1
             assert [q['kort'] for q in s['sp']]==kort and [q['tagna'] for q in s['sp']]==tagna and (n>1 or s['liv']==liv),(parti,film,niva,plats,ti,re_,utm,s['res'],s['utm'])
             x=pg.inner_text('#app');assert str(y) in x and F[nu]['t'] in x and (('tar filmen' if utm and utm[1] and not plats else 'tog filmen' if tog else 'fick den inte') in x)
             if parti==1: pg.screenshot(path='4.png',full_page=True)
-            if parti==0 and film<4: pg.reload(wait_until='domcontentloaded');assert E('__prov.S.fas')=='facit'
+            if parti==0 and film<4: om();assert E('__prov.S.fas')=='facit'
             slut=liv==0 if n==1 else film==antal;assert pg.inner_text('#nasta')==('Visa resultatet' if slut else 'Nästa film');pg.click('#nasta');assert (E('__prov.S.fas')=='slut')==slut
         x=pg.inner_text('.duk');m=max(map(len,tagna));v=[q['n'] for q,t in zip(s['sp'],tagna) if len(t)==m]
         if n==1: assert str(m) in x and ('Nytt rekord' in x)==(m>rekord) and E(f"JSON.parse(localStorage.getItem('premiaret-v1-bast-{niva}')||'0')")==max(m,rekord)
