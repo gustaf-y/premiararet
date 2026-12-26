@@ -47,4 +47,5 @@ with sync_playwright() as p:
                     pg.reload(wait_until='domcontentloaded');assert pg.evaluate('__prov.S.fas')=='facit'
                 pg.click('#nasta')
         assert f=='slut';pg.click('#igen')
+    assert not err,err
     print(seen,'fel',err);b.close()

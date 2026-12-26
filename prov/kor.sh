@@ -1,6 +1,6 @@
 #!/bin/bash
 # Kräver: pip install playwright. Sätt CHROME om Playwright inte har en egen webbläsare.
-set -e
+set -eo pipefail
 python3 prov/lista.py; python3 prov/en_mobil.py | tail -1
 node prov/srv.cjs & P=$!; trap "kill $P" EXIT; sleep 1
 cd "$(mktemp -d)"; R="$OLDPWD/prov"

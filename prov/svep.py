@@ -75,4 +75,5 @@ with sync_playwright() as p:
     assert extra==3,extra
     A.click('#migen');A.wait_for_selector('#mstart');A.click('#mstart');fas('gissa')
     C.wait_for_selector('#svep');C.click('#mhj');C.wait_for_selector('.hjalp');C.wait_for_timeout(300);C.screenshot(path='s9.png');tv.screenshot(path='s10.png')
+    assert not err,err
     print('SVEPET OK, ronder',nr,'sidfel:',err);b.close()

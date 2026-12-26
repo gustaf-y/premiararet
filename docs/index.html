@@ -1160,15 +1160,15 @@ var _a, _b, _c, _d, _e, _f;
       hNasta2();
       return true;
     }
-    if (H.fas === "ladda" && Date.now() - H.laddar > 2e4) {
+    if (H.akt && !akt() && ["ladda", "gissa", "utmana"].includes(H.fas)) {
+      hRunda2();
+      return true;
+    }
+    if (H.fas === "ladda" && !H.rull && Date.now() - H.laddar > 2e4) {
       utanKlipp2();
       return true;
     }
     if (!["gissa", "utmana"].includes(H.fas) || H.paus != null) return false;
-    if (H.akt && !akt()) {
-      hRunda2();
-      return true;
-    }
     const slut = Date.now() >= H.till;
     if (H.fas === "gissa" && H.akt) {
       if (slut || hKlar(akt()) || borta(akt())) {
@@ -1198,7 +1198,7 @@ var _a, _b, _c, _d, _e, _f;
   }, hUt2 = function() {
     spara(TV, Object.assign({}, H, { nar: Date.now() }));
     kopp == null ? void 0 : kopp.publish(amne(H.kod, "tv"), JSON.stringify({
-      ts: Date.now(),
+      ts: H.ts = Math.max(Date.now(), (H.ts || 0) + 1),
       fas: H.fas,
       lage: H.lage,
       akt: H.akt || "",
@@ -1318,6 +1318,7 @@ var _a, _b, _c, _d, _e, _f;
       }
       if (H.rull) {
         if (nu - H.rull >= TITEL_MS) {
+          ytMiss = 0;
           ton2([784, 1175]);
           hKor2();
           hUt2();
@@ -1332,7 +1333,6 @@ var _a, _b, _c, _d, _e, _f;
       }
       if (s === 2) yt.playVideo();
       if (s === 1 && (ytBytt || nu - ytNar > 3e3) && nu - ytNar > 700 && ytTid >= fran - 3 && t > ytTid && t < fran + 20) {
-        ytMiss = 0;
         H.rull = nu;
         yt.setVolume(100);
         hUt2();

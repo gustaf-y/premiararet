@@ -70,4 +70,5 @@ with sync_playwright() as p:
     # aktiv spelare lämnar mitt i sin tur
     T[0].click('#mlage-tur');T[0].click('#mstart');tv.wait_for_function("__prov.H.fas==='gissa'");a=tv.evaluate('__prov.H.akt')
     g=[g for g in T if J(g)['id']==a][0];g.evaluate("(()=>{})()");tv.evaluate("0");g.evaluate("[...document.querySelectorAll('button')].length")
+    assert not err and not [x for x in sett if x.startswith('utanför')],(err,sett)
     print(sorted(sett));print('fel',err);b.close()

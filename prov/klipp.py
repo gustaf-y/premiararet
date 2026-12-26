@@ -82,4 +82,5 @@ with sync_playwright() as p:
     E("document.fullscreenElement&&document.exitFullscreen()");tv.wait_for_timeout(200)
     tv.set_viewport_size({'width':960,'height':540});tv.wait_for_timeout(600);synlig();tv.set_viewport_size({'width':1280,'height':720})
     E("__prov.H.sp.splice(3);__prov.H.sp[0].kort=__prov.H.sp[0].kort.concat([0,1,2,3,4,5,6]);0");nasta();fas('slut');tv.wait_for_timeout(600);assert not syns() and E("__yt.logg.slice(-1)[0]")=='stopp'
+    assert not err,err
     print('KLIPPEN OK, sidfel:',err);b.close()
