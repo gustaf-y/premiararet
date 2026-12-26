@@ -25,7 +25,7 @@ with sync_playwright() as p:
     A.click('#mstart');fas('ladda');assert E("__prov.H.hog.concat(__prov.H.nu).every(i=>__prov.F[i].k.length)"),'bara filmer med klipp'
     # först tittar alla ner, sedan börjar klippet, och först när titeln är borta startar klockan
     assert not syns() and 'Titta ner på mobilen' in tv.inner_text('.scen') and E('__yt.logg.length')==0
-    A.wait_for_selector('text=Titta hit!');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1");synlig();assert E('__yt.vol')==0,'tyst tills filmen rullar, så att ingen reklam hörs';t0=E('Date.now()')
+    A.wait_for_selector('text=Titta hit!');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1");synlig();assert E('__yt.vol')==4,'nästan tyst tills filmen rullar';t0=E('Date.now()')
     A.wait_for_function("/^[1-4]$/.test(document.getElementById('mupp').textContent)");A.screenshot(path='f2.png');tv.screenshot(path='f1.png');titel=E('__prov.F[__prov.H.nu].t');assert titel not in tv.inner_text('#app') and titel not in A.inner_text('#app')
     fas('gissa');assert E('__yt.vol')==100 and E('Date.now()')-t0>4200 and E('__prov.H.till-Date.now()')>58500;synlig()
     A.wait_for_selector('#svep');A.wait_for_selector('text=Titta upp!');A.screenshot(path='f3.png');tv.screenshot(path='f4.png')
@@ -46,6 +46,9 @@ with sync_playwright() as p:
     A.click('#mnasta');fas('ladda');tv.wait_for_timeout(300);assert not syns(),'gamla klippet ska bort';fas('gissa')
     # paus: spelaren tas bort, annars visar YouTube titeln
     B.wait_for_selector('#mhj');B.click('#mhj');B.click('#mpaus');tv.wait_for_function("__prov.H.paus!=null&&__prov.H.klipp===''");tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp';B.click('#mpaus');tv.wait_for_function('__prov.H.paus==null');assert E('__prov.F[__prov.H.nu].c')in tv.inner_text('#tvtext')
+    # klippet stannar: medan alla tittar ner startas det om, under gissningen tas det bort eftersom YouTube visar titeln
+    nasta();fas('ladda');tv.wait_for_function('__prov.H.rull>0');E('__prov.yt().pauseVideo()');tv.wait_for_function('__prov.H.rull===0');tv.wait_for_function('__prov.H.rull>0');fas('gissa');assert syns()
+    E('__prov.yt().pauseVideo()');tv.wait_for_function("__prov.H.klipp===''");assert not syns() and E('__prov.H.fas')=='gissa'
     # klippet tar slut: ingen spolning, ledtråd i stället
     nasta();fas('gissa');n=E('__yt.seek');E('__yt.spol(139)');tv.wait_for_function("__prov.H.klipp===''");assert E('__yt.seek')==n and not syns() and E('__prov.H.fas')=='gissa'
     # klipp med start och slut: börjar på rätt ställe och bryts före titeln

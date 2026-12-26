@@ -579,10 +579,11 @@ main.tv {
   margin-right: .3vw;
   font-style: normal;
   font-weight: 700;
-  font-size: 2vh;
+  font-size: 2.4vh;
+  line-height: 1.25;
   color: #000;
   border-radius: .6vh;
-  padding: .4vh 0;
+  padding: .2vh 0;
   flex: 0 1 5.4vw;
   text-align: center;
   min-height: 3.4vh;
@@ -1295,12 +1296,20 @@ var _a, _b, _c, _d, _e, _f;
       ytTid = 0;
       ytNar = nu;
       ytBytt = false;
-      yt.setVolume(H.fas === "facit" ? 35 : 0);
+      yt.setVolume(H.fas === "facit" ? 35 : 4);
       yt.loadVideoById({ videoId: H.klipp.slice(0, 11), startSeconds: fran });
       return;
     }
     const s = yt.getPlayerState(), t = yt.getCurrentTime() || 0, hel = yt.getDuration() || 0, ute = s === 0 || s === 1 && hel > 20 && t > hel - (hel > 60 ? 12 : 5), slut = ute || s === 1 && till > 0 && t > till;
     if (H.fas === "ladda") {
+      if (H.rull && s === 2) {
+        H.rull = 0;
+        ytBytt = true;
+        ytTid = 0;
+        yt.playVideo();
+        hUt2();
+        return;
+      }
       if (H.rull) {
         if (nu - H.rull >= TITEL_MS) {
           ton2([784, 1175]);
@@ -1333,7 +1342,9 @@ var _a, _b, _c, _d, _e, _f;
       }
       return;
     }
-    if (slut || H.paus != null) {
+    ytStilla = s === 2 ? ytStilla + 1 : 0;
+    if (slut || ytStilla > 1 || H.paus != null) {
+      ytStilla = 0;
       H.klipp = "";
       hUt2();
     }
@@ -1402,7 +1413,7 @@ var _a, _b, _c, _d, _e, _f;
     return a || s || g || x || v.length ? `<div class="tvregler">${a ? `<p><b>Flest titlar</b>${a[0]}, ${a[1]} st</p>` : ""}${g ? `<p><b>Flest regissörer</b>${g[0]}, ${g[1]} st</p>` : ""}${x ? `<p><b>Exakta år</b>${x[0]}, ${x[1]} st</p>` : ""}${s ? `<p><b>Längsta svit</b>${s[0]}, ${s[1]} rätt i rad</p>` : ""}</div>${v.length ? `<p class="tvvill"><b>Till nästa filmkväll</b> ${v.slice(0, 5).map(([i, m]) => esc(F[i].t) + (m > 1 ? " (" + m + ")" : "")).join(", ")}</p>` : ""}` : "";
   }, storlek2 = function() {
     var _a2;
-    const rader = Math.ceil(H.sp.length / 2) || 1, hand = H.fas === "facit" ? Math.ceil((((_a2 = H.handelser) == null ? void 0 : _a2.length) || 0) / 2) * 5 : H.fas === "slut" ? 15 : 0;
+    const rader = Math.ceil(H.sp.length / 2) || 1, hand = H.fas === "facit" ? Math.ceil((((_a2 = H.handelser) == null ? void 0 : _a2.length) || 0) / 2) * 5 : H.fas === "slut" ? 10 : 0;
     const plats2 = (H.fas === "slut" ? 44 : H.klipp ? (H.fas === "facit" ? 88 : H.fas === "ladda" ? 90 : 83) - bioHojd() : H.fas === "facit" ? 44 : 40) - hand;
     return Math.max(0.4, Math.min(1.35, (plats2 / rader - 1.4) / 9.7)).toFixed(2);
   }, tvRita2 = function() {
@@ -2258,7 +2269,7 @@ var _a, _b, _c, _d, _e, _f;
     }, 250);
   }
   const NER_MS = 2500, TITEL_MS = 4e3, REKLAM = "premiaret-reklam";
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0;
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0;
   const ytFel = Object.assign({}, las(REKLAM, {}));
   Object.keys(ytFel).forEach((k) => {
     if (!(Date.now() - ytFel[k] < 432e5)) delete ytFel[k];
@@ -2268,7 +2279,7 @@ var _a, _b, _c, _d, _e, _f;
     const l = ytKlar ? F[i].k.filter((v) => !ytFel[v]) : [];
     return l.length ? slump(l) : "";
   };
-  const bioHojd = () => Math.max(H.sp.length > 6 ? 46 : 56, 27200 / innerHeight);
+  const bioHojd = () => Math.max(H.sp.length > 8 ? 40 : H.sp.length > 6 ? 46 : 56, 27200 / innerHeight);
   const adress = () => location.host + location.pathname.replace(/index\.html$/, "");
   const lank = () => location.origin + location.pathname + location.search + "#" + H.kod;
   const NAMN = "premiaret-namn";
