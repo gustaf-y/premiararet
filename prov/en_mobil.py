@@ -61,7 +61,7 @@ with sync_playwright() as p:
             nr=ti=re_=False
             if niva=='latt': assert not pg.query_selector('#mf-t')
             else:
-                assert pg.inner_text('#msnart')==('Skriv namnet för att ta filmen.' if niva=='medel' else 'Skriv båda för att ta filmen.')
+                assert pg.inner_text('#msnart')==('Skriv namnet eller regissören för att ta filmen.' if niva=='medel' else 'Skriv båda för att ta filmen.')
                 v=random.random();t0=F[nu]['t']
                 if v<.6: pg.fill('#mf-t',t0.lower());ti=True
                 elif v<.8: pg.fill('#mf-t','helt fel film')
@@ -69,12 +69,12 @@ with sync_playwright() as p:
                     pg.type('#mf-t',t0[:5]);x=[e for e in pg.query_selector_all('#mfor-t [data-a=mtag]') if e.inner_text()==t0]
                     if x: x[0].click();assert pg.input_value('#mf-t')==t0;ti=True
                     else: ti=E('([i,g])=>__prov.rattTitel(i,g)',[nu,t0[:5]])
-                if niva=='svar' and random.random()<.7: pg.fill('#mf-rg',F[nu]['d'].split(' och ')[0].replace(' m.fl.',''));re_=True
+                if random.random()<(.7 if niva=='svar' else .4): pg.fill('#mf-rg',F[nu]['d'].split(' och ')[0].replace(' m.fl.',''));re_=True
                 if film==2: # det man skrivit och valt står kvar efter en omladdning
                     w=[pg.input_value('#mf-t'),E('__prov.S.g')];om();assert [pg.input_value('#mf-t'),E('__prov.S.g')]==w
             if random.random()<.3 and pg.query_selector('#mer'):
-                x=F[nu]['a'] or F[nu]['d'];pg.click('#mer');x2=pg.inner_text('.duk');assert x in x2 and (niva!='svar' or 'Regi:' not in x2),(F[nu],x2)
-            pg.wait_for_timeout(510);pg.click('#las');plats=ratt(kort[t],g,y);tog=plats and (niva=='latt' or ti and (niva=='medel' or re_));kvar=kort[t][:];utm=None
+                x=F[nu]['a'] or F[nu]['d'];pg.click('#mer');x2=pg.inner_text('.duk');assert x in x2 and (niva=='latt')==('Regi:' in x2),(F[nu],x2)
+            pg.wait_for_timeout(510);pg.click('#las');plats=ratt(kort[t],g,y);tog=plats and (niva=='latt' or (ti or re_ if niva=='medel' else ti and re_));kvar=kort[t][:];utm=None
             if n>1:
                 assert E('__prov.S.fas')=='utmana';seen['utmana']=seen.get('utmana',0)+1;knappar=pg.query_selector_all('[data-a=ut]');assert len(knappar)==n-1
                 if random.random()<.5:

@@ -80,7 +80,7 @@ const enHtml=()=>(NAT?b('ater','Tillbaka','class="liten"'):'')+`<label>Vilka spe
 const V={
 start:()=>duk(`<h1>Premiäråret</h1><p>Vilken film är det, och när kom den?</p>`)+(NAT&&!S.en?natHtml():enHtml()),
 skicka:()=>stallning()+duk(`${filmnr()}<p>Skicka mobilen till</p><h2>${esc(P().n)}</h2>`)+remsa(P().kort)+avsl()+fot(b('redo','Visa ledtråden','class="go"')),
-gissa:()=>{const f=F[S.nu],mer=[f.a?'Med '+f.a:'',S.niva==='svar'?'':'Regi: '+f.d].filter(Boolean).join('. ');return stallning()+duk(`${filmnr()}<h2>${esc(f.c)}</h2>`+(S.mer?`<p class="mer">${esc(mer)}</p>`:mer?`<p>${b('mer','En ledtråd till','class="liten"')}</p>`:''))+svarsdel(P(),S.niva,'las')+avsl()},
+gissa:()=>{const f=F[S.nu],mer=[f.a?'Med '+f.a:'',S.niva==='latt'?'Regi: '+f.d:''].filter(Boolean).join('. ');return stallning()+duk(`${filmnr()}<h2>${esc(f.c)}</h2>`+(S.mer?`<p class="mer">${esc(mer)}</p>`:mer?`<p>${b('mer','En ledtråd till','class="liten"')}</p>`:''))+svarsdel(P(),S.niva,'las')+avsl()},
 utmana:()=>{const p=P();return stallning()+duk(`<p>${esc(p.n)} säger</p><h2>${plats(p.kort,S.g)}</h2><p>${esc(F[S.nu].c)}</p>`)+
  `<p>Tror någon att det är fel? Har du rätt tar du filmen, har du fel lämnar du tillbaka din senaste.</p><div class="rad">${S.sp.map((q,i)=>i===S.tur?'':b('ut:'+i,esc(q.n)+' utmanar',tryckt(S.ut===i))).join('')}</div>${S.ut!=null?remsa(p.kort,1):''}`+
  fot(b('avgor',S.ut==null?'Ingen utmanar, visa facit':S.utg==null?'Välj en annan plats':'Visa facit','class="go"'+(S.ut!=null&&S.utg==null?' disabled':'')))},
@@ -132,20 +132,20 @@ const hKlar=p=>p.svar?.klar,borta=p=>Date.now()-p.sen>20000;
 function hDra(){if(!H.hog.length){H.hog=blanda(H.kast.filter(i=>!H.sp.some(p=>p.kort.includes(i))));H.kast=[]}return H.hog.pop()}
 const tomt=()=>({g:null,t:'',rg:'',klar:false});
 /* Filmen är poängen: flest filmer i tidslinjen vinner. Nivån säger vad som krävs för att ta en film */
-const NIVA={latt:['Lätt','Lägg filmen rätt i tidslinjen'],medel:['Medel','Lägg rätt och skriv filmens namn'],svar:['Svår','Lägg rätt, skriv namn och regissör. Tätare årtal, inga ledtrådar'],proffs:['Proffs','Skriv exakt årtal, namn och regissör. Bara den som är närmast tar filmen']},START={latt:1,medel:5,svar:7,proffs:0};
+const NIVA={latt:['Lätt','Lägg filmen rätt i tidslinjen'],medel:['Medel','Lägg rätt och skriv filmens namn eller regissören'],svar:['Svår','Lägg rätt och skriv både namn och regissör. Tätare årtal, inga ledtrådar'],proffs:['Proffs','Skriv exakt årtal, namn och regissör. Bara den som är närmast tar filmen']},START={latt:1,medel:5,svar:7,proffs:0};
 const MAL=[5,10,15];
-const tagit=(n,r)=>!!r&&r.ok&&(n==='latt'||(r.ti&&(n==='medel'||r.re)));
-const skrivit=(n,s)=>n==='latt'||!!(s.t&&(n==='medel'||s.rg));
+const tagit=(n,r)=>!!r&&r.ok&&(n==='latt'||(n==='medel'?r.ti||r.re:r.ti&&r.re));
+const skrivit=(n,s)=>n==='latt'||!!(n==='medel'?s.t||s.rg:s.t&&s.rg);
 const filmer=n=>n===1?'1 film':n+' filmer',tal=p=>Array.isArray(p.tagna)?p.tagna.length:p.tagna||0;
 /* Vad som blev rätt och fel, samma märken på tv:n och mobilen */
 const arfel=n=>n===0?'exakt':n===1?'ett år fel':n+' år fel',arOk=a=>/^(18|19|20)\d\d$/.test(a);
-const delar=(n,r,kort)=>[...(n==='proffs'?[[r.ar==null?'Årtal':kort?r.ar:r.ar+', '+arfel(r.fel),r.ok,'matt']]:[['Plats',r.ok]]),...(n==='latt'?[]:[['Namn',r.ti]]),...(n==='svar'||n==='proffs'?[['Regissör',r.re]]:[])].map(([t,j,m])=>`<i class="del ${j?'ja':m||'nej'}">${t}</i>`).join('');
+const delar=(n,r,kort)=>[...(n==='proffs'?[[r.ar==null?'Årtal':kort?r.ar:r.ar+', '+arfel(r.fel),r.ok,'matt']]:[['Plats',r.ok]]),...(n==='latt'?[]:[['Namn',r.ti,n==='medel'&&r.re&&'matt'],['Regissör',r.re,n==='medel'&&r.ti&&'matt']])].map(([t,j,m])=>`<i class="del ${j?'ja':m||'nej'}">${t}</i>`).join('');
 /* Vad som krävs, med samma märken som i facit */
-const krav=n=>{const d=t=>`<i class="del">${t}</i>`;return d(n==='proffs'?'Årtal':'Plats')+(n==='latt'?'':n==='medel'?' och '+d('Namn'):', '+d('Namn')+' och '+d('Regissör'))};
+const krav=n=>{const d=t=>`<i class="del">${t}</i>`;return d(n==='proffs'?'Årtal':'Plats')+(n==='latt'?'':n==='medel'?' och '+d('Namn')+' eller '+d('Regissör'):', '+d('Namn')+' och '+d('Regissör'))};
 /* Reglerna i korta steg, samma på tv:n och mobilen */
 const stegen=(n,l,en)=>n==='proffs'?[['Titta på klippet','Bilden är liten först. När den växer startar klockan.'],['Vilket år?','Skriv året då filmen först hade premiär i världen.'],['Vad heter den?','Skriv både filmens namn och regissören. Inga ledtrådar.'],['Närmast vinner','Den som är närmast tar filmen, men bara med rätt namn och regissör.']]:[en===2?['Läs ledtråden','Den berättar vad filmen handlar om.']:en?['Läs ledtråden högt','Den som har mobilen svarar. De andra säger inget än.']:['Titta på klippet','Bilden är liten först. När den växer startar klockan.'],['När kom filmen?','Lägg den före eller efter filmerna du redan har.'],
-  ...(n==='latt'?[]:[n==='medel'?['Vad heter den?','Skriv filmens namn. Utan namnet får du inte filmen.']:['Vad heter den?','Skriv både filmens namn och regissören.'+(en?'':' Inga ledtrådar.')]]),
-  ['Då är filmen din',(n==='latt'?'Ligger den rätt i tiden får du behålla den.':n==='medel'?'Om både platsen och namnet är rätt.':'Om platsen, namnet och regissören är rätt.')+(en===2?' Du har tre liv.':' Flest filmer vinner.')],
+  ...(n==='latt'?[]:[n==='medel'?['Vad heter den?','Skriv filmens namn eller regissören. En av dem räcker.']:['Vad heter den?','Skriv både filmens namn och regissören.'+(en?'':' Inga ledtrådar.')]]),
+  ['Då är filmen din',(n==='latt'?'Ligger den rätt i tiden får du behålla den.':n==='medel'?'Om platsen är rätt, och namnet eller regissören.':'Om platsen, namnet och regissören är rätt.')+(en===2?' Du har tre liv.':' Flest filmer vinner.')],
   ...(l==='tur'?[['Har någon fel?','Utmana och ta filmen. Har du själv fel lämnar du tillbaka en.']]:[])];
 /* En i taget: alla ska få lika många filmer */
 /* Tv:n minns vad ni valde sist */
@@ -235,7 +235,7 @@ function hTa(d){
   else if((H.fas==='gissa'||H.fas==='utmana')&&d.a==='paus'){if(typeof d.v!=='boolean'||d.v===(H.paus!=null))return;if(d.v)H.paus=Math.max(0,H.till-Date.now());else{H.till=Date.now()+H.paus;H.paus=null}}
   else if(H.paus!=null)return;
   else if(H.fas==='gissa'){const s=p.svar;if(s.klar||(H.akt&&H.akt!==id))return;
-    if(d.a==='val'||d.a==='klar'){const g=d.v?.g;s.g=Number.isInteger(g)&&g>=0&&g<=p.kort.length?g:null;if(H.niva==='proffs'){s.ar=arOk(d.v?.ar)?+d.v.ar:null;s.g=s.ar==null?null:0}if(H.niva!=='latt')s.t=String(d.v?.t??'').trim().slice(0,60);if(H.niva==='svar'||H.niva==='proffs')s.rg=String(d.v?.rg??'').trim().slice(0,60);
+    if(d.a==='val'||d.a==='klar'){const g=d.v?.g;s.g=Number.isInteger(g)&&g>=0&&g<=p.kort.length?g:null;if(H.niva==='proffs'){s.ar=arOk(d.v?.ar)?+d.v.ar:null;s.g=s.ar==null?null:0}if(H.niva!=='latt'){s.t=String(d.v?.t??'').trim().slice(0,60);s.rg=String(d.v?.rg??'').trim().slice(0,60)}
       /* den som fortfarande skriver när alla har svarat får sex sekunder till, högst fem gånger */
       if(d.a==='val'&&H.frys!=null&&H.forl<5&&H.till-Date.now()<6000){H.till=Date.now()+6000;H.forl++}}
     if(d.a==='klar'&&s.g!=null){s.klar=true;ton([880])}}
@@ -291,7 +291,7 @@ async function tvStart(gammal){
     bioSynk();if(hKolla()||++n%16===0)hUt();tvTid()},250)}
 /* Klippet först. Handlingen, skådespelaren och sist regissören kommer som hjälp, utan klipp finns handlingen från början */
 function trappa(d,kvar){const svar=d.niva==='svar'||d.niva==='proffs';if(svar&&d.klipp)return{c:'',om:'',m:[]};if(d.frys!=null)kvar=d.frys;const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana',c=!d.klipp||u||del<.7;
-  return{c:c?f.c:'',om:c||d.frys!=null?'':'Ledtråd om '+Math.max(1,Math.ceil((kvar-d.tid*700)/1000))+' s',m:[(u||del<.5)&&f.a?'Med '+f.a:'',!svar&&(u||del<.25)?'Regi: '+f.d:'']}}
+  return{c:c?f.c:'',om:c||d.frys!=null?'':'Ledtråd om '+Math.max(1,Math.ceil((kvar-d.tid*700)/1000))+' s',m:[(u||del<.5)&&f.a?'Med '+f.a:'',d.niva==='latt'&&(u||del<.25)?'Regi: '+f.d:'']}}
 /* Filmklippen spelas i YouTubes egen spelare, alltid hel och utan något ovanpå.
    YouTube skriver videons titel överst de första sekunderna. Titeln är alltid 16 punkter hög, hur stor spelaren än är. Därför är spelaren 3840 gånger 2160 och förminskad: först till 200 punkters höjd, och då är titeln en och en halv punkt hög och går inte att läsa.
    När titeln är borta växer bilden, tv:n plingar och klockan startar. Titeln kommer tillbaka om klippet pausas, spolas eller om en muspekare rör sig över det, så under gissningen händer aldrig det */
@@ -420,9 +420,9 @@ function mSvep(p,falt){const k=mKvar(p),tyst=b('mlista','Hela tidslinjen')+(M?b(
     mini(p,k)+`<div class="kortet" id="svep" style="--f:${farg(F[p.kort[k]].y)}"><p>Kom den före eller efter</p><h2>${esc(F[p.kort[k]].t)}</h2><div class="ar">${F[p.kort[k]].y}</div></div><div class="rad liten tyst">${Q().steg.length?b('mangra','Ångra'):''}${tyst}</div>`}
 /* Två tydliga fält med förslag under */
 const FALT={t:'Filmens namn',rg:'Regissör'};
-const mFalt=n=>`<h2 class="steg">2. Vad heter den?</h2><p class="vet">${n==='medel'?'Utan namnet får du inte filmen.':'Båda måste vara rätt.'}</p>`+(n==='medel'?['t']:['t','rg']).map(f=>`<div class="falt"><label for="mf-${f}">${FALT[f]}</label><input id="mf-${f}" data-f="${f}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Skriv de första bokstäverna"><div id="mfor-${f}" class="rad"></div></div>`).join('');
+const mFalt=n=>`<h2 class="steg">2. Vad heter den?</h2><p class="vet">${n==='medel'?'En av dem räcker.':'Båda måste vara rätt.'}</p>`+['t','rg'].map(f=>`<div class="falt"><label for="mf-${f}">${FALT[f]}</label><input id="mf-${f}" data-f="${f}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Skriv de första bokstäverna"><div id="mfor-${f}" class="rad"></div></div>`).join('');
 function mVisaForslag(){for(const f in FALT){const e=document.getElementById('mfor-'+f);if(!e)continue;const h=forslag(f,Q()[f]).map((t,i)=>b('mtag:'+f+i,esc(t))).join('');if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}}}
-const saknas=(n,s)=>n==='proffs'?(s.g==null?'Skriv ett årtal med fyra siffror.':skrivit(n,s)?'':'Skriv båda för att ta filmen.'):s.g!=null&&!skrivit(n,s)?(n==='medel'?'Skriv namnet för att ta filmen.':'Skriv båda för att ta filmen.'):'';
+const saknas=(n,s)=>n==='proffs'?(s.g==null?'Skriv ett årtal med fyra siffror.':skrivit(n,s)?'':'Skriv båda för att ta filmen.'):s.g!=null&&!skrivit(n,s)?(n==='medel'?'Skriv namnet eller regissören för att ta filmen.':'Skriv båda för att ta filmen.'):'';
 /* Först platsen, sedan namnet. knapp är det som händer när man trycker på Klar */
 /* Proffs: årtalet skrivs. Knappen är alltid tänd, för en ny ritning medan man skriver skulle stänga tangentbordet */
 const proffsdel=()=>`<h2 class="steg">1. Vilket år kom den?</h2><div class="falt"><input id="mf-ar" class="artal" data-f="ar" aria-label="Årtal" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="Årtal"></div>${mFalt('proffs')}<div class="rad liten tyst">${b('mpaus','Paus')}</div>`+fot('<p id="msnart"></p>'+b('mklar','Klar','class="go"'));
@@ -434,7 +434,7 @@ let kortNu='';
 function mFyll(rond){const q=Q(),kort=document.querySelector('.kortet'),nyckel=kort?rond+kort.textContent:'';if(kort&&nyckel!==kortNu)kort.classList.add('in');kortNu=nyckel;for(const f in FALT){const e=document.getElementById('mf-'+f);if(e)e.value=q[f]||''}const ar=document.getElementById('mf-ar');if(ar)ar.value=q.ar||'';mVisaForslag()}
 const mSvar=()=>({g:M.g,t:M.t||'',rg:M.rg||'',ar:M.ar||''});
 /* Varför man fick eller inte fick filmen, i klartext */
-const varfor=(n,r)=>n==='proffs'?(!r.svar?'Du hann inte skriva något årtal.':!r.ti&&!r.re?'Namnet och regissören blev fel.':!r.ti?'Namnet blev fel.':!r.re?'Regissören blev fel.':''):r.utm?(r.tog?'Din utmaning var rätt.':r.bada?'Båda platserna var rätt, så du förlorar ingen film.':r.ok?'Din utmaning var rätt, men någon hann före.':'Din utmaning var fel.'+(r.miste?' Du lämnar tillbaka din senaste film.':'')):!r.svar?'Du hann inte lägga filmen.':r.tog?'':!r.ok?'Den låg på fel plats i tiden.':'Rätt plats, men '+(n==='medel'?'du behövde filmens namn också.':!r.ti&&!r.re?'du behövde namnet och regissören också.':!r.ti?'namnet blev fel.':'regissören blev fel.');
+const varfor=(n,r)=>n==='proffs'?(!r.svar?'Du hann inte skriva något årtal.':!r.ti&&!r.re?'Namnet och regissören blev fel.':!r.ti?'Namnet blev fel.':!r.re?'Regissören blev fel.':''):r.utm?(r.tog?'Din utmaning var rätt.':r.bada?'Båda platserna var rätt, så du förlorar ingen film.':r.ok?'Din utmaning var rätt, men någon hann före.':'Din utmaning var fel.'+(r.miste?' Du lämnar tillbaka din senaste film.':'')):!r.svar?'Du hann inte lägga filmen.':r.tog?'':!r.ok?'Den låg på fel plats i tiden.':'Rätt plats, men '+(n==='medel'?'du behövde namnet eller regissören också.':!r.ti&&!r.re?'du behövde namnet och regissören också.':!r.ti?'namnet blev fel.':'regissören blev fel.');
 /* Vilka väntar vi på */
 const mVantar=(d,klart='Strax kommer facit')=>{const v=d.sp.filter(q=>!q.klar&&!q.borta&&q.id!==M.id&&(d.fas!=='utmana'||q.id!==d.akt)).map(q=>esc(q.n));return!v.length?klart:'Väntar på '+(v.length>3?v.length+' till':v.length>1?v.slice(0,-1).join(', ')+' och '+v[v.length-1]:v[0])};
 function mRemsa(p,lage){let h='';const l=g=>lage?`<li>${M.d.fas==='utmana'&&g===p.g?`<button disabled>${plats(p.kort,g)}</button>`:b('mlucka:'+g,plats(p.kort,g),tryckt(M.g===g))}</li>`:'';
@@ -471,7 +471,7 @@ const hemIgen=()=>{location.hash='';location.reload()};
 function mSteg(fore){const p=spelare(),q=Q();if(!p||(M?M.d.fas:S.fas)!=='gissa'||q.last)return;const k=mKvar(p);if(k<0)return;q.steg.push([q.lo,q.hi]);if(fore)q.hi=k;else q.lo=k+1;if(q.lo===q.hi){q.g=q.lo;q.lasFran=Date.now()+500}if(M)mVal()}
 function mAngra(){const q=Q(),s=q.steg.pop();if(s){q.lo=s[0];q.hi=s[1]}else{q.lo=0;q.hi=spelare().kort.length}q.g=null;if(M)mVal()}
 /* Från filmens namn vidare till regissören, så att man slipper leta efter nästa fält */
-function vidare(f){const e=f==='t'&&!Q().rg&&document.getElementById('mf-rg');if(e)e.focus();return!!e}
+function vidare(f){const e=f==='t'&&!Q().rg&&(M?M.d.niva:S.niva)!=='medel'&&document.getElementById('mf-rg');if(e)e.focus();return!!e}
 function mTag(v){const q=Q(),f=v.startsWith('rg')?'rg':'t',x=forslag(f,q[f])[+v.slice(f.length)];if(x){q[f]=x;const e=document.getElementById('mf-'+f);if(e)e.value=x}mVisaForslag();if(M){mVal();mTid()}if(!vidare(f))scrollTo(0,0)}
 /* Dra kortet åt vänster för före, åt höger för efter */
 let drag=null;
