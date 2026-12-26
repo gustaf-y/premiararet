@@ -85,3 +85,4 @@ h1.steg.duell{color:var(--gul);font-size:44px}
 /* liggande mobil: kortet ska synas utan att rulla */
 @media (max-height:480px) and (min-width:481px){main:not(.tv){padding-top:6px;padding-bottom:88px}main:not(.tv) .steg{display:none}main:not(.tv) .mled{min-height:0}.kortet{min-height:0;padding:10px}.kortet h2{font-size:20px}.kortet .ar{font-size:34px;margin:0}.kortet p{margin:0}.mini{margin:2px 0 6px}.fot{padding:8px 16px}button.go{min-height:48px}}
 .mini.tat i{font-size:10px;margin:0 1px;letter-spacing:-.02em}
+.tvnamn small{font-weight:600;font-size:.7em}
