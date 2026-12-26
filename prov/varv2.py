@@ -11,13 +11,12 @@ with sync_playwright() as p:
     fas=lambda f:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=9000)
     T[0].click('#mstart');fas('gissa')
     for g in T:g.click('#mlucka-0');g.click('#mklar')
-    fas('facit');T[0].wait_for_selector('.drojd .mtopp');op=T[0].evaluate("+getComputedStyle(document.querySelector('.drojd')).opacity");assert op<.1,op
-    assert T[0].evaluate("!document.querySelector('.mtopp:not(.drojd .mtopp)')")
-    r=E('__prov.H.r');T[0].evaluate("document.getElementById('mnasta').click()");tv.wait_for_timeout(300);assert E('__prov.H.fas')=='facit'and E('__prov.H.r')==r
+    fas('facit');T[0].wait_for_selector('text=Titta på tv:n!');f=E('__prov.F[__prov.H.nu]');s=T[0].inner_text('#app');assert f['t'] not in s and str(f['y']) not in s and not T[0].query_selector('.mtopp,#mnasta'),'mobilen får inte avslöja facit före tv:n'
     y=str(E('__prov.F[__prov.H.nu].y'));tv.wait_for_timeout(2300);assert tv.inner_text('#tvar')==y
     T[2].evaluate("0");T[2].click('#mga');tv.wait_for_function('__prov.H.sp.length===2')
     for _ in range(6):assert tv.inner_text('#tvar')==y;tv.wait_for_timeout(80)
     med('D');tv.wait_for_function('__prov.H.sp.length===3');assert tv.inner_text('#tvar')==y and 'D' in tv.inner_text('.tvsp')
     # ensam kvar i trailerläget får gissa
     E("(()=>{const H=__prov.H;H.lage='alla';H.sp.length=2;H.sp[1].sen=0})()");T[1].context.close();E("__prov.H.sp[1].sen=0");T[0].click('#mnasta');fas('gissa');T[0].wait_for_selector('#mklar')
+    assert not err,err
     print('ANDRA VARVETS FYND RÄTTADE, sidfel:',err);b.close()

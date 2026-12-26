@@ -40,4 +40,5 @@ with sync_playwright() as p:
     # 9 samma kod två gånger när nätet är nere
     g=ny();g.goto(U.replace('8899','8897'));g.set_default_timeout(12000)
     for _ in range(2):g.fill('#kod','ABCD');g.click('#gamed');g.wait_for_selector('text=Letar efter tv');g.wait_for_selector('text=Det gick inte att koppla upp')
+    assert not err,err
     print('ALLA FEL RÄTTADE, sidfel:',err);b.close()

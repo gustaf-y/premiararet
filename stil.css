@@ -31,7 +31,7 @@ label{display:block;font-weight:600;margin:18px 0 6px;color:var(--dov)}
 .remsa button[aria-pressed=true]{background:var(--ink);color:var(--text);border-style:solid}
 .remsa .ny{background:var(--ink);color:var(--text)}
 /* mobilen i tv-läge */
-.mtopp{display:flex;align-items:baseline;padding-bottom:10px;color:var(--dov)}.mtopp>*{margin-right:10px}.mtopp b{font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}.mtopp #mtid{margin:0 0 0 auto;font-weight:800;color:var(--ink);font-size:19px;flex:none}
+.mtopp{display:flex;align-items:baseline;padding-bottom:10px;color:var(--dov)}.mtopp>*{margin-right:10px}.mtopp b{font-size:18px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtopp span{white-space:nowrap;flex:none}main.skriver{padding-bottom:70vh}.mtopp #mtid{margin:0 0 0 auto;font-weight:800;color:var(--ink);font-size:19px;flex:none}
 .mled{text-align:center;min-height:56px;display:grid;align-content:center;font-weight:600}.mled p{margin:0}
 .mini{display:flex;margin:6px 0 12px}.mini i{flex:1 1 0;max-width:64px;margin:0 2px;font-style:normal;font-weight:700;font-size:13px;text-align:center;color:#000;border-radius:5px;padding:4px 0}.mini .ute{opacity:.28}.mini .nu{outline:2px solid #fff;outline-offset:1px}.mini{justify-content:center}
 .kortet{background:var(--f,#1c1c1c);color:#000;border-radius:20px;padding:22px 18px;text-align:center;min-height:176px;display:grid;align-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.kortet.in{animation:in .18s ease-out}.kortet p{margin:0 0 6px;font-weight:600}.kortet h2{font-size:27px}.kortet .ar{font-size:60px;margin-top:4px}
@@ -51,7 +51,7 @@ main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:fl
 .tvsp{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2vh 2vw;align-content:start}
 .tvsp>div{zoom:var(--z);display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-gap:.6vh 1vw;gap:.6vh 1vw;align-items:baseline;background:#141414;border-radius:1.4vh;padding:1vh 1.2vw}
 .tvsp .j{background:var(--ink);color:#000}.tvsp b{font-size:3vh;order:1;max-width:17vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvsp small{order:2;white-space:nowrap;font-size:2.2vh;color:var(--gul)}.tvsp .j small{color:#555}.tvsp em{order:3;font-style:normal;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ruta{order:4;grid-column:1/-1;display:flex}.ruta i{margin-right:.3vw;font-style:normal;font-weight:700;font-size:2vh;color:#000;border-radius:.6vh;padding:.4vh 0;flex:0 1 5.4vw;text-align:center;min-height:3.4vh}.ruta .tom{border:1px dashed #777}.ruta .ny{outline:.4vh solid #000;outline-offset:-.4vh}
+.ruta{order:4;grid-column:1/-1;display:flex}.ruta i{margin-right:.3vw;font-style:normal;font-weight:700;font-size:2.4vh;line-height:1.25;color:#000;border-radius:.6vh;padding:.2vh 0;flex:0 1 5.4vw;text-align:center;min-height:3.4vh}.ruta .tom{border:1px dashed #777}.ruta .ny{outline:.4vh solid #000;outline-offset:-.4vh}
 .tvkod{position:absolute;left:4vw;bottom:.6vh;font-size:2.2vh;color:var(--dov)}.tvkod.hoger{left:auto;right:4vw}
 .tvlobby{display:grid;grid-template-columns:minmax(0,1.5fr) auto;grid-gap:4vw;gap:4vw;flex:none}.tvlobby .duk{text-align:left;padding:0}.qr{background:#fff;height:52vh;width:52vh;border-radius:2vh;overflow:hidden}.qr svg{width:100%;height:100%;display:block}
 .tv .kod{font-weight:900;font-size:18vh;line-height:1;letter-spacing:.06em}.tvnamn{display:flex;flex-wrap:wrap;gap:1.2vh;font-size:3.6vh}.tvnamn span{color:#000;border-radius:4vh;padding:.6vh 1.6vw;font-weight:800}.tvnamn p{margin:0;color:var(--dov)}
@@ -62,6 +62,6 @@ main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:fl
 .tv button{font-size:3vh}
 #bio{position:fixed;left:4vw;top:3vh;visibility:hidden;background:var(--deep)}#bio.pa{visibility:visible}#bio iframe{display:block;width:100%;height:100%;border:0}
 .tv .bio .duk{height:100%;min-height:0;padding:0;text-align:left;font-size:3.6vh}.tv .bio .duk .ar{font-size:17vh}.tv .bio .duk h2{font-size:5vh}.tv .bio .mer{font-size:3vh}.tv .bio h1{font-size:9vh;line-height:1}.tv .bio #tvtext{font-size:4vh;font-weight:700;line-height:1.2;min-height:3.6em}.tv .bio .tvfraga{font-size:3.6vh;color:var(--dov)}
-.sen,.tv.facit .tvsp,.tv.facit .tvhand,.drojd{animation:tona .4s 1.6s both}@keyframes tona{from{opacity:0}}
+.sen,.tv.facit .tvsp,.tv.facit .tvhand{animation:tona .4s 1.6s both}@keyframes tona{from{opacity:0}}
 .konf{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none}.konf i{position:absolute;top:-4vh;width:1.4vw;height:2.4vh;animation:fall 3.5s linear both}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

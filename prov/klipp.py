@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
 YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
- this.loadVideoById=a=>{v=a.videoId;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.allreklam||y.reklam[v]){ad=Date.now();return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
+ this.loadVideoById=a=>{v=a.videoId;y.start=a.startSeconds;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.allreklam||y.reklam[v]){ad=Date.now();return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
  this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
  this.pauseVideo=()=>{bas+=(Date.now()-t0)/1000;s=2};this.playVideo=()=>{if(s!==1){s=1;t0=Date.now()}};this.seekTo=x=>{y.seek++;bas=x;t0=Date.now()};setTimeout(()=>o.events.onReady({}),50)}};onYouTubeIframeAPIReady()'''
 with sync_playwright() as p:
@@ -23,11 +23,12 @@ with sync_playwright() as p:
         E('__prov.H.till=0');fas('facit');tv.wait_for_timeout(1750);A.click('#mnasta');tv.wait_for_function("__prov.H.fas!=='facit'")
     assert not A.query_selector('#mlage-maskin')
     A.click('#mstart');fas('ladda');assert E("__prov.H.hog.concat(__prov.H.nu).every(i=>__prov.F[i].k.length)"),'bara filmer med klipp'
+    assert E("__prov.H.sp.every(p=>!__prov.F[p.kort[0]].k.length)"),'startkorten tar inga klipp'
     # först tittar alla ner, sedan börjar klippet, och först när titeln är borta startar klockan
     assert not syns() and 'Titta ner på mobilen' in tv.inner_text('.scen') and E('__yt.logg.length')==0
-    A.wait_for_selector('text=Titta hit!');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1");synlig();t0=E('Date.now()')
+    A.wait_for_selector('text=Titta hit!');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1");synlig();assert E('__yt.vol')==4,'nästan tyst tills filmen rullar';t0=E('Date.now()')
     A.wait_for_function("/^[1-4]$/.test(document.getElementById('mupp').textContent)");A.screenshot(path='f2.png');tv.screenshot(path='f1.png');titel=E('__prov.F[__prov.H.nu].t');assert titel not in tv.inner_text('#app') and titel not in A.inner_text('#app')
-    fas('gissa');assert E('Date.now()')-t0>4200 and E('__prov.H.till-Date.now()')>58500;synlig()
+    fas('gissa');assert E('__yt.vol')==100 and E('Date.now()')-t0>4200 and E('__prov.H.till-Date.now()')>58500;synlig()
     A.wait_for_selector('#svep');A.wait_for_selector('text=Titta upp!');A.screenshot(path='f3.png');tv.screenshot(path='f4.png')
     f=E('__prov.F[__prov.H.nu]');assert not E("document.getElementById('tvtext').textContent")
     E('__prov.H.till-=20000');tv.wait_for_function("t=>document.getElementById('tvtext').textContent===t",arg=f['c']);A.wait_for_function("t=>document.getElementById('mled').textContent===t",arg=f['c']);assert titel not in tv.inner_text('#app')
@@ -46,16 +47,26 @@ with sync_playwright() as p:
     A.click('#mnasta');fas('ladda');tv.wait_for_timeout(300);assert not syns(),'gamla klippet ska bort';fas('gissa')
     # paus: spelaren tas bort, annars visar YouTube titeln
     B.wait_for_selector('#mhj');B.click('#mhj');B.click('#mpaus');tv.wait_for_function("__prov.H.paus!=null&&__prov.H.klipp===''");tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp';B.click('#mpaus');tv.wait_for_function('__prov.H.paus==null');assert E('__prov.F[__prov.H.nu].c')in tv.inner_text('#tvtext')
+    # klippet stannar: medan alla tittar ner startas det om, under gissningen tas det bort eftersom YouTube visar titeln
+    nasta();fas('ladda');tv.wait_for_function('__prov.H.rull>0');E('__prov.yt().pauseVideo()');tv.wait_for_function('__prov.H.rull===0');tv.wait_for_function('__prov.H.rull>0');fas('gissa');assert syns()
+    E('__prov.yt().pauseVideo()');tv.wait_for_function("__prov.H.klipp===''");assert not syns() and E('__prov.H.fas')=='gissa'
     # klippet tar slut: ingen spolning, ledtråd i stället
     nasta();fas('gissa');n=E('__yt.seek');E('__yt.spol(139)');tv.wait_for_function("__prov.H.klipp===''");assert E('__yt.seek')==n and not syns() and E('__prov.H.fas')=='gissa'
+    # klipp med start och slut: börjar på rätt ställe och bryts före titeln
+    E("__prov.F.forEach(f=>{if(f.k.length)f.k=[f.k[0].slice(0,11)+'@26-62']})");nasta();fas('gissa');assert E('__yt.start')==26 and E('__prov.H.klipp').endswith('@26-62');E('__yt.spol(61)');tv.wait_for_timeout(400);assert E('__prov.H.klipp');tv.wait_for_function("__prov.H.klipp===''");assert not syns() and E('__prov.H.fas')=='gissa'
+    tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()&&__prov.H')
     # reklam och spärrade klipp byts direkt, utan att klockan startar
-    E("__prov.F.forEach(f=>f.k.slice(0,1).forEach(v=>__yt.reklam[v]=1))");nasta();fas('gissa',30000);i=E('__prov.H.klipp');assert i=='' or not E(f"__yt.reklam['{i}']"),i;assert E("(h=>new Set(h).size===h.length)(__prov.H.hog.concat(__prov.H.kast,__prov.H.nu))"),'ingen film dubbleras'
-    E("__yt.reklam={};__prov.fel();__prov.F.forEach(f=>f.k.slice(0,1).forEach(v=>__yt.sparr[v]=1))");nasta();fas('gissa',30000);i=E('__prov.H.klipp');assert i=='' or not E(f"__yt.sparr['{i}']"),i
-    E("__yt.sparr={};__prov.fel();__yt.allreklam=true");nasta();t0=E('Date.now()');fas('gissa',30000);assert E('__prov.H.klipp')=='' and E('__prov.H.byten')>=3 and E('Date.now()')-t0<20000 and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext');E("__yt.allreklam=false;__prov.fel()")
+    E("__prov.F.forEach(f=>f.k.slice(0,1).forEach(v=>__yt.reklam[v.slice(0,11)]=1))");nasta();fas('gissa',30000);i=E('__prov.H.klipp');assert i=='' or not E(f"__yt.reklam['{i[:11]}']"),i;assert E("(h=>new Set(h).size===h.length)(__prov.H.hog.concat(__prov.H.kast,__prov.H.nu))"),'ingen film dubbleras'
+    E("__yt.reklam={};__prov.fel();__prov.F.forEach(f=>f.k.slice(0,1).forEach(v=>__yt.sparr[v.slice(0,11)]=1))");nasta();fas('gissa',30000);i=E('__prov.H.klipp');assert i=='' or not E(f"__yt.sparr['{i[:11]}']"),i
+    E("__yt.sparr={};__prov.fel();__yt.allreklam=true");nasta();t0=E('Date.now()');fas('gissa',30000);assert E('__prov.H.klipp')=='' and E('__prov.H.byten')>=3 and E('Date.now()')-t0<20000 and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext');assert E("Object.keys(JSON.parse(localStorage.getItem('premiaret-reklam'))).length")>=3,'tv:n kommer ihåg vilka klipp som visade reklam';E("__yt.allreklam=false;__prov.fel()")
     # tv:n laddas om mitt i: titeln får inte visas igen, men nästa film har klipp
     nasta();fas('gissa');assert E('__prov.H.klipp');tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()&&__prov.H');tv.wait_for_timeout(900);assert E('__prov.H.klipp')=='' and not syns() and E('__prov.H.fas')=='gissa';nasta();fas('gissa');assert E('__prov.H.klipp')
     # och under ladda
     nasta();fas('ladda');tv.wait_for_timeout(3300);tv.reload();tv.click('#tvigen');fas('gissa',30000)
+    # litet urval: osedda filmer med klipp ligger överst, sedan osedda utan
+    r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')||'[]');H.fas='lobby';H.pack='sv';H.lage='alla';return sett}''');A.wait_for_selector('#mstart');A.click('#mstart');fas('ladda')
+    r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')).slice(0,-1),o=H.hog.concat(H.nu).reverse().map(i=>sett.includes(i)?2:F[i].k.length?0:1);return[o.every((x,n)=>!n||o[n-1]<=x),o.filter(x=>x===0).length,o.filter(x=>x===1).length]}''');assert r[0] and r[1]>=5 and r[2]>=20,r
+    fas('gissa',30000)
     # klippet kommer aldrig: klockan startar ändå, och efter två i rad stängs klippen av
     E("__yt.segt=1e6");nasta();fas('ladda');tv.wait_for_timeout(3200);E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')=='' and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext')
     nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska stänga av klippen'
@@ -64,9 +75,12 @@ with sync_playwright() as p:
     while g.query_selector('#svep'):g.click('#mfore');g.wait_for_timeout(60)
     g.wait_for_timeout(520);E("__prov.H.sp.forEach(p=>p.stj=3)");g.click('#mklar');fas('utmana');synlig();tv.screenshot(path='f9.png');E("__prov.H.lage='alla'");nasta();fas('gissa')
     # en liten tv: spelaren får aldrig bli mindre än YouTube tillåter
+    E("document.fullscreenElement&&document.exitFullscreen()");tv.wait_for_timeout(200)
     tv.set_viewport_size({'width':960,'height':540});tv.wait_for_timeout(600);synlig();tv.set_viewport_size({'width':1280,'height':720})
     # tio spelare får plats
     E("while(__prov.H.sp.length<10)__prov.H.sp.push(Object.assign(JSON.parse(JSON.stringify(__prov.H.sp[0])),{id:'x'+__prov.H.sp.length+'aaaaaa',n:'Spelare '+__prov.H.sp.length,f:__prov.H.sp.length,sen:Date.now()+1e6}));0");tv.wait_for_timeout(4500);synlig();q=E("[...document.querySelectorAll('.tvsp>div')].map(e=>e.getBoundingClientRect().bottom)");assert len(q)==10 and max(q)<=705,q;tv.screenshot(path='f8.png')
+    E("document.fullscreenElement&&document.exitFullscreen()");tv.wait_for_timeout(200)
     tv.set_viewport_size({'width':960,'height':540});tv.wait_for_timeout(600);synlig();tv.set_viewport_size({'width':1280,'height':720})
     E("__prov.H.sp.splice(3);__prov.H.sp[0].kort=__prov.H.sp[0].kort.concat([0,1,2,3,4,5,6]);0");nasta();fas('slut');tv.wait_for_timeout(600);assert not syns() and E("__yt.logg.slice(-1)[0]")=='stopp'
+    assert not err,err
     print('KLIPPEN OK, sidfel:',err);b.close()

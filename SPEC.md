@@ -7,18 +7,18 @@ Tv:n är bordet, varje spelare har sin egen mobil som handkontroll. Inget konto.
 ## Regler
 - Alla börjar med en film och två stjärnor. Först till 5, 7 eller 10 filmer vinner (flest filmer, sedan flest stjärnor). Oavgjort i toppen ger en film till, men högst tre.
 - Tv:n spelar en scen ur filmen i YouTubes egen spelare. YouTube visar titeln de första sekunderna, så varje film börjar med att alla tittar på mobilen och bara lyssnar. När titeln är borta, fyra sekunder efter att klippet börjat rulla, plingar tv:n, mobilerna säger Titta upp och klockan startar. Hjälp kommer efter hand: handlingen vid 70 procent kvar, skådespelaren vid halva tiden och regissören vid 25 procent. Vid facit rullar klippet vidare med lägre ljud.
-- Börjar en reklamfilm, eller är klippet spärrat, byts det direkt mot filmens andra klipp eller mot en annan film, högst tre gånger. Sedan, eller om inget händer på 20 sekunder, visas handlingen i stället. Paus, en omladdad tv och ett klipp som tar slut gör samma sak, eftersom YouTube annars visar titeln igen.
+- Börjar en reklamfilm, eller är klippet spärrat, byts det direkt mot filmens andra klipp eller mot en annan film, högst tre gånger. Sedan, eller om inget händer på 20 sekunder, visas handlingen i stället. Tv:n kommer ihåg klippen som visade reklam och hoppar över dem i tolv timmar. Paus, en omladdad tv, ett klipp som stannar och ett klipp som tar slut leder också till handlingen, eftersom YouTube annars visar titeln igen. Tv:n och mobilerna räknar ner till ledtråden.
 - Man svarar med ett kort i taget, som i Filmkväll: Kom filmen före eller efter den här? Svep åt vänster för före och åt höger för efter, eller tryck på knapparna. Varje svar halverar platserna, så högst fyra svar räcker. Ångra backar ett steg. Den som vill se hela tidslinjen slår på det, och valet sparas.
 - Rätt plats ger filmen. Samma år räknas som rätt på båda sidor.
 - Ett fält för titeln, regissören eller exakta året, med förslag medan man skriver. Titeln och regissören ger en stjärna var och exakt rätt år två (högst 6 totalt). Efternamn räcker. Både en vald tagg och det som står kvar i fältet prövas. Regissören räknas bara innan ledtråden visar den. Små stavfel går bra, en annan films titel gör det inte.
 - Stjärnor köper hjälp: årtiondet (1), dubbla (2, rätt svar ger en film till), köp filmen (3), sno en film (4, sker vid facit, aldrig någons sista film, stjärnorna tillbaka om inget finns).
 - Läge Alla samtidigt: alla svarar på samma film.
 - Läge En i taget: när svaret låsts har de andra 20 sekunder att utmana med en annan plats för en stjärna. Hade den första fel får den första utmanaren med rätt plats filmen.
-- Räcker filmerna med klipp till ett helt parti (minst 30 i urvalet, och i En i taget minst antal spelare gånger målet) används bara de. Annars blandas de med filmer som bara har ledtråd.
-- Vid facit rullar årtalet fram på tv:n i 1,5 sekunder innan resultatet visas, även på mobilerna. Nästa film kommer av sig själv efter 20 sekunder om ingen trycker Vänta, vi pratar.
+- Räcker filmerna med klipp till flera partier (minst 60 i urvalet, och i En i taget minst antal spelare gånger målet) används bara de. Annars kommer de först och sedan filmer som bara har ledtråd. Filmer man inte har sett på den här tv:n kommer alltid före dem man sett. Startkorten tas bland filmerna utan klipp.
+- Vid facit rullar årtalet fram på tv:n i 1,5 sekunder innan resultatet visas. Mobilerna säger Titta på tv:n så länge. Nästa film kommer av sig själv efter 20 sekunder om ingen trycker Vänta, vi pratar.
 - Vill se den: varje spelare kan spara filmen vid facit. På slutskärmen visas de filmer flest vill se, till nästa filmkväll.
 - Filmer: Allt blandat, Kända filmer eller Filmnörd (stumfilm, världsfilm och klassiker). Fler urval ligger under Fler val.
-- Paus stoppar klockan för alla. Tappar tv:n eller en mobil kontakten eller laddas om fortsätter spelet. Den som varit borta i 20 sekunder väntar man inte på.
+- Paus stoppar klockan för alla. Tappar tv:n eller en mobil kontakten eller laddas om fortsätter spelet. Den som varit borta i 20 sekunder väntar man inte på. En mobil som inte hört något på tio sekunder, till exempel för att den varit låst, öppnar en ny uppkoppling själv.
 - Det finns också ett läge för en mobil som går runt, utan nät.
 
 ## Utseende
@@ -31,10 +31,12 @@ En statisk sida utan backend och nycklar. Tv:n är spelledare och all spelstatus
 Årtalet är första premiären i världen. Kontrollerade mot öppna filmlistor 25 december 2026, utom sexton som inte fanns där eller stod med ett senare lands premiär.
 
 ## Kontroll
-`npm run check` bygger och spelar hela partier i Chrome: en mobil (en_mobil.py), båda lägena med fem och tio mobiler (tv2.py), svepet, förslagen, regissören och vill se (svep.py), filmklippen med en låtsad YouTube-spelare (klipp.py), listan med klipp (lista.py) och granskarens fynd (fel.py, varv2.py). Provad en runda i Chrome 78 vid varje större version.
+`npm run check` bygger och spelar hela partier i Chrome: en mobil (en_mobil.py), båda lägena med fem och tio mobiler (tv2.py), svepet, förslagen, regissören och vill se (svep.py), filmklippen med en låtsad YouTube-spelare (klipp.py), mobilen som sovit (vila.py), listan med klipp (lista.py) och granskarens fynd (fel.py, varv2.py). Provad en runda i Chrome 78 vid varje större version.
 
 ## Filmklippen
-Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen kommer från filmbolagens kanaler och kanaler för licensierade klipp. YouTubes regler: spelaren är minst 480 gånger 270, syns hel, har inget ovanpå sig och är framme när den spelar. Titeln får aldrig täckas över, därför tittar man på mobilen i stället, och därför får klippets titel aldrig innehålla ett årtal om någon tjuvkikar. Klippet börjar 8 sekunder in och börjar vid facit om 12 sekunder före slutet (5 för korta klipp). Alla klipp är provspelade från Sverige 25 december 2026. Bara klipp som var utan reklam vid minst två provspelningar är med. YouTube kan ändå lägga till reklam senare, då byter spelet film.
+Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen kommer från filmbolagens kanaler och kanaler för licensierade klipp. YouTubes regler: spelaren är minst 480 gånger 270, syns hel, har inget ovanpå sig och är framme när den spelar. Titeln får aldrig täckas över, därför tittar man på mobilen i stället, och därför får klippets titel aldrig innehålla ett årtal om någon tjuvkikar. Klippet börjar 8 sekunder in och börjar vid facit om 12 sekunder före slutet (5 för korta klipp). I trailrar står start och slut i listan (id@26-62), så att gissningen tar slut innan filmens titel eller ett årtal kommer i bild. Ljudet är nästan av tills filmen rullar, så att en reklamfilm knappt hörs. Aldrig helt av: då stoppar Chrome klippet när ljudet höjs.
+
+Alla 202 klipp är provspelade från Sverige 26 december 2026 och granskade i stillbilder fram till ungefär en minut (trailrar var tredje sekund, scener på tre ställen): rätt film, ingen titel och inget årtal i bild, ingen reklam vid minst två provspelningar. Kanaler som nästan alltid har reklam ska inte användas: Warner Bros. Entertainment, Miramax, Movieclips, Binge Society och scenerna på Universal Pictures. SVT Humor och Star Wars skriver filmens titel i ett hörn hela tiden och går därför inte heller. YouTube kan ändra reklamen när som helst, då byter spelet film.
 
 ## Inte i v1
 Klipp på mobilen eller i läget med en mobil. Musik. Nedladdade klipp.
