@@ -695,7 +695,7 @@ async function tvStart(gammal){
   if(gammal&&['gissa','utmana'].includes(H.fas)&&H.paus==null)H.till=Date.now()+Math.max(5000,H.till-(gammal.nar||0));
   if(gammal&&H.fas==='facit')H.facitNar=Date.now();if(!PACK[H.pack])H.pack='alla';
   H.sp.forEach(p=>p.sen=Date.now());ytVila=ytMiss=0;bioStart();
-  if(H.lage!=='tur')H.lage='alla';H.laddar=Date.now();H.rull=0;H.byten=H.byten||0;if(['gissa','utmana'].includes(H.fas))H.klipp='';if(H.fas==='ladda'&&!H.klipp)hKor();
+  if(H.lage!=='tur')H.lage='alla';H.laddar=Date.now();H.rull=0;H.tryck=false;H.byten=H.byten||0;if(['gissa','utmana'].includes(H.fas))H.klipp='';if(H.fas==='ladda'&&!H.klipp)hKor();
   /* når tv:n inte YouTube efter en omladdning går spelet vidare med ledtrådar */
   if(H.klipp)setTimeout(()=>{if(ytKlar||!H.klipp)return;H.klipp='';if(H.fas==='ladda')hKor();hUt()},10000);
   const pa=()=>{kopp.subscribe(amne(H.kod,'m'),{qos:1});hUt()};kopp.on('connect',pa);pa();
@@ -709,13 +709,13 @@ function trappa(d,kvar){const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana'
 /* Filmklippen spelas i YouTubes egen spelare, alltid hel och utan något ovanpå.
    YouTube visar videons titel de första sekunderna, så då tittar alla på mobilen och lyssnar. När titeln är borta plingar tv:n och klockan startar.
    Titeln kommer tillbaka om klippet pausas eller spolas, så under gissningen görs aldrig det */
-const NER_MS=2500,TITEL_MS=4500,REKLAM='premiaret-reklam';let yt,ytKlar=false,ytNu='',ytTid=0,ytNar=0,ytBytt=false,ytMiss=0,ytStilla=0,ytVila=0,bioPa=false;
+const NER_MS=2500,TITEL_MS=4500,REKLAM='premiaret-reklam';let yt,ytKlar=false,ytNu='',ytTid=0,ytNar=0,ytBytt=false,ytMiss=0,ytStilla=0,ytVila=0,ytFri=-1,bioPa=false;
 /* Klipp som visade reklam eller var spärrade hoppas över i tolv timmar */
 const ytFel=Object.assign({},las(REKLAM,{}));Object.keys(ytFel).forEach(k=>{if(!(Date.now()-ytFel[k]<432e5))delete ytFel[k]});
 /* Ett klipp i listan är YouTubes id, ibland med start och slut i sekunder: id@26-62. Slutet ligger före filmens titel i trailern */
 const klTid=k=>k[11]==='@'?k.slice(12).split('-').map(Number):[8,0];
 const klippTill=i=>{const l=ytKlar&&H.r>ytVila?F[i].k.filter(v=>!ytFel[v]):[];return l.length?slump(l):''};
-function bioStart(){if(yt||bioPa)return;bioPa=true;self.onYouTubeIframeAPIReady=()=>{const e=document.createElement('div');e.id='bio';e.innerHTML='<div id="yt"></div>';document.body.append(e);
+function bioStart(){if(yt||bioPa)return;bioPa=true;setTimeout(()=>{if(!yt)bioPa=false},10000);self.onYouTubeIframeAPIReady=()=>{if(yt)return;const e=document.createElement('div');e.id='bio';e.innerHTML='<div id="yt"></div>';document.body.append(e);
     yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,rel:0,playsinline:1,disablekb:1,fs:0,iv_load_policy:3,origin:location.origin},events:{onReady:()=>{ytKlar=true;if(H&&kopp)tvRita()},
       onError:()=>{if(!H||!H.klipp||!ytNu)return;if(H.fas==='ladda')bytKlipp();else H.klipp='';hUt()}}})};
   HAMTA('https://www.youtube.com/iframe_api').catch(()=>{bioPa=false})}
@@ -739,8 +739,8 @@ function bioSynk(){const e=document.getElementById('bio');if(!e)return;const nu=
     if(s!==1)ytBytt=true;
     if(s===-1&&t>.5&&t<6&&nu-ytNar>1200){bytKlipp();hUt();return}
     if(s===2)yt.playVideo();
-    /* framme på rätt ställe men orörlig: webbläsaren vill ha ett tryck innan den spelar ljud */
-    const tr=(s===-1||s===5)&&t>=fran-1&&nu-ytNar>3500;if(tr!==!!H.tryck){H.tryck=tr;if(!tr)H.laddar=nu-NER_MS;hUt()}
+    /* framme på rätt ställe men orörlig: webbläsaren vill ha ett tryck innan den spelar ljud. Efter trycket får klippet ny tid, en gång per film */
+    const tr=(s===-1||s===5)&&t>=fran-1&&nu-ytNar>3500;if(tr!==!!H.tryck){H.tryck=tr;if(!tr&&ytFri!==H.r){ytFri=H.r;H.laddar=nu-NER_MS}hUt()}
     if(s===1&&(ytBytt||nu-ytNar>3000)&&nu-ytNar>700&&ytTid>=fran-3&&t>ytTid&&t<fran+20){H.rull=nu;yt.setVolume(100);hUt()}
     ytTid=s===1?t:0;return}
   yt.setVolume(H.fas==='facit'?35:100);

@@ -48,7 +48,8 @@ with sync_playwright() as p:
     # paus: spelaren tas bort, annars visar YouTube titeln
     B.wait_for_selector('#mhj');B.click('#mhj');B.click('#mpaus');tv.wait_for_function("__prov.H.paus!=null&&__prov.H.klipp===''");tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp';B.click('#mpaus');tv.wait_for_function('__prov.H.paus==null');assert E('__prov.F[__prov.H.nu].c')in tv.inner_text('#tvtext')
     # klippet stannar: medan alla tittar ner startas det om, under gissningen tas det bort eftersom YouTube visar titeln
-    nasta();fas('ladda');tv.wait_for_function('__prov.H.rull>0');E('__prov.yt().pauseVideo()');tv.wait_for_function('__prov.H.rull===0');tv.wait_for_function('__prov.H.rull>0');fas('gissa');assert syns()
+    E("window.__steg=0;window.__n=setInterval(()=>{const H=__prov.H;if(__steg===0&&H.fas==='ladda'&&H.rull){__prov.yt().pauseVideo();__steg=1}else if(__steg===1&&H.rull===0)__steg=2;else if(__steg===2&&H.rull>0){__steg=3;clearInterval(__n)}},20);0")
+    nasta();fas('gissa');assert E('__steg')==3 and syns(),E('JSON.stringify([__steg,__prov.H.fas,__prov.H.rull,__prov.H.klipp,__prov.yt().getPlayerState(),__yt.logg.slice(-4)])')
     E('__prov.yt().pauseVideo()');tv.wait_for_function("__prov.H.klipp===''");assert not syns() and E('__prov.H.fas')=='gissa'
     # klippet tar slut: ingen spolning, ledtråd i stället
     nasta();fas('gissa');n=E('__yt.seek');E('__yt.spol(139)');tv.wait_for_function("__prov.H.klipp===''");assert E('__yt.seek')==n and not syns() and E('__prov.H.fas')=='gissa'
@@ -67,7 +68,7 @@ with sync_playwright() as p:
     r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')||'[]');H.fas='lobby';H.pack='sv';H.lage='alla';return sett}''');A.wait_for_selector('#mstart');A.click('#mstart');fas('ladda')
     r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')).slice(0,-1),o=H.hog.concat(H.nu).reverse().map(i=>sett.includes(i)?2:F[i].k.length?0:1);return[o.every((x,n)=>!n||o[n-1]<=x),o.filter(x=>x===0).length,o.filter(x=>x===1).length]}''');assert r[0] and r[1]>=5 and r[2]>=20,r
     fas('gissa',30000)
-    # klippet kommer aldrig: klockan startar ändå, och efter två i rad stängs klippen av
+    # klippet kommer aldrig: klockan startar ändå, och efter två i rad vilar klippen
     E("__yt.segt=1e6");nasta();fas('ladda');tv.wait_for_timeout(3200);E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')=='' and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext')
     nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska vila klippen'
     # efter fyra filmer utan klipp provas det igen av sig självt

@@ -1241,7 +1241,11 @@ var _a, _b, _c, _d, _e, _f;
   }, bioStart2 = function() {
     if (yt || bioPa) return;
     bioPa = true;
+    setTimeout(() => {
+      if (!yt) bioPa = false;
+    }, 1e4);
     self.onYouTubeIframeAPIReady = () => {
+      if (yt) return;
       const e = document.createElement("div");
       e.id = "bio";
       e.innerHTML = '<div id="yt"></div>';
@@ -1342,7 +1346,10 @@ var _a, _b, _c, _d, _e, _f;
       const tr = (s === -1 || s === 5) && t >= fran - 1 && nu - ytNar > 3500;
       if (tr !== !!H.tryck) {
         H.tryck = tr;
-        if (!tr) H.laddar = nu - NER_MS;
+        if (!tr && ytFri !== H.r) {
+          ytFri = H.r;
+          H.laddar = nu - NER_MS;
+        }
         hUt2();
       }
       if (s === 1 && (ytBytt || nu - ytNar > 3e3) && nu - ytNar > 700 && ytTid >= fran - 3 && t > ytTid && t < fran + 20) {
@@ -2269,6 +2276,7 @@ var _a, _b, _c, _d, _e, _f;
     if (H.lage !== "tur") H.lage = "alla";
     H.laddar = Date.now();
     H.rull = 0;
+    H.tryck = false;
     H.byten = H.byten || 0;
     if (["gissa", "utmana"].includes(H.fas)) H.klipp = "";
     if (H.fas === "ladda" && !H.klipp) hKor2();
@@ -2301,7 +2309,7 @@ var _a, _b, _c, _d, _e, _f;
     }, 250);
   }
   const NER_MS = 2500, TITEL_MS = 4500, REKLAM = "premiaret-reklam";
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, bioPa = false;
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, ytFri = -1, bioPa = false;
   const ytFel = Object.assign({}, las(REKLAM, {}));
   Object.keys(ytFel).forEach((k) => {
     if (!(Date.now() - ytFel[k] < 432e5)) delete ytFel[k];
