@@ -131,7 +131,7 @@ const hSett=i=>{const sett=las(K+'-sett',[]).filter(x=>x!==i);sett.push(i);spara
 function hRunda(){const i=hDra();if(i==null){hSlut();return}
   H.r++;H.nu=i;H.fas='gissa';H.paus=null;H.uppl=false;H.vanta=false;H.handelser=[];H.till=Date.now()+H.tid*1000;
   if(H.lage==='tur'){for(let v=0;v<H.sp.length;v++){H.tur=((H.tur??-1)+1)%H.sp.length;if(!borta(H.sp[H.tur]))break}H.akt=H.sp[H.tur].id}else H.akt='';
-  H.klipp=klippTill(i);H.laddar=Date.now();H.rull=0;H.byten=0;H.tryck=false;if(H.klipp)H.fas='ladda';
+  H.klipp=klippTill(i);H.laddar=Date.now();H.rull=0;H.byten=0;H.tryck=0;if(H.klipp)H.fas='ladda';
   H.sp.forEach(p=>{p.svar=tomt();p.res=null});
   hSett(i);ton(H.klipp?[523,349]:[392,523])}
 function hKor(){H.fas='gissa';H.till=Date.now()+H.tid*1000}
@@ -207,7 +207,7 @@ function hTa(d){
   else if(H.fas==='slut'&&d.a==='igen'){H.fas='lobby';H.sp.forEach(q=>{q.kort=[];q.res=null;q.stj=2})}
   hKolla();hUt()}
 function hKolla(){if(H.fas==='facit'&&nastaMs()===0&&H.sp.some(p=>!borta(p))){hNasta();return true}if(H.akt&&!akt()&&['ladda','gissa','utmana'].includes(H.fas)){hRunda();return true}
-  if(H.fas==='ladda'&&!H.rull&&Date.now()-H.laddar>(H.tryck?45000:20000)){utanKlipp();return true}if(!['gissa','utmana'].includes(H.fas)||H.paus!=null)return false;
+  if(H.fas==='ladda'&&!H.rull&&Date.now()-H.laddar>(H.tryck===2||ytTryckt>0?45000:20000)){utanKlipp();return true}if(!['gissa','utmana'].includes(H.fas)||H.paus!=null)return false;
   const slut=Date.now()>=H.till;
   if(H.fas==='gissa'&&H.akt){if(slut||hKlar(akt())||borta(akt())){hLas();return true}return false}
   const kvar=H.sp.filter(p=>!borta(p)&&p.id!==H.akt);
@@ -236,7 +236,7 @@ async function tvStart(gammal){
   if(gammal&&['gissa','utmana'].includes(H.fas)&&H.paus==null)H.till=Date.now()+Math.max(5000,H.till-(gammal.nar||0));
   if(gammal&&H.fas==='facit')H.facitNar=Date.now();if(!PACK[H.pack])H.pack='alla';
   H.sp.forEach(p=>p.sen=Date.now());ytVila=ytMiss=0;bioStart();
-  if(H.lage!=='tur')H.lage='alla';H.laddar=Date.now();H.rull=0;H.tryck=false;H.byten=H.byten||0;if(['gissa','utmana'].includes(H.fas))H.klipp='';if(H.fas==='ladda'&&!H.klipp)hKor();
+  if(H.lage!=='tur')H.lage='alla';H.laddar=Date.now();H.rull=0;H.tryck=0;H.byten=H.byten||0;if(['gissa','utmana'].includes(H.fas))H.klipp='';if(H.fas==='ladda'&&!H.klipp)hKor();
   /* når tv:n inte YouTube efter en omladdning går spelet vidare med ledtrådar */
   if(H.klipp)setTimeout(()=>{if(ytKlar||!H.klipp)return;H.klipp='';if(H.fas==='ladda')hKor();hUt()},10000);
   const pa=()=>{kopp.subscribe(amne(H.kod,'m'),{qos:1});hUt()};kopp.on('connect',pa);pa();
@@ -282,8 +282,8 @@ function bioSynk(){const e=document.getElementById('bio');if(!e)return;const nu=
     if(s!==1)ytBytt=true;
     if(s===-1&&t>.5&&t<6&&nu-ytNar>1200){bytKlipp();hUt();return}
     if(s===2)yt.playVideo();
-    /* framme på rätt ställe men orörlig: webbläsaren vill ha ett tryck innan den spelar ljud. Andra webbläsare än Chrome säger inte var klippet står, så då väntar vi lite längre. Efter trycket får klippet ny tid, en gång per film */
-    const tr=s!==1&&s!==3&&nu-ytNar>(t>=fran-1?3500:6000);if(tr!==!!H.tryck){H.tryck=tr;if(!tr&&ytFri!==H.r){ytFri=H.r;H.laddar=nu-NER_MS}hUt()}
+    /* framme på rätt ställe men orörlig: webbläsaren vill ha ett tryck innan den spelar ljud. Säger spelaren inte var klippet står kan det också vara segt nät. Då kommer knappen senare, och tiden är den vanliga tills någon trycker. Efter trycket får klippet ny tid, en gång per film */
+    const tr=s===1||s===3?0:t>=fran-1&&nu-ytNar>3500?2:nu-ytNar>6000?1:0;if(tr!==(H.tryck||0)){H.tryck=tr;if(!tr&&ytFri!==H.r){ytFri=H.r;H.laddar=nu-NER_MS}hUt()}
     if(s===1&&(ytBytt||nu-ytNar>3000)&&nu-ytNar>700&&ytTid>=fran-3&&t>ytTid&&t<fran+20){H.rull=nu;yt.setVolume(100);hUt()}
     ytTid=s===1?t:0;return}
   yt.setVolume(H.fas==='facit'?35:100);

@@ -2,9 +2,9 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
-YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},spelstopp:false,vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
+YT='''window.__yt={segt:300,reklam:{},allreklam:false,sparr:{},spelstopp:false,noll:false,vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
  this.loadVideoById=a=>{v=a.videoId;bas=a.startSeconds;y.start=a.startSeconds;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.spelstopp)return;if(y.allreklam||y.reklam[v]){ad=Date.now();return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
- this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2||(s===-1&&y.spelstopp)?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
+ this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2||(s===-1&&y.spelstopp&&!y.noll)?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
  this.pauseVideo=()=>{bas+=(Date.now()-t0)/1000;s=2};this.playVideo=()=>{y.spelstopp=false;if(s!==1){s=1;t0=Date.now()}};this.seekTo=x=>{y.seek++;bas=x;t0=Date.now()};setTimeout(()=>o.events.onReady({}),50)}};onYouTubeIframeAPIReady()'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
@@ -80,6 +80,8 @@ with sync_playwright() as p:
     E('__prov.H.laddar-=20000');tv.wait_for_timeout(700);assert E('__prov.H.fas')=='ladda' and E('__prov.H.klipp');tv.keyboard.press('Enter');tv.wait_for_function('__prov.H.rull>0');tv.wait_for_selector('#tvspela',state='hidden');A.wait_for_selector('text=Bilden är liten först');fas('gissa');assert E('__prov.H.klipp') and syns()
     # hjälper inte knappen får man trycka i själva rutan
     E("window.__spela=__prov.yt().playVideo;__prov.yt().playVideo=()=>{};__yt.spelstopp=true");nasta();fas('ladda');tv.wait_for_selector('#tvspela');tv.click('#tvspela');assert not syns();tv.wait_for_selector('text=Hjälpte det inte?');r=E("(e=>[getComputedStyle(e).pointerEvents,Math.round(e.getBoundingClientRect().height)])(document.querySelector('#bio'))");assert syns() and r==['auto',200],r;E("__prov.yt().playVideo=__spela;__spela()");fas('gissa');synlig()
+    # säger spelaren inte var klippet står kommer knappen först efter sex sekunder, och utan tryck gäller den vanliga tiden
+    E("__yt.spelstopp=true;__yt.noll=true");nasta();fas('ladda');tv.wait_for_function('__yt.logg.length&&__prov.H.fas==="ladda"');tv.wait_for_timeout(4800);assert tv.is_hidden('#tvspela') and not E('__prov.H.tryck');tv.wait_for_selector('#tvspela');assert E('__prov.H.tryck')==1;E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')=='';E("__yt.spelstopp=false;__yt.noll=false")
     nasta();fas('ladda');assert tv.is_hidden('#tvspela');tv.wait_for_timeout(4200);assert not E('__prov.H.tryck');fas('gissa')
     E("__prov.H.lage='tur'");nasta();fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
     while g.query_selector('#svep'):g.click('#mfore');g.wait_for_timeout(60)

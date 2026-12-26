@@ -928,7 +928,7 @@ var _a, _b, _c, _d, _e, _f;
     H.laddar = Date.now();
     H.rull = 0;
     H.byten = 0;
-    H.tryck = false;
+    H.tryck = 0;
     if (H.klipp) H.fas = "ladda";
     H.sp.forEach((p) => {
       p.svar = tomt();
@@ -1177,7 +1177,7 @@ var _a, _b, _c, _d, _e, _f;
       hRunda2();
       return true;
     }
-    if (H.fas === "ladda" && !H.rull && Date.now() - H.laddar > (H.tryck ? 45e3 : 2e4)) {
+    if (H.fas === "ladda" && !H.rull && Date.now() - H.laddar > (H.tryck === 2 || ytTryckt > 0 ? 45e3 : 2e4)) {
       utanKlipp2();
       return true;
     }
@@ -1359,8 +1359,8 @@ var _a, _b, _c, _d, _e, _f;
         return;
       }
       if (s === 2) yt.playVideo();
-      const tr = s !== 1 && s !== 3 && nu - ytNar > (t >= fran - 1 ? 3500 : 6e3);
-      if (tr !== !!H.tryck) {
+      const tr = s === 1 || s === 3 ? 0 : t >= fran - 1 && nu - ytNar > 3500 ? 2 : nu - ytNar > 6e3 ? 1 : 0;
+      if (tr !== (H.tryck || 0)) {
         H.tryck = tr;
         if (!tr && ytFri !== H.r) {
           ytFri = H.r;
@@ -2292,7 +2292,7 @@ var _a, _b, _c, _d, _e, _f;
     if (H.lage !== "tur") H.lage = "alla";
     H.laddar = Date.now();
     H.rull = 0;
-    H.tryck = false;
+    H.tryck = 0;
     H.byten = H.byten || 0;
     if (["gissa", "utmana"].includes(H.fas)) H.klipp = "";
     if (H.fas === "ladda" && !H.klipp) hKor2();
