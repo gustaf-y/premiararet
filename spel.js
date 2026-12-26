@@ -248,7 +248,7 @@ async function tvStart(gammal){
 function trappa(d,kvar){const f=F[d.nu],del=kvar/(d.tid*1000),u=d.fas==='utmana',c=!d.klipp||u||del<.7;
   return{c:c?f.c:'',om:c?'':'Ledtråd om '+Math.max(1,Math.ceil((kvar-d.tid*700)/1000))+' s',m:[(u||del<.5)&&f.a?'Med '+f.a:'',u||del<.25?'Regi: '+f.d:'']}}
 /* Filmklippen spelas i YouTubes egen spelare, alltid hel och utan något ovanpå.
-   YouTube skriver videons titel överst de första sekunderna. Spelaren är därför ritad i 1920 gånger 1080 och förminskad: först till 200 punkters höjd, så att titeln blir tre punkter hög och inte går att läsa.
+   YouTube skriver videons titel överst de första sekunderna. Titeln är alltid 16 punkter hög, hur stor spelaren än är. Därför är spelaren 3840 gånger 2160 och förminskad: först till 200 punkters höjd, och då är titeln en och en halv punkt hög och går inte att läsa.
    När titeln är borta växer bilden, tv:n plingar och klockan startar. Titeln kommer tillbaka om klippet pausas, spolas eller om en muspekare rör sig över det, så under gissningen händer aldrig det */
 const LITEN=200,NER_MS=600,TITEL_MS=4500,REKLAM='premiaret-reklam';let yt,ytKlar=false,ytNu='',ytTid=0,ytNar=0,ytBytt=false,ytMiss=0,ytStilla=0,ytVila=0,ytFri=-1,ytTryckt=0,bioPa=false;
 /* Klipp som visade reklam eller var spärrade hoppas över i tolv timmar */
@@ -272,7 +272,7 @@ function bioSynk(){const e=document.getElementById('bio');if(!e)return;const nu=
   /* Innan filmen rullar syns ingenting, för stillbilden har ofta titeln i sig. Hjälper inte knappen får man trycka i själva rutan */
   const vant=H.fas==='ladda'&&!H.rull,oppen=vant&&H.tryck&&ytTryckt>0&&nu-ytTryckt>2500,hp=bioHojd()*innerHeight/100;
   e.className=pa?'pa '+(oppen?'oppen':vant?'vant':H.fas==='ladda'?'liten':'stor'):'';if(!pa){if(ytNu){ytNu='';yt.stopVideo()}return}
-  e.style.height=bioHojd()+'vh';e.style.width=bioHojd()*16/9+'vh';e.style.transform=H.fas==='ladda'?'scale('+LITEN/hp+')':'none';e.querySelector('iframe').style.transform='scale('+hp/1080+')';const c=app.querySelector('.scen.bio');if(c){c.style.height=bioHojd()+'vh';c.style.paddingLeft=(bioHojd()*16/9+3).toFixed(1)+'vh'}
+  e.style.height=bioHojd()+'vh';e.style.width=bioHojd()*16/9+'vh';e.style.transform=H.fas==='ladda'?'scale('+LITEN/hp+')':'none';e.querySelector('iframe').style.transform='scale('+hp/2160+')';const c=app.querySelector('.scen.bio');if(c){c.style.height=bioHojd()+'vh';c.style.paddingLeft=(bioHojd()*16/9+3).toFixed(1)+'vh'}
   if(ytNu!==H.r+H.klipp){ytNu=H.r+H.klipp;ytTid=0;ytNar=nu;ytBytt=false;ytTryckt=0;/* Nästan tyst tills filmen rullar, så att reklam knappt hörs. Aldrig helt tyst: då stoppar Chrome klippet när ljudet höjs */
     yt.setVolume(H.fas==='facit'?35:4);yt.loadVideoById({videoId:H.klipp.slice(0,11),startSeconds:fran});return}
   const s=yt.getPlayerState(),t=yt.getCurrentTime()||0,hel=yt.getDuration()||0,ute=s===0||(s===1&&hel>20&&t>hel-(hel>60?12:5)),slut=ute||(s===1&&till>0&&t>till);
@@ -282,8 +282,8 @@ function bioSynk(){const e=document.getElementById('bio');if(!e)return;const nu=
     if(s!==1)ytBytt=true;
     if(s===-1&&t>.5&&t<6&&nu-ytNar>1200){bytKlipp();hUt();return}
     if(s===2)yt.playVideo();
-    /* framme på rätt ställe men orörlig: webbläsaren vill ha ett tryck innan den spelar ljud. Efter trycket får klippet ny tid, en gång per film */
-    const tr=(s===-1||s===5)&&t>=fran-1&&nu-ytNar>3500;if(tr!==!!H.tryck){H.tryck=tr;if(!tr&&ytFri!==H.r){ytFri=H.r;H.laddar=nu-NER_MS}hUt()}
+    /* framme på rätt ställe men orörlig: webbläsaren vill ha ett tryck innan den spelar ljud. Andra webbläsare än Chrome säger inte var klippet står, så då väntar vi lite längre. Efter trycket får klippet ny tid, en gång per film */
+    const tr=s!==1&&s!==3&&nu-ytNar>(t>=fran-1?3500:6000);if(tr!==!!H.tryck){H.tryck=tr;if(!tr&&ytFri!==H.r){ytFri=H.r;H.laddar=nu-NER_MS}hUt()}
     if(s===1&&(ytBytt||nu-ytNar>3000)&&nu-ytNar>700&&ytTid>=fran-3&&t>ytTid&&t<fran+20){H.rull=nu;yt.setVolume(100);hUt()}
     ytTid=s===1?t:0;return}
   yt.setVolume(H.fas==='facit'?35:100);

@@ -16,11 +16,11 @@ with sync_playwright() as p:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
     A,B,C=T;fas=lambda f,t=12000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t);tv.screenshot(path='f0.png')
     syns=lambda:E("(c=>c.visibility==='visible'&&c.opacity==='1')(getComputedStyle(document.querySelector('#bio')))")
-    def synlig(liten=False): # inget får ligga ovanpå spelaren. Den är minst 200 punkter hög när den är liten, annars minst 480 gånger 270, och titeln (16 punkter i 1920 gånger 1080) blir aldrig läsbar
+    def synlig(liten=False): # inget får ligga ovanpå spelaren. Den är minst 200 punkter hög när den är liten, annars minst 480 gånger 270, och titeln (16 punkter hög i 3840 gånger 2160) blir aldrig läsbar
         if not liten:tv.wait_for_timeout(800)
         r=E('''()=>{const b=document.querySelector('#bio'),f=b.querySelector('iframe'),r=b.getBoundingClientRect(),q=f.getBoundingClientRect(),ut=[],mus=getComputedStyle(b).pointerEvents;b.style.pointerEvents='auto';for(let x=.02;x<1;x+=.12)for(let y=.02;y<1;y+=.12){const e=document.elementFromPoint(r.left+r.width*x,r.top+r.height*y);if(!e||e.tagName!=='IFRAME')ut.push(e&&e.className)}b.style.pointerEvents='';return{ut,mus,w:q.width,h:q.height,skala:q.height/f.offsetHeight,lika:Math.abs(q.width-r.width)<2&&Math.abs(q.height-r.height)<2&&q.left>=0&&q.top>=0&&q.right<=innerWidth&&q.bottom<=innerHeight}}''')
         assert not r['ut'] and r['lika'] and r['mus']=='none' and syns(),r
-        assert (199<=r['h']<=201 and r['w']>=354 and r['skala']<.19) if liten else (r['w']>=479 and r['h']>=269 and r['skala']<.75),r
+        assert (199<=r['h']<=201 and r['w']>=354 and r['skala']<.1) if liten else (r['w']>=479 and r['h']>=269 and r['skala']<.3),r
     def nasta(): # facit och vidare till nästa film
         E('__prov.H.till=0');fas('facit');tv.wait_for_timeout(1750);A.click('#mnasta');tv.wait_for_function("__prov.H.fas!=='facit'")
     assert not A.query_selector('#mlage-maskin')

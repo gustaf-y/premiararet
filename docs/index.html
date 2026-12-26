@@ -741,8 +741,8 @@ main.tv {
   position: absolute;
   left: 0;
   top: 0;
-  width: 1920px;
-  height: 1080px;
+  width: 3840px;
+  height: 2160px;
   border: 0;
   transform-origin: 0 0;
 }
@@ -1317,7 +1317,7 @@ var _a, _b, _c, _d, _e, _f;
     e.style.height = bioHojd() + "vh";
     e.style.width = bioHojd() * 16 / 9 + "vh";
     e.style.transform = H.fas === "ladda" ? "scale(" + LITEN / hp + ")" : "none";
-    e.querySelector("iframe").style.transform = "scale(" + hp / 1080 + ")";
+    e.querySelector("iframe").style.transform = "scale(" + hp / 2160 + ")";
     const c = app.querySelector(".scen.bio");
     if (c) {
       c.style.height = bioHojd() + "vh";
@@ -1359,7 +1359,7 @@ var _a, _b, _c, _d, _e, _f;
         return;
       }
       if (s === 2) yt.playVideo();
-      const tr = (s === -1 || s === 5) && t >= fran - 1 && nu - ytNar > 3500;
+      const tr = s !== 1 && s !== 3 && nu - ytNar > (t >= fran - 1 ? 3500 : 6e3);
       if (tr !== !!H.tryck) {
         H.tryck = tr;
         if (!tr && ytFri !== H.r) {
