@@ -159,10 +159,14 @@ function hFacit(){const f=F[H.nu],a=akt();let tagen=false;
   for(const p of med){const o=p.svar.sno&&H.sp.find(q=>q.id===p.svar.sno);if(o){const kan=o.kort.filter(i=>i!==H.nu&&!p.kort.includes(i));
     if(kan.length&&o.kort.length>1){const k=slump(kan);o.kort=o.kort.filter(i=>i!==k);stoppaIn(p.kort,k);H.handelser.push(p.n+' snor '+F[k].t+' av '+o.n)}else{p.stj=Math.min(6,p.stj+4);H.handelser.push(o.n+' hade inget att sno, '+p.n+' får tillbaka sina stjärnor')}}}
   H.kast.push(H.nu);H.fas='facit';H.facitNar=Date.now();if(!hAvgjort()&&H.sp.some(p=>p.kort.length>=H.mal))H.handelser.push('Oavgjort i toppen, en film till');setTimeout(()=>ton(tagen?[523,659,784]:[330,247]),1700)}
-function hStart(){const sett=las(K+'-sett',[]);let alla=blanda(F.map((f,i)=>i).filter(i=>PACK[H.pack][1](F[i])));
-  /* räcker filmerna med klipp till ett helt parti används bara de */
-  const bio=ytKlar?alla.filter(i=>F[i].k.some(v=>!ytFel[v])):[];if(bio.length>=Math.max(30,H.lage==='tur'?H.sp.length*H.mal:0))alla=bio;
-  alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a));H.hog=alla;H.kast=[];H.tur=-1;H.extra=0;H.handelser=[];H.sp.forEach(p=>{p.kort=[H.hog.pop()];p.stj=2;p.vill=[];p.st={r:0,ti:0,rad:0,max:0}});hRunda()}
+function hStart(){const sett=las(K+'-sett',[]),klipp=i=>ytKlar&&F[i].k.some(v=>!ytFel[v]),pack=blanda(F.map((f,i)=>i).filter(i=>PACK[H.pack][1](F[i]))),bio=pack.filter(klipp),utan=pack.filter(i=>!klipp(i));
+  /* räcker filmerna med klipp till flera partier används bara de, annars kommer de först */
+  const alla=bio.length>=Math.max(60,H.lage==='tur'?H.sp.length*H.mal:0)?bio:pack.slice();
+  /* överst (sist) osedda med klipp, sedan osedda utan, underst det man såg nyligen */
+  alla.sort((a,b)=>sett.indexOf(b)-sett.indexOf(a)||klipp(a)-klipp(b));
+  /* startkorten tas bland filmerna utan klipp, så att inga klipp går åt */
+  H.sp.forEach(p=>{p.kort=[utan.length>H.sp.length?utan.pop():alla.pop()];p.stj=2;p.vill=[];p.st={r:0,ti:0,rad:0,max:0}});
+  H.hog=alla.filter(i=>!H.sp.some(p=>p.kort.includes(i)));H.kast=[];H.tur=-1;H.extra=0;H.handelser=[];hRunda()}
 const FARG=['#ffd166','#7fe0d2','#ff9e80','#a7c7ff','#d3f07a','#f6a6d7','#c9b6ff','#ffffff','#ffb400','#6fd3ff'];
 const ledigFarg=()=>FARG.findIndex((_,i)=>!H.sp.some(p=>p.f===i));
 const bricka=p=>`<i class="bricka" style="background:${FARG[p.f]??FARG[0]}"></i>`;
@@ -332,7 +336,7 @@ async function mStart(kod){
   M={kod,id,namn:las(NAMN,''),med:!!las('premiaret-rum',null)&&las('premiaret-rum','')===kod,d:null,sen:0,g:null,t:'',q:'',rg:'',ar:'',allt:!!las('premiaret-allt',false)};natfel='';mRita();
   const mottag=d=>{const n=mTvatta(d);if(!n||(n.ts&&M.d&&n.ts===M.d.ts))return; // servern minns tv:ns senaste läge, samma läge igen är inget livstecken
       const ny=!M.d||n.r!==M.d.r||n.fas!==M.d.fas;M.d=n;M.sen=Date.now();M.till=Date.now()+n.kvar;
-      const jag=mJag();if(ny){if(n.fas==='gissa'&&n.klipp&&M.med)navigator.vibrate?.([90,60,90]);M.fnar=Date.now();M.g=n.fas==='gissa'?jag?.g??null:null;const t=las('premiaret-titel',null);const kvar=n.fas==='gissa'&&t&&t.k===kod&&t.r===n.r;['t','q','rg','ar'].forEach(x=>M[x]=kvar?String(t[x]||''):'');M.last=false;M.sno=false;M.hj=false;M.hi=null;drag=null;scrollTo(0,0);if(n.fas==='facit')setTimeout(mRita,FACIT_MS+20)}
+      const jag=mJag();if(ny){if(n.fas==='gissa'&&n.klipp&&M.med)navigator.vibrate?.([90,60,90]);M.fnar=Date.now();M.g=n.fas==='gissa'?jag?.g??null:null;const t=las('premiaret-titel',null);const kvar=n.fas==='gissa'&&t&&t.k===kod&&t.r===n.r;['t','q','rg','ar'].forEach(x=>M[x]=kvar?String(t[x]||''):'');M.last=false;M.sno=false;M.hj=false;M.hi=null;drag=null;app.className='';scrollTo(0,0);if(n.fas==='facit')setTimeout(mRita,FACIT_MS+20)}
       if(!jag&&M.med){if(!M.fanns)mSkicka('med',M.namn);else M.med=false}else if(jag)M.fanns=true;
       mRita()};
   try{if(servern(kod)<0)throw 0;kopp=await anslut(servern(kod),mottag)}
@@ -408,7 +412,7 @@ const MA={
   mlucka:v=>{M.g=M.d.fas==='utmana'&&M.g===+v?null:+v;if(M.d.fas==='gissa'){M.lo=M.hi=M.g;M.steg=[]}mVal()},
   mfore:()=>mSteg(1),mefter:()=>mSteg(0),mangra:()=>{const s=M.steg.pop();if(s){M.lo=s[0];M.hi=s[1]}else{M.lo=0;M.hi=mJag().kort.length}M.g=null;mVal()},
   mlista:()=>{M.allt=!M.allt;spara('premiaret-allt',M.allt)},mhj:()=>{M.hj=!M.hj;M.sno=false},mmer:()=>{M.mer=!M.mer},
-  mtag:v=>{const x=mForslag()[+v];if(x)M[x[0]==='r'?'rg':x[0]]=x[1];M.q='';mVal()},mbort:v=>{if(v in TAGG)M[v]='';mVal()},
+  mtag:v=>{const x=mForslag()[+v];if(x)M[x[0]==='r'?'rg':x[0]]=x[1];M.q='';mVal();scrollTo(0,0)},mbort:v=>{if(v in TAGG)M[v]='';mVal()},
   mvill:()=>mSkicka('vill',!mJag().vill),mvanta:()=>mSkicka('vanta'),mtio:()=>mSkicka('tio'),mkop:()=>mSkicka('kop'),
   mklar:()=>{if(Date.now()<(M.lasFran||0))return;clearTimeout(valT);M.last=true;mSkicka('klar',mSvar())},
   mpaus:()=>mSkicka('paus',!M.d.paus),mrost:()=>mSkicka('rost',!M.d.rost),mnasta:()=>mSkicka('nasta'),migen:()=>mSkicka('igen'),
@@ -427,7 +431,9 @@ A.en=()=>{S.en=true};A.ater=()=>{S.en=false};
 function rita(){app.className='';app.innerHTML=V[S.fas]();spara(K,S)}
 app.addEventListener('click',e=>{const k=e.target.closest('[data-a]');if(!k||k.disabled)return;const f=S.fas,id=k.id;if(k.dataset.a!=='sluta')sluta=0;if(M){MA[k.dataset.a]?.(k.dataset.v);mRita();document.getElementById(id)?.focus({preventScroll:true});return}A[k.dataset.a](k.dataset.v);if(k.dataset.a.startsWith('tv')||M)return;rita();if(S.fas!==f)scrollTo(0,0);else document.getElementById(id)?.focus({preventScroll:true})});
 /* Enter gör det knappen bredvid gör */
-app.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const k={kod:'gamed',mnamn:'mmed'}[e.target.id];if(k)document.getElementById(k)?.click();else if(e.target.id==='mtitel')e.target.blur()});
+app.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const k={kod:'gamed',mnamn:'mmed'}[e.target.id];if(k)document.getElementById(k)?.click();else if(e.target.id==='mtitel'){e.target.blur();scrollTo(0,0)}});
+/* Fältet flyttas högst upp när man skriver, så att förslagen syns ovanför tangentbordet */
+app.addEventListener('focusin',e=>{if(e.target.id!=='mtitel')return;app.classList.add('skriver');setTimeout(()=>{const f=document.getElementById('mtitel');if(f&&f===document.activeElement)scrollTo(0,f.getBoundingClientRect().top+pageYOffset-12)},300)});
 app.addEventListener('input',e=>{if(e.target.id==='mtitel'){M.q=e.target.value;mVisaForslag();mVal();return}if(e.target.id==='mnamn'){M.namn=e.target.value;return}if(e.target.dataset.n){S.namn[e.target.dataset.n]=e.target.value;spara(K,S)}});
 const kor=d=>{S=d?.S??las(K,null)??start();if(!V[S.fas])S=start();if(!PACK[S.pack])S.pack='alla';const k=location.hash.slice(1).toUpperCase();if(NAT&&/^[A-Z]{4}$/.test(k))mStart(k);else rita()};
 window.claude?.hot?.snapshot(()=>({S}));

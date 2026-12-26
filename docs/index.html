@@ -304,6 +304,14 @@ label {
   color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mtopp span {
+  white-space: nowrap;
+  flex: none;
+}
+main.skriver {
+  padding-bottom: 70vh;
 }
 .mtopp #mtid {
   margin: 0 0 0 auto;
@@ -1014,22 +1022,20 @@ var _a, _b, _c, _d, _e, _f;
     if (!hAvgjort2() && H.sp.some((p) => p.kort.length >= H.mal)) H.handelser.push("Oavgjort i toppen, en film till");
     setTimeout(() => ton2(tagen ? [523, 659, 784] : [330, 247]), 1700);
   }, hStart2 = function() {
-    const sett = las(K + "-sett", []);
-    let alla = blanda(F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])));
-    const bio = ytKlar ? alla.filter((i) => F[i].k.some((v) => !ytFel[v])) : [];
-    if (bio.length >= Math.max(30, H.lage === "tur" ? H.sp.length * H.mal : 0)) alla = bio;
-    alla.sort((a, b2) => sett.indexOf(b2) - sett.indexOf(a));
-    H.hog = alla;
-    H.kast = [];
-    H.tur = -1;
-    H.extra = 0;
-    H.handelser = [];
+    const sett = las(K + "-sett", []), klipp = (i) => ytKlar && F[i].k.some((v) => !ytFel[v]), pack = blanda(F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i]))), bio = pack.filter(klipp), utan = pack.filter((i) => !klipp(i));
+    const alla = bio.length >= Math.max(60, H.lage === "tur" ? H.sp.length * H.mal : 0) ? bio : pack.slice();
+    alla.sort((a, b2) => sett.indexOf(b2) - sett.indexOf(a) || klipp(a) - klipp(b2));
     H.sp.forEach((p) => {
-      p.kort = [H.hog.pop()];
+      p.kort = [utan.length > H.sp.length ? utan.pop() : alla.pop()];
       p.stj = 2;
       p.vill = [];
       p.st = { r: 0, ti: 0, rad: 0, max: 0 };
     });
+    H.hog = alla.filter((i) => !H.sp.some((p) => p.kort.includes(i)));
+    H.kast = [];
+    H.tur = -1;
+    H.extra = 0;
+    H.handelser = [];
     hRunda2();
   }, hTa2 = function(d) {
     var _a2, _b2, _c2, _d2;
@@ -2316,6 +2322,7 @@ var _a, _b, _c, _d, _e, _f;
         M.hj = false;
         M.hi = null;
         drag = null;
+        app.className = "";
         scrollTo(0, 0);
         if (n.fas === "facit") setTimeout(mRita2, FACIT_MS + 20);
       }
@@ -2531,6 +2538,7 @@ var _a, _b, _c, _d, _e, _f;
       if (x) M[x[0] === "r" ? "rg" : x[0]] = x[1];
       M.q = "";
       mVal();
+      scrollTo(0, 0);
     },
     mbort: (v) => {
       if (v in TAGG) M[v] = "";
@@ -2617,7 +2625,18 @@ var _a, _b, _c, _d, _e, _f;
     if (e.key !== "Enter" || e.isComposing) return;
     const k = { kod: "gamed", mnamn: "mmed" }[e.target.id];
     if (k) (_a2 = document.getElementById(k)) == null ? void 0 : _a2.click();
-    else if (e.target.id === "mtitel") e.target.blur();
+    else if (e.target.id === "mtitel") {
+      e.target.blur();
+      scrollTo(0, 0);
+    }
+  });
+  app.addEventListener("focusin", (e) => {
+    if (e.target.id !== "mtitel") return;
+    app.classList.add("skriver");
+    setTimeout(() => {
+      const f = document.getElementById("mtitel");
+      if (f && f === document.activeElement) scrollTo(0, f.getBoundingClientRect().top + pageYOffset - 12);
+    }, 300);
   });
   app.addEventListener("input", (e) => {
     if (e.target.id === "mtitel") {

@@ -23,6 +23,7 @@ with sync_playwright() as p:
         E('__prov.H.till=0');fas('facit');tv.wait_for_timeout(1750);A.click('#mnasta');tv.wait_for_function("__prov.H.fas!=='facit'")
     assert not A.query_selector('#mlage-maskin')
     A.click('#mstart');fas('ladda');assert E("__prov.H.hog.concat(__prov.H.nu).every(i=>__prov.F[i].k.length)"),'bara filmer med klipp'
+    assert E("__prov.H.sp.every(p=>!__prov.F[p.kort[0]].k.length)"),'startkorten tar inga klipp'
     # först tittar alla ner, sedan börjar klippet, och först när titeln är borta startar klockan
     assert not syns() and 'Titta ner på mobilen' in tv.inner_text('.scen') and E('__yt.logg.length')==0
     A.wait_for_selector('text=Titta hit!');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1");synlig();assert E('__yt.vol')==4,'nästan tyst tills filmen rullar';t0=E('Date.now()')
@@ -62,6 +63,10 @@ with sync_playwright() as p:
     nasta();fas('gissa');assert E('__prov.H.klipp');tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()&&__prov.H');tv.wait_for_timeout(900);assert E('__prov.H.klipp')=='' and not syns() and E('__prov.H.fas')=='gissa';nasta();fas('gissa');assert E('__prov.H.klipp')
     # och under ladda
     nasta();fas('ladda');tv.wait_for_timeout(3300);tv.reload();tv.click('#tvigen');fas('gissa',30000)
+    # litet urval: osedda filmer med klipp ligger överst, sedan osedda utan
+    r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')||'[]');H.fas='lobby';H.pack='sv';H.lage='alla';return sett}''');A.wait_for_selector('#mstart');A.click('#mstart');fas('ladda')
+    r=E('''()=>{const H=__prov.H,F=__prov.F,sett=JSON.parse(localStorage.getItem('premiaret-v1-sett')).slice(0,-1),o=H.hog.concat(H.nu).reverse().map(i=>sett.includes(i)?2:F[i].k.length?0:1);return[o.every((x,n)=>!n||o[n-1]<=x),o.filter(x=>x===0).length,o.filter(x=>x===1).length]}''');assert r[0] and r[1]>=5 and r[2]>=20,r
+    fas('gissa',30000)
     # klippet kommer aldrig: klockan startar ändå, och efter två i rad stängs klippen av
     E("__yt.segt=1e6");nasta();fas('ladda');tv.wait_for_timeout(3200);E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')=='' and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext')
     nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska stänga av klippen'
