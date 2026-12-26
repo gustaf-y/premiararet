@@ -15,15 +15,15 @@ with sync_playwright() as p:
     def kolla():
         H=tv.evaluate('__prov.H')
         for q in H['sp']:
-            ys=[tv.evaluate(f'__prov.F[{i}].y') for i in q['kort']];assert ys==sorted(ys);assert len(set(q['kort']))==len(q['kort']),'dubblett';assert 0<=q['stj']<=6
+            ys=[tv.evaluate(f'__prov.F[{i}].y') for i in q['kort']];assert ys==sorted(ys);assert len(set(q['kort']))==len(q['kort']),'dubblett';assert len(q['kort'])>=(H['fas']!='lobby') and (H['fas'] in('lobby','regler') or len(q['kort'])==1+len(q.get('tagna',[])))
         assert tv.evaluate('document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth'),'tv rullar'
         m=tv.evaluate("[...document.querySelectorAll('main.tv>*')].filter(e=>e.getBoundingClientRect().bottom>innerHeight+1).map(e=>e.className)");
         if m: sett.add('utanför tv '+H['fas']+str(m))
         return H
     for lage in ['alla','tur']:
-        T[0].click('#mlage-'+lage);T[0].click('#mmal-7');T[0].wait_for_selector(f'#mlage-{lage}[aria-pressed=true]');tv.wait_for_timeout(300)
+        T[0].click('#mlage-'+lage);T[0].click('#mmal-10');T[0].wait_for_selector(f'#mlage-{lage}[aria-pressed=true]');tv.wait_for_timeout(300)
         if lage=='alla': tv.screenshot(path='a.png');T[0].screenshot(path='m0.png')
-        T[1].click('#mstart');rundor=0
+        T[0].click('#mniva-'+{'alla':'medel','tur':'svar'}[lage]);T[0].wait_for_selector('#mniva-'+{'alla':'medel','tur':'svar'}[lage]+'[aria-pressed=true]');T[1].click('#mstart');tv.wait_for_function("__prov.H.fas==='regler'");tv.wait_for_timeout(300);tv.screenshot(path='r-'+lage+'.png');kolla();[g.click('#mklar') for g in T];rundor=0
         while True:
             tv.wait_for_timeout(120);H=kolla();f=H['fas'];sett.add(lage+':'+f)
             if f=='slut':break
@@ -36,16 +36,12 @@ with sync_playwright() as p:
                     vem[0].click('#mpaus');vem[0].wait_for_selector('text=Klockan står still');k=tv.evaluate('__prov.H.paus');tv.wait_for_timeout(700);assert tv.evaluate('__prov.H.paus')==k;vem[0].click('#mpaus');vem[0].wait_for_selector('#mklar')
                 if rundor==3 and lage=='alla': tv.reload();tv.click('#tvigen');tv.wait_for_selector('.tvbar')
                 for g in vem:
-                    me=J(g);k=me['kort'];s=me['stj'];r=random.random()
-                    if r<.5: g.fill('#mtitel',F['t'].lower())
-                    elif r<.7: g.fill('#mtitel','den där med båten')
-                    if s>=4 and random.random()<.8:
-                        g.click('#msno');v=g.query_selector('[data-a=mfran]')
-                        if v: v.click();g.wait_for_selector('text=Snor av');sett.add('sno')
-                    elif s>=3 and random.random()<.3: g.click('#mkop');sett.add('köp');continue
-                    elif s>=2 and random.random()<.5: g.click('#mdub');g.wait_for_selector('text=Dubblar');sett.add('dubbla')
+                    me=J(g);k=me['kort'];r=random.random()
                     ok=[x for x in range(len(k)+1) if g.evaluate('([k,g,y])=>__prov.ratt(k,g,y)',[k,x,F['y']])][0]
                     g.click(f'#mlucka-{ok if random.random()<.55 else random.randint(0,len(k))}')
+                    if r<.75: g.fill('#mf-t',F['t'].lower())
+                    elif r<.9: g.fill('#mf-t','den där med båten')
+                    if random.random()<.7: g.fill('#mf-rg',F['d'].split(' och ')[0].replace(' m.fl.','').lower())
                     assert g.evaluate('document.documentElement.scrollWidth')<=390
                     if rundor==5 and g is vem[0]:
                         tv.evaluate('__prov.H.till=Date.now()+16000');tv.wait_for_timeout(700);tv.screenshot(path='c-'+lage+'.png');g.screenshot(path='m1-'+lage+'.png')
@@ -53,7 +49,7 @@ with sync_playwright() as p:
             elif f=='utmana':
                 for g in T:
                     a=H['akt'];me=J(g)
-                    if me['id']==a or me['stj']<1: continue
+                    if me['id']==a: continue
                     try: g.wait_for_selector('#mavsta',timeout=2500)
                     except Exception: assert tv.evaluate('__prov.H.fas')!='utmana';break
                     if random.random()<.5:
@@ -62,13 +58,14 @@ with sync_playwright() as p:
                         g.click('#mklar');sett.add('utmaning')
                     else: g.click('#mavsta')
             elif f=='facit':
-                for x in H['handelser']: sett.add(' '.join(w for w in x.split() if w in('snor','dubblade','utmanade','tillbaka')))
+                for x in H['handelser']: sett.add(' '.join(w for w in x.split() if w in('utmanade','Oavgjort')))
                 if H['handelser'] or rundor==4: tv.screenshot(path='d-'+lage+'.png');T[0].screenshot(path='m2-'+lage+'.png')
                 r0=H['r'];T[2].wait_for_selector('#mnasta');(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[2].click('#mnasta'));T[4].evaluate("document.getElementById('mnasta')?.click()");tv.wait_for_timeout(250);assert tv.evaluate('__prov.H.r')<=r0+1
-        tv.screenshot(path='e-'+lage+'.png');print(lage,'rundor',rundor,[(q['n'],len(q['kort']),q['stj'],q['st']) for q in H['sp']])
+        assert H['spelade']-H['extra']==10 and H['film']==rundor,(H['spelade'],H['extra'],rundor)
+        tv.screenshot(path='e-'+lage+'.png');T[0].screenshot(path='m3-'+lage+'.png');print(lage,'rundor',rundor,[(q['n'],len(q['kort']),len(q['tagna']),q['st']) for q in H['sp']])
         T[0].click('#migen');T[0].wait_for_selector('#mstart')
     # aktiv spelare lämnar mitt i sin tur
-    T[0].click('#mlage-tur');T[0].click('#mstart');tv.wait_for_function("__prov.H.fas==='gissa'");a=tv.evaluate('__prov.H.akt')
+    T[0].click('#mlage-tur');T[0].click('#mstart');tv.wait_for_function("__prov.H.fas!=='lobby'");[g.click('#mklar') for g in T if tv.evaluate("__prov.H.fas==='regler'")];tv.wait_for_function("__prov.H.fas==='gissa'");a=tv.evaluate('__prov.H.akt')
     g=[g for g in T if J(g)['id']==a][0];g.evaluate("(()=>{})()");tv.evaluate("0");g.evaluate("[...document.querySelectorAll('button')].length")
     assert not err and not [x for x in sett if x.startswith('utanför')],(err,sett)
     print(sorted(sett));print('fel',err);b.close()

@@ -31,13 +31,13 @@ Mandomsprovet|1967|Mike Nichols|En nyutexaminerad ung man förförs av en äldre
 2001: Ett rymdäventyr|1968|Stanley Kubrick|En skeppsdator vägrar öppna dörren på väg mot Jupiter.|M|Keir Dullea||space odyssey|2001
 Apornas planet|1968|Franklin J. Schaffner|En astronaut kraschar där människan är boskap och hittar en förstörd staty.||Charlton Heston||planet of the apes
 Aristocats|1970|Wolfgang Reitherman|En kattfamilj i Paris ska ärva allt, men betjänten vill annat.||||
-En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|SM|Ann-Sofie Kylin|Grr8-7bqOfA@8-60|
+En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|SMN|Ann-Sofie Kylin|Grr8-7bqOfA@8-60|
 Gudfadern|1972|Francis Ford Coppola|Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.||Marlon Brando|Ew9ngL1GZvs@8-35|godfather
 Exorcisten|1973|William Friedkin|Två präster försöker driva ut en demon ur en tolvårig flicka.||Linda Blair|VfqEvutzdiI|exorcist
 Blåsningen|1973|George Roy Hill|Två lurendrejare bygger upp en falsk spelhåla för att lura en gangster.||Paul Newman||sting
 Robin Hood|1973|Wolfgang Reitherman|En räv stjäl från de rika i Disneys tecknade version.||||
 Gökboet|1975|Milos Forman|En fånge spelar galen och hamnar i krig med en iskall sjuksköterska.||Jack Nicholson||one flew over the cuckoos nest
-Hajen|1975|Steven Spielberg|En polischef på en badö inser att de skulle ha behövt en större båt.||Roy Scheider|dg-HlHMhthY 0z3Rs7VMIs4|jaws
+Hajen|1975|Steven Spielberg|En polischef på en badö inser att de skulle ha behövt en större båt.||Roy Scheider|dg-HlHMhthY 0z3Rs7VMIs4@8-52|jaws
 Rocky|1976|John G. Avildsen|En okänd boxare i Philadelphia får chansen mot världsmästaren.||Sylvester Stallone||
 Taxi Driver|1976|Martin Scorsese|En sömnlös krigsveteran kör på nätterna i New York och pratar med spegeln.|M|Robert De Niro||
 Stjärnornas krig|1977|George Lucas|En bondpojke från en ökenplanet räddar en prinsessa och spränger en rymdstation.||Harrison Ford|sPelOnd7Sik eUH2_n8jE70|star wars|a new hope
@@ -56,7 +56,7 @@ E.T.|1982|Steven Spielberg|En pojke gömmer en utomjording som vill ringa hem.||
 Blade Runner|1982|Ridley Scott|En polis jagar konstgjorda människor i ett regnigt Los Angeles.|M|Harrison Ford|m4IoYMaS3Qg@8-62|
 Fanny och Alexander|1982|Ingmar Bergman|Två syskon i Uppsala får en sträng biskop till styvfar.|S|Ewa Fröling|UCXoXFdNa1o@8-62|fanny and alexander
 G som i gemenskap|1983|Staffan Hildebrand|Unga musiker i Stockholm väljer mellan bandet och karriären.|S|Niclas Wahlgren||
-Scarface|1983|Brian De Palma|En kubansk flykting blir knarkkung i Miami.||Al Pacino|RNSnMFgNq1Q|
+Scarface|1983|Brian De Palma|En kubansk flykting blir knarkkung i Miami.||Al Pacino|RNSnMFgNq1Q@8-59|
 Ghostbusters|1984|Ivan Reitman|Tre sparkade forskare startar en firma som fångar spöken i New York.||Bill Murray||
 Terminator|1984|James Cameron|En robot från framtiden skickas för att döda en servitris.||Arnold Schwarzenegger||
 Karate Kid|1984|John G. Avildsen|En mobbad tonåring lär sig slåss genom att vaxa bilar.||Ralph Macchio||
@@ -82,7 +82,7 @@ Den ofrivillige golfaren|1991|Lasse Åberg|En nybörjare får en vecka på sig a
 Aladdin|1992|Ron Clements och John Musker|En gatupojke hittar en lampa med en pratglad ande.|||cq14l7vgXSM|
 Änglagård|1992|Colin Nutley|En kabaretartist ärver en gård i Västergötland och byn upprörs.|S|Helena Bergström||
 Jurassic Park|1993|Steven Spielberg|En nöjespark med klonade urtidsdjur tappar strömmen.||Sam Neill||
-Schindler's List|1993|Steven Spielberg|En tysk fabrikör räddar över tusen judar undan Förintelsen.||Liam Neeson|kyMxi0y5j-o vGt4lwdtYfU|
+Schindler's List|1993|Steven Spielberg|En tysk fabrikör räddar över tusen judar undan Förintelsen.||Liam Neeson|kyMxi0y5j-o@8-66 vGt4lwdtYfU@8-54|
 Måndag hela veckan|1993|Harold Ramis|En väderpresentatör vaknar till samma dag om och om igen.||Bill Murray||groundhog day
 Sökarna|1993|Daniel Fridell och Peter Cartriers|Unga killar i Stockholmsförorten hamnar i brott och fängelse.|SM|||
 Lejonkungen|1994|Roger Allers och Rob Minkoff|En unge på savannen flyr efter att hans farbror tagit makten.|||w_Gihop9mSs|lion king
@@ -95,7 +95,7 @@ Seven|1995|David Fincher|Två poliser jagar en mördare som följer dödssyndern
 Braveheart|1995|Mel Gibson|En skotte målar ansiktet blått och gör uppror mot England.||Mel Gibson|R37vK9MKk_A|
 Fargo|1996|Joel Coen|En gravid polischef utreder en misslyckad kidnappning i snön.|M|Frances McDormand||
 Independence Day|1996|Roland Emmerich|Enorma rymdskepp spränger Vita huset i början av juli.||Will Smith|QoLywiaM6PA|
-Titanic|1997|James Cameron|En fattig konstnär och en överklassflicka förälskar sig på en båt mot New York.||Kate Winslet|UE5KcYjO5d8 _qTZRD1_ybQ JYdCltjvrxg|
+Titanic|1997|James Cameron|En fattig konstnär och en överklassflicka förälskar sig på en båt mot New York.||Kate Winslet|UE5KcYjO5d8 _qTZRD1_ybQ JYdCltjvrxg@8-68|
 Men in Black|1997|Barry Sonnenfeld|En polis rekryteras till en hemlig byrå som håller koll på utomjordingar.||Will Smith||
 Adam & Eva|1997|Måns Herngren och Hannes Holm|Ett gift par i Stockholm tröttnar efter några år och han är otrogen.|S|Björn Kjellman||
 The Big Lebowski|1998|Joel Coen|En bowlande slacker vill ha ersättning för sin matta.|M|Jeff Bridges|Wviu7dilFg0|
@@ -147,16 +147,16 @@ Django Unchained|2012|Quentin Tarantino|En befriad slav blir prisjägare och sö
 Skyfall|2012|Sam Mendes|En agent försvarar sin chef i sitt barndomshem i Skottland.||Daniel Craig|LcgG_E9gQJM mGhAT72J2I4 l8s3vBRIT3o|
 Palme|2012|Kristina Lindström och Maud Nycander|En dokumentär om en svensk statsminister från uppväxt till mord.|S|||
 Frost|2013|Chris Buck och Jennifer Lee|En drottning med iskrafter flyr och hennes syster letar efter henne.||||frozen
-The Wolf of Wall Street|2013|Martin Scorsese|En börsmäklare säljer skräpaktier och festar på en lyxbåt.||Leonardo DiCaprio|ViEjSgM4hIs|
-Gravity|2013|Alfonso Cuarón|En astronaut driver ensam i omloppsbana efter en olycka.||Sandra Bullock|zOufQR3JMiY|
+The Wolf of Wall Street|2013|Martin Scorsese|En börsmäklare säljer skräpaktier och festar på en lyxbåt.||Leonardo DiCaprio|ViEjSgM4hIs@8-37|
+Gravity|2013|Alfonso Cuarón|En astronaut driver ensam i omloppsbana efter en olycka.||Sandra Bullock|zOufQR3JMiY@8-70|
 Hundraåringen som klev ut genom fönstret och försvann|2013|Felix Herngren|En mycket gammal man rymmer från äldreboendet på sin födelsedag.|S|Robert Gustafsson|pjiJ1cL3Uss@8-62 M2e6bX_7iS4@8-48|hundraåringen
 Interstellar|2014|Christopher Nolan|En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.||Matthew McConaughey|v2H1s9gj5DA 60h6lpnSgck Rvns5DaW-ug|
-Whiplash|2014|Damien Chazelle|En ung trummis drivs till gränsen av sin lärare.|M|Miles Teller|Q-aXOrAp_zA|
+Whiplash|2014|Damien Chazelle|En ung trummis drivs till gränsen av sin lärare.|M|Miles Teller|Q-aXOrAp_zA@8-64|
 Turist|2014|Ruben Östlund|En pappa springer ifrån familjen när en lavin närmar sig restaurangen.|SM|Johannes Bah Kuhnke|saNvY4tD3wA|
 Mad Max: Fury Road|2015|George Miller|En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.||Charlize Theron|YWNWi-ZWL3c@8-62|fury road|mad max 4
 Insidan ut|2015|Pete Docter|Känslorna i en elvaårings huvud tappar kontrollen efter en flytt.|||qjZXuRg2XE0 JhAzwl6pWq0|inside out
 The Big Short|2015|Adam McKay|Några investerare satsar mot den amerikanska bostadsmarknaden.||Christian Bale|-w9ck-07XVU QpsI_Gvn7C8|
-En man som heter Ove|2015|Hannes Holm|En butter änkling patrullerar sitt radhusområde och får nya grannar.|S|Rolf Lassgård|1gBvTE39CXg jB1O86VD1j0|ove
+En man som heter Ove|2015|Hannes Holm|En butter änkling patrullerar sitt radhusområde och får nya grannar.|S|Rolf Lassgård|1gBvTE39CXg@8-70 jB1O86VD1j0|ove
 La La Land|2016|Damien Chazelle|En skådespelerska och en jazzpianist dansar ovanför Los Angeles.||Emma Stone|fbcUl7GhCTg|
 Zootropolis|2016|Byron Howard och Rich Moore|En kaninpolis och en räv löser ett fall i en stad med bara djur.|||_e2duGWYwxg|zootopia
 The Square|2017|Ruben Östlund|En museichef får sin mobil stulen och en konstfest spårar ur.|SM|Claes Bang|9m0d5Px7jzo|
@@ -181,12 +181,12 @@ King Kong|1933|Merian C. Cooper och Ernest B. Schoedsack|En jätteapa klättrar 
 Pinocchio|1940|Ben Sharpsteen m.fl.|En trädocka får längre näsa när han ljuger.||||
 Askungen|1950|Clyde Geronimi m.fl.|En piga tappar skon när klockan slår tolv i Disneys tecknade version.||||cinderella
 Peter Pan|1953|Clyde Geronimi m.fl.|En pojke som aldrig vill bli vuxen slåss mot en kapten med krok, tecknat av Disney.||||
-Prinsessa på vift|1953|William Wyler|En kunglighet smiter ut och åker vespa genom Rom med en reporter.||Audrey Hepburn|Txo7AiiHid0 o5y-zm-naRA aoLGpB9-bVw|roman holiday
+Prinsessa på vift|1953|William Wyler|En kunglighet smiter ut och åker vespa genom Rom med en reporter.||Audrey Hepburn|Txo7AiiHid0 o5y-zm-naRA aoLGpB9-bVw@8-61|roman holiday
 Hon dansade en sommar|1951|Arne Mattsson|En student och en bondflicka badar nakna och förälskar sig på landet.|SM|Ulla Jacobsson||
 Törnrosa|1959|Clyde Geronimi m.fl.|En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.||||sleeping beauty
 Frukost på Tiffany's|1961|Blake Edwards|En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.||Audrey Hepburn|KlZ4fYqjGJI@8-62|
 Den stora flykten|1963|John Sturges|Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.||Steve McQueen||great escape
-Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|SM|Liv Ullmann|8ZO01M8k1mg@8-58|
+Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|SMN|Liv Ullmann|8ZO01M8k1mg@8-58|
 Bonnie och Clyde|1967|Arthur Penn|Ett kärlekspar rånar banker under depressionen.||Warren Beatty||
 Easy Rider|1969|Dennis Hopper|Två män kör motorcykel genom USA för att hitta friheten.|M|Peter Fonda||
 Utvandrarna|1971|Jan Troell|En fattig familj från Småland tar båten till Amerika.|S|Max von Sydow||
@@ -210,7 +210,7 @@ Indiana Jones och de fördömdas tempel|1984|Steven Spielberg|En äventyrare med
 Breakfast Club|1985|John Hughes|Fem elever sitter kvarsittning en lördag.||Molly Ringwald||
 Goonies|1985|Richard Donner|Ett gäng barn hittar en piratkarta på vinden.||Sean Astin||dödskallegänget|the goonies
 Ferris Bueller|1986|John Hughes|En elev skolkar och lånar kompisens pappas röda Ferrari.||Matthew Broderick|7VhlSmPNsDA|fira med ferris|ferris buellers day off
-Offret|1986|Andrej Tarkovskij|En man på Gotland lovar bränna ner sitt hus om kriget uteblir.|SM|Erland Josephson|ODJb2-PLu7Y@8-58 sPIU0V9sjwM@8-54|
+Offret|1986|Andrej Tarkovskij|En man på Gotland lovar bränna ner sitt hus om kriget uteblir.|SMN|Erland Josephson|ODJb2-PLu7Y@8-58 sPIU0V9sjwM@8-54|
 Wall Street|1987|Oliver Stone|En ung mäklare får höra av en finanshaj att girighet är bra.||Michael Douglas||
 Full Metal Jacket|1987|Stanley Kubrick|En skrikande sergeant drillar rekryter inför Vietnam.||Matthew Modine||
 Livet är en schlager|2000|Susanne Bier|En schlagertokig mamma skickar in en låt till Melodifestivalen som inte är hennes.|S|Helena Bergström||
@@ -254,26 +254,26 @@ Borat|2006|Larry Charles|En reporter från Kazakstan reser genom USA i grön bad
 No Country for Old Men|2007|Joel och Ethan Coen|En mördare med konstig frisyr singlar slant om folks liv i Texas.||Javier Bardem||
 Juno|2007|Jason Reitman|En sextonåring blir gravid och väljer adoptivföräldrar ur en annons.||Elliot Page||
 WALL-E|2008|Andrew Stanton|En ensam städrobot blir kär i en vit och modern robot.||||
-Slumdog Millionaire|2008|Danny Boyle|En fattig kille i Mumbai misstänks för fusk i en frågesport.||Dev Patel|mV912uiRM_A Ak70AEHw1as RDC47NsoRE0|
+Slumdog Millionaire|2008|Danny Boyle|En fattig kille i Mumbai misstänks för fusk i en frågesport.||Dev Patel|mV912uiRM_A@8-70 Ak70AEHw1as@8-53 RDC47NsoRE0@8-69|
 Twilight|2008|Catherine Hardwicke|En ny elev blir kär i en blek kille som glittrar i solen.||Kristen Stewart||
 Black Swan|2010|Darren Aronofsky|En ballerina tappar greppet när hon får huvudrollen.|M|Natalie Portman|5jaI1XOB-bs@26-62|
 Bridesmaids|2011|Paul Feig|En vän till bruden förstör allt, bland annat en provning av klänningar.||Kristen Wiig|qDEyI4es-VU@8-43|
 Hunger Games|2012|Gary Ross|En bågskytt anmäler sig frivilligt i systerns ställe till en dödlig tv-tävling.||Jennifer Lawrence||hungerspelen
 Berättelsen om Pi|2012|Ang Lee|En pojke delar livbåt med en tiger.||Suraj Sharma||life of pi
 Monica Z|2013|Per Fly|En telefonist från Hagfors blir jazzstjärna i New York och Stockholm.|S|Edda Magnason||
-Grand Budapest Hotel|2014|Wes Anderson|En concierge i lila uniform anklagas för mord i rosa kulisser.||Ralph Fiennes|JN5sqSEXxm4 9D6yJ2q3NQU FIlqIj0fuk0|
+Grand Budapest Hotel|2014|Wes Anderson|En concierge i lila uniform anklagas för mord i rosa kulisser.||Ralph Fiennes|JN5sqSEXxm4@8-69 9D6yJ2q3NQU@8-52 FIlqIj0fuk0@8-53|
 Gone Girl|2014|David Fincher|En fru försvinner på bröllopsdagen och alla misstänker maken.||Ben Affleck||
 The Revenant|2015|Alejandro G. Iñárritu|En pälsjägare överlever en björn och kryper genom snön efter hämnd.||Leonardo DiCaprio|6h6avrP_vt0@8-50 XJ44ZRFFRUU|
 Spotlight|2015|Tom McCarthy|Reportrar i Boston avslöjar övergrepp inom kyrkan.||Mark Ruffalo||
 Star Wars: The Force Awakens|2015|J.J. Abrams|En skrotsamlare och en avhoppad soldat hittar en rund robot.||Daisy Ridley||force awakens|star wars 7
 Deadpool|2016|Tim Miller|En hjälte i rött svär och pratar med publiken.||Ryan Reynolds|ONHBaC-pfsk@26-62|
-Sameblod|2016|Amanda Kernell|En renskötarflicka lämnar allt för att bli svensk på trettiotalet.|SM||bfFY61scM5Q@8-58 4Y3xkshhwLM@8-58|
+Sameblod|2016|Amanda Kernell|En renskötarflicka lämnar allt för att bli svensk på trettiotalet.|SMN||bfFY61scM5Q@8-58 4Y3xkshhwLM@8-58|
 Dunkirk|2017|Christopher Nolan|Hundratusentals soldater väntar på småbåtar vid en fransk strand.||Fionn Whitehead|F-eMt3SrfFU@8-62 T7O7BtBnsG4@8-62|
 Coco|2017|Lee Unkrich|En gitarrspelande pojke hamnar i de dödas land i Mexiko.|||xYUw8ESMXoc|
 A Star Is Born|2018|Bradley Cooper|En alkoholiserad rocksångare upptäcker en servitris som kan sjunga.||Lady Gaga|eWupm_cePX8 nSbzyEJ8X9E@8-62|
 Gräns|2018|Ali Abbasi|En tulltjänsteman kan lukta sig till skuld och möter någon som liknar henne.|SM|Eva Melander||
-Knives Out|2019|Rian Johnson|En detektiv med sydstatsdialekt utreder en rik deckarförfattares död.||Daniel Craig|qwTZ3aHkZp4|
-Everything Everywhere All at Once|2022|Daniel Kwan och Daniel Scheinert|En tvättomatsägare deklarerar och räddar multiversum.|M|Michelle Yeoh|osBAPfCAPT8 sQ9F6mg4Qh4|
+Knives Out|2019|Rian Johnson|En detektiv med sydstatsdialekt utreder en rik deckarförfattares död.||Daniel Craig|qwTZ3aHkZp4@8-32|
+Everything Everywhere All at Once|2022|Daniel Kwan och Daniel Scheinert|En tvättomatsägare deklarerar och räddar multiversum.|M|Michelle Yeoh|osBAPfCAPT8@8-65 sQ9F6mg4Qh4|
 Dune: Part Two|2024|Denis Villeneuve|En ung ledare rider sandmask och startar ett heligt krig.||Timothée Chalamet|SFQpQTrtSEc|dune 2
 Wicked|2024|Jon M. Chu|En grön student delar rum med en populär blondin på trollkarlsskolan.||Ariana Grande|6COmYeLsz4c@8-62 pqi45Qhq3CI@16-62|
 Att angöra en brygga|1965|Tage Danielsson|Ett sällskap försöker lägga till vid en ö för att äta kräftor, men båten vill inte.|S|Monica Zetterlund||
@@ -298,7 +298,7 @@ Tsatsiki, morsan och polisen|1999|Ella Lemhagen|En pojke med rockbasist till mam
 Livvakterna|2001|Anders Nilsson|Polisen Johan Falk skyddar en företagare från utpressare i Göteborg.|S|Jakob Eklund|s2dh3Jyi2nQ@8-56|
 Masjävlar|2004|Maria Blom|En Stockholmsbo åker hem till Dalarna för pappans sjuttioårsfest.|S|Sofia Helin||
 Arn: Tempelriddaren|2007|Peter Flinth|En västgötsk munkelev skickas till Jerusalem som straff för en förbjuden kärlek.|S|Joakim Nätterqvist|3RgVW47nY_Y@8-62|arn
-Sune i Grekland|2012|Hannes Holm|En snål pappa tar familjen på all inclusive.|S||TjWGrDbOkTI TWTUV4i32m4@34-58|all inclusive
+Sune i Grekland|2012|Hannes Holm|En snål pappa tar familjen på all inclusive.|S||TjWGrDbOkTI@8-39 TWTUV4i32m4@34-58|all inclusive
 En underbar jävla jul|2015|Helena Bergström|Två killar berättar vid julbordet att de väntar barn, och svärfar tappar fattningen.|S|Robert Gustafsson|nQPFwuCeYwI|
 Solsidan|2017|Felix Herngren och Måns Herngren|En nyskild tandläkare i Saltsjöbaden firar en rörig jul, efter en tv-serie.|S|Felix Herngren|x0wpAYocn0o@8-62|
 Doktor Caligaris kabinett|1920|Robert Wiene|En hypnotisör skickar ut en sömngångare för att mörda i en stad med sneda hus.|N|Conrad Veidt||das cabinet des dr caligari|cabinet of dr caligari
@@ -314,11 +314,11 @@ Den stora illusionen|1937|Jean Renoir|Franska officerare planerar flykt från en
 Spelets regler|1939|Jean Renoir|En jakthelg på ett franskt slott slutar med fel person skjuten.|N|Marcel Dalio||la regle du jeu|rules of the game
 Cykeltjuven|1948|Vittorio De Sica|En far och hans son letar genom Rom efter det han behöver för sitt jobb.|N|Lamberto Maggiorani||ladri di biciclette|bicycle thieves|bicycle thief
 Den tredje mannen|1949|Carol Reed|En författare söker en död vän i Wien till cittramusik.|N|Orson Welles|gxmT1fjFQuI@20-50|third man
-Sunset Boulevard|1950|Billy Wilder|En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.|N|Gloria Swanson|UvD-F5hqLU8 TVi1NlYBljU|sunset blvd
+Sunset Boulevard|1950|Billy Wilder|En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.|N|Gloria Swanson|UvD-F5hqLU8@8-76 TVi1NlYBljU|sunset blvd
 Rashomon|1950|Akira Kurosawa|Ett brott i skogen berättas på fyra olika sätt.|N|Toshiro Mifune||demonernas port
 Allt om Eva|1950|Joseph L. Mankiewicz|En beundrarinna nästlar sig in hos en stjärna på Broadway.|N|Bette Davis||all about eve
 Tokyo Story|1953|Yasujiro Ozu|Ett äldre par besöker sina barn i storstaden, men ingen har tid.|N|Chishu Ryu||tokyo monogatari|föräldrarna
-De sju samurajerna|1954|Akira Kurosawa|Fattiga bönder anlitar krigare mot rövare och betalar i ris.|N|Toshiro Mifune|mEY3NhFhIMM|seven samurai|sju samurajer
+De sju samurajerna|1954|Akira Kurosawa|Fattiga bönder anlitar krigare mot rövare och betalar i ris.|N|Toshiro Mifune|mEY3NhFhIMM@8-50|seven samurai|sju samurajer
 La strada|1954|Federico Fellini|En stark man på motorcykel köper en flicka som spelar trumpet.|N|Giulietta Masina||landsvägen
 Storstadshamn|1954|Elia Kazan|En före detta boxare vittnar mot facket på kajen och kunde ha blivit något.|N|Marlon Brando||on the waterfront
 Förföljaren|1956|John Ford|En bitter krigsveteran letar i åratal efter sin rövade brorsdotter.|N|John Wayne||searchers

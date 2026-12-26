@@ -9,7 +9,7 @@ with sync_playwright() as p:
         g=ny();g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');T.append(g);return g
     for n in 'ABC':med(n).wait_for_selector('#mstart')
     fas=lambda f:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=9000)
-    T[0].click('#mstart');fas('gissa')
+    E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");T[0].click('#mstart');fas('gissa')
     for g in T:g.click('#mlucka-0');g.click('#mklar')
     fas('facit');T[0].wait_for_selector('text=Titta på tv:n!');f=E('__prov.F[__prov.H.nu]');s=T[0].inner_text('#app');assert f['t'] not in s and str(f['y']) not in s and not T[0].query_selector('.mtopp,#mnasta'),'mobilen får inte avslöja facit före tv:n'
     y=str(E('__prov.F[__prov.H.nu].y'));tv.wait_for_timeout(2300);assert tv.inner_text('#tvar')==y
