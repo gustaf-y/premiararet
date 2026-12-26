@@ -2431,7 +2431,7 @@ var _a, _b, _c, _d, _e, _f;
     ["Harry Potter och fången från Azkaban", "2004", "Alfonso Cuarón", "En trollkarl i trettonårsåldern jagas av en förrymd fånge.", "", "Daniel Radcliffe", "Lhi1bOuIj0E@8-95 RezjC4jdbTU@8-100 ESspqpksoNQ", "harry potter and the prisoner of azkaban", "fången från azkaban"],
     ["Vaiana", "2016", "Ron Clements och John Musker", "En hövdingadotter seglar ut med en halvgud för att rädda sin ö.", "", "", "cPAbx5kgCJo", "moana"],
     ["Cruella", "2021", "Craig Gillespie", "En ung modeskapare i Londons punktid får ett svartvitt mål.", "", "Emma Stone", "HEWJC8o9eUA", ""],
-    ["Nosferatu (2024)", "2024", "Robert Eggers", "En greve från Transsylvanien är besatt av en ung kvinna i Tyskland.", "", "Bill Skarsgård", "YWgfJ0R2Cs4@8-74", "nosferatu"]
+    ["Nosferatu (nyinspelning)", "2024", "Robert Eggers", "En greve från Transsylvanien är besatt av en ung kvinna i Tyskland.", "", "Bill Skarsgård", "YWgfJ0R2Cs4@8-74", "nosferatu"]
   ].map((r) => ({ t: r[0], y: +r[1], d: r[2], c: r[3], s: r[4].includes("S"), n: r[4].includes("N"), m: r[4].includes("M"), a: r[5], k: r[6] ? r[6].split(" ") : [], alt: r.slice(7) }));
   const app = document.getElementById("app"), K = "premiaret-v1";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt() + ";");
@@ -2571,7 +2571,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "ededdacf";
+  const VER = "577d04a0";
   async function anslut(nr, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     return new Promise((o, n) => {
