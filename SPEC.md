@@ -31,7 +31,7 @@ Svart, vitt och ett typsnitt, som Filmkväll. Varje årtionde har sin färg, gul
 En statisk sida utan backend och nycklar. Tv:n är spelledare och all spelstatus ligger där. Meddelanden går via öppna MQTT-förmedlare (broker.emqx.io, reserver broker.hivemq.com och mqtt.eclipseprojects.io). Därför: bara förnamn eller smeknamn, och allt från nätet tvättas och skrivs ut som text. Ska fungera i tv-webbläsare från Chrome 68.
 
 ## Filmerna
-Årtalet är första premiären i världen. Kontrollerade mot öppna filmlistor 25 december 2026, utom sexton som inte fanns där eller stod med ett senare lands premiär.
+Årtalet är första premiären i världen. De första 385 är kontrollerade mot öppna filmlistor 25 december 2026, utom sexton som inte fanns där eller stod med ett senare lands premiär. De som kom till 26 december är inte kontrollerade mot listor än.
 
 ## Kontroll
 `npm run check` bygger och spelar hela partier i Chrome: en mobil (en_mobil.py), båda lägena med fem och tio mobiler (tv2.py), svepet, nivåerna, reglerna, förslagen och vill se (svep.py), filmklippen med en låtsad YouTube-spelare (klipp.py), att webbläsaren släpper fram ljudet efter ett enda klick (ljud.py), mobilen som sovit (vila.py), listan med klipp (lista.py) och granskarens fynd (fel.py, varv2.py). Provad en runda i Chrome 78 vid varje större version.
@@ -41,7 +41,7 @@ Bara YouTubes inbäddade spelare (iframe API), aldrig nedladdade klipp. Klippen 
 
 Webbläsaren låter bara YouTubes ruta spela med ljud om någon har tryckt på sidan. Att gå till helskärm förbrukar trycket, och en ruta som skapas efteråt får aldrig spela. Därför laddas spelaren redan på startsidan på stora skärmar, och helskärm väntar tills den är på plats, högst fyra sekunder.
 
-Alla 259 klipp (187 filmer, 19 svenska) är provspelade från Sverige 26 december 2026 och granskade i stillbilder (trailrar var tredje sekund, scener på tre ställen): rätt film, ingen titel och inget årtal i bild, ingen reklam vid minst två provspelningar. Av 143 nya klipp den kvällen var det 51 som aldrig visade reklam på tre försök, bara de kom med. Ett klipp som visar reklam någon enda gång tas bort. Kanaler som nästan alltid har reklam ska inte användas: Warner Bros. Entertainment, Miramax, Movieclips, Binge Society och scenerna på Universal Pictures. SVT Humor och Star Wars skriver filmens titel i ett hörn hela tiden och går därför inte heller. YouTube kan ändra reklamen när som helst, då byter spelet film.
+Alla 326 klipp (228 filmer, 19 svenska) är provspelade från Sverige 26 december 2026 och granskade i stillbilder (trailrar var tredje sekund, scener på tre ställen): rätt film, ingen titel och inget årtal i bild, ingen reklam vid minst två provspelningar. Av 235 nya klipp den kvällen kom bara de med som aldrig visade reklam på tre försök. Marvels egen kanal skriver filmens titel i bild och går inte. Ett klipp som visar reklam någon enda gång tas bort. Kanaler som nästan alltid har reklam ska inte användas: Warner Bros. Entertainment, Miramax, Movieclips, Binge Society och scenerna på Universal Pictures. SVT Humor och Star Wars skriver filmens titel i ett hörn hela tiden och går därför inte heller. YouTube kan ändra reklamen när som helst, då byter spelet film.
 
 ## Inte i v1
 Klipp på mobilen eller i läget med en mobil. Musik. Nedladdade klipp.
