@@ -27,8 +27,8 @@ with sync_playwright() as p:
     # först tittar alla ner, sedan börjar klippet, och först när titeln är borta startar klockan
     assert not syns() and 'Titta ner på mobilen' in tv.inner_text('.scen') and E('__yt.logg.length')==0
     A.wait_for_selector('text=Titta hit!');assert A.inner_text('#mupp') in '…';tv.wait_for_function("__yt.logg.length===1");synlig();assert E('__yt.vol')==4,'nästan tyst tills filmen rullar';t0=E('Date.now()')
-    A.wait_for_function("/^[1-4]$/.test(document.getElementById('mupp').textContent)");A.screenshot(path='f2.png');tv.screenshot(path='f1.png');titel=E('__prov.F[__prov.H.nu].t');assert titel not in tv.inner_text('#app') and titel not in A.inner_text('#app')
-    fas('gissa');assert E('__yt.vol')==100 and E('Date.now()')-t0>4200 and E('__prov.H.till-Date.now()')>58500;synlig()
+    A.wait_for_function("/^[1-5]$/.test(document.getElementById('mupp').textContent)");A.screenshot(path='f2.png');tv.screenshot(path='f1.png');titel=E('__prov.F[__prov.H.nu].t');assert titel not in tv.inner_text('#app') and titel not in A.inner_text('#app')
+    fas('gissa');assert E('__yt.vol')==100 and E('Date.now()')-t0>4700 and E('__prov.H.till-Date.now()')>58500;synlig()
     A.wait_for_selector('#svep');A.wait_for_selector('text=Titta upp!');A.screenshot(path='f3.png');tv.screenshot(path='f4.png')
     f=E('__prov.F[__prov.H.nu]');assert not E("document.getElementById('tvtext').textContent")
     E('__prov.H.till-=20000');tv.wait_for_function("t=>document.getElementById('tvtext').textContent===t",arg=f['c']);A.wait_for_function("t=>document.getElementById('mled').textContent===t",arg=f['c']);assert titel not in tv.inner_text('#app')
@@ -69,8 +69,19 @@ with sync_playwright() as p:
     fas('gissa',30000)
     # klippet kommer aldrig: klockan startar ändå, och efter två i rad stängs klippen av
     E("__yt.segt=1e6");nasta();fas('ladda');tv.wait_for_timeout(3200);E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')=='' and E("__prov.F[__prov.H.nu].c") in tv.inner_text('#tvtext')
-    nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska stänga av klippen'
-    tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()');tv.wait_for_timeout(500)
+    nasta();fas('ladda');tv.wait_for_timeout(3200);B.evaluate('__prov.M.fnar-=10000');B.click('#mutan');fas('gissa');nasta();tv.wait_for_timeout(300);assert E('__prov.H.fas')=='gissa' and E('__prov.H.klipp')=='','två stillastående i rad ska vila klippen'
+    # efter fyra filmer utan klipp provas det igen av sig självt
+    E("__yt.segt=300");[nasta()or fas('gissa')for _ in range(3)];assert E('__prov.H.klipp')=='';nasta();fas('ladda');fas('gissa');assert E('__prov.H.klipp') and syns()
+    # ett klipp som fastnar laddas om en gång
+    E("__yt.segt=1e6");nasta();fas('ladda');n=E('__yt.logg.length');tv.wait_for_function('n=>__yt.logg.length>n',arg=n);n=E('__yt.logg.length');E("__yt.segt=300");fas('gissa',15000);assert E('__yt.logg.length')==n+1 and E('__yt.logg[__yt.logg.length-1]')==E('__yt.logg[__yt.logg.length-2]') and E('__prov.H.klipp')
+    # fönstret ligger bakom något annat: mobilerna säger till, det räknas inte, och klippet kommer när fönstret är framme
+    dold=lambda x:E("x=>Object.defineProperty(document,'hidden',{configurable:true,get:()=>x})",x)
+    E("__yt.segt=1e6");nasta();fas('ladda');dold(True);A.wait_for_selector('text=Ta fram spelet på tv:n');A.screenshot(path='f10.png');E('__prov.H.laddar-=20000');fas('gissa');assert E('__prov.H.klipp')==''
+    nasta();fas('ladda');E('__prov.H.laddar-=20000');fas('gissa');nasta();fas('ladda');assert E('__prov.H.klipp'),'fönster bakom något annat räknas inte som miss'
+    tv.wait_for_timeout(3200);dold(False);E("__yt.segt=300");A.wait_for_selector('text=Titta hit!');fas('gissa',9000);assert E('__prov.H.klipp') and syns()
+    # samma sak när webbläsaren bara ritar en bild i sekunden
+    E("window.__raf=requestAnimationFrame;window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),1000);0");tv.wait_for_function('__prov.H.bak===true');E("window.requestAnimationFrame=window.__raf;0");tv.wait_for_function('__prov.H.bak===false')
+    assert E('__prov.H.klipp') and syns() and E('__prov.H.fas')=='gissa','klippet som redan rullar rörs inte'
     E("__prov.H.lage='tur'");nasta();fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
     while g.query_selector('#svep'):g.click('#mfore');g.wait_for_timeout(60)
     g.wait_for_timeout(520);E("__prov.H.sp.forEach(p=>p.stj=3)");g.click('#mklar');fas('utmana');synlig();tv.screenshot(path='f9.png');E("__prov.H.lage='alla'");nasta();fas('gissa')
