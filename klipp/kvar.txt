@@ -1,0 +1,260 @@
+A5|Harry Potter och de vises sten|NSz34P9rWjM
+A6|Harry Potter och de vises sten|UeZB8JHfpQQ
+A8|Mamma Mia!|qefnmCJI8IM
+A9|John Wick|mCr-wFRGq5M
+A11|Drive|vdqbdEKeJ_4
+A13|Superbad|EsOkC_YHQ6k
+A14|Superbad|vlom-P3cRTE
+A18|Notting Hill|-EDVxC-Emrs
+A22|Iron Man|E3PY5FGqBSk
+A23|Spider-Man|I2p--Pcf4SI
+A24|Spider-Man|-ppZDBIgHcE
+A25|The Departed|yicP7ZEEz1k
+A27|Inglourious Basterds|krtnt191Drg
+A28|Inglourious Basterds|coS2CdNd7Io
+A30|Django Unchained|hxMSGjepw30
+A32|En oväntad vänskap|vHi5z4U0Zlg
+A36|No Time to Die|8vFaGWdJZdw
+A37|No Country for Old Men|ZY0DG8rUnCA
+A38|No Country for Old Men|BqMdQBox15s
+A41|Trainspotting|xCtPBFHKSNg
+A42|Trainspotting|SaP7qmsQbSI
+A43|Mission: Impossible|yDs8li2_AO8
+A49|Cast Away|jksVWiELekY
+A50|Cast Away|GGp03lY3_pc
+A51|Memento|XSSwl1ousyM
+A52|Memento|jKMuAp9_CBQ
+A53|Lost in Translation|XElQLXXyblk
+A54|Lost in Translation|vaqbcYGTfLg
+A57|WALL-E|Uj20iZ3bjLo
+A59|Hunger Games|e3PJ3Du_zDc
+A60|Hunger Games|cJAYby_y5dc
+A61|8 Mile|kwZglqQpwcA
+A62|8 Mile|oewOOucIO-I
+A63|Elf|Kh3bbC_CbAk
+A66|Shaun of the Dead|MeJzHSxRq40
+A67|Troja|_ygRholyh5g
+A68|Troja|xPUDDbciTXo
+A69|The Holiday|syyyCiCgzJ0
+A71|Gran Torino|XTqJ9_-IIgk
+A72|Gran Torino|rbpVqNhTXmM
+A75|Zombieland|8xTJJ2632lE
+A76|Zombieland|V1YoGo3tdFc
+A80|Ted|xn3w-uMf6tQ
+A81|Les Misérables|otZKdoHs06g
+A82|Les Misérables|JXbght65YO4
+A83|Pitch Perfect|weqDCGg0GYs
+A84|Pitch Perfect|BdeGD3Nh4oE
+A85|The Conjuring|cZfeDbToqLk
+A89|Edge of Tomorrow|xamUEqVebGo
+A92|Jurassic World|EAq-xW7t67k
+A94|Baby Driver|kV4Y3yDiKKs
+A98|Encanto|dqb1Rm4AMRQ
+A101|Beetlejuice Beetlejuice|qr1_pEcYmi0
+A102|Beetlejuice Beetlejuice|YlOc9eV0dbs
+A103|Den nakna pistolen|9_TprYlgb7s
+A104|Den nakna pistolen|XIaJV-XD8sE
+A105|Män som hatar kvinnor|Peh1ly3VJhE
+A109|Fucking Åmål|xHWF7ifYco8
+A115|Alien|1flrUTItNPE
+A116|The Shining|d-ABIIZV3vA
+A118|Taxi Driver|cUBfzq8ysdg
+A119|Taxi Driver|dB_5XEMH3mc
+A120|Terminator|-CvG5Ll-A3o
+A121|Terminator|nqWCUWNn5As
+A122|Ghostbusters|9ZVzT0zx_pk
+A123|Ghostbusters|12DRtpf2JyI
+A124|2001: Ett rymdäventyr|ARJ8cAGm6JE
+A125|2001: Ett rymdäventyr|dSIKBliboIo
+A126|Breakfast Club|leCzo-rOsK8
+A129|Batman|67h06JkUbp4
+A130|När Harry mötte Sally|w0EJizabcXg
+A131|När Harry mötte Sally|g4ODPyUxLNw
+A133|Sjätte sinnet|8GyWUgLfS9A
+A134|Råttatouille|ZtXMyoDDPzQ
+A135|Råttatouille|lsEPqUmHDTo
+A138|Skönheten och odjuret|MDf7RHqH_sc
+A140|De hänsynslösa|sn9nnOkASDg
+A141|De hänsynslösa|wrwQ9G4epys
+A143|Välkommen Mrs. Doubtfire|MAp8j4c2LGs
+A144|Philadelphia|DwRHwKZSu-w
+A145|Philadelphia|ecgmQKCPjPU
+A146|Léon|SI3CsQyE9JI
+A150|La vita è bella|ZlxmLQuA7eQ
+A151|La vita è bella|QYLZB2txAeE
+A152|Mulan|j9MfuWSQoWc
+A154|Amelie från Montmartre|a16c1ZsTtAg
+A155|Amelie från Montmartre|MOD11gnTKyA
+A160|Spotlight|VR8Z64v7-mU
+A161|Spotlight|_olEhwbXQ90
+A162|Star Wars: The Force Awakens|9hkFXWyyvok
+A164|The Fast and the Furious|WK7ig5eVBwI
+A167|The 40-Year-Old Virgin|6CTSUjT4Xuk
+A168|Madagaskar|1okAt2sOmNg
+A169|Madagaskar|j-VZb8KOqrk
+A171|Jakten på lycka|zlktElzuvGQ
+A172|Sing|PvlP3yuiw10
+A173|Sing|gMgz9L-pj18
+A175|Train to Busan|bRRfZRwG6nM
+A176|Spider-Man: No Way Home|V0dtdik05r4
+A177|Spider-Man: No Way Home|q2BLYlxUNSM
+A180|Edward Scissorhands|J6xzL0TrsRY
+A181|Edward Scissorhands|_H880XljGv0
+A182|Måndag hela veckan|7JEryd3Y_G8
+A183|Måndag hela veckan|6VF5P7qLaEQ
+A188|Jalla! Jalla!|gywrYrpwV5Q
+A189|Jalla! Jalla!|DbzPL0sHXic
+A197|Göta kanal|HGs03xBbNb0
+A206|Masjävlar|3jYjTDUrwEs
+A212|Livet är en schlager|DKG4VOsY_OU
+A213|Livet är en schlager|ygL7yEorsaw
+A230|Bambi|gSh1eLrxiqs
+A231|Bambi|Pi8f9g8-Wpc
+A232|Barry Lyndon|JAfXjh6GZRk
+A233|Barry Lyndon|_GTpOkoZGTw
+A234|Annie Hall|sXJ8tKRlW3E
+A235|Annie Hall|us-eob6rX-c
+A237|Aristocats|VjQwxqyyd1k
+A242|Gökboet|C9jAsPwvgms
+A243|Gökboet|XI_4HtIJYDM
+A244|Rymdimperiet slår tillbaka|RgDPi5WvC8M
+A245|Rymdimperiet slår tillbaka|VUkWr0lUhiQ
+A246|Life of Brian|9foi342LXQE
+A248|Monty Pythons galna värld|Apt9HIg2wEU
+A250|Karate Kid|3PycZtfns_U
+A252|Goonies|L0NPo1iJYok
+A254|Full Metal Jacket|WdpsfOBHmzc
+A255|Full Metal Jacket|bgnYp9PNUnc
+A262|Flashdance|l0o8rAhAj_w
+A264|Närkontakt av tredje graden|AphKxQ2NsQo
+A266|Stålmannen|I3GBsJBcB1Q
+A267|Stålmannen|OsB_829I3jc
+A268|Saturday Night Fever|t-5qIk-W7xY
+A269|Saturday Night Fever|yqE5xbAcF34
+A270|A Clockwork Orange|G63UNtPt9p0
+A272|Apornas planet|w0MN-0i4yW4
+A274|Mary Poppins|2Yq9Ebipbb8
+A276|Djungelboken|CNV4KQMVOTk
+A277|Djungelboken|S1b8qGfS29Q
+A278|Fåglarna|JOGC3sNJJxs
+A280|12 edsvurna män|lhUoMSahX58
+A281|12 edsvurna män|KhnmAwiHtzo
+A282|Citizen Kane|Q3hfQ2IOc8s
+A284|Moderna tider|mVUVPen3xNQ
+A286|Borta med vinden|UTeLONufiAk
+A287|Borta med vinden|FTxAqO4U4Fc
+A290|Lawrence av Arabien|9sKhcy34UDc
+A292|King Kong|vlXQJHZJuv8
+A293|King Kong|R33Uc0DcTaw
+A295|Fifty Shades of Grey|LufKcZ29Oe0
+A297|The Super Mario Galaxy Movie|Dp35l6vjAKM
+B1|Midsommar|X58udkuHjlg
+B3|Världens värsta människa|UmHkWurBmzQ
+B4|Världens värsta människa|6oVAIjulnGs
+B8|Adams äpplen|osS8uOac6Jg
+B9|Huvudjägarna|IxVhIGgkNUg
+B10|Huvudjägarna|kBmZMdkoYJ4
+B12|Den skyldige|g0vwAdgAlUc
+B13|Jag är Zlatan|UW3DJd44KL4
+B14|Jag är Zlatan|RZ43fl2nSZc
+B15|Skenbart|ur82PWKSIg0
+B16|Skenbart|xTvtSZFZ3I0
+B18|Vi är bäst!|pqhwcDtE7vI
+B20|Searching for Sugar Man|XUJ9fq47vnE
+B23|Dogville|5c4jEEpUsYs
+B24|Dogville|0JLlLsRwXOI
+B25|The Northman|fd_JmoUZbQU
+B29|Klassfesten|l3lQZthIX8A
+B30|Klassfesten|--uEzVeYdFk
+B31|Billy Elliot|dp7yjqSTwuA
+B32|Billy Elliot|TSTw8wOlBGY
+B35|Moulin Rouge!|Rn0xXo1gwGY
+B36|Moulin Rouge!|D9soYPNDlq4
+B38|A Beautiful Mind|5OIUa-mxIhM
+B39|Training Day|CJ3Ph5nzJUQ
+B41|The Ring|hPtP_dfZXxc
+B42|The Ring|gTz52oGaVyI
+B43|Pianisten|jHfQCfUTlXE
+B44|Pianisten|MPrQdlrCzPY
+B46|28 dagar senare|sR5vmI39cLA
+B47|Anchorman|ipsPgNEmAXI
+B53|Undergången|xBWmkwaTQ0k
+B54|Undergången|hpIn7d5K0vI
+B55|V for Vendetta|RNgOR0mtsOM
+B56|V for Vendetta|wKn1R6fekk4
+B59|The Prestige|fjP7GGjumXo
+B60|The Prestige|C4Rrj5eRdy0
+B61|300|cAacE5ukzrs
+B62|300|aNa3Co83_gk
+B63|Children of Men|pOyAXPn1V9k
+B65|Zodiac|sUKVaCz67gM
+B66|Zodiac|VIy-X8-pEoU
+B67|Transformers|ZHyaVvekWek
+B68|Transformers|DJxt4nrFTrM
+B70|Taken|RsBOixrvdjc
+B71|Tropic Thunder|dROwEc4VyJA
+B72|Tropic Thunder|KnRrvMYNUbI
+B74|Kung Fu Panda|BE1zdZYqovQ
+B77|500 Days of Summer|8taCQdx0qPM
+B79|The King's Speech|AHY2UzOonig
+B80|The King's Speech|lYAnINmQTYo
+B82|Draktränaren|OZ_iuanzwfI
+B84|Trassel|c8a3K0HIKdA
+B85|Niceville|EaWfoNPDz74
+B86|Niceville|XDGDvfD4d60
+B89|Du gör mig galen!|B35qHapLdik
+B90|Du gör mig galen!|AKRCOAVtXgU
+B91|Prisoners|82iwNmd3rlU
+B95|The Imitation Game|zZuqLLdx2YQ
+B96|The Imitation Game|aSqLS8s2B4c
+B98|Guardians of the Galaxy|V_eszU-OOAU
+B99|Kingsman: The Secret Service|ElOtP8bojkU
+B100|Kingsman: The Secret Service|WqHR3xWVwow
+B105|Blade Runner 2049|Yv8xEhv_hLE
+B106|Blade Runner 2049|vrP-_T-h9YM
+B109|Call Me by Your Name|Lj72RYJ0zNs
+B112|A Quiet Place|UbG8HZZRCqo
+B117|På västfronten intet nytt|McVZ7YLTLR0
+B118|På västfronten intet nytt|D3ILZI3ZCpQ
+B121|The Substance|4DPFdsDVK4w
+B122|The Substance|QzbgCI-FFu0
+B123|Conclave|oEg8bQXY7Sk
+B124|Conclave|Eo3nNOl56dY
+B125|Civil War|9If_IEAMitQ
+B127|Sinners|yHHmuYhl4ZM
+B128|Sinners|JwhlDEx9RDM
+B129|KPop Demon Hunters|tWWlEOF-Ye4
+B130|KPop Demon Hunters|80wAnlmaHUE
+B131|Frankenstein|1rO8QDtsvNA
+B132|Frankenstein|r7qxiH7bBTc
+B134|Marty Supreme|wlsC_WQmkQ0
+B138|I sista minuten|A_L75X96Wns
+B139|Butch Cassidy och Sundance Kid|24p16EEfdg8
+B141|Det våras för Frankenstein|ab7NyKw0VYQ
+B142|Det våras för Frankenstein|ZZdUO3fizDg
+B144|Carrie|KaaLNjD8L8s
+B146|Titta vi flyger!|jgdSNz4qc14
+B147|The Blues Brothers|RTRXnuoK1ss
+B149|Amadeus|TK3OUCw0H8Y
+B150|Amadeus|zO8FlRw5QFY
+B151|Stand by Me|YuVAPKyyFLE
+B152|Stand by Me|3K-_k8XOpOk
+B153|Platoon|UCcFv3f9Kqc
+B154|Platoon|9JY65HhvF-8
+B156|Predator|NIwJiIJNRYM
+B157|RoboCop|EFx9GMEseR0
+B158|RoboCop|xBvBoaHT55E
+B161|Beetlejuice|k09a7rYjKeU
+B163|En fisk som heter Wanda|9b_bvbWJpso
+B164|En fisk som heter Wanda|0F6Ilu4LJio
+B165|Ghost|kQ8U_Kb75qM
+B166|Ghost|EQTLtVjsabM
+B168|På heder och samvete|XDVYMJ5dQQg
+B169|En kvinnas doft|nDmBWJFND80
+B170|En kvinnas doft|hVJl6-uTz5Q
+B171|Fyra bröllop och en begravning|JB0lo65gKkA
+B172|Fyra bröllop och en begravning|qTW2odOrMxY
+B173|The Mask|A8VqdhNnwdY
+B174|The Mask|eEQomU6iFtw
+B177|Romeo + Juliet|tOjuzvLcsos
+B178|Romeo + Juliet|SHdfqdxSh60
