@@ -6,8 +6,8 @@ src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'klipp.py'),enc
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/fonts.*/**',lambda r:r.abort());c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
-    tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.wait_for_selector('text=Slå på ljudet');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");0;c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
+    tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('text=Slå på ljudet');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     def med(n):
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');return g
     A,B=[med(n) for n in('Ada','Bo')];[g.wait_for_selector('#mstart') for g in T];fas=lambda f,t=20000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
@@ -57,9 +57,9 @@ with sync_playwright() as p:
     E("__prov.H.film=__prov.H.spelade=50;__prov.H.extra=3;__prov.H.sp.find(p=>p.n==='Bo').tagna.push(0,1,2,3);0");tv.wait_for_timeout(1750);A.click('#mnasta');fas('slut');tv.wait_for_timeout(500);assert 'Kvällens ställning Bo 1' in re.sub(r'\s+',' ',tv.inner_text('.tvvill')) ,tv.inner_text('#app');assert E("[...document.querySelectorAll('.ruta i')].every(e=>e.scrollWidth<=e.clientWidth+1)"),'avklippta årtal';tv.screenshot(path='d9.png');A.wait_for_selector('text=Kvällens ställning: Bo 1');A.screenshot(path='d10.png')
     A.click('#mrevansch');fas('ladda');assert E('[__prov.H.film,__prov.H.mal,__prov.H.niva,__prov.H.due]')==[1,10,'medel',False] and tal()==[0,0,0]
     E("__prov.H.film=__prov.H.spelade=50;__prov.H.extra=3;__prov.H.sp.find(p=>p.n==='Bo').tagna.push(0,1,2,3);0");fas('gissa');E('__prov.H.till=0;0');fas('facit');E("__prov.H.sp.forEach(p=>p.tagna=p.n==='Bo'?[0,1]:[]);0");tv.wait_for_timeout(1750);A.click('#mnasta');fas('slut');A.wait_for_selector('text=Kvällens ställning: Bo 2')
-    # 10 Svår: bilden är liten och klockan går, lyssna först, sedan växer den
-    A.click('#migen');A.wait_for_selector('#mstart');A.click('#mniva-svar');A.wait_for_selector('#mniva-svar[aria-pressed=true]');assert E("JSON.parse(localStorage.getItem('premiaret-val')).due")is False;A.click('#mstart');fas('regler');assert 'Lyssna först' in tv.inner_text('.tvregler');[g.click('#mklar') for g in T];fas('ladda');tv.wait_for_selector('text=Lyssna noga');A.wait_for_selector('text=Lyssna på tv:n!');fas('gissa');tv.wait_for_timeout(500)
-    h=lambda:E("Math.round(document.querySelector('#bio').getBoundingClientRect().height)");assert h()==200 and 'Lyssna först. Bilden växer om' in tv.inner_text('#tvmer');tv.screenshot(path='d11.png');E('__prov.H.till-=14500');tv.wait_for_timeout(1700);assert h()>=270 and 'Lyssna' not in tv.inner_text('#tvmer');tv.screenshot(path='d12.png')
+    # 10 Svår: klockan går, men man lyssnar i femton sekunder innan man får titta upp. Spelaren är densamma hela tiden
+    A.click('#migen');A.wait_for_selector('#mstart');A.click('#mniva-svar');A.wait_for_selector('#mniva-svar[aria-pressed=true]');assert E("JSON.parse(localStorage.getItem('premiaret-val')).due")is False;A.click('#mstart');fas('regler');assert 'Lyssna först' in tv.inner_text('.tvregler');[g.click('#mklar') for g in T];fas('ladda');tv.wait_for_selector('text=Lyssna, mobilen säger till');A.wait_for_selector('text=Titta inte på tv:n än');fas('gissa');tv.wait_for_timeout(500)
+    h=lambda:E("Math.round(document.querySelector('#bio').getBoundingClientRect().height)");h0=h();assert h0>=270 and 'Bara lyssna. Titta upp om' in tv.inner_text('#tvmer');A.wait_for_selector('text=Bara lyssna. Titta upp om');tv.screenshot(path='d11.png');E('__prov.H.till-=14500');tv.wait_for_timeout(1700);assert h()==h0 and tv.inner_text('#tvmer')=='Titta på tv:n nu!';A.wait_for_selector('text=Titta på tv:n nu!');tv.screenshot(path='d12.png')
     assert E("document.documentElement.scrollHeight<=innerHeight")
     assert not err,err
     print('DUELLEN OK, sidfel:',err);b.close()

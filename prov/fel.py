@@ -3,9 +3,9 @@ U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'));err=[]
     def ny(w=390,h=844):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");c.route('**/fonts.*/**',lambda r:r.abort());g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
-    tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
-    for n in 'ABCD':
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");0;g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+    tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
+    for n in 'ABCDEFGH':
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
     namn=lambda:E("__prov.H.sp.find(p=>p.id===__prov.H.akt).n")
     fas=lambda f:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=9000)
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     T[0].click('#mga');T[0].click('#mga');tv.wait_for_function("__prov.H.sp.length===3");(tv.wait_for_function("Date.now()-__prov.H.facitNar>3900"),T[1].click('#mnasta'));fas('gissa');assert namn()=='B',namn()
     # 8 trasigt meddelande
     T[2].evaluate("0");E("0")
-    tv.evaluate("""k=>new Promise(r=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>{c.publish('premiaret-yv7/'+k+'/m',JSON.stringify({id:__prov.H.akt,a:'klar',r:__prov.H.r,v:{g:0,t:{toString:1}}}));setTimeout(r,500)})})""",kod)
+    tv.evaluate("""k=>__prov.anslut(k).then(c=>c.skicka('m',{id:__prov.H.akt,a:'klar',r:__prov.H.r,v:{g:0,t:{toString:1}}})).then(()=>new Promise(r=>setTimeout(r,500)))""",kod)
     # 1 aktiv spelare borta: spelet går vidare efter 20 s, och borta hoppas över
     T[1].context.close();tv.wait_for_function("__prov.H.fas==='utmana'",timeout=27000);[g.click('#mavsta') for g in T[2:]];fas('facit');(tv.wait_for_function("Date.now()-__prov.H.facitNar>3900"),T[2].click('#mnasta'));fas('gissa');assert namn()=='C'
     # 7 utmaning: rätt tar filmen, fel lämnar tillbaka den senaste men aldrig startfilmen
@@ -45,6 +45,6 @@ with sync_playwright() as p:
     F=E('__prov.F');fel=[f['t'] for i,f in enumerate(F) if not E('([i,g])=>__prov.rattTitel(i,g)',[i,f['t']])];print('titlar som inte godkänner sig själva',fel)
     # 9 samma kod två gånger när nätet är nere
     g=ny();g.goto(U.replace('8899','8897'));g.set_default_timeout(12000)
-    for _ in range(2):g.fill('#kod','ABCD');g.click('#gamed');g.wait_for_selector('text=Letar efter tv');g.wait_for_selector('text=Det gick inte att koppla upp')
+    for _ in range(2):g.fill('#kod','ABCDEFGH');g.click('#gamed');g.wait_for_selector('text=Letar efter tv');g.wait_for_selector('text=Det gick inte att koppla upp')
     assert not err,err
     print('ALLA FEL RÄTTADE, sidfel:',err);b.close()

@@ -6,9 +6,9 @@ WS="const W=WebSocket;window.__ws=[];window.WebSocket=class extends W{constructo
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664,c=None):
-        if not c:c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(WS);c.route('**/fonts.*/**',lambda r:r.abort())
+        if not c:c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(WS);0
         g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
-    tv=ny(1366,768);tv.goto(U);tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
+    tv=ny(1366,768);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
     utan=lambda:E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});__prov.H.due=false;0");utan()
     def med(n):
         g=ny();g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('.mtopp');return g

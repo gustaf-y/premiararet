@@ -5,7 +5,7 @@ random.seed(7)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'))
     pg=b.new_page(viewport={'width':390,'height':664});pg.set_default_timeout(9000);err=[];pg.on('pageerror',lambda e:err.append(str(e)));E=pg.evaluate
-    pg.route('**/fonts.*/**',lambda r:r.abort());U='file://'+os.path.abspath('index.html');pg.goto(U,wait_until='domcontentloaded')
+    U='file://'+os.path.abspath('index.html');pg.goto(U,wait_until='domcontentloaded')
     # ett sparat spel från tiden med stjärnor går inte att fortsätta, men namnen följer med
     E("localStorage.setItem('premiaret-v1',JSON.stringify({fas:'gissa',namn:['Ada','Bo'],mal:7,pack:'alla',en:true,sp:[{n:'Ada',kort:[1],stj:2}],tur:0,nu:3}))");pg.reload(wait_until='domcontentloaded');assert E('__prov.S.fas')=='start' and E('__prov.S.namn')==['Ada','Bo'] and E('__prov.S.niva')=='medel'
     pg.click('#en');F=E('__prov.F');print(len(F),'filmer',sum(f['s'] for f in F),'svenska','dubbletter',len(F)-len({f['t'] for f in F}),'trasiga',[f['t'] for f in F if not f['c'] or not 1919<f['y']<2027])

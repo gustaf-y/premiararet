@@ -4,9 +4,9 @@ U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899';random.seed(int(sys.argv[1]) if
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'));err=[]
     def ny(w,h):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");c.route('**/fonts.*/**',lambda r:r.abort())
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");0
         g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
-    tv=ny(1280,720);tv.goto(U);tv.screenshot(path='0.png');tv.click('#tv');tv.wait_for_selector('.kod');kod=tv.evaluate('__prov.H.kod')
+    tv=ny(1280,720);tv.goto(U);tv.screenshot(path='0.png');tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');kod=tv.evaluate('__prov.H.kod')
     T=[]
     for n in (['Ada','Bo <b>x</b>','Cim','Didi','Eva']+(['Farmor','Gustavsson','Hilda','Ivar Wwwwww','Jojo'] if len(sys.argv)>2 else [])):
         g=ny(390,844);T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
