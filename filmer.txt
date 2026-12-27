@@ -425,7 +425,7 @@ Train to Busan|2016|Yeon Sang-ho|En smitta sprider sig vagn för vagn på ett sy
 Det|2017|Andy Muschietti|Sju barn i en småstad jagas av en clown i kloakerna.||Bill Skarsgård|WzZjjkcNaLY|it|det kapitel ett
 Wonder Woman|2017|Patty Jenkins|En amasonprinsessa lämnar sin ö för att stoppa första världskriget.||Gal Gadot|PoW61oAkZN4|
 Baby Driver|2017|Edgar Wright|En ung flyktbilsförare med tinnitus kör i takt med musiken.||Ansel Elgort||
-Jumanji: Welcome to the Jungle|2017|Jake Kasdan|Fyra tonåringar sugs in i ett tv-spel och får nya kroppar.||Dwayne Johnson||
+Jumanji: Welcome to the Jungle|2017|Jake Kasdan|Fyra tonåringar sugs in i ett tv-spel och får nya kroppar.||Dwayne Johnson||jumanji
 Crazy Rich Asians|2018|Jon M. Chu|En lärare från New York upptäcker att pojkvännen tillhör Singapores rikaste familj.||Constance Wu|CQc7LMVlnOc doAnYsLl5-Y QC8Fdx0OZYY|
 Spider-Man: Into the Spider-Verse|2018|Bob Persichetti m.fl.|En tonåring i Brooklyn får krafter och möter hjältar från andra världar.|||PIg6a23C_6o@8-42|into the spider verse|spider verse
 1917|2019|Sam Mendes|Två brittiska soldater ska hinna fram med ett brev innan en attack.||George MacKay|IdMNZFPIJsk D4JmMBC28x8|
@@ -528,7 +528,7 @@ Yrrol - en kolossalt genomtänkt film|1994|Peter Dalle|En rad sketcher om svensk
 Änglagård - andra sommaren|1994|Colin Nutley|En frigjord artist kommer tillbaka till den västgötska by som hon en gång chockade, och resan går vidare till New York.|S|Helena Bergström||house of angels: the second summer|änglagård 2
 Lust och fägring stor|1995|Bo Widerberg|En skolpojke i Malmö inleder ett förhållande med sin lärarinna medan kriget rasar utanför landets gränser.|S|Johan Widerberg||all things fair
 Under solen|1998|Colin Nutley|En ensam bonde som inte kan läsa annonserar efter hushållerska och får svar av en vacker kvinna från stan.|S|Rolf Lassgård||under the sun
-Vuxna människor|1999|Felix Herngren och Fredrik Lindström|En ung advokat får kalla fötter när hans sambo vill skaffa barn och allt ska bli på riktigt.|S|Felix Herngren||adult behavior
+Vuxna människor|1999|Felix Herngren och Fredrik Lindström|En ung advokat är rädd att avslöjas som en bluff i vuxenvärlden och har en affär med en konststudent bakom ryggen på sin fru.|S|Felix Herngren||adult behavior
 Den bästa sommaren|2000|Ulf Malmros|En butter begravningsentreprenör får två fosterbarn under lovet och försöker vinna byns fröken.|S|Kjell Bergqvist||a summer tale
 Klassfesten|2002|Måns Herngren och Hannes Holm|En uttråkad familjefar hoppas få träffa sin stora ungdomskärlek när gamla skolkamrater ses igen.|S|Björn Kjellman||the reunion
 Arn: Riket vid vägens slut|2008|Peter Flinth|En korsriddare kommer hem efter många år, gifter sig med sin ungdomskärlek och bygger en här inför ett avgörande slag.|S|Joakim Nätterqvist||arn: the kingdom at roads end|arn 2
@@ -549,7 +549,7 @@ Avengers: Infinity War|2018|Anthony Russo och Joe Russo|En jätte från rymden s
 Green Book|2018|Peter Farrelly|En italiensk-amerikansk dörrvakt från Bronx kör en svart pianist på turné genom sydstaterna.||Viggo Mortensen||
 Midsommar|2019|Ari Aster|En sorgsen amerikanska följer med pojkvännen till en kult i Hälsingland där allt är blommor och ljus tills folk börjar försvinna.||Florence Pugh||midsummer
 Rocketman|2019|Dexter Fletcher|En blyg pianopojke blir världsstjärna i paljetter och måste ta itu med sitt missbruk.||Taron Egerton||
-Nomadland|2020|Chloé Zhao|När fabriken och staden försvinner bosätter sig en änka i sin skåpbil och följer säsongsjobben.|N|Frances McDormand||
+Nomadland|2020|Chloé Zhao|När fabriken och staden försvinner bosätter sig en änka i sin skåpbil och följer säsongsjobben.|M|Frances McDormand||
 Avatar: The Way of Water|2022|James Cameron|En familj av blå skogsbor flyr till kusten och måste lära sig leva med havet.||Sam Worthington||avatar 2
 The Batman|2022|Matt Reeves|En maskerad hämnare jagar en mördare som lämnar gåtor hos stadens korrupta makthavare.||Robert Pattinson||
 Killers of the Flower Moon|2023|Martin Scorsese|När ett ursprungsfolk blir rikt på olja börjar dess medlemmar dö en efter en.|M|Leonardo DiCaprio||
@@ -578,10 +578,10 @@ Space Jam|1996|Joe Pytka|En basketstjärna sugs ner till tecknade figurer som m�
 Herkules|1997|Ron Clements och John Musker|En stark yngling tränas av en satyr för att bli hjälte och få komma hem till gudarnas berg.||||hercules
 Ett småkryps liv|1998|John Lasseter och Andrew Stanton|En klantig myra värvar en cirkustrupp i tron att de är krigare som kan skydda stacken mot gräshoppor.||||a bugs life
 Tarzan|1999|Chris Buck och Kevin Lima|En människopojke växer upp bland gorillor och surfar på grenar tills en expedition dyker upp.||||
-Toy Story 2|1999|John Lasseter|En cowboy blir stulen av en samlare, och vännerna från hyllan ger sig ut i trafiken för att hämta hem honom.||||
+Toy Story 2|1999|John Lasseter, Ash Brannon och Lee Unkrich|En cowboy blir stulen av en samlare, och vännerna från hyllan ger sig ut i trafiken för att hämta hem honom.||||
 Flykten från hönsgården|2000|Peter Lord och Nick Park|Höns av lera planerar att rymma innan ägarinnan gör paj av dem.||||chicken run
 Grinchen|2000|Ron Howard|En grön surpuppa på ett berg bestämmer sig för att stjäla högtiden från byn nedanför.||Jim Carrey||how the grinch stole christmas|the grinch
-Ice Age|2002|Chris Wedge|En mammut, en sengångare och en sabeltandad katt ska lämna tillbaka ett människobarn.||||
+Ice Age|2002|Chris Wedge och Carlos Saldanha|En mammut, en sengångare och en sabeltandad katt ska lämna tillbaka ett människobarn.||||
 Lilo & Stitch|2002|Chris Sanders och Dean DeBlois|En ensam flicka på Hawaii adopterar en hund som egentligen är ett rymdexperiment.||||
 Shrek 2|2004|Andrew Adamson, Kelly Asbury och Conrad Vernon|Ett nygift träsktroll ska träffa svärföräldrarna, som hade väntat sig en stiligare man.||||
 Kalle och chokladfabriken|2005|Tim Burton|En fattig pojke vinner ett besök hos en blek och barnslig godistillverkare med sjungande småfolk.||Johnny Depp||charlie and the chocolate factory
