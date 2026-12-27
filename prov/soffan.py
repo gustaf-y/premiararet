@@ -41,7 +41,7 @@ with sync_playwright() as p:
     for w in(390,320):B.set_viewport_size({'width':w,'height':568});B.wait_for_timeout(1200);assert B.evaluate("[...document.querySelectorAll('.mini i')].length>=14&&[...document.querySelectorAll('.mini i')].every(e=>e.scrollWidth<=e.clientWidth+1)"),w
     B.screenshot(path='o2.png');B.set_viewport_size({'width':390,'height':664})
     # en omladdad tv: Fortsätt spelet är förvalet, och ett nytt tomt rum skriver inte över det gamla
-    tv.reload();tv.wait_for_selector('#tvigen');assert E('document.activeElement.id')=='tvigen' and 'Starta ett nytt spel' in tv.inner_text('#tv');tv.click('#tv');tv.wait_for_selector('.kod');assert E('__prov.H.kod')!=kod;tv.wait_for_timeout(4500);tv.reload();tv.wait_for_selector(f'text=Fortsätt spelet {kod[:4]} {kod[4:]}');tv.keyboard.press('Enter');tv.wait_for_selector('.tvsp');assert E('__prov.H.kod')==kod and E('__prov.H.sp.length')==2;utan()
+    tv.reload();tv.wait_for_selector('#tvigen');assert E('document.activeElement.id')=='tvigen' and 'Starta ett nytt spel' in tv.inner_text('#tv');tv.click('#tv');tv.wait_for_selector('.kod');assert E('__prov.H.kod')!=kod;tv.wait_for_timeout(4500);tv.reload();tv.wait_for_selector(f'text=Fortsätt spelet {kod[:4]} {kod[4:8]} {kod[8:]}');tv.keyboard.press('Enter');tv.wait_for_selector('.tvsp');assert E('__prov.H.kod')==kod and E('__prov.H.sp.length')==2;utan()
     # En i taget: lika många turer var, så oavgjort är delad seger och ingen får en film extra
     E("__prov.H.fas='slut';0");A.reload();A.wait_for_selector('#migen');A.click('#migen');A.wait_for_selector('#mstart');A.click('#mlage-tur');A.click('#mniva-latt');A.wait_for_selector('#mniva-latt[aria-pressed=true]');A.click('#mstart')
     for v in range(6):

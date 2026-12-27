@@ -45,6 +45,6 @@ with sync_playwright() as p:
     F=E('__prov.F');fel=[f['t'] for i,f in enumerate(F) if not E('([i,g])=>__prov.rattTitel(i,g)',[i,f['t']])];print('titlar som inte godkänner sig själva',fel)
     # 9 samma kod två gånger när nätet är nere
     g=ny();g.goto(U.replace('8899','8897'));g.set_default_timeout(12000)
-    for _ in range(2):g.fill('#kod','ABCDEFGH');g.click('#gamed');g.wait_for_selector('text=Letar efter tv');g.wait_for_selector('text=Det gick inte att koppla upp')
+    for _ in range(2):g.fill('#kod','ABCDEFGHIJKL');g.click('#gamed');g.wait_for_selector('text=Letar efter tv');g.wait_for_selector('text=Det gick inte att koppla upp')
     assert not err,err
     print('ALLA FEL RÄTTADE, sidfel:',err);b.close()

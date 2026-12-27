@@ -61,7 +61,7 @@ main.tv{position:relative;max-width:none;height:100vh;padding:3vh 4vw;display:fl
 .ruta{order:4;grid-column:1/-1;display:flex;min-height:3.4vh}.ruta i{margin-right:.3vw;font-style:normal;font-weight:700;font-size:2.4vh;font-size:var(--s,2.4vh);line-height:1.25;color:#000;border-radius:.6vh;padding:.2vh 0;flex:0 1 5.4vw;text-align:center;min-height:3.4vh}.ruta .ny{outline:.4vh solid #000;outline-offset:-.4vh}
 .tvkod{position:absolute;left:4vw;bottom:.6vh;font-size:2.2vh;color:var(--dov)}.tvkod.hoger{left:auto;right:4vw}
 .tvlobby{display:grid;grid-template-columns:minmax(0,1.5fr) auto;grid-gap:4vw;gap:4vw;flex:none}.tvlobby .duk{text-align:left;padding:0}.qr{background:#fff;height:52vh;width:52vh;border-radius:2vh;overflow:hidden}.qr svg{width:100%;height:100%;display:block}
-.tv .kod{font-weight:900;font-size:12vh;line-height:1.1;letter-spacing:.04em;white-space:nowrap}.tvnamn{display:flex;flex-wrap:wrap;gap:1.2vh;font-size:3.6vh}.tvnamn span{color:#000;border-radius:4vh;padding:.6vh 1.6vw;font-weight:800}.tvnamn p{margin:0;color:var(--dov)}
+.tv .kod{font-weight:900;font-size:9vh;line-height:1.2;letter-spacing:.02em;white-space:nowrap}.tvnamn{display:flex;flex-wrap:wrap;gap:1.2vh;font-size:3.6vh}.tvnamn span{color:#000;border-radius:4vh;padding:.6vh 1.6vw;font-weight:800}.tvnamn p{margin:0;color:var(--dov)}
 .tvregler.fyra{grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:2vw;gap:2vw}.tvnamn.mitt{justify-content:center;margin-top:2.4vh}.tvnamn .an{color:var(--dov);background:var(--deep)}.tvinfo{margin:auto 0 0;color:var(--dov)}.tvinfo2{margin:0;font-size:3vh;flex:none;text-align:center}
 .tvregler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:3vw;gap:3vw;flex:none;color:var(--dov);line-height:1.3}.tvregler p{margin:0}.tvregler b{display:block;font-size:3.2vh;color:var(--ink)}
 .tvvill{margin:0;flex:none;color:var(--dov);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvvill b{color:var(--gul);margin-right:1vw}
@@ -886,7 +886,7 @@ const avsl=()=>`<div class="rad liten tyst">${b('sluta',sluta?'Tryck igen för a
 
 /* Nivåerna och urvalen ser likadana ut i båda lägena */
 /* Knappar på en rad med en förklaring av den valda under, så att alla val syns på en gång */
-const nivaval=(a,v,en)=>`<div class="rad jamn">${Object.keys(NIVA).filter(k=>!en||k!=='proffs').map(k=>b(a+':'+k,NIVA[k][0],tryckt(v===k))).join('')}</div><p class="om">${en?NIVA[v][1]:NIVA[v][1]}.</p>`;
+const nivaval=(a,v,en)=>`<div class="rad jamn">${Object.keys(NIVA).filter(k=>!en||k!=='proffs').map(k=>b(a+':'+k,NIVA[k][0],tryckt(v===k))).join('')}</div><p class="om">${NIVA[v][1]}.</p>`;
 const packval=(a,v,oppen)=>['kanda','nya','alla','nord'].concat(oppen||!['alla','kanda','nya','nord'].includes(v)?['sv','fam','atti','gamla']:[]).map(k=>b(a+':'+k,PACK[k][0],tryckt(v===k))).join('');
 const steglista=l=>`<ol class="stegen">${l.map(([t,u])=>`<li><b>${t}</b><span>${u}</span></li>`).join('')}</ol>`;
 
@@ -914,9 +914,9 @@ const HAMTA=u=>new Promise((o,n)=>{const s=document.createElement('script');s.sr
 const LOKAL=location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('b');
 const SERVRAR=LOKAL?[LOKAL,LOKAL,LOKAL]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 const BORJAN=['ABCDEFGH','KLMNPRST','UVXY'],TECKEN='ABCDEFGHKLMNPRSTUVXYZ';
-const slump=s=>s[Math.floor(Math.random()*s.length)],nyKod=nr=>slump(BORJAN[nr])+Array.from(crypto.getRandomValues(new Uint32Array(7)),x=>TECKEN[x%TECKEN.length]).join('');
-/* Koden är åtta bokstäver. De fyra första pekar ut rummet på den öppna servern. Hela koden låser meddelandena, så att andra på servern varken kan läsa namn och svar eller skicka in något */
-const amne=(kod,d)=>`premiaret-yv8/${kod.slice(0,4)}/${d}`,HELKOD=/^[A-Z]{8}$/,visaKod=k=>k.slice(0,4)+' '+k.slice(4),text8=t=>new TextEncoder().encode(t);
+const slump=s=>s[Math.floor(Math.random()*s.length)],nyKod=nr=>slump(BORJAN[nr])+Array.from(crypto.getRandomValues(new Uint32Array(11)),x=>TECKEN[x%TECKEN.length]).join('');
+/* Koden är tolv bokstäver. De fyra första pekar ut rummet på den öppna servern. Hela koden låser meddelandena, så att andra på servern varken kan läsa namn och svar eller skicka in något */
+const amne=(kod,d)=>`premiaret-yv8/${kod.slice(0,4)}/${d}`,HELKOD=/^[A-Z]{12}$/,visaKod=k=>k.replace(/(.{4})(?=.)/g,'$1 '),text8=t=>new TextEncoder().encode(t);
 async function lasnyckel(kod){const c=crypto.subtle,r=await c.importKey('raw',text8(kod),'PBKDF2',false,['deriveKey']);return c.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:text8('premiararet '+kod.slice(0,4)),iterations:100000},r,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 const LANG=12;
 async function las_in(nyckel,a,m){const b=Uint8Array.from(atob(m),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,LANG),additionalData:text8(a)},nyckel,b.slice(LANG))))}
@@ -925,7 +925,7 @@ const servern=kod=>BORJAN.findIndex(b=>b.includes(kod[0]));
 const TIDER=[30,60,90];
 let H,M,kopp,tvHtml='',natfel='';
 /* Bygget skriver in versionen. Har mobilen en annan version än tv:n hämtar den sidan på nytt, en gång per version */
-const VER='051454be';
+const VER='11e0ae8b';
 function fornya(v){if(!v||v===VER)return;try{if(sessionStorage.getItem('premiaret-ver')===v)return;sessionStorage.setItem('premiaret-ver',v);const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}catch{}}
 
 async function anslut(nr,kod,pa){
@@ -1147,7 +1147,7 @@ async function tvStart(gammal){
   if(gammal&&['gissa','utmana','duell'].includes(H.fas)&&H.paus==null)H.till=Date.now()+Math.max(5000,H.till-(gammal.nar||0));
   if(gammal&&H.fas==='facit')H.facitNar=Date.now()-FACIT_MS;if(!PACK[H.pack])H.pack='alla';
   H.sp.forEach(p=>{p.sen=Date.now();p.m=p.m||[]});if(!NIVA[H.niva])H.niva='latt';H.sp.forEach(p=>{if(!Array.isArray(p.tagna))p.tagna=p.kort.slice(1)});if(!MAL.includes(H.mal))H.mal=10;H.spelade=H.spelade||0;H.film=H.film||1;ytVila=ytMiss=0;bioStart();
-  if(H.lage!=='tur')H.lage='alla';H.laddar=H.ror=Date.now();H.reklam=false;H.rull=0;H.tryck=0;H.byten=H.byten||0;if(['gissa','utmana','duell'].includes(H.fas))H.klipp='';if(H.fas==='ladda'&&!H.klipp)hKor();
+  if(H.lage!=='tur')H.lage='alla';H.laddar=H.ror=Date.now();H.reklam=false;H.rull=0;H.tryck=0;H.byten=H.byten||0;if(!klippPa()||['gissa','utmana','duell'].includes(H.fas))H.klipp='';if(H.fas==='ladda'&&!H.klipp)hKor();
   /* når tv:n inte YouTube efter en omladdning går spelet vidare med ledtrådar */
   if(H.klipp)setTimeout(()=>{if(ytKlar||!H.klipp)return;H.klipp='';if(H.fas==='ladda')hKor();hUt()},10000);
   let n=0,sist=-1;setInterval(()=>{const k=Math.ceil((H.till-Date.now())/1000);
@@ -1165,7 +1165,7 @@ function trappa(d,kvar){const svar=lyssnarNiva(d.niva);if(d.fas==='duell')return
   return{c:c?f.c:'',om:c||d.frys!=null?'':'Ledtråd om '+Math.max(1,Math.ceil((kvar-d.tid*700)/1000))+' s',m:[(u||del<.5)&&f.a?'Med '+f.a:'',d.niva==='latt'&&(u||del<.25)?'Regi: '+f.d:'']}}
 /* Filmklippen spelas i YouTubes egen spelare, i vanlig storlek och alltid synlig. Vi rör den aldrig: inget ligger ovanpå, reklamen får gå klart och går att klicka på, och ljudet är detsamma för reklamen som för filmen.
    YouTube skriver videons titel överst när ett klipp börjar. Därför tittar alla i mobilen tills titeln är borta. Då plingar tv:n och klockan startar */
-const NER_MS=3000,TITEL_MS=4500,SPARRAT='premiaret-sparrat';let yt,ytKlar=false,ytNu='',ytTid=0,ytSist=0,ytNar=0,ytBytt=false,ytMiss=0,ytStilla=0,ytVila=0,ytFri=-1,ytTryckt=0,bioPa=false,ytForbi=false;
+const NER_MS=3000,TITEL_MS=4500,SPARRAT='premiaret-sparrat';let yt,ytKlar=false,ytNu='',ytTid=0,ytSist=0,ytGar=0,ytNar=0,ytBytt=false,ytMiss=0,ytStilla=0,ytVila=0,ytFri=-1,ytTryckt=0,bioPa=false,ytForbi=false;
 /* YouTube laddas först när någon har sagt ja till filmklippen på den här skärmen */
 const KLIPPVAL='premiaret-klipp',klippVal=()=>las(KLIPPVAL,null),klippPa=()=>klippVal()==='ja';
 /* Klipp som inte går att spela här hoppas över i tolv timmar. Reklam är aldrig ett skäl att byta */
@@ -1175,7 +1175,7 @@ const klTid=k=>k[11]==='@'?k.slice(12).split('-').map(Number):[8,0];
 const klippTill=i=>{const l=klippPa()&&ytKlar&&H.r>ytVila?F[i].k.filter(v=>!ytFel[v]):[];return l.length?slump(l):''};
 /* Hela scener börjar på olika ställen, mitt i, så att det blir klurigare och inte likadant nästa gång. Trailrar och korta klipp har sin egen start i listan */
 function taKlipp(i){H.klipp=klippTill(i);H.fran=H.klipp&&H.klipp[11]!=='@'?8+Math.floor(Math.random()*19):0}
-function bioStart(){if(yt||bioPa||!klippPa())return;bioPa=true;setTimeout(()=>{if(!yt)bioPa=false},10000);self.onYouTubeIframeAPIReady=()=>{if(yt)return;const e=document.createElement('div');e.id='bio';e.innerHTML='<div id="yt"></div>';document.body.append(e);
+function bioStart(){if(yt||bioPa||!klippPa())return;bioPa=true;setTimeout(()=>{if(!yt)bioPa=false},10000);self.onYouTubeIframeAPIReady=()=>{if(yt||!klippPa())return;const e=document.createElement('div');e.id='bio';e.innerHTML='<div id="yt"></div>';document.body.append(e);
     yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,rel:0,playsinline:1,disablekb:1,fs:0,iv_load_policy:3,origin:location.origin},events:{onReady:()=>{ytKlar=true;if(H&&kopp)tvRita()},
       onError:()=>{if(!H||!H.klipp||!ytNu)return;if(H.fas==='ladda')bytKlipp();else H.klipp='';hUt()}}})};
   HAMTA('https://www.youtube.com/iframe_api').catch(()=>{bioPa=false})}
@@ -1193,18 +1193,18 @@ const bioHojd=()=>Math.max(H.sp.length>8?40:H.sp.length>6?46:fa()?52:56,27200/in
 function bioSynk(){const e=document.getElementById('bio');if(!e)return;const nu=Date.now(),[borjan,till]=klTid(H.klipp||''),fran=H.fran||borjan,pa=ytKlar&&!!H.klipp&&(['gissa','utmana','duell','facit'].includes(H.fas)||(H.fas==='ladda'&&nu-H.laddar>=NER_MS));
   if(H.fas!=='facit'||facitSteg()>3)ytForbi=false;const kl=pa?'pa'+(ytForbi?' slut':''):'';if(e.className!==kl)e.className=kl;if(!pa){if(ytNu){ytNu='';yt.stopVideo()}return}
   const hv=bioHojd()+'vh',bv=(bioHojd()*16/9).toFixed(2)+'vh';if(e.style.height!==hv){e.style.height=hv;e.style.width=bv}const c=app.querySelector('.scen.bio');if(c){c.style.height=hv;c.style.paddingLeft=(bioHojd()*16/9+3).toFixed(1)+'vh'}
-  if(ytNu!==H.r+H.klipp){ytNu=H.r+H.klipp;ytTid=ytSist=0;ytNar=H.ror=nu;ytBytt=false;ytTryckt=0;yt.setVolume(100);yt.loadVideoById({videoId:H.klipp.slice(0,11),startSeconds:fran});return}
+  if(ytNu!==H.r+H.klipp){ytNu=H.r+H.klipp;ytTid=ytSist=ytGar=0;ytNar=H.ror=nu;ytBytt=false;ytTryckt=0;yt.setVolume(100);yt.loadVideoById({videoId:H.klipp.slice(0,11),startSeconds:fran});return}
   const s=yt.getPlayerState(),t=yt.getCurrentTime()||0,hel=yt.getDuration()||0,ute=s===0||(s===1&&hel>20&&t>hel-(hel>95?25:hel>60?12:5)),slut=ute||(s===1&&till>0&&t>till);
   if(H.fas==='ladda'){
-    if(t!==ytSist){ytSist=t;H.ror=nu}
+    if(t!==ytSist){ytSist=t;H.ror=nu;ytGar++}else if(stilla()>2000)ytGar=0;
     if(H.rull&&s===2){H.rull=0;ytBytt=true;ytTid=0;yt.playVideo();hUt();return}
     if(H.rull){if(nu-H.rull>=TITEL_MS){ytMiss=0;ton([784,1175]);hKor();hUt()}return}
     if(s!==1)ytBytt=true;
-    /* tiden går fast klippet inte har börjat: det är reklam. Den får gå klart, vi säger bara till */
-    const rek=s===-1&&t>.5&&t<fran-1;if(rek!==!!H.reklam){H.reklam=rek;hUt()}
+    /* tiden går fast klippet inte har börjat: det är reklam, hur lång den än är. Den får gå klart, vi säger bara till och ber aldrig om ett tryck. Ett enda hopp i tiden är inte reklam, då väntar webbläsaren */
+    const rek=s===-1&&ytGar>2;if(rek!==!!H.reklam){H.reklam=rek;hUt()}
     if(s===2)yt.playVideo();
     /* framme på rätt ställe men orörlig: webbläsaren vill ha ett tryck innan den spelar ljud. Säger spelaren inte var klippet står kan det också vara segt nät. Då kommer knappen senare, och tiden är den vanliga tills någon trycker. Efter trycket får klippet ny tid, en gång per film */
-    const tr=s===1||s===3||rek?0:t>=fran-1&&nu-ytNar>3500?2:nu-ytNar>6000&&stilla()>6000?1:0;if(tr!==(H.tryck||0)){H.tryck=tr;if(!tr&&ytFri!==H.r){ytFri=H.r;H.laddar=nu-NER_MS;H.ror=nu}hUt()}
+    const tr=s===1||s===3||rek?0:t>=fran-1&&nu-ytNar>3500&&stilla()>1500?2:nu-ytNar>6000&&stilla()>6000?1:0;if(tr!==(H.tryck||0)){H.tryck=tr;if(!tr&&ytFri!==H.r){ytFri=H.r;H.laddar=nu-NER_MS;H.ror=nu}hUt()}
     if(s===1&&(ytBytt||nu-ytNar>3000)&&nu-ytNar>700&&ytTid>=fran-3&&t>ytTid&&t<fran+20){H.rull=nu;H.reklam=false;hUt()}
     ytTid=s===1?t:0;return}
   yt.setVolume(H.fas==='facit'?35:100);
@@ -1424,11 +1424,11 @@ const ut=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const svara=v=>{const f=fraga;fraga='';spara(KLIPPVAL,v);if(f==='val'){/* spelaren är redan hämtad: ladda om så att den försvinner */if(v==='nej'&&(yt||bioPa))return location.reload();bioStart();rita()}else starta(f)};
 A.tvja=()=>svara('ja');A.tvnej=()=>svara('nej');A.tvavbryt=()=>{fraga='';rita()};A.tvval=()=>{fraga='val';rita()};
 A.tv=()=>{if(klippVal())starta('tv');else{fraga='tv';rita();scrollTo(0,0)}};A.tvspela=()=>{ytTryckt=Date.now();yt&&yt.playVideo()};A.tvigen=()=>{if(klippVal())starta('igen');else{fraga='igen';rita()}};
-A.gamed=()=>{const k=(document.getElementById('kod')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');if(k.length===8){history.replaceState(null,'','#'+k);mStart(k)}else{natfel='Koden är åtta bokstäver och står på tv:n.';rita()}};
+A.gamed=()=>{const k=(document.getElementById('kod')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');if(k.length===12){history.replaceState(null,'','#'+k);mStart(k)}else{natfel='Koden är tolv bokstäver och står på tv:n.';rita()}};
 const natHtml=()=>{const g=las(TV,null),igang=g&&HELKOD.test(g.kod)&&Array.isArray(g.hog)&&Array.isArray(g.sp)&&g.sp.length&&Date.now()-g.nar<216e5,stor=innerWidth>1000?'class="stor" autofocus':'';return`${natfel?`<p role="alert"><b>${esc(natfel)}</b></p>`:''}
  <div class="val">${igang?b('tvigen','<b>Fortsätt spelet '+esc(visaKod(g.kod))+'</b><span>Samma spelare, ingen behöver skanna igen</span>',stor):''}
  ${b('tv',igang?'<b>Starta ett nytt spel</b><span>Ny kod, alla skannar igen</span>':'<b>Den här skärmen är tv:n</b><span>Tv eller dator som alla ser</span>',igang?'':stor)}
- <div class="gm"><label for="kod">Koden på tv:n</label><div class="nam"><input id="kod" maxlength="9" placeholder="ABCD EFGH" autocapitalize="characters" autocomplete="off">${b('gamed','Gå med')}</div></div>
+ <div class="gm"><label for="kod">Koden på tv:n</label><div class="nam"><input id="kod" maxlength="14" placeholder="ABCD EFGH IJKL" autocapitalize="characters" autocomplete="off">${b('gamed','Gå med')}</div></div>
  ${b('en','<b>Spela på en mobil</b><span>Mobilen går runt i soffan, ingen tv behövs</span>')}</div>
  <div class="rad liten tyst">${klippVal()?b('tvval',klippPa()?'Filmklipp är på':'Filmklipp är av'):''}<a class="lank" href="om.html">Villkor och integritet</a></div>`};
 A.en=()=>{S.en=true};A.ater=()=>{S.en=false};

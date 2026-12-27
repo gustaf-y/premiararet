@@ -692,9 +692,9 @@ main.tv {
 }
 .tv .kod {
   font-weight: 900;
-  font-size: 12vh;
-  line-height: 1.1;
-  letter-spacing: .04em;
+  font-size: 9vh;
+  line-height: 1.2;
+  letter-spacing: .02em;
   white-space: nowrap;
 }
 .tvnamn {
@@ -1902,7 +1902,7 @@ var _a, _b, _c, _d, _e, _f;
       if (!yt) bioPa = false;
     }, 1e4);
     self.onYouTubeIframeAPIReady = () => {
-      if (yt) return;
+      if (yt || !klippPa()) return;
       const e = document.createElement("div");
       e.id = "bio";
       e.innerHTML = '<div id="yt"></div>';
@@ -1974,7 +1974,7 @@ var _a, _b, _c, _d, _e, _f;
     }
     if (ytNu !== H.r + H.klipp) {
       ytNu = H.r + H.klipp;
-      ytTid = ytSist = 0;
+      ytTid = ytSist = ytGar = 0;
       ytNar = H.ror = nu;
       ytBytt = false;
       ytTryckt = 0;
@@ -1987,7 +1987,8 @@ var _a, _b, _c, _d, _e, _f;
       if (t !== ytSist) {
         ytSist = t;
         H.ror = nu;
-      }
+        ytGar++;
+      } else if (stilla() > 2e3) ytGar = 0;
       if (H.rull && s === 2) {
         H.rull = 0;
         ytBytt = true;
@@ -2006,13 +2007,13 @@ var _a, _b, _c, _d, _e, _f;
         return;
       }
       if (s !== 1) ytBytt = true;
-      const rek = s === -1 && t > 0.5 && t < fran - 1;
+      const rek = s === -1 && ytGar > 2;
       if (rek !== !!H.reklam) {
         H.reklam = rek;
         hUt2();
       }
       if (s === 2) yt.playVideo();
-      const tr = s === 1 || s === 3 || rek ? 0 : t >= fran - 1 && nu - ytNar > 3500 ? 2 : nu - ytNar > 6e3 && stilla() > 6e3 ? 1 : 0;
+      const tr = s === 1 || s === 3 || rek ? 0 : t >= fran - 1 && nu - ytNar > 3500 && stilla() > 1500 ? 2 : nu - ytNar > 6e3 && stilla() > 6e3 ? 1 : 0;
       if (tr !== (H.tryck || 0)) {
         H.tryck = tr;
         if (!tr && ytFri !== H.r) {
@@ -3273,7 +3274,7 @@ var _a, _b, _c, _d, _e, _f;
   const duk = (h) => `<div class="scen"><div class="duk">${h}</div></div>`;
   const fot = (h) => `<div class="fot">${h}</div>`;
   const avsl = () => `<div class="rad liten tyst">${b("sluta", sluta ? "Tryck igen för att avsluta spelet" : "Avsluta spelet")}</div>`;
-  const nivaval = (a, v, en) => `<div class="rad jamn">${Object.keys(NIVA).filter((k) => !en || k !== "proffs").map((k) => b(a + ":" + k, NIVA[k][0], tryckt(v === k))).join("")}</div><p class="om">${en ? NIVA[v][1] : NIVA[v][1]}.</p>`;
+  const nivaval = (a, v, en) => `<div class="rad jamn">${Object.keys(NIVA).filter((k) => !en || k !== "proffs").map((k) => b(a + ":" + k, NIVA[k][0], tryckt(v === k))).join("")}</div><p class="om">${NIVA[v][1]}.</p>`;
   const packval = (a, v, oppen) => ["kanda", "nya", "alla", "nord"].concat(oppen || !["alla", "kanda", "nya", "nord"].includes(v) ? ["sv", "fam", "atti", "gamla"] : []).map((k) => b(a + ":" + k, PACK[k][0], tryckt(v === k))).join("");
   const steglista = (l) => `<ol class="stegen">${l.map(([t, u]) => `<li><b>${t}</b><span>${u}</span></li>`).join("")}</ol>`;
   const enHtml = () => (NAT ? b("ater", "Tillbaka", 'class="liten"') : "") + `<label>Vilka spelar?</label>${S.namn.map((n, i) => `<div class="nam"><input id="n${i}" data-n="${i}" maxlength="16" aria-label="Namn ${i + 1}" value="${esc(n)}">${S.namn.length > 1 ? b("bort:" + i, "Ta bort") : ""}</div>`).join("")}
@@ -3313,8 +3314,8 @@ var _a, _b, _c, _d, _e, _f;
   const LOKAL = location.hostname === "127.0.0.1" && new URLSearchParams(location.search).get("b");
   const SERVRAR = LOKAL ? [LOKAL, LOKAL, LOKAL] : ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://mqtt.eclipseprojects.io:443/mqtt"];
   const BORJAN = ["ABCDEFGH", "KLMNPRST", "UVXY"], TECKEN = "ABCDEFGHKLMNPRSTUVXYZ";
-  const slump = (s) => s[Math.floor(Math.random() * s.length)], nyKod = (nr) => slump(BORJAN[nr]) + Array.from(crypto.getRandomValues(new Uint32Array(7)), (x) => TECKEN[x % TECKEN.length]).join("");
-  const amne = (kod, d) => `premiaret-yv8/${kod.slice(0, 4)}/${d}`, HELKOD = /^[A-Z]{8}$/, visaKod = (k) => k.slice(0, 4) + " " + k.slice(4), text8 = (t) => new TextEncoder().encode(t);
+  const slump = (s) => s[Math.floor(Math.random() * s.length)], nyKod = (nr) => slump(BORJAN[nr]) + Array.from(crypto.getRandomValues(new Uint32Array(11)), (x) => TECKEN[x % TECKEN.length]).join("");
+  const amne = (kod, d) => `premiaret-yv8/${kod.slice(0, 4)}/${d}`, HELKOD = /^[A-Z]{12}$/, visaKod = (k) => k.replace(/(.{4})(?=.)/g, "$1 "), text8 = (t) => new TextEncoder().encode(t);
   async function lasnyckel(kod) {
     const c = crypto.subtle, r = await c.importKey("raw", text8(kod), "PBKDF2", false, ["deriveKey"]);
     return c.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: text8("premiararet " + kod.slice(0, 4)), iterations: 1e5 }, r, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
@@ -3333,7 +3334,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "051454be";
+  const VER = "11e0ae8b";
   async function anslut(nr, kod, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     const nyckel = await lasnyckel(kod);
@@ -3526,7 +3527,7 @@ var _a, _b, _c, _d, _e, _f;
     H.rull = 0;
     H.tryck = 0;
     H.byten = H.byten || 0;
-    if (["gissa", "utmana", "duell"].includes(H.fas)) H.klipp = "";
+    if (!klippPa() || ["gissa", "utmana", "duell"].includes(H.fas)) H.klipp = "";
     if (H.fas === "ladda" && !H.klipp) hKor2();
     if (H.klipp) setTimeout(() => {
       if (ytKlar || !H.klipp) return;
@@ -3560,7 +3561,7 @@ var _a, _b, _c, _d, _e, _f;
   const LYSSNA_MS = 15e3, lyssnarNiva = (n) => n === "svar" || n === "proffs";
   let uppNar = -1;
   const NER_MS = 3e3, TITEL_MS = 4500, SPARRAT = "premiaret-sparrat";
-  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytSist = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, ytFri = -1, ytTryckt = 0, bioPa = false, ytForbi = false;
+  let yt, ytKlar = false, ytNu = "", ytTid = 0, ytSist = 0, ytGar = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, ytFri = -1, ytTryckt = 0, bioPa = false, ytForbi = false;
   const KLIPPVAL = "premiaret-klipp", klippVal = () => las(KLIPPVAL, null), klippPa = () => klippVal() === "ja";
   const ytFel = Object.assign({}, las(SPARRAT, {}));
   Object.keys(ytFel).forEach((k) => {
@@ -3981,11 +3982,11 @@ var _a, _b, _c, _d, _e, _f;
   A.gamed = () => {
     var _a2;
     const k = (((_a2 = document.getElementById("kod")) == null ? void 0 : _a2.value) || "").toUpperCase().replace(/[^A-Z]/g, "");
-    if (k.length === 8) {
+    if (k.length === 12) {
       history.replaceState(null, "", "#" + k);
       mStart(k);
     } else {
-      natfel = "Koden är åtta bokstäver och står på tv:n.";
+      natfel = "Koden är tolv bokstäver och står på tv:n.";
       rita2();
     }
   };
@@ -3994,7 +3995,7 @@ var _a, _b, _c, _d, _e, _f;
     return `${natfel ? `<p role="alert"><b>${esc(natfel)}</b></p>` : ""}
  <div class="val">${igang ? b("tvigen", "<b>Fortsätt spelet " + esc(visaKod(g.kod)) + "</b><span>Samma spelare, ingen behöver skanna igen</span>", stor) : ""}
  ${b("tv", igang ? "<b>Starta ett nytt spel</b><span>Ny kod, alla skannar igen</span>" : "<b>Den här skärmen är tv:n</b><span>Tv eller dator som alla ser</span>", igang ? "" : stor)}
- <div class="gm"><label for="kod">Koden på tv:n</label><div class="nam"><input id="kod" maxlength="9" placeholder="ABCD EFGH" autocapitalize="characters" autocomplete="off">${b("gamed", "Gå med")}</div></div>
+ <div class="gm"><label for="kod">Koden på tv:n</label><div class="nam"><input id="kod" maxlength="14" placeholder="ABCD EFGH IJKL" autocapitalize="characters" autocomplete="off">${b("gamed", "Gå med")}</div></div>
  ${b("en", "<b>Spela på en mobil</b><span>Mobilen går runt i soffan, ingen tv behövs</span>")}</div>
  <div class="rad liten tyst">${klippVal() ? b("tvval", klippPa() ? "Filmklipp är på" : "Filmklipp är av") : ""}<a class="lank" href="om.html">Villkor och integritet</a></div>`;
   };

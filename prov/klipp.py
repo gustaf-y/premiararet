@@ -72,7 +72,7 @@ with sync_playwright() as p:
     E("__prov.F.forEach(f=>f.k.slice(0,1).forEach(v=>__yt.sparr[v.slice(0,11)]=1))");nasta();fas('gissa',30000);i=E('__prov.H.klipp');assert i=='' or not E(f"__yt.sparr['{i[:11]}']"),i;assert E("(h=>new Set(h).size===h.length)(__prov.H.hog.concat(__prov.H.kast,__prov.H.nu))"),'ingen film dubbleras'
     # reklam får alltid gå klart, även en lång: samma klipp, full storlek, fullt ljud, ingen klocka, och mobilen kan inte hoppa över den
     E("__yt.sparr={};__prov.fel();__yt.allreklam=true;__yt.adtid=24000");nasta();fas('ladda');k=E('__prov.H.klipp');n=E('__yt.logg.length');A.wait_for_selector('text=Först lite reklam',timeout=9000);assert 'reklam' in tv.inner_text('#tvhjalp') and tv.is_hidden('#tvspela');synlig();tv.screenshot(path='f12.png');A.screenshot(path='f13.png')
-    tv.wait_for_timeout(9000);assert not A.query_selector('#mutan');A.evaluate("__prov.anslut(__prov.M.kod).then(c=>c.skicka('m',{id:__prov.M.id,a:'utan',r:__prov.M.d.r}))");tv.wait_for_timeout(11000);assert E('__prov.H.fas')=='ladda' and E('__prov.H.klipp')==k and E('__yt.vol')==100;synlig()
+    tv.wait_for_timeout(9000);assert not A.query_selector('#mutan');A.evaluate("__prov.anslut(__prov.M.kod).then(c=>c.skicka('m',{id:__prov.M.id,a:'utan',r:__prov.M.d.r}))");tv.wait_for_timeout(11000);assert tv.is_hidden('#tvspela') and 'reklam' in tv.inner_text('#tvhjalp') and 'reklam' in A.inner_text('#app') and not E('__prov.H.tryck'),'inget tryck får begäras under en lång reklam';assert E('__prov.H.fas')=='ladda' and E('__prov.H.klipp')==k and E('__yt.vol')==100;synlig()
     fas('gissa',20000);assert E('__prov.H.klipp')==k and E('__prov.H.byten')==0 and not E('__prov.H.reklam') and E("__yt.logg.slice(-1)[0]")==k[:11];E("__yt.allreklam=false")
     # tv:n laddas om mitt i: titeln får inte visas igen, men nästa film har klipp
     nasta();fas('gissa');assert E('__prov.H.klipp');tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()&&__prov.H');tv.wait_for_timeout(900);assert E('__prov.H.klipp')=='' and not syns() and E('__prov.H.fas')=='gissa';nasta();fas('gissa');assert E('__prov.H.klipp')
@@ -111,6 +111,6 @@ with sync_playwright() as p:
     n.reload();n.wait_for_timeout(400);assert not yt and 'Filmklipp är av' in n.inner_text('#app');n.screenshot(path='f15.png');n.click('#tvval');n.click('#tvja');n.wait_for_selector('text=Filmklipp är på');n.wait_for_timeout(500);assert yt
     # allt som skickas är låst med koden: varken namn eller läge går att läsa på servern
     r=n.evaluate("(k)=>new Promise(o=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>c.subscribe('premiaret-yv8/#'));let ut=[];c.on('message',(a,m)=>{ut.push([a,m.toString()]);if(ut.length>3){c.end(true);o(ut)}})})",0) if n.evaluate('!!window.mqtt') else tv.evaluate("()=>new Promise(o=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>c.subscribe('premiaret-yv8/#'));let ut=[];c.on('message',(a,m)=>{ut.push([a,m.toString()]);if(ut.length>3){c.end(true);o(ut)}})})")
-    assert all('Ada' not in m and '{' not in m and kod[4:] not in a+m for a,m in r) and any(kod[:4] in a for a,m in r),r
+    assert all('Ada' not in m and '{' not in m and kod[4:] not in a+m and kod[4:8] not in a+m for a,m in r) and any(kod[:4] in a for a,m in r),r
     assert not err,err
     print('KLIPPEN OK, sidfel:',err);b.close()
