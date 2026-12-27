@@ -12,7 +12,7 @@ addEventListener('message',e=>{const d=e.data;if(d.a==='vol'){vol=d.v/100;l.volu
 with sync_playwright() as p:
     def ny(sen):
         # sen: spelaren blir klar först så här många millisekunder efter att sidan hämtat den
-        b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--autoplay-policy=document-user-activation-required','--site-per-process']);c=b.new_context(viewport={'width':1280,'height':720});0;c.route('**/iframe_api',lambda r:r.fulfill(body='window.__sen=%d;'%sen+API,content_type='text/javascript'));c.route('**/ruta.html',lambda r:r.fulfill(body=RUTA,content_type='text/html'));g=c.new_page();s=c.new_cdp_session(g)
+        b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--autoplay-policy=document-user-activation-required','--site-per-process']);c=b.new_context(viewport={'width':1280,'height':720});c.route('**/iframe_api',lambda r:r.fulfill(body='window.__sen=%d;'%sen+API,content_type='text/javascript'));c.route('**/ruta.html',lambda r:r.fulfill(body=RUTA,content_type='text/html'));g=c.new_page();s=c.new_cdp_session(g)
         def E(x):
             r=s.send('Runtime.evaluate',{'expression':x,'returnByValue':True,'userGesture':False});assert 'exceptionDetails' not in r,r;return r['result'].get('value')
         def vanta(x,t=20):
@@ -24,7 +24,7 @@ with sync_playwright() as p:
         return b,g,E,vanta
     def lobby(b,g,E,vanta,vila):
         g.goto(U);vanta("document.getElementById('tv')");time.sleep(vila);r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tv').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("document.getElementById('tvja')");assert not E("!!window.YT||!!document.querySelector('script[src*=youtube]')"),'YouTube får inte laddas före svaret';r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tvja').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H&&document.querySelector('.kod')")
-        c=b.new_context(viewport={'width':390,'height':664});0;m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');m.wait_for_selector('#mstart');return m
+        c=b.new_context(viewport={'width':390,'height':664});m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');m.wait_for_selector('#mstart');return m
     # ett vanligt klick räcker, både när spelaren hunnit laddas före klicket och när den inte har det
     for sen,vila in((0,1.5),(0,0),(1500,0)):
         b,g,E,vanta=ny(sen);m=lobby(b,g,E,vanta,vila);vanta('!!document.fullscreenElement',6);time.sleep(1.5);E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");m.click('#mstart')
@@ -34,7 +34,7 @@ with sync_playwright() as p:
         b.close()
     # utan klick får sidan inte spela: då kommer knappen, och den räcker för resten av spelet
     b,g,E,vanta=ny(0);g.goto(U);vanta("document.getElementById('tv')");E("document.getElementById('tv').click();document.getElementById('tvja').click();0");vanta("document.querySelector('.kod')")
-    c=b.new_context(viewport={'width':390,'height':664});0;m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");m.click('#mstart')
+    c=b.new_context(viewport={'width':390,'height':664});m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");m.click('#mstart')
     vanta('__prov.H.tryck',12);m.wait_for_selector('text=Tryck på Starta klippet på tv:n');r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tvspela').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H.fas==='gissa'&&__prov.H.klipp",12)
     E('__prov.H.till=0;0');vanta("__prov.H.fas==='facit'");time.sleep(6);m.click('#mnasta');vanta("__prov.H.r===2&&__prov.H.fas==='gissa'&&__prov.H.klipp",12);assert not E('__prov.H.tryck');b.close()
     print('LJUDET OK')
