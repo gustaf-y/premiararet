@@ -65,7 +65,7 @@ with sync_playwright() as p:
             elif f=='facit':
                 for x in H['handelser']: sett.add(' '.join(w for w in x.split() if w in('utmanade','Oavgjort')))
                 if H['handelser'] or rundor==4: tv.screenshot(path='d-'+lage+'.png');T[0].screenshot(path='m2-'+lage+'.png')
-                r0=H['r'];T[2].wait_for_selector('#mnasta');(tv.wait_for_function("Date.now()-__prov.H.facitNar>1700"),T[2].click('#mnasta'));T[4].evaluate("document.getElementById('mnasta')?.click()");tv.wait_for_timeout(250);assert tv.evaluate('__prov.H.r')<=r0+1
+                r0=H['r'];T[2].wait_for_selector('#mnasta');(tv.wait_for_function("Date.now()-__prov.H.facitNar>3900"),T[2].click('#mnasta'));T[4].evaluate("document.getElementById('mnasta')?.click()");tv.wait_for_timeout(250);assert tv.evaluate('__prov.H.r')<=r0+1
         assert H['spelade']-H['extra']==10 and H['film']==rundor,(H['spelade'],H['extra'],rundor)
         tv.screenshot(path='e-'+lage+'.png');T[0].screenshot(path='m3-'+lage+'.png');print(lage,'rundor',rundor,[(q['n'],len(q['kort']),len(q['tagna']),q['st']) for q in H['sp']])
         T[0].click('#migen');T[0].wait_for_selector('#mstart')

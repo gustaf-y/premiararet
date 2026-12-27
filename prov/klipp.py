@@ -47,7 +47,7 @@ with sync_playwright() as p:
     assert r[0]['ti'] and not r[0]['re'] and r[0]['tog'] and len(S[0]['kort'])==6,S[0]
     assert r[1]['ok'] and r[1]['re'] and not r[1]['ti'] and r[1]['tog'] and len(S[1]['kort'])==6 and r[2]['ok'] and not r[2]['tog'] and len(S[2]['kort'])==5,r
     C.wait_for_selector('text=Rätt plats, men du behövde namnet eller regissören också.')
-    A.wait_for_selector('text=Du tog filmen');assert A.inner_text('.delar .matt')=='Regissör' and B.inner_text('.delar .matt')=='Namn' and not C.query_selector('.delar .matt'),'det som inte behövdes är varken rätt eller fel';A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(2300);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
+    A.wait_for_selector('text=Du tog filmen');assert A.inner_text('.delar .matt')=='Regissör' and B.inner_text('.delar .matt')=='Namn' and not C.query_selector('.delar .matt'),'det som inte behövdes är varken rätt eller fel';A.wait_for_selector('text=Du har 1 film, plats 1 av 3.');tv.wait_for_timeout(700);assert E('__yt.vol')==35;synlig();tv.screenshot(path='f6.png');A.screenshot(path='f7.png')
     E('__yt.spol(139)');tv.wait_for_timeout(600);assert E('__yt.seek')==1,'klippet börjar om under facit'
     A.click('#mnasta');fas('ladda');tv.wait_for_timeout(300);assert not syns() and E('__yt.logg.slice(-1)[0]')=='stopp','gamla klippet ska bort';fas('gissa')
     # svår: inga ledtrådar så länge klippet går, och både namnet och regissören måste vara rätt
@@ -67,6 +67,8 @@ with sync_playwright() as p:
     nasta();fas('gissa');n=E('__yt.seek');E('__yt.spol(139)');tv.wait_for_function("__prov.H.klipp===''");assert E('__yt.seek')==n and not syns() and E('__prov.H.fas')=='gissa'
     # klipp med start och slut: börjar på rätt ställe och bryts före titeln
     E("__prov.F.forEach(f=>{if(f.k.length)f.k=[f.k[0].slice(0,11)+'@26-62']})");nasta();fas('gissa');assert E('__yt.start')==26 and E('__prov.H.klipp').endswith('@26-62');E('__yt.spol(61)');tv.wait_for_timeout(400);assert E('__prov.H.klipp');tv.wait_for_function("__prov.H.klipp===''");assert not syns() and E('__prov.H.fas')=='gissa'
+    # når klippet sitt slut i facit innan titeln är framme släcks bilden, för titeln eller året kan komma efter
+    nasta();fas('gissa');tv.wait_for_timeout(400);assert syns();E('__yt.spol(60.6);__prov.H.till=0;0');fas('facit');tv.wait_for_timeout(300);assert syns();tv.wait_for_timeout(1500);assert not syns() and tv.inner_text('#tvtitel')=='Så svarade ni' and E('__prov.yt().getCurrentTime()')>62;tv.wait_for_function("Date.now()-__prov.H.facitNar>4300");assert syns() and tv.inner_text('#tvtitel')==E('__prov.F[__prov.H.nu].t')
     tv.reload();tv.click('#tvigen');tv.wait_for_function('__prov.yt()&&__prov.H')
     # reklam och spärrade klipp byts direkt, utan att klockan startar
     E("__prov.F.forEach(f=>f.k.slice(0,1).forEach(v=>__yt.reklam[v.slice(0,11)]=1))");nasta();fas('gissa',30000);i=E('__prov.H.klipp');assert i=='' or not E(f"__yt.reklam['{i[:11]}']"),i;assert E("(h=>new Set(h).size===h.length)(__prov.H.hog.concat(__prov.H.kast,__prov.H.nu))"),'ingen film dubbleras'

@@ -18,7 +18,7 @@ with sync_playwright() as p:
         g.wait_for_selector('#svep')
         while g.query_selector('#svep'):g.click('#mfore' if f['y']<=int(g.inner_text('#svep .ar')) else '#mefter');g.wait_for_timeout(300)
     def vidare():
-        r=E('__prov.H.r');tv.wait_for_function("Date.now()-__prov.H.facitNar>1700");B.click('#mnasta');tv.wait_for_function('r=>__prov.H.r>r',arg=r);fas('gissa')
+        r=E('__prov.H.r');tv.wait_for_function("Date.now()-__prov.H.facitNar>3900");B.click('#mnasta');tv.wait_for_function('r=>__prov.H.r>r',arg=r);fas('gissa')
     # skärmen hålls vaken även efter en omladdning, från första trycket
     A.reload();A.wait_for_selector('#mstart');assert A.evaluate('__vak')==0;A.click('#mmal-5');A.wait_for_timeout(200);assert A.evaluate('__vak')==1
     A.click('#mstart');fas('gissa')
@@ -45,9 +45,9 @@ with sync_playwright() as p:
     # En i taget: lika många turer var, så oavgjort är delad seger och ingen får en film extra
     E("__prov.H.fas='slut';0");A.reload();A.wait_for_selector('#migen');A.click('#migen');A.wait_for_selector('#mstart');A.click('#mlage-tur');A.click('#mniva-latt');A.wait_for_selector('#mniva-latt[aria-pressed=true]');A.click('#mstart')
     for v in range(6):
-        fas('gissa');r=E('__prov.H.r');E("(()=>{const H=__prov.H,F=__prov.F,p=H.sp.find(p=>p.id===H.akt),y=F[H.nu].y;let g=0;while(g<p.kort.length&&F[p.kort[g]].y<=y)g++;p.svar.g=g;p.svar.klar=true})();0");fas('utmana');E('__prov.H.till=0;0');fas('facit');tv.wait_for_function("Date.now()-__prov.H.facitNar>1700");A.wait_for_selector('#mnasta')
+        fas('gissa');r=E('__prov.H.r');E("(()=>{const H=__prov.H,F=__prov.F,p=H.sp.find(p=>p.id===H.akt),y=F[H.nu].y;let g=0;while(g<p.kort.length&&F[p.kort[g]].y<=y)g++;p.svar.g=g;p.svar.klar=true})();0");fas('utmana');E('__prov.H.till=0;0');fas('facit');tv.wait_for_function("Date.now()-__prov.H.facitNar>3900");A.wait_for_selector('#mnasta')
         if v==0: # den som hade turen går vid facit: de andra ser ingen rubrik utan namn
-            i=E('__prov.H.akt');E("(()=>{const H=__prov.H;window.__spar=H.sp.find(p=>p.id===H.akt);H.sp=H.sp.filter(p=>p!==__spar)})();0");g=B if E("__spar.n")=='Ada' else A;tv.wait_for_timeout(4500);assert g.inner_text('.plus').strip()=='',g.inner_text('.plus');E("__prov.H.sp.splice(__prov.H.tur,0,__spar);0")
+            i=E('__prov.H.akt');E("(()=>{const H=__prov.H;window.__spar=H.sp.find(p=>p.id===H.akt);H.sp=H.sp.filter(p=>p!==__spar)})();0");g=B if E("__spar.n")=='Ada' else A;tv.wait_for_timeout(4500);assert g.inner_text('.plus').strip()=='',g.inner_text('.plus');E("__spar.sen=Date.now()+1e6;__prov.H.sp.splice(__prov.H.tur,0,__spar);0")
         A.click('#mnasta')
     fas('slut');assert E('__prov.H.sp.map(p=>p.tagna.length)')==[3,3] and 'Delad seger' in tv.inner_text('.duk'),E('__prov.H.sp.map(p=>p.tagna.length)')
     # slutskärmen med många spelare där alla delar på allt: inget hamnar utanför eller ovanpå annat

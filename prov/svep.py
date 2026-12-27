@@ -57,12 +57,12 @@ with sync_playwright() as p:
             z=q['res'];assert z['tog']==(z['ok'] and z['ti'] and z['re']) and len(q['tagna'])==p0+z['tog'] and len(q['kort'])==7+len(q['tagna']),(rond,p0,q)
         assert S[0]['res']['tog'] and S[1]['res']['tog']==(rond!=3) and not S[2]['res']['tog'];C.wait_for_selector('text=Rätt plats, men du behövde namnet och regissören också.');A.wait_for_selector('text=Du tog filmen')
         assert rond==3 or S[1]['res']['re'],('regissören i fritext',f,S[1]['svar'])
-        A.wait_for_timeout(2300)
+        A.wait_for_timeout(4200)
         if rond in(1,3):
             A.click('#mvill');B.click('#mvill');A.wait_for_selector('#mvill[aria-pressed=true]');A.screenshot(path='s5.png');tv.screenshot(path='s6.png')
         if rond==0:
             assert 'Nästa film om' in tv.inner_text('#tvnasta');A.click('#mvanta');tv.wait_for_function('__prov.H.vanta');C.click('#mnasta')
-        elif rond==1:E('__prov.H.facitNar-=9500')
+        elif rond==1:E('__prov.H.facitNar-=11500')
         elif rond<4:C.click('#mnasta')
         nr+=1
     assert 'Resultatet om' in tv.inner_text('#tvnasta');A.wait_for_selector('text=Visa resultatet');A.click('#mnasta');fas('slut');S=E('__prov.H.sp');assert max(S,key=lambda q:len(q['tagna']))['n'] in tv.inner_text('.duk') and len(A.query_selector_all('.tabell li'))==3;A.wait_for_selector('.vlista');assert '2 vill se' in A.inner_text('.vlista') and 'Till nästa filmkväll' in tv.inner_text('#app') and 'Kvällens ställning' in tv.inner_text('#app');tv.wait_for_timeout(1500);tv.screenshot(path='s7.png');A.screenshot(path='s8.png')

@@ -31,7 +31,7 @@ with sync_playwright() as p:
     assert E('__prov.H.klipp') and E("getComputedStyle(document.querySelector('#bio')).visibility")=='visible' and E('__prov.H.till-Date.now()')>18000;tv.wait_for_timeout(400);tv.screenshot(path='d2.png')
     A.wait_for_selector('text=Båda har rätt. Exakt vilket år kom den?');A.wait_for_selector('text=Skriv ett årtal med fyra siffror.');A.click('#mklar');assert not A.evaluate('__prov.M.last');A.screenshot(path='d3.png');ar(A,f['y']-3);A.wait_for_selector('text=Väntar på Bo');assert str(f['y']-3) in A.inner_text('.duk');tv.wait_for_selector('.tvsp em:text-is("Klar")')
     ar(B,f['y']+2);fas('facit');S=E('__prov.H.sp');assert [q['res']['tog'] for q in S]==[False,True] and tal()==[0,1] and [q['res']['fel'] for q in S]==[3,2],S
-    tv.wait_for_timeout(2000);x=tv.inner_text('#app');assert 'Bo vinner duellen, 2 år fel' in x and 'Bo tar ledningen, 1 mot 0' in x and str(f['y']-3) in x,x;tv.screenshot(path='d4.png');A.wait_for_selector(f"text=Rätt svar, men i duellen skrev du {f['y']-3}, 3 år fel.");A.screenshot(path='d5.png');B.wait_for_selector('text=Du tog filmen');B.screenshot(path='d6.png');vidare()
+    tv.wait_for_timeout(4200);x=tv.inner_text('#app');assert 'Bo vinner duellen, 2 år fel' in x and 'Bo tar ledningen, 1 mot 0' in x and str(f['y']-3) in x,x;tv.screenshot(path='d4.png');A.wait_for_selector(f"text=Rätt svar, men i duellen skrev du {f['y']-3}, 3 år fel.");A.screenshot(path='d5.png');B.wait_for_selector('text=Du tog filmen');B.screenshot(path='d6.png');vidare()
     # 2 bara en har rätt: ingen duell
     gissa(True,False);fas('facit');assert tal()==[1,1] and 'Ada kvitterar, 1 mot 1' in E("__prov.H.handelser.join()");vidare()
     # 3 lika nära: båda får den. Mobilen laddas om mitt i duellen och har kvar årtalet
