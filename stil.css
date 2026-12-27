@@ -93,3 +93,4 @@ h1.steg.duell{color:var(--gul);font-size:44px}
 
 a{color:inherit;text-underline-offset:3px}.tyst>.lank{flex:0 1 auto;color:var(--dov);font-weight:600;padding:10px 16px;min-height:44px}
 #mled.titta{color:var(--gul);font-size:26px;font-weight:800;line-height:1.1}
+@media (max-aspect-ratio:17/10){.tv .kod{font-size:4vw}}

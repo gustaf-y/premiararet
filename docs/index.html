@@ -1247,6 +1247,11 @@ a {
   font-weight: 800;
   line-height: 1.1;
 }
+@media (max-aspect-ratio:17/10) {
+  .tv .kod {
+    font-size: 4vw;
+  }
+}
 </style><script>(function(){try{var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';d.appendChild(document.createElement('i'));d.appendChild(document.createElement('i'));document.documentElement.appendChild(d);if(d.scrollHeight!==1)document.documentElement.className='nogap';d.parentNode.removeChild(d)}catch(e){}})()</script><style>.nogap main.tv>*{margin-bottom:2vh}.nogap .rad>*,.nogap .tvnamn>*,.nogap .st>*,.nogap .nam>*{margin:0 8px 8px 0}.nogap .mtopp>*,.nogap .kort>*{margin-right:12px}.nogap .ruta>*{margin-right:.3vw}</style></head><body><main id="app"></main>
 <script>
 var _a, _b, _c, _d, _e, _f;
@@ -3334,7 +3339,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "11e0ae8b";
+  const VER = "0ab72856";
   async function anslut(nr, kod, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     const nyckel = await lasnyckel(kod);

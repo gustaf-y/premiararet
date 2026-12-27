@@ -99,6 +99,7 @@ h1.steg.duell{color:var(--gul);font-size:44px}
 
 a{color:inherit;text-underline-offset:3px}.tyst>.lank{flex:0 1 auto;color:var(--dov);font-weight:600;padding:10px 16px;min-height:44px}
 #mled.titta{color:var(--gul);font-size:26px;font-weight:800;line-height:1.1}
+@media (max-aspect-ratio:17/10){.tv .kod{font-size:4vw}}
 </style></head><body><main id="app"></main>
 <script>
 {
@@ -925,7 +926,7 @@ const servern=kod=>BORJAN.findIndex(b=>b.includes(kod[0]));
 const TIDER=[30,60,90];
 let H,M,kopp,tvHtml='',natfel='';
 /* Bygget skriver in versionen. Har mobilen en annan version än tv:n hämtar den sidan på nytt, en gång per version */
-const VER='11e0ae8b';
+const VER='0ab72856';
 function fornya(v){if(!v||v===VER)return;try{if(sessionStorage.getItem('premiaret-ver')===v)return;sessionStorage.setItem('premiaret-ver',v);const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}catch{}}
 
 async function anslut(nr,kod,pa){
