@@ -113,6 +113,6 @@ with sync_playwright() as p:
     # läser tills det egna rummet har varit med, högst tio sekunder. Andra rum från samma prov kan komma först
     las="(k)=>new Promise(o=>{const c=mqtt.connect('ws://127.0.0.1:8899'),ut=[],klar=()=>{clearTimeout(t);c.end(true);o(ut)},t=setTimeout(klar,10000);c.on('connect',()=>c.subscribe('premiaret-yv8/#'));c.on('message',(a,m)=>{ut.push([a,m.toString()]);if(ut.length>3&&ut.some(x=>x[0].includes(k)))klar()})})"
     r=(n if n.evaluate('!!window.mqtt') else tv).evaluate(las,kod[:4])
-    assert all('Ada' not in m and '{' not in m and kod[4:] not in a+m and kod[4:8] not in a+m for a,m in r) and any(kod[:4] in a for a,m in r),r
+    assert all('Ada' not in m and '{' not in m and kod[4:] not in a+m and kod[4:8] not in a+m for a,m in r) and any(kod[:4] in a for a,m in r) and len(r)>3,r
     assert not err,err
     print('KLIPPEN OK, sidfel:',err);b.close()
