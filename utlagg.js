@@ -10,6 +10,6 @@ fs.writeFileSync('docs/index.html',h);
 fs.writeFileSync('docs/mqtt.min.js','self.globalThis=self.globalThis||self;'+js(fs.readFileSync('node_modules/mqtt/dist/mqtt.min.js','utf8'),1));
 fs.writeFileSync('docs/qrcode.js',js(fs.readFileSync('node_modules/qrcode-generator/qrcode.js','utf8'),1));
 const kvar=fs.readdirSync('docs').map(f=>[f,(fs.readFileSync('docs/'+f,'utf8').match(/\?\.[a-zA-Z_$([]|[^?]\?\?[^?]/g)||[]).slice(0,3)]);console.log(JSON.stringify(kvar));
-fs.writeFileSync('docs/.nojekyll','');
+fs.writeFileSync('docs/.nojekyll','');fs.copyFileSync('om.html','docs/om.html');
 const lic=p=>{const d='node_modules/'+p,f=fs.readdirSync(d).find(x=>/^licen[sc]e/i.test(x));return p+' '+require('./'+d+'/package.json').version+'\n\n'+(f?fs.readFileSync(d+'/'+f,'utf8'):'MIT, '+JSON.stringify(require('./'+d+'/package.json').author))};
-fs.writeFileSync('docs/licenser.txt',['mqtt','qrcode-generator'].map(lic).join('\n\n----\n\n'));
+fs.writeFileSync('docs/licenser.txt',['mqtt','qrcode-generator'].map(lic).concat('Libre Franklin\n\n'+fs.readFileSync('typsnitt/LICENS.txt','utf8')).join('\n\n----\n\n'));

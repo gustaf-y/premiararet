@@ -6,9 +6,9 @@ WS="const W=WebSocket;window.__ws=[];window.WebSocket=class extends W{constructo
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664,c=None):
-        if not c:c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(WS);c.route('**/fonts.*/**',lambda r:r.abort())
+        if not c:c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(WS)
         g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
-    tv=ny(1366,768);tv.goto(U);tv.click('#tv');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
+    tv=ny(1366,768);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
     utan=lambda:E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});__prov.H.due=false;0");utan()
     def med(n):
         g=ny();g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('.mtopp');return g
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     for w in(390,320):B.set_viewport_size({'width':w,'height':568});B.wait_for_timeout(1200);assert B.evaluate("[...document.querySelectorAll('.mini i')].length>=14&&[...document.querySelectorAll('.mini i')].every(e=>e.scrollWidth<=e.clientWidth+1)"),w
     B.screenshot(path='o2.png');B.set_viewport_size({'width':390,'height':664})
     # en omladdad tv: Fortsätt spelet är förvalet, och ett nytt tomt rum skriver inte över det gamla
-    tv.reload();tv.wait_for_selector('#tvigen');assert E('document.activeElement.id')=='tvigen' and 'Starta ett nytt spel' in tv.inner_text('#tv');tv.click('#tv');tv.wait_for_selector('.kod');assert E('__prov.H.kod')!=kod;tv.wait_for_timeout(4500);tv.reload();tv.wait_for_selector(f'text=Fortsätt spelet {kod}');tv.keyboard.press('Enter');tv.wait_for_selector('.tvsp');assert E('__prov.H.kod')==kod and E('__prov.H.sp.length')==2;utan()
+    tv.reload();tv.wait_for_selector('#tvigen');assert E('document.activeElement.id')=='tvigen' and 'Starta ett nytt spel' in tv.inner_text('#tv');tv.click('#tv');tv.wait_for_selector('.kod');assert E('__prov.H.kod')!=kod;tv.wait_for_timeout(4500);tv.reload();tv.wait_for_selector(f'text=Fortsätt spelet {kod[:4]} {kod[4:8]} {kod[8:]}');tv.keyboard.press('Enter');tv.wait_for_selector('.tvsp');assert E('__prov.H.kod')==kod and E('__prov.H.sp.length')==2;utan()
     # En i taget: lika många turer var, så oavgjort är delad seger och ingen får en film extra
     E("__prov.H.fas='slut';0");A.reload();A.wait_for_selector('#migen');A.click('#migen');A.wait_for_selector('#mstart');A.click('#mlage-tur');A.click('#mniva-latt');A.wait_for_selector('#mniva-latt[aria-pressed=true]');A.click('#mstart')
     for v in range(6):
