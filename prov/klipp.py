@@ -110,7 +110,9 @@ with sync_playwright() as p:
     n=ny(1280,720);yt=[];n.on('request',lambda q:'youtube' in q.url and yt.append(q.url));n.goto(U);n.click('#tv');n.wait_for_selector('text=YouTubes villkor');n.screenshot(path='f14.png');n.click('#tvnej');n.wait_for_selector('.kod');n.wait_for_timeout(600);assert 'ledtrådar i stället för filmklipp' in n.inner_text('.tvinfo') and 'Läs ledtråden' in n.inner_text('.tvregler') and not yt,yt
     n.reload();n.wait_for_timeout(400);assert not yt and 'Filmklipp är av' in n.inner_text('#app');n.screenshot(path='f15.png');n.click('#tvval');n.click('#tvja');n.wait_for_selector('text=Filmklipp är på');n.wait_for_timeout(500);assert yt
     # allt som skickas är låst med koden: varken namn eller läge går att läsa på servern
-    r=n.evaluate("(k)=>new Promise(o=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>c.subscribe('premiaret-yv8/#'));let ut=[];c.on('message',(a,m)=>{ut.push([a,m.toString()]);if(ut.length>3){c.end(true);o(ut)}})})",0) if n.evaluate('!!window.mqtt') else tv.evaluate("()=>new Promise(o=>{const c=mqtt.connect('ws://127.0.0.1:8899');c.on('connect',()=>c.subscribe('premiaret-yv8/#'));let ut=[];c.on('message',(a,m)=>{ut.push([a,m.toString()]);if(ut.length>3){c.end(true);o(ut)}})})")
-    assert all('Ada' not in m and '{' not in m and kod[4:] not in a+m and kod[4:8] not in a+m for a,m in r) and any(kod[:4] in a for a,m in r),r
+    # läser tills det egna rummet har varit med, högst tio sekunder. Andra rum från samma prov kan komma först
+    las="(k)=>new Promise(o=>{const c=mqtt.connect('ws://127.0.0.1:8899'),ut=[],klar=()=>{clearTimeout(t);c.end(true);o(ut)},t=setTimeout(klar,10000);c.on('connect',()=>c.subscribe('premiaret-yv8/#'));c.on('message',(a,m)=>{ut.push([a,m.toString()]);if(ut.length>3&&ut.some(x=>x[0].includes(k)))klar()})})"
+    r=(n if n.evaluate('!!window.mqtt') else tv).evaluate(las,kod[:4])
+    assert all('Ada' not in m and '{' not in m and kod[4:] not in a+m and kod[4:8] not in a+m for a,m in r) and any(kod[:4] in a for a,m in r) and len(r)>3,r
     assert not err,err
     print('KLIPPEN OK, sidfel:',err);b.close()
