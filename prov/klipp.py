@@ -2,6 +2,8 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 YT='''window.__yt={segt:300,allreklam:false,adtid:4000,sparr:{},spelstopp:false,noll:false,vol:0,seek:0,dur:150,logg:[]};window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');e.replaceWith(i);let s=5,t0=0,v='',p=0,bas=0,ad=0;const y=window.__yt;y.spol=x=>{bas=x;t0=Date.now()};
  this.loadVideoById=a=>{v=a.videoId;bas=a.startSeconds;y.start=a.startSeconds;s=-1;ad=0;y.logg.push(v);clearTimeout(p);if(y.spelstopp)return;if(y.allreklam){ad=Date.now();p=setTimeout(()=>{ad=0;s=1;bas=a.startSeconds;t0=Date.now()},y.adtid);return}p=setTimeout(()=>{if(y.sparr[v]){o.events.onError({data:150});return}s=1;bas=a.startSeconds;t0=Date.now()},y.sparr[v]?50:y.segt)};
  this.getPlayerState=()=>s;this.getCurrentTime=()=>ad?(Date.now()-ad)/1000:s===1?bas+(Date.now()-t0)/1000:s===2||(s===-1&&y.spelstopp&&!y.noll)?bas:0;this.getDuration=()=>y.dur;this.setVolume=x=>y.vol=x;this.stopVideo=()=>{clearTimeout(p);s=5;ad=0;y.logg.push('stopp')};
@@ -9,7 +11,7 @@ YT='''window.__yt={segt:300,allreklam:false,adtid:4000,sparr:{},spelstopp:false,
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     tv.wait_for_selector('text=Slå på ljudet')
     for n in ['Ada','Bo','Cim']:
@@ -95,7 +97,7 @@ with sync_playwright() as p:
     # säger spelaren inte var klippet står kommer knappen först efter sex sekunder, och utan tryck gäller den vanliga tiden
     E("__yt.spelstopp=true;__yt.noll=true");nasta();fas('ladda');tv.wait_for_function('__yt.logg.length&&__prov.H.fas==="ladda"');tv.wait_for_timeout(4800);assert tv.is_hidden('#tvspela') and not E('__prov.H.tryck');tv.wait_for_selector('#tvspela');assert E('__prov.H.tryck')==1;E('__prov.H.laddar-=60000;__prov.H.ror-=20000');fas('gissa');assert E('__prov.H.klipp')=='';E("__yt.spelstopp=false;__yt.noll=false")
     nasta();fas('ladda');assert tv.is_hidden('#tvspela');tv.wait_for_timeout(4200);assert not E('__prov.H.tryck');fas('gissa')
-    E("__prov.H.lage='tur'");nasta();fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
+    E("__prov.H.lage='tur';__prov.H.sp.forEach(p=>{p.kort=p.kort.slice(0,3);p.tagna=[]});0");nasta();fas('ladda');a=E("__prov.H.sp.findIndex(p=>p.id===__prov.H.akt)");assert 'har turen' in tv.inner_text('.bio');fas('gissa');g=T[a];g.wait_for_selector('#svep')
     while g.query_selector('#svep'):g.click('#mfore');g.wait_for_timeout(60)
     g.wait_for_timeout(520);g.click('#mklar');fas('utmana');synlig();tv.screenshot(path='f9.png');E("__prov.H.lage='alla'");nasta();fas('gissa')
     # en liten tv: spelaren får aldrig bli mindre än YouTube tillåter

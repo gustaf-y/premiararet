@@ -3,10 +3,12 @@ from playwright.sync_api import sync_playwright
 import os
 # raderna mäts både med sidans eget typsnitt och med webbläsarens, ifall det inte går att läsa in
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664,typsnitt=False):
-        c=b.new_context(viewport={'width':w,'height':h});typsnitt or c.add_init_script("addEventListener('DOMContentLoaded',()=>document.querySelectorAll('style').forEach(e=>{if(e.textContent.includes('data:font'))e.textContent=e.textContent.replace('data:font/woff2;base64,','data:font/woff2;base64,AA')}))");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);typsnitt or c.add_init_script("addEventListener('DOMContentLoaded',()=>document.querySelectorAll('style').forEach(e=>{if(e.textContent.includes('data:font'))e.textContent=e.textContent.replace('data:font/woff2;base64,','data:font/woff2;base64,AA')}))");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     antal=0
     for typsnitt in(True,False):
         tv=ny(1280,720,typsnitt);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0")
