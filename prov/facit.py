@@ -16,7 +16,7 @@ with sync_playwright() as p:
     med('Ada');med('Bo');A,B=T
     # allt man väljer syns utan att rulla på en vanlig mobil
     A.wait_for_selector('text=Bo');assert A.evaluate("document.querySelector('.valen').getBoundingClientRect().bottom<=document.querySelector('.fot').getBoundingClientRect().top"),'lobbyn ska rymmas på en skärm'
-    A.click('#mlage-tur');A.wait_for_selector('text=Lägg filmen rätt på din tur');A.click('#mlage-alla');A.click('#mmal-5');A.wait_for_selector('#mmal-5[aria-pressed=true]');A.click('#mstart')
+    A.click('#mlage-tur');A.wait_for_selector('text=Har du rätt på din tur är filmen din');A.click('#mlage-alla');A.click('#mmal-5');A.wait_for_selector('#mmal-5[aria-pressed=true]');A.click('#mstart')
     namn=lambda f:f['d'].split(' och ')[0].replace(' m.fl.','')
     def lagg(g,f,fel=False):
         while g.query_selector('#svep'):g.click('#mfore' if (f['y']<=int(g.inner_text('#svep .ar')))!=fel else '#mefter');g.wait_for_timeout(50)

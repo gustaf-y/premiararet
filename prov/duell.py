@@ -23,7 +23,8 @@ with sync_playwright() as p:
     def gissa(ra=True,rb=True):
         fas('gissa');f=film()
         for g,r in((A,ra),(B,rb)):lagg(g,f);g.fill('#mf-t',f['t'] if r else 'helt fel film')
-        A.click('#mklar');B.click('#mklar');return f
+        # vänta tills tv:n har fått båda svaren. Annars kan provet nolla klockan medan Bos svar är på väg, och då blir det ingen duell
+        A.click('#mklar');B.click('#mklar');tv.wait_for_function("__prov.H.fas!=='gissa'||['Ada','Bo'].every(n=>__prov.H.sp.find(p=>p.n===n).svar.klar)");return f
     def vidare():tv.wait_for_timeout(1750);A.click('#mnasta');tv.wait_for_function("__prov.H.fas!=='facit'")
     def ar(g,y,klar=True):
         g.wait_for_selector('h1:text-is("Duell!")');g.fill('#mf-ar',str(y));g.wait_for_timeout(400)
