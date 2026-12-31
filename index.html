@@ -932,7 +932,7 @@ const servern=kod=>BORJAN.findIndex(b=>b.includes(kod[0]));
 const TIDER=[30,60,90];
 let H,M,kopp,tvHtml='',natfel='';
 /* Bygget skriver in versionen. Har mobilen en annan version än tv:n hämtar den sidan på nytt, en gång per version */
-const VER='edd464f1';
+const VER='add64eb4';
 function fornya(v){if(!v||v===VER)return;try{if(sessionStorage.getItem('premiaret-ver')===v)return;sessionStorage.setItem('premiaret-ver',v);const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}catch{}}
 
 async function anslut(nr,kod,pa){
@@ -1221,18 +1221,19 @@ const COMMONS='https://upload.wikimedia.org/wikipedia/commons/',friUrl=k=>{const
 function friStart(ruta){if(fri||!finns('fri'))return;const v=document.createElement('video');if(!v.canPlayType||!v.canPlayType('video/webm; codecs="vp9, opus"'))return;v.id='fri';v.playsInline=true;v.preload='auto';['playing','timeupdate'].forEach(h=>v.addEventListener(h,()=>{if(H&&H.fas==='ladda')bioSynk()}));v.addEventListener('error',()=>{if(v.getAttribute('src'))spStrul(spNr)});ruta.append(v);fri=v;friKlar=true}
 /* Vimeo spelas i Vimeos egen spelare med titeln avstängd, som Vimeo tillåter (title=0). Samma ruta byter film, för en ny ruta efter helskärm får inte spela med ljud */
 function vmStart(ruta){const k=finns('vimeo');if(vmPa||!k)return;vmPa=true;
-  HAMTA('vimeo.min.js').then(()=>{const d=document.createElement('div'),r=document.createElement('iframe');d.className='vm';r.allow='autoplay; encrypted-media';r.title='Filmklipp';r.src='https://player.vimeo.com/video/'+vmId(k)+'?title=0&byline=0&portrait=0&badge=0&dnt=1&pip=0&keyboard=0&playsinline=1';d.append(r);ruta.append(d);const s=new Vimeo.Player(r);
-    s.on('timeupdate',x=>{const d=x.seconds-vmTid;vmTid=x.seconds;if(d>0&&d<2){vmSpelar=true;vmSlut=false}if(H&&H.fas==='ladda')bioSynk()});s.on('loaded',x=>vmBorja(x.id));s.on('pause',()=>{vmSpelar=false});s.on('ended',()=>{vmSlut=true});
+  HAMTA('vimeo.min.js').then(()=>{const d=document.createElement('div'),r=document.createElement('iframe');d.className='vm';r.allow='autoplay; encrypted-media';r.title='Filmklipp';r.src='https://player.vimeo.com/video/'+vmId(k)+'?title=0&byline=0&portrait=0&badge=0&dnt=1&chromecast=0&pip=0&keyboard=0&playsinline=1';d.append(r);ruta.append(d);const s=new Vimeo.Player(r);
+    s.on('timeupdate',x=>{if(vmHopp&&Math.abs(x.seconds-vmHopp.t)<.7)vmFramme(vmHopp);if(vmNr!==spNr)return;const d=x.seconds-vmTid;vmTid=x.seconds;if(d>0&&d<2){vmSpelar=true;vmSlut=false}if(H&&H.fas==='ladda')bioSynk()});s.on('loaded',x=>vmBorja(x.id));s.on('pause',()=>{vmSpelar=false});s.on('ended',()=>{vmSlut=true});
     return s.ready().then(()=>{vm=s;vmKlar=true;if(H&&kopp)hUt()})}).catch(()=>{vmPa=false})}
 const vmId=k=>+/^vimeo:(\d+)/.exec(k)[1];
 /* Vimeos bibliotek delar ut svaren i kö. Fastnar en film får nästa dess svar, så filmen startas av den som först säger att just den är laddad */
-let vmVill=null;const vmBorja=id=>{const v=vmVill;if(!v||v.id!==+id||v.nr!==spNr)return;vmVill=null;vm.setCurrentTime(v.t).then(()=>{if(v.nr===spNr)SP.vimeo.spela()}).catch(x=>spStrul(v.nr,x))};
+/* Sena tider från förra filmen räknas inte: vmNr är den film som står på rätt ställe. Svaret på hoppet kan också hamna fel i kön, så det räcker att tiden visar att filmen är framme */
+let vmVill=null,vmHopp=null,vmNr=-1;const vmFramme=v=>{if(vmHopp!==v)return;vmHopp=null;if(v.nr===spNr){vmNr=v.nr;SP.vimeo.spela()}};const vmBorja=id=>{const v=vmVill;if(!v||v.id!==+id||v.nr!==spNr)return;vmVill=null;vmHopp=v;vm.setCurrentTime(v.t).then(()=>vmFramme(v)).catch(x=>spStrul(v.nr,x))};
 /* Samma handtag för båda. Går klippet inte att spela säger spFel vad som hände: tryck om webbläsaren vill ha ett tryck först, annars fel */
 let spNu='',spNr=0,spSlag='',spTid=-1,spRor=0,spFel='',spSyns=false,spPaus=false,spVol=100,spHopp=0;
 const spStrul=(nr,x)=>{if(nr===spNr&&!(x&&x.name==='AbortError'))spFel=x&&x.name==='NotAllowedError'?'tryck':'fel'};
 const SP={
   fri:{ladda:(k,t)=>{fri.src=friUrl(k)+'#t='+t;SP.fri.spela()},spela:()=>{const nr=spNr,p=fri.play();if(p)p.catch(x=>spStrul(nr,x))},paus:()=>fri.pause(),hoppa:t=>{fri.currentTime=t;SP.fri.spela()},volym:v=>{fri.volume=v/100},tid:()=>fri.currentTime,rullar:()=>!fri.paused&&fri.readyState>2,slut:()=>fri.ended,stopp:()=>{fri.pause();fri.removeAttribute('src');fri.load()}},
-  vimeo:{ladda:(k,t)=>{const nr=spNr,id=vmId(k);vmTid=0;vmSpelar=vmSlut=false;vmVill={id,t,nr};vm.loadVideo(id).then(()=>vmBorja(id)).catch(x=>spStrul(nr,x))},spela:()=>{const nr=spNr;vm.play().catch(x=>spStrul(nr,x))},paus:()=>{vm.pause().catch(()=>{})},hoppa:t=>{vmSlut=false;vm.setCurrentTime(t).then(()=>vm.play()).catch(()=>{})},volym:v=>{vm.setVolume(v/100).catch(()=>{})},tid:()=>vmTid,rullar:()=>vmSpelar,slut:()=>vmSlut,stopp:()=>{vmSpelar=false;vm.pause().catch(()=>{})}}};
+  vimeo:{ladda:(k,t)=>{const nr=spNr,id=vmId(k);vmTid=0;vmSpelar=vmSlut=false;vmHopp=null;vmVill={id,t,nr};vm.loadVideo(id).then(()=>vmBorja(id)).catch(x=>spStrul(nr,x))},spela:()=>{const nr=spNr;vm.play().catch(x=>spStrul(nr,x))},paus:()=>{vm.pause().catch(()=>{})},hoppa:t=>{const nr=spNr;vmSlut=false;vm.setCurrentTime(t).then(()=>{if(nr===spNr&&!spPaus)SP.vimeo.spela()}).catch(()=>{})},volym:v=>{vm.setVolume(v/100).catch(()=>{})},tid:()=>vmTid,rullar:()=>vmSpelar,slut:()=>vmSlut,stopp:()=>{vmSpelar=false;vm.pause().catch(()=>{})}}};
 function spStopp(){if(!spNu)return;spNu='';spNr++;spSyns=false;SP[spSlag].stopp()}
 /* Klippen utan titel: rutan syns först när filmen rullar, och då startar klockan. Tar klippet slut börjar det om. På Svår och Proffs kommer ledtråden i stället. Paus är bara en paus */
 function spSynk(e){const nu=Date.now(),sl=slag(H.klipp),s=SP[sl],[fran,till]=klTid(H.klipp),bort=()=>{H.klipp='';hUt()},vis=()=>{const k=spSyns?'pa '+sl:'';if(e.className!==k)e.className=k};
@@ -1251,9 +1252,10 @@ function spSynk(e){const nu=Date.now(),sl=slag(H.klipp),s=SP[sl],[fran,till]=klT
   if(s.slut()||(t>=till-.3&&(H.fas!=='facit'||facitSteg()<4))){if(H.fas==='gissa'&&lyssnarNiva(H.niva))return bort();spHopp=spRor=nu;s.hoppa(fran);return}
   if(nu-spRor>8000)bort()}
 /* Klippet går inte att spela: ta filmens andra klipp, annars en annan film. Efter tre byten blir det ledtrådar */
-function bytKlipp(){ytFel[H.klipp]=Date.now();spara(SPARRAT,ytFel);taKlipp(H.nu);H.rull=0;
+function bytKlipp(){const tit=H.tit;ytFel[H.klipp]=Date.now();spara(SPARRAT,ytFel);taKlipp(H.nu);H.rull=H.tryck=0;
   if(!H.klipp&&H.byten++<3){const i=hDra();if(i!=null){H.kast.push(H.nu);H.nu=i;hSett(i);taKlipp(i)}}
-  if(H.klipp){H.laddar=Date.now()-NER_MS;H.ror=Date.now()}else hKor()}
+  /* från ett klipp utan titel till ett från YouTube: alla tittar på tv:n, så de får hela tiden på sig att titta ner */
+  if(H.klipp){const ner=H.tit&&!tit;H.laddar=Date.now()-(ner?0:NER_MS);H.ror=Date.now();if(ner)ton([523,349])}else hKor()}
 /* Hur länge spelaren har stått helt stilla. Så länge något går, också reklam, väntar tv:n */
 const stilla=()=>Date.now()-Math.max(H.ror||0,H.laddar||0),fast=()=>H.fas==='ladda'&&!H.rull&&stilla()>(H.tit?9000:5000);
 /* Startar inget två filmer i rad når tv:n inte klippen: vila fyra filmer och prova igen */
@@ -1337,8 +1339,8 @@ function tvRita(){
   ladda:()=>!H.tit?`${scen}<div class="rulle" style="height:${hojd}vh;width:${(hojd*16/9).toFixed(2)}vh"><i></i></div><div class="duk"><p class="tvfraga">${film}</p><h1>Klippet kommer</h1><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`:`${scen}<div class="duk"><p class="tvfraga">${film}</p><h1>Titta i mobilen</h1><p class="mer">Filmens namn syns här i början. ${lyssnarNiva(H.niva)?'Lyssna, mobilen säger till när ni får titta.':'När det plingar tittar ni upp.'}</p><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`,
   facit:()=>`${scen}<div class="duk"><div class="ar" id="tvar"></div><h2 id="tvtitel"></h2><p id="tvregi"></p></div></div><div class="tvkod hoger" id="tvnasta"></div>${hand}${rader}${hem}`,
   slut:()=>{const v=led.filter(p=>tal(p)===tal(led[0]));return`<div class="scen"><div class="duk"><p>${v.length>1?'Delad seger':'Vinnare'}</p><h1${v.length>1?' class="manga"':''}>${esc(fler(v,4))}</h1><p>${filmer(led[0]?tal(led[0]):0)}</p></div></div>${H.sp.length>1?`<p class="tvvill"><b>Kvällens ställning</b> ${H.sp.slice().sort((a,b)=>segrar(b)-segrar(a)).map(p=>esc(p.n)+' '+segrar(p)).join(', ')}</p>`:''}${priser()}${rader}${hem}`}};h0.utmana=h0.duell=h0.gissa;const h=h0[H.fas]();
-  if(h!==tvHtml){const samma=['ladda','gissa','utmana','duell','facit'].includes(H.fas)&&app.dataset.rond===H.fas+H.r+!!H.klipp,sp=app.querySelector('.tvsp');tvHtml=h;
-    if(samma&&sp){sp.outerHTML=rader;const e=app.querySelector('.tvhand');if(e&&hand!==tvHand)e.outerHTML=hand}else{app.innerHTML=h;app.className='tv '+H.fas;app.dataset.rond=H.fas+H.r+!!H.klipp;if(H.fas==='slut')konfetti()}tvHand=hand;krymp()}bioSynk();tvTid()}
+  if(h!==tvHtml){const samma=['ladda','gissa','utmana','duell','facit'].includes(H.fas)&&app.dataset.rond===H.fas+H.r+!!H.klipp+!!H.tit,sp=app.querySelector('.tvsp');tvHtml=h;
+    if(samma&&sp){sp.outerHTML=rader;const e=app.querySelector('.tvhand');if(e&&hand!==tvHand)e.outerHTML=hand}else{app.innerHTML=h;app.className='tv '+H.fas;app.dataset.rond=H.fas+H.r+!!H.klipp+!!H.tit;if(H.fas==='slut')konfetti()}tvHand=hand;krymp()}bioSynk();tvTid()}
 
 /* Ada och Bo, eller Ada, Bo och Cim */
 const duellnamn=l=>l.map(p=>p.n).join(', ').replace(/, ([^,]*)$/,' och $1');

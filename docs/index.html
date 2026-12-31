@@ -2032,11 +2032,13 @@ var _a, _b, _c, _d, _e, _f;
       d.className = "vm";
       r.allow = "autoplay; encrypted-media";
       r.title = "Filmklipp";
-      r.src = "https://player.vimeo.com/video/" + vmId(k) + "?title=0&byline=0&portrait=0&badge=0&dnt=1&pip=0&keyboard=0&playsinline=1";
+      r.src = "https://player.vimeo.com/video/" + vmId(k) + "?title=0&byline=0&portrait=0&badge=0&dnt=1&chromecast=0&pip=0&keyboard=0&playsinline=1";
       d.append(r);
       ruta.append(d);
       const s = new Vimeo.Player(r);
       s.on("timeupdate", (x) => {
+        if (vmHopp && Math.abs(x.seconds - vmHopp.t) < 0.7) vmFramme(vmHopp);
+        if (vmNr !== spNr) return;
         const d2 = x.seconds - vmTid;
         vmTid = x.seconds;
         if (d2 > 0 && d2 < 2) {
@@ -2155,10 +2157,11 @@ var _a, _b, _c, _d, _e, _f;
     }
     if (nu - spRor > 8e3) bort();
   }, bytKlipp2 = function() {
+    const tit = H.tit;
     ytFel[H.klipp] = Date.now();
     spara(SPARRAT, ytFel);
     taKlipp2(H.nu);
-    H.rull = 0;
+    H.rull = H.tryck = 0;
     if (!H.klipp && H.byten++ < 3) {
       const i = hDra2();
       if (i != null) {
@@ -2169,8 +2172,10 @@ var _a, _b, _c, _d, _e, _f;
       }
     }
     if (H.klipp) {
-      H.laddar = Date.now() - NER_MS;
+      const ner = H.tit && !tit;
+      H.laddar = Date.now() - (ner ? 0 : NER_MS);
       H.ror = Date.now();
+      if (ner) ton2([523, 349]);
     } else hKor2();
   }, utanKlipp2 = function() {
     if (++ytMiss > 1) {
@@ -2425,7 +2430,7 @@ var _a, _b, _c, _d, _e, _f;
     h0.utmana = h0.duell = h0.gissa;
     const h = h0[H.fas]();
     if (h !== tvHtml) {
-      const samma = ["ladda", "gissa", "utmana", "duell", "facit"].includes(H.fas) && app.dataset.rond === H.fas + H.r + !!H.klipp, sp = app.querySelector(".tvsp");
+      const samma = ["ladda", "gissa", "utmana", "duell", "facit"].includes(H.fas) && app.dataset.rond === H.fas + H.r + !!H.klipp + !!H.tit, sp = app.querySelector(".tvsp");
       tvHtml = h;
       if (samma && sp) {
         sp.outerHTML = rader;
@@ -2434,7 +2439,7 @@ var _a, _b, _c, _d, _e, _f;
       } else {
         app.innerHTML = h;
         app.className = "tv " + H.fas;
-        app.dataset.rond = H.fas + H.r + !!H.klipp;
+        app.dataset.rond = H.fas + H.r + !!H.klipp + !!H.tit;
         if (H.fas === "slut") konfetti2();
       }
       tvHand = hand;
@@ -3569,7 +3574,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "edd464f1";
+  const VER = "add64eb4";
   async function anslut(nr, kod, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     const nyckel = await lasnyckel(kod);
@@ -3848,14 +3853,21 @@ var _a, _b, _c, _d, _e, _f;
     return m[1] ? COMMONS + "transcoded/" + p + "/" + l[l.length - 1] + "." + m[1] + "p.vp9.webm" : COMMONS + p;
   };
   const vmId = (k) => +/^vimeo:(\d+)/.exec(k)[1];
-  let vmVill = null;
+  let vmVill = null, vmHopp = null, vmNr = -1;
+  const vmFramme = (v) => {
+    if (vmHopp !== v) return;
+    vmHopp = null;
+    if (v.nr === spNr) {
+      vmNr = v.nr;
+      SP.vimeo.spela();
+    }
+  };
   const vmBorja = (id) => {
     const v = vmVill;
     if (!v || v.id !== +id || v.nr !== spNr) return;
     vmVill = null;
-    vm.setCurrentTime(v.t).then(() => {
-      if (v.nr === spNr) SP.vimeo.spela();
-    }).catch((x) => spStrul(v.nr, x));
+    vmHopp = v;
+    vm.setCurrentTime(v.t).then(() => vmFramme(v)).catch((x) => spStrul(v.nr, x));
   };
   let spNu = "", spNr = 0, spSlag = "", spTid = -1, spRor = 0, spFel = "", spSyns = false, spPaus = false, spVol = 100, spHopp = 0;
   const spStrul = (nr, x) => {
@@ -3882,6 +3894,7 @@ var _a, _b, _c, _d, _e, _f;
       const nr = spNr, id = vmId(k);
       vmTid = 0;
       vmSpelar = vmSlut = false;
+      vmHopp = null;
       vmVill = { id, t, nr };
       vm.loadVideo(id).then(() => vmBorja(id)).catch((x) => spStrul(nr, x));
     }, spela: () => {
@@ -3891,8 +3904,11 @@ var _a, _b, _c, _d, _e, _f;
       vm.pause().catch(() => {
       });
     }, hoppa: (t) => {
+      const nr = spNr;
       vmSlut = false;
-      vm.setCurrentTime(t).then(() => vm.play()).catch(() => {
+      vm.setCurrentTime(t).then(() => {
+        if (nr === spNr && !spPaus) SP.vimeo.spela();
+      }).catch(() => {
       });
     }, volym: (v) => {
       vm.setVolume(v / 100).catch(() => {

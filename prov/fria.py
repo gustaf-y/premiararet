@@ -22,7 +22,7 @@ with sync_playwright() as p:
     tv.click('#tv');tv.wait_for_selector('#tvfria');x=tv.inner_text('#app');assert 'Vimeos villkor' in x and 'Wikimedia' in x and 'ip-adress' in x and not natet,natet;tv.screenshot(path='v0.png')
     tv.click('#tvfria');tv.wait_for_selector('text=Slå på ljudet');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     assert E("localStorage.getItem('premiaret-klipp2')")=='"fria"' and not any('google' in u or 'youtube' in u for u in natet),natet
-    tv.wait_for_selector('#bio .vm iframe',state='attached');vimeo=lambda:[f for f in tv.frames if 'player.vimeo.com' in f.url][0];assert all(x in vimeo().evaluate('__v.frag') for x in('title=0','byline=0','portrait=0','dnt=1'))
+    tv.wait_for_selector('#bio .vm iframe',state='attached');vimeo=lambda:[f for f in tv.frames if 'player.vimeo.com' in f.url][0];assert all(x in vimeo().evaluate('__v.frag') for x in('title=0','byline=0','portrait=0','dnt=1','chromecast=0'))
     for n in ['Ada','Bo']:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
     A,B=T;fas=lambda f,t=12000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t);syns=lambda v:E("v=>getComputedStyle(document.querySelector(v)).visibility==='visible'",v);FRI,VM,YT='#fri','#bio .vm','#bio .yt'
@@ -65,6 +65,16 @@ with sync_playwright() as p:
     # Svår: inga ledtrådar så länge klippet går, och när det tar slut kommer ledtråden
     E("__prov.H.niva='svar';__prov.H.till=Date.now()+20000;0");tv.wait_for_timeout(600);assert E("document.getElementById('tvtext').textContent+document.getElementById('tvmer').textContent")==''
     vimeo().evaluate('bas=71.4;nar=Date.now();0');tv.wait_for_function("__prov.H.klipp===''");assert not syns(VM) and E("document.getElementById('tvtext').textContent===__prov.F[__prov.H.nu].c");tv.wait_for_timeout(400);assert vimeo().evaluate('__v.s')=='stopp';E("__prov.H.niva='latt';0")
+    # sena tider från förra Vimeo-filmen startar inte nästa films klocka
+    film('Moulin Rouge!');vimeo().evaluate('bas=15;nar=Date.now();__v.sena=1;__v.seg=1500;0');film('Parasit',vanta='ladda');tv.wait_for_timeout(900);assert E('__prov.H.fas')=='ladda' and not syns(VM),'förra filmens tid räknas inte';fas('gissa');vimeo().evaluate('__v.sena=0;__v.seg=120;0');assert syns(VM)
+    # paus medan klippet hoppar till början: filmen står still tills någon trycker Fortsätt
+    vimeo().evaluate('__v.hopp=1200;__v.logg.length=0;bas=till=200;0'.replace('bas=till=200','bas=%s'%(int(E("__prov.H.klipp").split('-')[-1])-.2)));tv.wait_for_timeout(700);assert any(x.startswith('setCurrentTime') for x in vimeo().evaluate('__v.logg'));B.click('#mpaus');tv.wait_for_function('__prov.H.paus!=null');tv.wait_for_timeout(1500);assert vimeo().evaluate('__v.s')=='stopp','hoppet får inte starta filmen under paus'
+    B.click('#mpaus');tv.wait_for_timeout(900);assert vimeo().evaluate('__v.s')=='spela' and syns(VM)
+    # nästa film medan klippet hoppar: Vimeo får inte låta under den
+    tv.wait_for_timeout(1200);vimeo().evaluate('__v.hopp=-1;__v.logg.length=0;bas=%s;nar=Date.now();0'%(int(E("__prov.H.klipp").split('-')[-1])-.2));tv.wait_for_timeout(700);assert any(x.startswith('setCurrentTime') for x in vimeo().evaluate('__v.logg'));film('Bambi');assert vimeo().evaluate('__v.s')=='stopp';vimeo().evaluate('__v.slapp();0');tv.wait_for_timeout(900);assert vimeo().evaluate('__v.s')=='stopp','Vimeo låter under nästa film';vimeo().evaluate('__v.hopp=0;0')
+    # ett hopp som aldrig får svar får inte ta de andra filmernas svar, så att Vimeos klipp uteblir resten av kvällen
+    film('Wonder Woman');vimeo().evaluate('__v.tappa=true;__v.logg.length=0;bas=69.8;nar=Date.now();0');tv.wait_for_timeout(700);assert any(x.startswith('setCurrentTime') for x in vimeo().evaluate('__v.logg'));vimeo().evaluate('__v.tappa=false')
+    for t in ['Black Panther','Superman']:film(t);assert E('__prov.H.klipp').startswith('vimeo:') and syns(VM),t
     # en film med både YouTube och klipp utan titel använder aldrig YouTube här
     assert E("__prov.F.find(f=>f.t==='Birdman').k.length")==4 and not any('google' in u or 'youtube' in u for u in natet)
     # Vimeo säger nej: filmens andra klipp, annars en annan film, utan att klockan har startat. Klippet hoppas över ett tag
@@ -100,6 +110,8 @@ with sync_playwright() as p:
     nytt('Birdman');c.wait_for_function("__prov.H.fas==='gissa'");assert c.evaluate('__prov.H.klipp').startswith('vimeo:') and vis()=='#bio .vm' and c.evaluate('__yt.slice(-1)[0]')=='stopp'
     nytt('Casablanca');c.wait_for_function("__prov.H.fas==='gissa'");assert c.evaluate('__prov.H.klipp').startswith('fri:') and vis()=='#fri' and [f for f in c.frames if 'player.vimeo.com' in f.url][0].evaluate('__v.s')=='stopp'
     nytt('Shrek');c.wait_for_function("__prov.H.fas==='gissa'",timeout=15000);assert vis()=='#bio .yt' and c.evaluate("!document.getElementById('fri').getAttribute('src')")
+    # klippet utan titel går inte att spela och YouTubes tar över: alla får tre sekunder på sig att titta ner innan titeln kommer
+    c.evaluate("i=>{__prov.F[i].k=['fri:5/55/Psycho_Theatrical_Trailer_(1960).webm@48-108','siLUup2dh2I@8-62'];window.__byt=[];const n=__yt.length;const l=setInterval(()=>{if(__prov.H.nu===i&&__prov.H.tit&&!__byt.length)__byt.push(Date.now());if(__byt.length&&__yt.slice(n).includes('siLUup2dh2I')){__byt.push(Date.now());clearInterval(l)}},10)}",F('Moderna tider'));nytt('Moderna tider');g.wait_for_selector('text=Titta inte på tv:n än');c.wait_for_selector('h1:has-text("Titta i mobilen")',timeout=1500);assert vis()=='';c.wait_for_function('__byt.length===2',timeout=9000);r=c.evaluate('__byt[1]-__byt[0]');assert r>2700,('titeln kom utan förvarning',r)
     # tv:n når inte Vimeo: de fria går ändå, och Vimeos klipp räknas inte
     c=ny(1280,720,"{lage:'alla',niva:'latt',mal:10,tid:60,pack:'nya'}");c.context.unroute('https://player.vimeo.com/**');c.context.route('https://player.vimeo.com/**',lambda r:r.abort());c.goto(U);c.click('#tv');c.click('#tvfria');c.wait_for_selector('text=Slå på ljudet');k=c.evaluate('__prov.H.kod');g=ny();g.goto(U+'#'+k);g.fill('#mnamn','Cim');g.click('#mmed');g.click('#mstart');c.wait_for_function("__prov.H.fas==='regler'");g.click('#mklar');c.wait_for_function("__prov.H.fas==='gissa'");assert not c.evaluate('__prov.H.klipp')
     assert not err,err
