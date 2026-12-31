@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><title>Titelprov</title><style>body{margin:0;background:#222;color:#fff;font:15px sans-serif}div{display:inline-block;margin:6px}iframe{width:600px;height:338px;border:0;display:block}</style></head><body>
+<div>1. title=0, sedan loadVideo(id)<iframe id="a"></iframe></div><div>2. title=0, sedan loadVideo med title:false<iframe id="b"></iframe></div><div>3. title=1, sedan loadVideo(id)<iframe id="c"></iframe></div><p id="s">laddar</p>
+<script src="vimeo.min.js"></script><script>
+const f=456293878,n=102502147,g='&dnt=1&pip=0&keyboard=0',logg=[];const s=()=>document.getElementById('s').textContent=logg.join(' | ');
+const en=(id,q,arg)=>{const e=document.getElementById(id);e.allow='autoplay; encrypted-media';e.src='https://player.vimeo.com/video/'+f+'?'+q+g;const p=new Vimeo.Player(e),t=Date.now();return p.ready().then(()=>{logg.push(id+' redo '+(Date.now()-t)+' ms');s();return p.loadVideo(arg)}).then(x=>{logg.push(id+' laddad '+(Date.now()-t)+' ms');s();return p.setCurrentTime(20)}).then(x=>{logg.push(id+' framme vid '+x);s();return p.getDuration()}).then(d=>{logg.push(id+' '+d+' s');s()}).catch(x=>{logg.push(id+' FEL '+x.name+' '+x.message);s()})};
+Promise.all([en('a','title=0&byline=0&portrait=0&badge=0',n),en('b','title=0&byline=0&portrait=0&badge=0',{id:n,title:false,byline:false,portrait:false,badge:false}),en('c','title=1&byline=1&portrait=1',n)]).then(()=>{logg.push('KLAR');s()});
+</script></body></html>
