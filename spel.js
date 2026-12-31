@@ -417,7 +417,8 @@ function spSynk(e){const nu=Date.now(),sl=slag(H.klipp),s=SP[sl],[fran,till]=klT
   if(spNu!==H.r+H.klipp){spStopp();spNu=H.r+H.klipp;spNr++;spSlag=sl;spTid=-1;spFel='';spPaus=false;spVol=100;spHopp=0;spRor=H.ror=nu;ytTryckt=0;vis();s.volym(100);s.ladda(H.klipp,fran);return}
   const t=s.tid();if(t!==spTid){spTid=t;spRor=nu;if(H.fas==='ladda')H.ror=nu}
   if(spFel){const f=spFel;spFel='';if(f==='tryck'){if(H.fas==='ladda'){H.tryck=2;hUt()}else bort()}else if(H.fas==='ladda'){bytKlipp();hUt()}else bort();return}
-  if(!spSyns&&s.rullar()&&t>fran+.05&&t<fran+20){spSyns=true;H.tryck=0;if(H.fas==='ladda'){ytMiss=0;H.rull=nu;hKor();hUt()}}
+  /* Vimeos omslagsbild kan visa filmens namn, så den ska hinna försvinna innan rutan syns */
+  if(!spSyns&&s.rullar()&&t>fran+(sl==='vimeo'?.6:.05)&&t<fran+20){spSyns=true;H.tryck=0;if(H.fas==='ladda'){ytMiss=0;H.rull=nu;hKor();hUt()}}
   vis();if(H.fas==='ladda')return;
   const v=H.fas==='facit'?35:100;if(v!==spVol){spVol=v;s.volym(v)}
   if(H.fas!=='facit'&&H.paus!=null){if(!spPaus){spPaus=true;s.paus()}return}

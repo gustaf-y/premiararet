@@ -63,7 +63,7 @@ Wikimedia Commons, 49 trailrar från 1933 till 1977 (villkor lästa 31 december 
 Vimeo, 18 trailrar och scener från 2001 till 2026 (villkor lästa 31 december 2026):
 - Vem som helst får bädda in spelaren om den som äger videon tillåter det. Ingen får hämta sidor automatiskt utom genom Vimeos API ([Vimeo Terms of Service](https://vimeo.com/terms)). Därför är klippen hittade med vanliga sökmotorer.
 - Titel, avsändare och porträtt går att stänga av i adressen (title, byline, portrait), för alla videor ([Vimeos hjälpsida om inbäddning](https://help.vimeo.com/hc/en-us/articles/12426260232977)). Provat 31 december 2026: titeln är borta även när samma ruta byter film.
-- Ingen egen reklam i spelaren, ingen betalning, inget som döljer logga, knappar eller delning, och nycklar får aldrig ligga i sidan ([Developer Addendum](https://vimeo.com/legal/service-terms/api)). Spelaren göms helt medan den laddar, men när den syns ligger inget ovanpå.
+- Ingen egen reklam i spelaren, ingen betalning, inget som döljer logga, knappar eller delning, och nycklar får aldrig ligga i sidan ([Developer Addendum](https://vimeo.com/legal/service-terms/api)). Spelaren göms helt medan den laddar, för omslagsbilden kan visa filmens namn, och syns först när filmen har rullat en halv sekund. När den syns ligger inget ovanpå.
 - Bara videor upplagda av någon som har gjort, marknadsför eller visar filmen, till exempel klippare, musikbolag, effektbolag och produktionsbolag. Uppladdningar från fans används inte.
 - dnt=1 ber Vimeo att inte spåra tittaren.
 

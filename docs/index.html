@@ -2116,7 +2116,7 @@ var _a, _b, _c, _d, _e, _f;
       } else bort();
       return;
     }
-    if (!spSyns && s.rullar() && t > fran + 0.05 && t < fran + 20) {
+    if (!spSyns && s.rullar() && t > fran + (sl === "vimeo" ? 0.6 : 0.05) && t < fran + 20) {
       spSyns = true;
       H.tryck = 0;
       if (H.fas === "ladda") {
@@ -3569,7 +3569,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "e8a0bdd0";
+  const VER = "edd464f1";
   async function anslut(nr, kod, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     const nyckel = await lasnyckel(kod);

@@ -932,7 +932,7 @@ const servern=kod=>BORJAN.findIndex(b=>b.includes(kod[0]));
 const TIDER=[30,60,90];
 let H,M,kopp,tvHtml='',natfel='';
 /* Bygget skriver in versionen. Har mobilen en annan version än tv:n hämtar den sidan på nytt, en gång per version */
-const VER='e8a0bdd0';
+const VER='edd464f1';
 function fornya(v){if(!v||v===VER)return;try{if(sessionStorage.getItem('premiaret-ver')===v)return;sessionStorage.setItem('premiaret-ver',v);const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}catch{}}
 
 async function anslut(nr,kod,pa){
@@ -1240,7 +1240,8 @@ function spSynk(e){const nu=Date.now(),sl=slag(H.klipp),s=SP[sl],[fran,till]=klT
   if(spNu!==H.r+H.klipp){spStopp();spNu=H.r+H.klipp;spNr++;spSlag=sl;spTid=-1;spFel='';spPaus=false;spVol=100;spHopp=0;spRor=H.ror=nu;ytTryckt=0;vis();s.volym(100);s.ladda(H.klipp,fran);return}
   const t=s.tid();if(t!==spTid){spTid=t;spRor=nu;if(H.fas==='ladda')H.ror=nu}
   if(spFel){const f=spFel;spFel='';if(f==='tryck'){if(H.fas==='ladda'){H.tryck=2;hUt()}else bort()}else if(H.fas==='ladda'){bytKlipp();hUt()}else bort();return}
-  if(!spSyns&&s.rullar()&&t>fran+.05&&t<fran+20){spSyns=true;H.tryck=0;if(H.fas==='ladda'){ytMiss=0;H.rull=nu;hKor();hUt()}}
+  /* Vimeos omslagsbild kan visa filmens namn, så den ska hinna försvinna innan rutan syns */
+  if(!spSyns&&s.rullar()&&t>fran+(sl==='vimeo'?.6:.05)&&t<fran+20){spSyns=true;H.tryck=0;if(H.fas==='ladda'){ytMiss=0;H.rull=nu;hKor();hUt()}}
   vis();if(H.fas==='ladda')return;
   const v=H.fas==='facit'?35:100;if(v!==spVol){spVol=v;s.volym(v)}
   if(H.fas!=='facit'&&H.paus!=null){if(!spPaus){spPaus=true;s.paus()}return}
