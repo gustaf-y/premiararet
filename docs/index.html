@@ -804,6 +804,47 @@ main.tv {
   height: 100%;
   border: 0;
 }
+#bio .yt,
+#bio .vm,
+#fri {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+#fri {
+  object-fit: contain;
+  background: #000;
+}
+#bio.pa.yt:not(.slut) .yt,
+#bio.pa.vimeo .vm,
+#bio.pa.fri #fri {
+  visibility: visible;
+}
+.tv .rulle {
+  position: fixed;
+  left: 4vw;
+  top: 3vh;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tv .rulle i {
+  width: 9vh;
+  height: 9vh;
+  border: .7vh solid #333;
+  border-top-color: var(--gul);
+  border-radius: 50%;
+  animation: rulle 1s linear infinite;
+}
+@keyframes rulle {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .tv .bio .duk {
   height: 100%;
   min-height: 0;
@@ -1396,7 +1437,7 @@ var _a, _b, _c, _d, _e, _f;
       p.res = null;
     });
     hSett(i);
-    ton2(H.klipp ? [523, 349] : [392, 523]);
+    ton2(H.klipp && H.tit ? [523, 349] : [392, 523]);
   }, hKor2 = function() {
     H.fas = "gissa";
     H.till = Date.now() + H.tid * 1e3;
@@ -1555,14 +1596,17 @@ var _a, _b, _c, _d, _e, _f;
     H.facitNar = Date.now();
     if (H.lage !== "tur" && !hAvgjort2() && H.spelade >= antal()) H.handelser.push("Oavgjort i toppen, en film till");
     FACIT_STEG.forEach((ms) => setTimeout(facitTick2, ms + 5));
-  }, varva2 = function(l, sett) {
-    const g = EROR.map(() => []);
-    blanda(l).sort((a, b2) => sett.indexOf(a) - sett.indexOf(b2)).forEach((i) => g[era(i)].push(i));
+  }, varva2 = function(l, sett, klipp) {
+    const g = EROR.map(() => []), vikt = klipp ? 2 : 1, tur = (i) => {
+      const n = sett.indexOf(i);
+      return !klipp ? n : klipp(i) ? n < 0 ? -3 : sett.length - n > 40 ? -2 : n : n < 0 ? -1 : n;
+    };
+    blanda(l).sort((a, b2) => tur(a) - tur(b2)).forEach((i) => g[era(i)].push(i));
     const ut2 = [], s = EROR.map(() => Math.random() - 1);
     while (ut2.length < l.length) {
       let v = -1;
-      EROR.forEach(([, d], k) => {
-        if (g[k].length && (v < 0 || (s[k] + 1) / EROR[k][1] < (s[v] + 1) / EROR[v][1])) v = k;
+      EROR.forEach((e, k) => {
+        if (g[k].length && (v < 0 || (s[k] + 1) / e[vikt] < (s[v] + 1) / EROR[v][vikt])) v = k;
       });
       ut2.push(g[v].shift());
       s[v]++;
@@ -1570,27 +1614,27 @@ var _a, _b, _c, _d, _e, _f;
     const r = [];
     while (ut2.length) r.push(...blanda(ut2.splice(0, 10)));
     return r;
-  }, startfilmer2 = function(alla, fri, antalS) {
+  }, startfilmer2 = function(alla, fri2, antalS) {
     const ar = alla.map((i) => F[i].y).sort((a, b2) => a - b2), l = [];
     for (let n = 1; n <= antalS; n++) {
-      const mal = ar[Math.min(ar.length - 1, Math.floor(ar.length * (antalS === 1 ? 0.25 + Math.random() * 0.5 : (n - 0.4 + Math.random() * 0.8) / (antalS + 1))))], kvar = fri.filter((i) => !l.includes(i) && !l.some((j) => F[j].y === F[i].y));
+      const mal = ar[Math.min(ar.length - 1, Math.floor(ar.length * (antalS === 1 ? 0.25 + Math.random() * 0.5 : (n - 0.4 + Math.random() * 0.8) / (antalS + 1))))], kvar = fri2.filter((i) => !l.includes(i) && !l.some((j) => F[j].y === F[i].y));
       if (!kvar.length) break;
       const avst2 = (i) => Math.abs(F[i].y - mal), minst = Math.min(...kvar.map(avst2));
       l.push(slump(kvar.filter((i) => avst2(i) <= minst + 1)));
     }
     return l.sort((a, b2) => F[a].y - F[b2].y);
-  }, egnaStart2 = function(alla, fri, n) {
+  }, egnaStart2 = function(alla, fri2, n) {
     const l = [], utom = (x) => x.filter((i) => !l.includes(i));
     while (l.length < n) {
-      const kvar = utom(fri), i = startfilmer2(alla, kvar.length ? kvar : utom(alla), 1)[0];
+      const kvar = utom(fri2), i = startfilmer2(alla, kvar.length ? kvar : utom(alla), 1)[0];
       if (i == null) break;
       l.push(i);
     }
     return l;
   }, hStart2 = function() {
-    const sett = settLista(), klipp = (i) => ytKlar && F[i].k.some((v) => !ytFel[v]), pack = F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])), bio = pack.filter(klipp), utan = blanda(pack.filter((i) => !klipp(i)));
-    const alla = bio.length >= 60 ? varva2(bio, sett) : [...varva2(bio, sett), ...varva2(utan, sett)];
-    const tur = H.lage === "tur", fri = bio.length >= 60 ? utan : alla, egna2 = tur ? egnaStart2(alla, fri, H.sp.length) : [], forsta = H.start = tur ? [] : startfilmer2(alla, fri, START[H.niva]);
+    const sett = settLista(), klipp = (i) => F[i].k.some(gar), pack = F.map((f, i) => i).filter((i) => PACK[H.pack][1](F[i])), bio = pack.filter(klipp), utan = blanda(pack.filter((i) => !klipp(i)));
+    const mix = bioLage() === "fria" && bio.length > 0, alla = mix ? varva2(pack, sett, klipp) : bio.length >= 60 ? varva2(bio, sett) : [...varva2(bio, sett), ...varva2(utan, sett)];
+    const tur = H.lage === "tur", fri2 = (mix || bio.length >= 60) && utan.length ? utan : alla, egna2 = tur ? egnaStart2(alla, fri2, H.sp.length) : [], forsta = H.start = tur ? [] : startfilmer2(alla, fri2, START[H.niva]);
     H.sp.forEach((p, k) => {
       p.kort = tur ? egna2.slice(k, k + 1) : forsta.slice();
       p.vill = [];
@@ -1806,7 +1850,7 @@ var _a, _b, _c, _d, _e, _f;
       hRunda2();
       return true;
     }
-    if (H.fas === "ladda" && !H.rull && stilla() > (H.tryck === 2 || ytTryckt > 0 ? 45e3 : 2e4)) {
+    if (H.fas === "ladda" && !H.rull && stilla() > (H.tryck === 2 || ytTryckt > 0 ? 45e3 : H.tit ? 2e4 : 12e3)) {
       utanKlipp2();
       return true;
     }
@@ -1864,7 +1908,8 @@ var _a, _b, _c, _d, _e, _f;
       klipp: !!H.klipp,
       utan: !!H.utan,
       tryck: !!H.tryck,
-      bio: klippPa() && ytKlar,
+      tit: !!H.tit,
+      bio: bioLage(),
       reklam: !!H.reklam,
       fast: fast(),
       upp: H.fas === "ladda" && H.rull ? Math.max(0, TITEL_MS - (Date.now() - H.rull)) : null,
@@ -1909,7 +1954,7 @@ var _a, _b, _c, _d, _e, _f;
   }, trappa2 = function(d, kvar) {
     const svar = lyssnarNiva(d.niva);
     if (d.fas === "duell") return { c: d.klipp ? "" : F[d.nu].c, om: "", m: [] };
-    if (d.fas === "gissa" && d.klipp && d.frys == null && !d.paus && d.paus !== 0) {
+    if (d.fas === "gissa" && d.klipp && d.tit && d.frys == null && !d.paus && d.paus !== 0) {
       const g = d.tid * 1e3 - kvar, s = svar ? LYSSNA_MS : 0;
       if (g < s) return { c: "", ly: 1, om: "Bara lyssna. Titta upp om " + Math.ceil((s - g) / 1e3) + " s", m: [] };
       if (g < s + 3e3) return { c: "", ly: 2, om: "Titta på tv:n nu!", m: [] };
@@ -1921,19 +1966,31 @@ var _a, _b, _c, _d, _e, _f;
     return { c: c ? f.c : "", om: c || d.frys != null ? "" : "Ledtråd om " + Math.max(1, Math.ceil((kvar - d.tid * 700) / 1e3)) + " s", m: [del < 0.5 && f.a ? "Med " + f.a : "", d.niva === "latt" && del < 0.25 ? "Regi: " + f.d : ""] };
   }, taKlipp2 = function(i) {
     H.klipp = klippTill(i);
-    H.fran = H.klipp && H.klipp[11] !== "@" ? 8 + Math.floor(Math.random() * 19) : 0;
+    H.tit = slag(H.klipp) === "yt";
+    H.fran = H.klipp && !H.klipp.includes("@") ? 8 + Math.floor(Math.random() * 19) : 0;
   }, bioStart2 = function() {
-    if (yt || bioPa || !klippPa()) return;
+    if (!klippPa()) return;
+    let e = document.getElementById("bio");
+    if (!e) {
+      e = document.createElement("div");
+      e.id = "bio";
+      document.body.append(e);
+    }
+    ytStart2(e);
+    friStart2(e);
+    vmStart2(e);
+  }, ytStart2 = function(ruta) {
+    if (yt || bioPa || !ytPa()) return;
     bioPa = true;
     setTimeout(() => {
       if (!yt) bioPa = false;
     }, 1e4);
     self.onYouTubeIframeAPIReady = () => {
-      if (yt || !klippPa()) return;
+      if (yt || !ytPa()) return;
       const e = document.createElement("div");
-      e.id = "bio";
+      e.className = "yt";
       e.innerHTML = '<div id="yt"></div>';
-      document.body.append(e);
+      ruta.prepend(e);
       yt = new YT.Player("yt", { width: "100%", height: "100%", playerVars: { controls: 0, rel: 0, playsinline: 1, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin }, events: {
         onReady: () => {
           ytKlar = true;
@@ -1950,11 +2007,161 @@ var _a, _b, _c, _d, _e, _f;
     HAMTA("https://www.youtube.com/iframe_api").catch(() => {
       bioPa = false;
     });
+  }, friStart2 = function(ruta) {
+    if (fri || !finns("fri")) return;
+    const v = document.createElement("video");
+    if (!v.canPlayType || !v.canPlayType('video/webm; codecs="vp9, opus"')) return;
+    v.id = "fri";
+    v.playsInline = true;
+    v.preload = "auto";
+    ["playing", "timeupdate"].forEach((h) => v.addEventListener(h, () => {
+      if (H && H.fas === "ladda") bioSynk2();
+    }));
+    v.addEventListener("error", () => {
+      if (v.getAttribute("src")) spStrul(spNr);
+    });
+    ruta.append(v);
+    fri = v;
+    friKlar = true;
+  }, vmStart2 = function(ruta) {
+    const k = finns("vimeo");
+    if (vmPa || !k) return;
+    vmPa = true;
+    HAMTA("vimeo.min.js").then(() => {
+      const d = document.createElement("div"), r = document.createElement("iframe");
+      d.className = "vm";
+      r.allow = "autoplay; encrypted-media";
+      r.title = "Filmklipp";
+      r.src = "https://player.vimeo.com/video/" + vmId(k) + "?title=0&byline=0&portrait=0&badge=0&dnt=1&chromecast=0&pip=0&keyboard=0&playsinline=1";
+      d.append(r);
+      ruta.append(d);
+      const s = new Vimeo.Player(r);
+      s.on("timeupdate", (x) => {
+        if (vmHopp && Math.abs(x.seconds - vmHopp.t) < 0.7) vmFramme(vmHopp);
+        if (vmNr !== spNr) return;
+        const d2 = x.seconds - vmTid;
+        vmTid = x.seconds;
+        if (d2 > 0 && d2 < 2) {
+          vmSpelar = true;
+          vmSlut = false;
+        }
+        if (H && H.fas === "ladda") bioSynk2();
+      });
+      s.on("loaded", (x) => vmBorja(x.id));
+      s.on("pause", () => {
+        vmSpelar = false;
+      });
+      s.on("ended", () => {
+        vmSlut = true;
+      });
+      return s.ready().then(() => {
+        vm = s;
+        vmKlar = true;
+        if (H && kopp) hUt2();
+      });
+    }).catch(() => {
+      vmPa = false;
+    });
+  }, spStopp2 = function() {
+    if (!spNu) return;
+    spNu = "";
+    spNr++;
+    spSyns = false;
+    SP[spSlag].stopp();
+  }, spSynk2 = function(e) {
+    const nu = Date.now(), sl = slag(H.klipp), s = SP[sl], [fran, till] = klTid(H.klipp), bort = () => {
+      H.klipp = "";
+      hUt2();
+    }, vis = () => {
+      const k = spSyns ? "pa " + sl : "";
+      if (e.className !== k) e.className = k;
+    };
+    if (!klar(H.klipp) || !["ladda", "gissa", "utmana", "duell", "facit"].includes(H.fas)) {
+      spStopp2();
+      e.className = "";
+      return;
+    }
+    if (spNu !== H.r + H.klipp) {
+      spStopp2();
+      spNu = H.r + H.klipp;
+      spNr++;
+      spSlag = sl;
+      spTid = -1;
+      spFel = "";
+      spPaus = false;
+      spVol = 100;
+      spHopp = 0;
+      spRor = H.ror = nu;
+      ytTryckt = 0;
+      vis();
+      s.volym(100);
+      s.ladda(H.klipp, fran);
+      return;
+    }
+    const t = s.tid();
+    if (t !== spTid) {
+      spTid = t;
+      spRor = nu;
+      if (H.fas === "ladda") H.ror = nu;
+    }
+    if (spFel) {
+      const f = spFel;
+      spFel = "";
+      if (f === "tryck") {
+        if (H.fas === "ladda") {
+          H.tryck = 2;
+          hUt2();
+        } else bort();
+      } else if (H.fas === "ladda") {
+        bytKlipp2();
+        hUt2();
+      } else bort();
+      return;
+    }
+    if (!spSyns && s.rullar() && t > fran + (sl === "vimeo" ? 0.6 : 0.05) && t < fran + 20) {
+      spSyns = true;
+      H.tryck = 0;
+      if (H.fas === "ladda") {
+        ytMiss = 0;
+        H.rull = nu;
+        hKor2();
+        hUt2();
+      }
+    }
+    vis();
+    if (H.fas === "ladda") return;
+    const v = H.fas === "facit" ? 35 : 100;
+    if (v !== spVol) {
+      spVol = v;
+      s.volym(v);
+    }
+    if (H.fas !== "facit" && H.paus != null) {
+      if (!spPaus) {
+        spPaus = true;
+        s.paus();
+      }
+      return;
+    }
+    if (spPaus) {
+      spPaus = false;
+      spRor = nu;
+      s.spela();
+      return;
+    }
+    if (nu - spHopp < 1500) return;
+    if (s.slut() || t >= till - 0.3 && (H.fas !== "facit" || facitSteg() < 4)) {
+      if (H.fas === "gissa" && lyssnarNiva(H.niva)) return bort();
+      spHopp = spRor = nu;
+      s.hoppa(fran);
+      return;
+    }
+    if (nu - spRor > 8e3) bort();
   }, bytKlipp2 = function() {
+    const tit = H.tit;
     ytFel[H.klipp] = Date.now();
     spara(SPARRAT, ytFel);
     taKlipp2(H.nu);
-    H.rull = 0;
+    H.rull = H.tryck = 0;
     if (!H.klipp && H.byten++ < 3) {
       const i = hDra2();
       if (i != null) {
@@ -1965,8 +2172,10 @@ var _a, _b, _c, _d, _e, _f;
       }
     }
     if (H.klipp) {
-      H.laddar = Date.now() - NER_MS;
+      const ner = H.tit && !tit;
+      H.laddar = Date.now() - (ner ? 0 : NER_MS);
       H.ror = Date.now();
+      if (ner) ton2([523, 349]);
     } else hKor2();
   }, utanKlipp2 = function() {
     if (++ytMiss > 1) {
@@ -1978,9 +2187,20 @@ var _a, _b, _c, _d, _e, _f;
   }, bioSynk2 = function() {
     const e = document.getElementById("bio");
     if (!e) return;
+    const sl = slag(H.klipp);
+    if (sl === "fri" || sl === "vimeo") {
+      if (ytNu) {
+        ytNu = "";
+        yt.stopVideo();
+      }
+      bioMatt(e);
+      spSynk2(e);
+      return;
+    }
+    spStopp2();
     const nu = Date.now(), [borjan, till] = klTid(H.klipp || ""), fran = H.fran || borjan, pa = ytKlar && !!H.klipp && (["gissa", "utmana", "duell", "facit"].includes(H.fas) || H.fas === "ladda" && nu - H.laddar >= NER_MS);
     if (H.fas !== "facit" || facitSteg() > 3) ytForbi = false;
-    const kl = pa ? "pa" + (ytForbi ? " slut" : "") : "";
+    const kl = pa ? "pa yt" + (ytForbi ? " slut" : "") : "";
     if (e.className !== kl) e.className = kl;
     if (!pa) {
       if (ytNu) {
@@ -1989,16 +2209,7 @@ var _a, _b, _c, _d, _e, _f;
       }
       return;
     }
-    const hv = bioHojd() + "vh", bv = (bioHojd() * 16 / 9).toFixed(2) + "vh";
-    if (e.style.height !== hv) {
-      e.style.height = hv;
-      e.style.width = bv;
-    }
-    const c = app.querySelector(".scen.bio");
-    if (c) {
-      c.style.height = hv;
-      c.style.paddingLeft = (bioHojd() * 16 / 9 + 3).toFixed(1) + "vh";
-    }
+    bioMatt(e);
     if (ytNu !== H.r + H.klipp) {
       ytNu = H.r + H.klipp;
       ytTid = ytSist = ytGar = 0;
@@ -2063,7 +2274,7 @@ var _a, _b, _c, _d, _e, _f;
       if (facitSteg() < 4) {
         if (!ytForbi && (ute || till > 0 && t > till - 0.4)) {
           ytForbi = true;
-          e.className = "pa slut";
+          e.className = "pa yt slut";
           yt.pauseVideo();
         }
         return;
@@ -2093,7 +2304,7 @@ var _a, _b, _c, _d, _e, _f;
       satt2("tvnasta", n < 4 ? "" : k2 == null ? "Väntar på er" : (hAvgjort2() ? "Resultatet om " : "Nästa film om ") + Math.ceil(k2 / 1e3) + " s");
     }
     if (H && H.fas === "ladda") {
-      satt2("tvhjalp", H.tryck && !H.rull ? ytTryckt && Date.now() - ytTryckt > 2500 ? "Hjälpte det inte? Tryck i YouTubes ruta till vänster." : "Klippet väntar på ett tryck." : H.reklam ? "Först lite reklam. Den får gå klart." : !H.rull && stilla() > 8500 ? "Klippet laddar långsamt." : "");
+      satt2("tvhjalp", H.tryck && !H.rull ? H.tit && ytTryckt && Date.now() - ytTryckt > 2500 ? "Hjälpte det inte? Tryck i YouTubes ruta till vänster." : "Klippet väntar på ett tryck." : H.reklam ? "Först lite reklam. Den får gå klart." : !H.rull && stilla() > 8500 ? "Klippet laddar långsamt." : "");
       const k2 = document.getElementById("tvspela"), dold = !H.tryck || !!H.rull;
       if (k2 && k2.hidden !== dold) {
         k2.hidden = dold;
@@ -2198,7 +2409,7 @@ var _a, _b, _c, _d, _e, _f;
         return `<span style="background:${(_a2 = FARG[p.f]) != null ? _a2 : FARG[0]}">${esc(p.n)}${((_b2 = p.m) == null ? void 0 : _b2.length) ? ` <small>${p.m.length + 1} mobiler</small>` : ""}</span>`;
       }).join("") + (H.sp.length < 6 ? '<p class="tips">Är ni flera i laget? Skanna och tryck på lagets namn.</p>' : "") : "<p>Väntar på spelare</p>"}</div>
    ${stegar}
-   <p class="tvinfo"><b>${NIVA[H.niva][0]}</b>, ${H.lage === "tur" ? "en i taget, först till" : "alla svarar samtidigt,"} ${filmer(antal())}, ${PACK[H.pack][0].toLowerCase()}. ${ytKlar && klippPa() ? "Slå på ljudet på tv:n." : klippPa() ? "Utan filmklipp, tv:n når inte YouTube." : "Med ledtrådar i stället för filmklipp."} Ni startar från mobilen.</p>`,
+   <p class="tvinfo"><b>${NIVA[H.niva][0]}</b>, ${H.lage === "tur" ? "en i taget, först till" : "alla svarar samtidigt,"} ${filmer(antal())}, ${PACK[H.pack][0].toLowerCase()}. ${bioLage() ? "Slå på ljudet på tv:n." : klippPa() ? "Utan filmklipp, tv:n når inte " + (ytPa() ? "YouTube" : "dem") + "." : "Med ledtrådar i stället för filmklipp."} Ni startar från mobilen.</p>`,
       regler: () => `<h1 class="tvrub">Så tar du en film</h1>${stegar}
    <div class="tvex"><span>Exempel${H.niva === "proffs" ? ", filmen kom 2003" : ""}:</span>${H.niva === "proffs" ? `<i style="background:${farg(2001)}">2001</i><i style="background:${farg(2006)}">2006</i><span>Den som skrev 2001 är närmast och tar filmen.</span>` : `<i style="background:${farg(1994)}">1994</i><i class="nyss">2003</i><i style="background:${farg(2010)}">2010</i><span>En film från 2003 ska ligga mellan 1994 och 2010.</span>`}</div><p class="tvinfo2">Tryck på Jag fattar i mobilen, så kör vi. <span id="tvsek"></span></p>
    <div class="tvnamn mitt">${H.sp.map((p) => {
@@ -2209,7 +2420,7 @@ var _a, _b, _c, _d, _e, _f;
         var _a2;
         return `${scen}<div class="duk">${H.fas === "utmana" ? `<h2>${esc((_a2 = akt()) == null ? void 0 : _a2.n)} säger ${akt() ? plats(akt().kort, akt().svar.g).toLowerCase() : ""}</h2><p class="krav">Fel? Utmana på mobilen och ta filmen.</p>` : H.fas === "duell" ? `<h1 class="duell">Duell!</h1><p class="krav">${esc(duellnamn(H.sp.filter(iDuell)))} har rätt. Exakt vilket år? Närmast tar filmen.</p>` : `<p class="tvfraga">${film}</p><p class="krav">${H.niva === "latt" ? "När kom filmen?" : "Ta filmen med " + krav(H.niva)}</p>${H.niva === "proffs" ? '<p class="tvfraga">Närmast årtal tar filmen</p>' : ""}`}<p id="tvtext"></p><p id="tvmer"></p></div></div><div class="tvklocka"><div class="tvbar"><div id="tvtid"></div></div><b id="tvsek"></b></div>${rader}${hem}`;
       },
-      ladda: () => `${scen}<div class="duk"><p class="tvfraga">${film}</p><h1>Titta i mobilen</h1><p class="mer">Filmens namn syns här i början. ${lyssnarNiva(H.niva) ? "Lyssna, mobilen säger till när ni får titta." : "När det plingar tittar ni upp."}</p><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`,
+      ladda: () => !H.tit ? `${scen}<div class="rulle" style="height:${hojd}vh;width:${(hojd * 16 / 9).toFixed(2)}vh"><i></i></div><div class="duk"><p class="tvfraga">${film}</p><h1>Klippet kommer</h1><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}` : `${scen}<div class="duk"><p class="tvfraga">${film}</p><h1>Titta i mobilen</h1><p class="mer">Filmens namn syns här i början. ${lyssnarNiva(H.niva) ? "Lyssna, mobilen säger till när ni får titta." : "När det plingar tittar ni upp."}</p><p class="mer" id="tvhjalp"></p><button class="go" id="tvspela" data-a="tvspela" hidden>Starta klippet</button></div></div>${rader}${hem}`,
       facit: () => `${scen}<div class="duk"><div class="ar" id="tvar"></div><h2 id="tvtitel"></h2><p id="tvregi"></p></div></div><div class="tvkod hoger" id="tvnasta"></div>${hand}${rader}${hem}`,
       slut: () => {
         const v = led.filter((p) => tal(p) === tal(led[0]));
@@ -2219,7 +2430,7 @@ var _a, _b, _c, _d, _e, _f;
     h0.utmana = h0.duell = h0.gissa;
     const h = h0[H.fas]();
     if (h !== tvHtml) {
-      const samma = ["ladda", "gissa", "utmana", "duell", "facit"].includes(H.fas) && app.dataset.rond === H.fas + H.r + !!H.klipp, sp = app.querySelector(".tvsp");
+      const samma = ["ladda", "gissa", "utmana", "duell", "facit"].includes(H.fas) && app.dataset.rond === H.fas + H.r + !!H.klipp + !!H.tit, sp = app.querySelector(".tvsp");
       tvHtml = h;
       if (samma && sp) {
         sp.outerHTML = rader;
@@ -2228,7 +2439,7 @@ var _a, _b, _c, _d, _e, _f;
       } else {
         app.innerHTML = h;
         app.className = "tv " + H.fas;
-        app.dataset.rond = H.fas + H.r + !!H.klipp;
+        app.dataset.rond = H.fas + H.r + !!H.klipp + !!H.tit;
         if (H.fas === "slut") konfetti2();
       }
       tvHand = hand;
@@ -2251,7 +2462,8 @@ var _a, _b, _c, _d, _e, _f;
       klipp: !!d.klipp,
       utan: !!d.utan,
       tryck: !!d.tryck,
-      bio: !!d.bio,
+      tit: !!d.tit,
+      bio: ["fria", "alla"].includes(d.bio) ? d.bio : "",
       reklam: !!d.reklam,
       fast: !!d.fast,
       upp: d.upp == null ? null : t(d.upp),
@@ -2394,7 +2606,7 @@ var _a, _b, _c, _d, _e, _f;
     <p class="vet">${!d.delat ? "" : p.m.length ? "Ni är " + (p.m.length + 1) + " mobiler i laget och delar på svaret." : "Spelar ni i lag? Skanna med fler mobiler och tryck på ert lag."}</p><div class="rad liten tyst">${d.delat && (d.sp.length > 1 || p.m.length) ? b("mbytlag", "Byt lag") : ""}${b("mga", M.ga ? "Tryck igen för att lämna" : "Lämna spelet")}</div>` + fot(b("mstart", "Alla är med, starta", 'class="go"'));
     } else if (["gissa", "utmana", "duell"].includes(d.fas) && d.paus) h = topp + duk("<h2>Paus</h2><p>Klockan står still för alla.</p>") + fot(b("mpaus", "Fortsätt", 'class="go"'));
     else if (d.fas === "regler") h = topp + `<h1 class="steg">Så tar du en film</h1>${steglista(stegen(d.niva, d.lage))}` + fot(p.klar || M.last ? `<p class="vet">${mVantar(d, "Nu kör vi")}</p>` : b("mklar", "Jag fattar", 'class="go"'));
-    else if (d.fas === "ladda") h = topp + (d.tryck && d.upp == null ? duk("<h1>Tryck på Starta klippet på tv:n</h1><p>Tv:n vill ha ett tryck innan den spelar ljud. Sedan startar klippen av sig själva.</p>") : duk(`<h1>Titta inte på tv:n än</h1><p>${d.reklam ? "Först lite reklam på tv:n. Den får gå klart." : "Filmens namn syns där i början. " + (lyssnarNiva(d.niva) ? "Lyssna så länge." : "När det plingar tittar du upp.")}</p><div class="ar" id="mupp"></div>`) + (p.kort.length ? `<h2>${ni(p, "Din")} tidslinje så länge</h2>` + mRemsa2(p) : "")) + (d.fast && d.upp == null ? `<p>Händer inget?</p>${b("mutan", "Kör den här filmen utan klipp", 'class="liten"')}` : "");
+    else if (d.fas === "ladda") h = topp + (d.tryck && d.upp == null ? duk("<h1>Tryck på Starta klippet på tv:n</h1><p>Tv:n vill ha ett tryck innan den spelar ljud. Sedan startar klippen av sig själva.</p>") : !d.tit ? duk("<h1>Titta på tv:n</h1><p>Klippet kommer strax.</p>") + (p.kort.length ? `<h2>${ni(p, "Din")} tidslinje så länge</h2>` + mRemsa2(p) : "") : duk(`<h1>Titta inte på tv:n än</h1><p>${d.reklam ? "Först lite reklam på tv:n. Den får gå klart." : "Filmens namn syns där i början. " + (lyssnarNiva(d.niva) ? "Lyssna så länge." : "När det plingar tittar du upp.")}</p><div class="ar" id="mupp"></div>`) + (p.kort.length ? `<h2>${ni(p, "Din")} tidslinje så länge</h2>` + mRemsa2(p) : "")) + (d.fast && d.upp == null ? `<p>Händer inget?</p>${b("mutan", "Kör den här filmen utan klipp", 'class="liten"')}` : "");
     else if (d.fas === "gissa" && d.akt && d.akt !== p.id) {
       const a = d.sp.find((q) => q.id === d.akt);
       h = topp + duk(`<p>${esc(a == null ? void 0 : a.n)} funderar</p><h2 id="mled"></h2>`) + `<p>Säg inget! Sen får du chansen att utmana.</p>` + (a ? mRemsa2(a) : "");
@@ -2481,38 +2693,38 @@ var _a, _b, _c, _d, _e, _f;
     if (S.fas === "gissa") satt2("msnart", saknas(S.niva, S));
     spara(K, S);
   };
-  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, fornya = fornya2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, facitTick = facitTick2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hStallning = hStallning2, hFacit = hFacit2, varva = varva2, startfilmer = startfilmer2, egnaStart = egnaStart2, hStart = hStart2, taOver = taOver2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, taKlipp = taKlipp2, bioStart = bioStart2, bytKlipp = bytKlipp2, utanKlipp = utanKlipp2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, krymp = krymp2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSynka = mSynka2, mSvep = mSvep2, mVisaForslag = mVisaForslag2, svarsdel = svarsdel2, mByt = mByt2, mFyll = mFyll2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, mTryck = mTryck2, mAngra = mAngra2, vidare = vidare2, mTag = mTag2, rita = rita2;
+  var dra = dra2, nyttKort = nyttKort2, borja = borja2, avgor = avgor2, nasta = nasta2, remsa = remsa2, fornya = fornya2, rattRegi = rattRegi2, forslag = forslag2, rattTitel = rattTitel2, hDra = hDra2, hRunda = hRunda2, hKor = hKor2, facitTick = facitTick2, hAvgjort = hAvgjort2, hNasta = hNasta2, villLista = villLista2, hSlut = hSlut2, hLas = hLas2, hStallning = hStallning2, hFacit = hFacit2, varva = varva2, startfilmer = startfilmer2, egnaStart = egnaStart2, hStart = hStart2, taOver = taOver2, hTa = hTa2, hKolla = hKolla2, las_upp = las_upp2, hUt = hUt2, ton = ton2, trappa = trappa2, taKlipp = taKlipp2, bioStart = bioStart2, ytStart = ytStart2, friStart = friStart2, vmStart = vmStart2, spStopp = spStopp2, spSynk = spSynk2, bytKlipp = bytKlipp2, utanKlipp = utanKlipp2, bioSynk = bioSynk2, satt = satt2, tvTid = tvTid2, konfetti = konfetti2, qr = qr2, priser = priser2, storlek = storlek2, krymp = krymp2, tvRita = tvRita2, mSkicka = mSkicka2, mTvatta = mTvatta2, mSynka = mSynka2, mSvep = mSvep2, mVisaForslag = mVisaForslag2, svarsdel = svarsdel2, mByt = mByt2, mFyll = mFyll2, mRemsa = mRemsa2, mRita = mRita2, mSteg = mSteg2, mTryck = mTryck2, mAngra = mAngra2, vidare = vidare2, mTag = mTag2, rita = rita2;
   const F = [
-    ["Casablanca", "1942", "Michael Curtiz", "En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.", "M", "Humphrey Bogart", "7SK6E49er2A@8-62", ""],
-    ["Citizen Kane", "1941", "Orson Welles", "En reporter försöker förstå vad en tidningskungs sista ord betydde.", "M", "Orson Welles", "", ""],
-    ["Bambi", "1942", "David Hand", "En rådjurskid växer upp i skogen och förlorar sin mamma.", "", "", "", ""],
-    ["Trollkarlen från Oz", "1939", "Victor Fleming", "En virvelstorm för en flicka från Kansas till ett land med en gul väg.", "", "Judy Garland", "siLUup2dh2I 89EUWVtWK14", "wizard of oz"],
+    ["Casablanca", "1942", "Michael Curtiz", "En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.", "M", "Humphrey Bogart", "7SK6E49er2A@8-62 fri:b/b3/Casablanca_trailer_(1942).webm@43-93", ""],
+    ["Citizen Kane", "1941", "Orson Welles", "En reporter försöker förstå vad en tidningskungs sista ord betydde.", "M", "Orson Welles", "fri:b/be/Citizen_Kane_Trailer_(1940).webm@44-104", ""],
+    ["Bambi", "1942", "David Hand", "En rådjurskid växer upp i skogen och förlorar sin mamma.", "", "", "fri:240:7/70/Bambi_(Original_Theatrical_Trailer)_1942.ogv@24-74", ""],
+    ["Trollkarlen från Oz", "1939", "Victor Fleming", "En virvelstorm för en flicka från Kansas till ett land med en gul väg.", "", "Judy Garland", "siLUup2dh2I 89EUWVtWK14 fri:240:6/66/The_Wizard_Of_Oz_1949_Reissue_Trailer.ogg@40-92", "wizard of oz"],
     ["Borta med vinden", "1939", "Victor Fleming", "En bortskämd plantageägardotter kämpar sig genom amerikanska inbördeskriget.", "", "Clark Gable", "", "gone with the wind"],
-    ["Snövit och de sju dvärgarna", "1937", "David Hand", "En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.", "", "", "", "snövit", "snow white"],
-    ["Moderna tider", "1936", "Charlie Chaplin", "En luffare fastnar bland kugghjulen vid det löpande bandet.", "M", "Charlie Chaplin", "", ""],
-    ["Livet är underbart", "1946", "Frank Capra", "En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.", "", "James Stewart", "uDQVRxRlGdQ", "its a wonderful life"],
-    ["Singin' in the Rain", "1952", "Stanley Donen och Gene Kelly", "En stumfilmsstjärna dansar med paraply när Hollywood får ljud.", "", "Gene Kelly", "iGCNBdCvzL4 M4ox_zJG7Xk", ""],
-    ["Fönstret åt gården", "1954", "Alfred Hitchcock", "En fotograf med benet i gips tror att grannen mitt emot är en mördare.", "", "Grace Kelly", "I3uo8sd_xBc", "rear window"],
+    ["Snövit och de sju dvärgarna", "1937", "David Hand", "En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.", "", "", "fri:a/ad/Snow_White_and_the_Seven_Dwarfs_trailer_(1937).webm@44-80", "snövit", "snow white"],
+    ["Moderna tider", "1936", "Charlie Chaplin", "En luffare fastnar bland kugghjulen vid det löpande bandet.", "M", "Charlie Chaplin", "fri:8/86/Modern_Times_trailer_(1936).webm@13-73", ""],
+    ["Livet är underbart", "1946", "Frank Capra", "En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.", "", "James Stewart", "uDQVRxRlGdQ fri:0/0c/It's_A_Wonderful_Life_trailer_(1946).webm@53-84", "its a wonderful life"],
+    ["Singin' in the Rain", "1952", "Stanley Donen och Gene Kelly", "En stumfilmsstjärna dansar med paraply när Hollywood får ljud.", "", "Gene Kelly", "iGCNBdCvzL4 M4ox_zJG7Xk fri:1/1e/Singin'_in_the_Rain_trailer_(1952).webm@46-84", ""],
+    ["Fönstret åt gården", "1954", "Alfred Hitchcock", "En fotograf med benet i gips tror att grannen mitt emot är en mördare.", "", "Grace Kelly", "I3uo8sd_xBc fri:1080:0/0c/Rear_Window_(1954)_-_Trailer.webm@36-96", "rear window"],
     ["Lady och Lufsen", "1955", "Clyde Geronimi m.fl.", "En fin cockerspaniel och en gatuhund delar en tallrik spagetti.", "", "", "", "lady and the tramp"],
     ["Det sjunde inseglet", "1957", "Ingmar Bergman", "En riddare spelar schack mot döden under pesten.", "SM", "Max von Sydow", "", "sjunde inseglet"],
     ["Smultronstället", "1957", "Ingmar Bergman", "En gammal professor åker bil till Lund för att bli hedersdoktor och minns sin ungdom.", "SM", "Victor Sjöström", "", ""],
-    ["12 edsvurna män", "1957", "Sidney Lumet", "En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.", "M", "Henry Fonda", "", ""],
-    ["I hetaste laget", "1959", "Billy Wilder", "Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.", "", "Marilyn Monroe", "NYWv8bRnODc FixhgwGoqsE KJJlcNayRQk", "some like it hot"],
+    ["12 edsvurna män", "1957", "Sidney Lumet", "En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.", "M", "Henry Fonda", "fri:1080:c/cd/12_Angry_Men_(1957)_-_Trailer.webm@56-79", ""],
+    ["I hetaste laget", "1959", "Billy Wilder", "Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.", "", "Marilyn Monroe", "NYWv8bRnODc FixhgwGoqsE KJJlcNayRQk fri:1080:d/d5/Some_Like_it_Hot_(1959)_trailer.webm@18-78", "some like it hot"],
     ["Ben-Hur", "1959", "William Wyler", "En judisk furste blir slav och hämnas i en hästkapplöpning med vagnar.", "", "Charlton Heston", "Q15klV5vlI0@8-62", ""],
-    ["Psycho", "1960", "Alfred Hitchcock", "En kvinna på flykt med stulna pengar tar in på fel motell och duschar.", "", "Anthony Perkins", "BwVKSGu8wEA@8-62", ""],
+    ["Psycho", "1960", "Alfred Hitchcock", "En kvinna på flykt med stulna pengar tar in på fel motell och duschar.", "", "Anthony Perkins", "BwVKSGu8wEA@8-62 fri:5/55/Psycho_Theatrical_Trailer_(1960).webm@48-108", ""],
     ["Pongo och de 101 dalmatinerna", "1961", "Wolfgang Reitherman m.fl.", "En modegalen skurk vill göra päls av prickiga valpar.", "", "", "", "101 dalmatiner", "101 dalmatians"],
     ["West Side Story", "1961", "Robert Wise och Jerome Robbins", "Romeo och Julia flyttas till två gatugäng i New York.", "", "Natalie Wood", "1u9CAaxMKWY", ""],
-    ["Lawrence av Arabien", "1962", "David Lean", "En brittisk officer leder ett uppror i öknen under första världskriget.", "", "Peter O'Toole", "", ""],
+    ["Lawrence av Arabien", "1962", "David Lean", "En brittisk officer leder ett uppror i öknen under första världskriget.", "", "Peter O'Toole", "fri:1080:f/fe/Lawrence_Of_Arabia_(1962)_-_Trailer.webm@14-43", ""],
     ["Agent 007 med rätt att döda", "1962", "Terence Young", "En brittisk spion skickas till Jamaica i sin allra första biofilm.", "", "Sean Connery", "b15-P12gIf0 FQXnfjBd-hA", "dr no"],
     ["Fåglarna", "1963", "Alfred Hitchcock", "En kuststad attackeras av måsar och kråkor.", "", "Tippi Hedren", "", "birds"],
     ["Mary Poppins", "1964", "Robert Stevenson", "En barnflicka landar med paraply hos en familj i London.", "", "Julie Andrews", "", ""],
-    ["Goldfinger", "1964", "Guy Hamilton", "En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.", "", "Sean Connery", "wzwPI1zJ9K0 QFi-k_zQqe4 Yfl3DKbQ73E", ""],
+    ["Goldfinger", "1964", "Guy Hamilton", "En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.", "", "Sean Connery", "wzwPI1zJ9K0 QFi-k_zQqe4 Yfl3DKbQ73E fri:a/a2/Goldfinger_(1964),_trailer.webm@56-84", ""],
     ["Sound of Music", "1965", "Robert Wise", "En nunna blir guvernant åt sju barn som lär sig sjunga i Österrike.", "", "Julie Andrews", "U9v85Bc1fR0", ""],
-    ["Den gode, den onde, den fule", "1966", "Sergio Leone", "Tre revolvermän jagar samma begravda guldskatt.", "M", "Clint Eastwood", "9sDUQt4suHk", "good bad ugly"],
+    ["Den gode, den onde, den fule", "1966", "Sergio Leone", "Tre revolvermän jagar samma begravda guldskatt.", "M", "Clint Eastwood", "9sDUQt4suHk fri:4/4c/The_Good,_the_Bad,_and_the_Ugly_Trailer_Youtube-IFNUGzCOQoI.83f6bf27.webm@8-68", "good bad ugly"],
     ["Djungelboken", "1967", "Wolfgang Reitherman", "En pojke uppfostrad av vargar får lära sig ta det lugnt av en björn.", "", "", "", "jungle book"],
     ["Mandomsprovet", "1967", "Mike Nichols", "En nyutexaminerad ung man förförs av en äldre gift kvinna.", "M", "Dustin Hoffman", "KVNFaxJspMQ@8-54", "graduate"],
-    ["2001: Ett rymdäventyr", "1968", "Stanley Kubrick", "En skeppsdator vägrar öppna dörren på väg mot Jupiter.", "M", "Keir Dullea", "", "space odyssey", "2001"],
-    ["Apornas planet", "1968", "Franklin J. Schaffner", "En astronaut kraschar där människan är boskap och hittar en förstörd staty.", "", "Charlton Heston", "", "planet of the apes"],
+    ["2001: Ett rymdäventyr", "1968", "Stanley Kubrick", "En skeppsdator vägrar öppna dörren på väg mot Jupiter.", "M", "Keir Dullea", "fri:c/ca/2001_A_Space_Odyssey_(1968)_-_Trailer.webm@44-104", "space odyssey", "2001"],
+    ["Apornas planet", "1968", "Franklin J. Schaffner", "En astronaut kraschar där människan är boskap och hittar en förstörd staty.", "", "Charlton Heston", "fri:f/f1/Planet_of_the_Apes_(1968)_-_Teaser_Trailer.webm@42-102", "planet of the apes"],
     ["Aristocats", "1970", "Wolfgang Reitherman", "En kattfamilj i Paris ska ärva allt, men betjänten vill annat.", "", "", "", ""],
     ["En kärlekshistoria", "1970", "Roy Andersson", "Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.", "SMN", "Ann-Sofie Kylin", "Grr8-7bqOfA@8-60", ""],
     ["Gudfadern", "1972", "Francis Ford Coppola", "Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.", "", "Marlon Brando", "Ew9ngL1GZvs@8-35", "godfather"],
@@ -2633,10 +2845,10 @@ var _a, _b, _c, _d, _e, _f;
     ["The Wolf of Wall Street", "2013", "Martin Scorsese", "En börsmäklare säljer skräpaktier och festar på en lyxbåt.", "", "Leonardo DiCaprio", "ViEjSgM4hIs@8-37", ""],
     ["Gravity", "2013", "Alfonso Cuarón", "En astronaut driver ensam i omloppsbana efter en olycka.", "", "Sandra Bullock", "zOufQR3JMiY@8-70", ""],
     ["Hundraåringen som klev ut genom fönstret och försvann", "2013", "Felix Herngren", "En mycket gammal man rymmer från äldreboendet på sin födelsedag.", "S", "Robert Gustafsson", "pjiJ1cL3Uss@8-62 M2e6bX_7iS4@8-48", "hundraåringen"],
-    ["Interstellar", "2014", "Christopher Nolan", "En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.", "", "Matthew McConaughey", "v2H1s9gj5DA 60h6lpnSgck Rvns5DaW-ug", ""],
+    ["Interstellar", "2014", "Christopher Nolan", "En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.", "", "Matthew McConaughey", "v2H1s9gj5DA 60h6lpnSgck Rvns5DaW-ug vimeo:1030871131@12-72", ""],
     ["Whiplash", "2014", "Damien Chazelle", "En ung trummis drivs till gränsen av sin lärare.", "M", "Miles Teller", "Q-aXOrAp_zA@8-64", ""],
     ["Turist", "2014", "Ruben Östlund", "En pappa springer ifrån familjen när en lavin närmar sig restaurangen.", "SM", "Johannes Bah Kuhnke", "saNvY4tD3wA", ""],
-    ["Mad Max: Fury Road", "2015", "George Miller", "En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.", "", "Charlize Theron", "YWNWi-ZWL3c@8-62", "fury road", "mad max 4"],
+    ["Mad Max: Fury Road", "2015", "George Miller", "En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.", "", "Charlize Theron", "YWNWi-ZWL3c@8-62 vimeo:270070750@12-72", "fury road", "mad max 4"],
     ["Insidan ut", "2015", "Pete Docter", "Känslorna i en elvaårings huvud tappar kontrollen efter en flytt.", "", "", "qjZXuRg2XE0 JhAzwl6pWq0", "inside out"],
     ["The Big Short", "2015", "Adam McKay", "Några investerare satsar mot den amerikanska bostadsmarknaden.", "", "Christian Bale", "-w9ck-07XVU QpsI_Gvn7C8", ""],
     ["En man som heter Ove", "2015", "Hannes Holm", "En butter änkling patrullerar sitt radhusområde och får nya grannar.", "S", "Rolf Lassgård", "1gBvTE39CXg@8-70 jB1O86VD1j0", "ove"],
@@ -2645,14 +2857,14 @@ var _a, _b, _c, _d, _e, _f;
     ["The Square", "2017", "Ruben Östlund", "En museichef får sin mobil stulen och en konstfest spårar ur.", "SM", "Claes Bang", "9m0d5Px7jzo", ""],
     ["Borg", "2017", "Janus Metz", "En iskall svensk tennisspelare möter en hetlevrad amerikan i Wimbledon.", "S", "Sverrir Gudnason", "JD4Eui3rmBw@8-62", "borg mcenroe", "borg vs mcenroe"],
     ["Get Out", "2017", "Jordan Peele", "En ung man följer med hem till flickvännens föräldrar och allt känns fel.", "", "Daniel Kaluuya", "s8p-OVSZj_A@8-32", ""],
-    ["Black Panther", "2018", "Ryan Coogler", "En kung försvarar ett högteknologiskt land gömt i Afrika.", "", "Chadwick Boseman", "4MVQXdtrEQM PyY_tjhFNBg", ""],
+    ["Black Panther", "2018", "Ryan Coogler", "En kung försvarar ett högteknologiskt land gömt i Afrika.", "", "Chadwick Boseman", "4MVQXdtrEQM PyY_tjhFNBg vimeo:307681123@10-70", ""],
     ["Bohemian Rhapsody", "2018", "Bryan Singer", "En sångare med stora framtänder tar sitt band till Live Aid.", "", "Rami Malek", "ojhKHe8sDtg 7954xNZcRUI@8-50", ""],
     ["Avengers: Endgame", "2019", "Anthony Russo och Joe Russo", "Hjältar reser i tiden för att få tillbaka halva universum.", "", "Robert Downey Jr.", "", "endgame", "avengers"],
     ["Joker", "2019", "Todd Phillips", "En ensam clown med skrattattacker blir symbol för ett uppror.", "", "Joaquin Phoenix", "t433PEQGErc@8-62 xRjvmVaFHkk@8-62", ""],
-    ["Parasit", "2019", "Bong Joon-ho", "En fattig familj nästlar sig in hos en rik i Seoul.", "M", "Song Kang-ho", "ZNFdGfouBh0", "parasite"],
+    ["Parasit", "2019", "Bong Joon-ho", "En fattig familj nästlar sig in hos en rik i Seoul.", "M", "Song Kang-ho", "ZNFdGfouBh0 vimeo:395294956@10-60", "parasite"],
     ["Once Upon a Time in Hollywood", "2019", "Quentin Tarantino", "En avdankad tv-skådis och hans stuntman är grannar med Sharon Tate.", "", "Brad Pitt", "4EksMw2W7y0@8-37", ""],
     ["Tenet", "2020", "Christopher Nolan", "En agent försöker stoppa ett krig där kulor går baklänges.", "", "John David Washington", "LdOM0x0XDMo@8-62", ""],
-    ["Dune", "2021", "Denis Villeneuve", "En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.", "", "Timothée Chalamet", "n9xhJrPXop4@8-62 8g18jFHCLXk@8-62", ""],
+    ["Dune", "2021", "Denis Villeneuve", "En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.", "", "Timothée Chalamet", "n9xhJrPXop4@8-62 8g18jFHCLXk@8-62 vimeo:456293878@12-72", ""],
     ["No Time to Die", "2021", "Cary Joji Fukunaga", "En pensionerad agent tar ett sista uppdrag från Jamaica.", "", "Daniel Craig", "", ""],
     ["Top Gun: Maverick", "2022", "Joseph Kosinski", "En åldrad stridspilot kommer tillbaka som lärare.", "", "Tom Cruise", "oJlGAqAm7Ew@8-62", "maverick", "top gun 2"],
     ["Triangle of Sadness", "2022", "Ruben Östlund", "Två modeller åker på lyxkryssning som slutar i sjösjuka och skeppsbrott.", "S", "Harris Dickinson", "VDvfFIZQIuQ@8-62", ""],
@@ -2660,14 +2872,14 @@ var _a, _b, _c, _d, _e, _f;
     ["Oppenheimer", "2023", "Christopher Nolan", "En fysiker leder arbetet med den första atombomben.", "", "Cillian Murphy", "uYPbbksJxIg@8-62 bK6ldnjE3Y0@8-62", ""],
     ["Insidan ut 2", "2024", "Kelsey Mann", "En tonåring får ångest som ny känsla i huvudet.", "", "", "", "inside out 2"],
     ["Gladiator II", "2024", "Ridley Scott", "En ny kämpe går in på Colosseum, med hajar i vattnet.", "", "Paul Mescal", "UNxfpXD2eGA ROfw3912xug", "gladiator 2"],
-    ["King Kong", "1933", "Merian C. Cooper och Ernest B. Schoedsack", "En jätteapa klättrar upp på en skyskrapa i New York.", "", "Fay Wray", "", ""],
-    ["Pinocchio", "1940", "Ben Sharpsteen m.fl.", "En trädocka får längre näsa när han ljuger.", "", "", "", ""],
+    ["King Kong", "1933", "Merian C. Cooper och Ernest B. Schoedsack", "En jätteapa klättrar upp på en skyskrapa i New York.", "", "Fay Wray", "fri:3/38/King_Kong_Re-release_Trailer.webm@29-70", ""],
+    ["Pinocchio", "1940", "Ben Sharpsteen m.fl.", "En trädocka får längre näsa när han ljuger.", "", "", "fri:9/95/Pinocchio_1940_Theatrical_Trailer.webm@57-106", ""],
     ["Askungen", "1950", "Clyde Geronimi m.fl.", "En piga tappar skon när klockan slår tolv i Disneys tecknade version.", "", "", "", "cinderella"],
     ["Peter Pan", "1953", "Clyde Geronimi m.fl.", "En pojke som aldrig vill bli vuxen slåss mot en kapten med krok, tecknat av Disney.", "", "", "", ""],
-    ["Prinsessa på vift", "1953", "William Wyler", "En kunglighet smiter ut och åker vespa genom Rom med en reporter.", "", "Audrey Hepburn", "Txo7AiiHid0 o5y-zm-naRA aoLGpB9-bVw@8-61", "roman holiday"],
+    ["Prinsessa på vift", "1953", "William Wyler", "En kunglighet smiter ut och åker vespa genom Rom med en reporter.", "", "Audrey Hepburn", "Txo7AiiHid0 o5y-zm-naRA aoLGpB9-bVw@8-61 fri:a/a8/ROMAN_HOLIDAY_–_Trailer_1953.webm@29-62", "roman holiday"],
     ["Hon dansade en sommar", "1951", "Arne Mattsson", "En student och en bondflicka badar nakna och förälskar sig på landet.", "SM", "Ulla Jacobsson", "", ""],
     ["Törnrosa", "1959", "Clyde Geronimi m.fl.", "En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.", "", "", "", "sleeping beauty"],
-    ["Frukost på Tiffany's", "1961", "Blake Edwards", "En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.", "", "Audrey Hepburn", "KlZ4fYqjGJI@8-62", ""],
+    ["Frukost på Tiffany's", "1961", "Blake Edwards", "En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.", "", "Audrey Hepburn", "KlZ4fYqjGJI@8-62 fri:480:0/0b/Breakfast-at-tiffany-s-official®-trailer-hd.ogv@14-74", ""],
     ["Den stora flykten", "1963", "John Sturges", "Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.", "", "Steve McQueen", "2jiki81iGvk wbH9x_ajimo M7CljzYlacE", "great escape"],
     ["Persona", "1966", "Ingmar Bergman", "En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.", "SMN", "Liv Ullmann", "8ZO01M8k1mg@8-58", ""],
     ["Bonnie och Clyde", "1967", "Arthur Penn", "Ett kärlekspar rånar banker under depressionen.", "", "Warren Beatty", "", ""],
@@ -2746,7 +2958,7 @@ var _a, _b, _c, _d, _e, _f;
     ["Monica Z", "2013", "Per Fly", "En telefonist från Hagfors blir jazzstjärna i New York och Stockholm.", "S", "Edda Magnason", "", ""],
     ["Grand Budapest Hotel", "2014", "Wes Anderson", "En concierge i lila uniform anklagas för mord i rosa kulisser.", "", "Ralph Fiennes", "JN5sqSEXxm4@8-69 9D6yJ2q3NQU@8-52 FIlqIj0fuk0@8-53", ""],
     ["Gone Girl", "2014", "David Fincher", "En fru försvinner på bröllopsdagen och alla misstänker maken.", "", "Ben Affleck", "5KNvRccCgME@8-50", ""],
-    ["The Revenant", "2015", "Alejandro G. Iñárritu", "En pälsjägare överlever en björn och kryper genom snön efter hämnd.", "", "Leonardo DiCaprio", "6h6avrP_vt0@8-50 XJ44ZRFFRUU", ""],
+    ["The Revenant", "2015", "Alejandro G. Iñárritu", "En pälsjägare överlever en björn och kryper genom snön efter hämnd.", "", "Leonardo DiCaprio", "6h6avrP_vt0@8-50 XJ44ZRFFRUU vimeo:330437024@1-22", ""],
     ["Spotlight", "2015", "Tom McCarthy", "Reportrar i Boston avslöjar övergrepp inom kyrkan.", "", "Mark Ruffalo", "", ""],
     ["Star Wars: The Force Awakens", "2015", "J.J. Abrams", "En skrotsamlare och en avhoppad soldat hittar en rund robot.", "", "Daisy Ridley", "", "force awakens", "star wars 7"],
     ["Deadpool", "2016", "Tim Miller", "En hjälte i rött svär och pratar med publiken.", "", "Ryan Reynolds", "ONHBaC-pfsk@26-62", ""],
@@ -2797,22 +3009,22 @@ var _a, _b, _c, _d, _e, _f;
     ["Spelets regler", "1939", "Jean Renoir", "En jakthelg på ett franskt slott slutar med fel person skjuten.", "N", "Marcel Dalio", "", "la regle du jeu", "rules of the game"],
     ["Cykeltjuven", "1948", "Vittorio De Sica", "En far och hans son letar genom Rom efter det han behöver för sitt jobb.", "N", "Lamberto Maggiorani", "", "ladri di biciclette", "bicycle thieves", "bicycle thief"],
     ["Den tredje mannen", "1949", "Carol Reed", "En författare söker en död vän i Wien till cittramusik.", "N", "Orson Welles", "gxmT1fjFQuI@20-50", "third man"],
-    ["Sunset Boulevard", "1950", "Billy Wilder", "En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.", "N", "Gloria Swanson", "UvD-F5hqLU8@8-76 TVi1NlYBljU", "sunset blvd"],
+    ["Sunset Boulevard", "1950", "Billy Wilder", "En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.", "N", "Gloria Swanson", "UvD-F5hqLU8@8-76 TVi1NlYBljU fri:1080:0/0d/Sunset_Boulevard_(1950)_-_Trailer.webm@33-93", "sunset blvd"],
     ["Rashomon", "1950", "Akira Kurosawa", "Ett brott i skogen berättas på fyra olika sätt.", "N", "Toshiro Mifune", "", "demonernas port"],
     ["Allt om Eva", "1950", "Joseph L. Mankiewicz", "En beundrarinna nästlar sig in hos en stjärna på Broadway.", "N", "Bette Davis", "", "all about eve"],
     ["Tokyo Story", "1953", "Yasujiro Ozu", "Ett äldre par besöker sina barn i storstaden, men ingen har tid.", "N", "Chishu Ryu", "", "tokyo monogatari", "föräldrarna"],
     ["De sju samurajerna", "1954", "Akira Kurosawa", "Fattiga bönder anlitar krigare mot rövare och betalar i ris.", "N", "Toshiro Mifune", "mEY3NhFhIMM@8-50", "seven samurai", "sju samurajer"],
     ["La strada", "1954", "Federico Fellini", "En stark man på motorcykel köper en flicka som spelar trumpet.", "N", "Giulietta Masina", "", "landsvägen"],
-    ["Storstadshamn", "1954", "Elia Kazan", "En före detta boxare vittnar mot facket på kajen och kunde ha blivit något.", "N", "Marlon Brando", "", "on the waterfront"],
-    ["Förföljaren", "1956", "John Ford", "En bitter krigsveteran letar i åratal efter sin rövade brorsdotter.", "N", "John Wayne", "", "searchers"],
-    ["Ärans väg", "1957", "Stanley Kubrick", "Tre franska soldater ska avrättas för en anfallsorder ingen kunde lyda.", "N", "Kirk Douglas", "", "paths of glory"],
-    ["Studie i brott", "1958", "Alfred Hitchcock", "En höjdrädd detektiv gör om en kvinna till en annan i San Francisco.", "N", "James Stewart", "", "vertigo"],
+    ["Storstadshamn", "1954", "Elia Kazan", "En före detta boxare vittnar mot facket på kajen och kunde ha blivit något.", "N", "Marlon Brando", "fri:1080:d/dd/On_the_Waterfront_trailer_(1954).webm@67-120", "on the waterfront"],
+    ["Förföljaren", "1956", "John Ford", "En bitter krigsveteran letar i åratal efter sin rövade brorsdotter.", "N", "John Wayne", "fri:d/df/The_Searchers_(1956)_-_Trailer.webm@25-85", "searchers"],
+    ["Ärans väg", "1957", "Stanley Kubrick", "Tre franska soldater ska avrättas för en anfallsorder ingen kunde lyda.", "N", "Kirk Douglas", "fri:1080:2/24/Paths_of_Glory_(1957)_-_Trailer.webm@60-105", "paths of glory"],
+    ["Studie i brott", "1958", "Alfred Hitchcock", "En höjdrädd detektiv gör om en kvinna till en annan i San Francisco.", "N", "James Stewart", "fri:5/5e/Vertigo_theatrical_trailer.webm@28-88", "vertigo"],
     ["De 400 slagen", "1959", "François Truffaut", "En pojke i Paris skolkar, stjäl en skrivmaskin och springer till havet.", "N", "Jean-Pierre Léaud", "", "les quatre cents coups", "400 blows", "400 slagen"],
     ["Till sista andetaget", "1960", "Jean-Luc Godard", "En biltjuv som vill vara Bogart gömmer sig hos en amerikansk tidningsflicka i Paris.", "N", "Jean-Paul Belmondo", "iAuqDI4EAl4@8-62", "a bout de souffle", "breathless"],
     ["Det ljuva livet", "1960", "Federico Fellini", "En skvallerjournalist driver genom Rom och en filmstjärna badar i en fontän.", "N", "Marcello Mastroianni", "", "la dolce vita", "dolce vita"],
     ["Cléo från 5 till 7", "1962", "Agnès Varda", "En sångerska går runt i Paris i väntan på ett läkarbesked.", "N", "Corinne Marchand", "", "cleo de 5 a 7", "cleo from 5 to 7"],
     ["8½", "1963", "Federico Fellini", "En regissör med skrivkramp fastnar i en bilkö och svävar iväg.", "N", "Marcello Mastroianni", "6TsElhgMeXE", "8 1 2", "otto e mezzo", "8 och en halv", "8 5"],
-    ["Dr. Strangelove", "1964", "Stanley Kubrick", "En galen general skickar bombplan och en pilot rider på bomben.", "N", "Peter Sellers", "", "doktor strangelove"],
+    ["Dr. Strangelove", "1964", "Stanley Kubrick", "En galen general skickar bombplan och en pilot rider på bomben.", "N", "Peter Sellers", "fri:2/23/Dr_Strangelove_-_Official_Trailer.webm@84-124", "doktor strangelove"],
     ["Blow-Up", "1966", "Michelangelo Antonioni", "En modefotograf i London tror att han har plåtat ett mord i en park.", "N", "David Hemmings", "", "blowup", "förstoringen"],
     ["Andrej Rubljov", "1966", "Andrej Tarkovskij", "En ikonmålare tystnar i medeltidens Ryssland och en pojke gjuter en klocka.", "N", "Anatolij Solonitsyn", "", "andrei rublev"],
     ["Playtime", "1967", "Jacques Tati", "En herre med hatt och paraply går vilse i ett Paris av glas och stål.", "N", "Jacques Tati", "", ""],
@@ -2823,7 +3035,7 @@ var _a, _b, _c, _d, _e, _f;
     ["Avlyssningen", "1974", "Francis Ford Coppola", "En ensam expert spelar om samma band tills han hör vad paret i parken egentligen sa.", "N", "Gene Hackman", "", "conversation"],
     ["Motorsågsmassakern", "1974", "Tobe Hooper", "Ungdomar stannar vid fel hus i Texas och möter en man med ansiktsmask.", "N", "Marilyn Burns", "", "texas chain saw massacre", "texas chainsaw massacre"],
     ["Suspiria", "1977", "Dario Argento", "En amerikansk elev börjar på en balettskola i Tyskland som styrs av häxor.", "N", "Jessica Harper", "", ""],
-    ["Eraserhead", "1977", "David Lynch", "En man med högt hår tar hand om ett gråtande missfoster.", "N", "Jack Nance", "", ""],
+    ["Eraserhead", "1977", "David Lynch", "En man med högt hår tar hand om ett gråtande missfoster.", "N", "Jack Nance", "fri:2/25/Eraserhead_(1977)_-_Trailer.webm@3-40", ""],
     ["Stalker", "1979", "Andrej Tarkovskij", "En guide leder en författare och en professor till ett rum som uppfyller önskningar.", "N", "Aleksandr Kajdanovskij", "", ""],
     ["Tjuren från Bronx", "1980", "Martin Scorsese", "En svartsjuk boxare slår sig till toppen och äter sig därifrån.", "N", "Robert De Niro", "", "raging bull"],
     ["Das Boot", "1981", "Wolfgang Petersen", "En tysk besättning svettas under ytan i Atlanten.", "N", "Jürgen Prochnow", "", "ubåten"],
@@ -2902,11 +3114,11 @@ var _a, _b, _c, _d, _e, _f;
     ["Creed", "2015", "Ryan Coogler", "En gammal mästarboxare tränar sin döde rivals son.", "", "Michael B. Jordan", "l5WZDg1YwWI h0XB4SC1hiA", ""],
     ["Fifty Shades of Grey", "2015", "Sam Taylor-Johnson", "En student intervjuar en ung miljardär med en stor hemlighet.", "", "Dakota Johnson", "", "femtio nyanser av honom", "50 shades of grey"],
     ["Straight Outta Compton", "2015", "F. Gary Gray", "Fem unga män från Los Angeles startar en rappgrupp som retar polisen.", "", "O'Shea Jackson Jr.", "vf_gPXlPLo4", ""],
-    ["Dolda tillgångar", "2016", "Theodore Melfi", "Tre kvinnor räknar ut hur USA ska få upp en man i omloppsbana.", "", "Taraji P. Henson", "JAEnv1PvBvw@8-66 eEJWtAMnAlA@8-55", "hidden figures"],
+    ["Dolda tillgångar", "2016", "Theodore Melfi", "Tre kvinnor räknar ut hur USA ska få upp en man i omloppsbana.", "", "Taraji P. Henson", "JAEnv1PvBvw@8-66 eEJWtAMnAlA@8-55 vimeo:224036435@12-72", "hidden figures"],
     ["Sing", "2016", "Garth Jennings", "En koala ordnar en sångtävling för att rädda sin teater.", "", "", "", ""],
     ["Train to Busan", "2016", "Yeon Sang-ho", "En smitta sprider sig vagn för vagn på ett sydkoreanskt snabbtåg.", "", "Gong Yoo", "", "busanhaeng"],
     ["Det", "2017", "Andy Muschietti", "Sju barn i en småstad jagas av en clown i kloakerna.", "", "Bill Skarsgård", "WzZjjkcNaLY", "it", "det kapitel ett"],
-    ["Wonder Woman", "2017", "Patty Jenkins", "En amasonprinsessa lämnar sin ö för att stoppa första världskriget.", "", "Gal Gadot", "PoW61oAkZN4", ""],
+    ["Wonder Woman", "2017", "Patty Jenkins", "En amasonprinsessa lämnar sin ö för att stoppa första världskriget.", "", "Gal Gadot", "PoW61oAkZN4 vimeo:190175415@10-70", ""],
     ["Baby Driver", "2017", "Edgar Wright", "En ung flyktbilsförare med tinnitus kör i takt med musiken.", "", "Ansel Elgort", "", ""],
     ["Jumanji: Welcome to the Jungle", "2017", "Jake Kasdan", "Fyra tonåringar sugs in i ett tv-spel och får nya kroppar.", "", "Dwayne Johnson", "", "jumanji"],
     ["Crazy Rich Asians", "2018", "Jon M. Chu", "En lärare från New York upptäcker att pojkvännen tillhör Singapores rikaste familj.", "", "Constance Wu", "CQc7LMVlnOc doAnYsLl5-Y QC8Fdx0OZYY", ""],
@@ -2925,9 +3137,9 @@ var _a, _b, _c, _d, _e, _f;
     ["Wonka", "2023", "Paul King", "En ung chokladmakare kommer till staden med en hatt full av drömmar.", "", "Timothée Chalamet", "Ezcbdeng8-s", ""],
     ["Beetlejuice Beetlejuice", "2024", "Tim Burton", "Ett busigt spöke kommer tillbaka när familjen samlas till en begravning.", "", "Michael Keaton", "", "beetlejuice 2"],
     ["F1", "2025", "Joseph Kosinski", "En åldrad racerförare får en sista chans i ett stall som ligger sist.", "", "Brad Pitt", "kyn3p8bItSE", "f1 the movie"],
-    ["Superman", "2025", "James Gunn", "En hjälte från en annan planet får hjälp av en ouppfostrad hund.", "", "David Corenswet", "ijKw6F6VnDA", ""],
+    ["Superman", "2025", "James Gunn", "En hjälte från en annan planet får hjälp av en ouppfostrad hund.", "", "David Corenswet", "ijKw6F6VnDA vimeo:1084412628@12-72", ""],
     ["Den nakna pistolen", "2025", "Akiva Schaffer", "En klumpig kriminalare går i sin pappas fotspår.", "", "Liam Neeson", "", "the naked gun", "naked gun"],
-    ["Project Hail Mary", "2026", "Phil Lord och Christopher Miller", "En lärare vaknar ensam på ett rymdskepp och får en vän av sten.", "", "Ryan Gosling", "xsszh6GAqPk", "hail mary"],
+    ["Project Hail Mary", "2026", "Phil Lord och Christopher Miller", "En lärare vaknar ensam på ett rymdskepp och får en vän av sten.", "", "Ryan Gosling", "xsszh6GAqPk vimeo:1190604593@12-72", "hail mary"],
     ["Djävulen bär Prada 2", "2026", "David Frankel", "En modechef möter sin gamla assistent igen när tidningarna krisar.", "", "Meryl Streep", "2GKnkboclyQ", "the devil wears prada 2"],
     ["The Super Mario Galaxy Movie", "2026", "Aaron Horvath och Michael Jelenic", "Två bröder i snickarbyxor reser ut i rymden.", "", "", "", "super mario galaxy"],
     ["Spectre", "2015", "Sam Mendes", "En agent får ett meddelande från det förflutna och spårar en bläckfisk på en ring.", "", "Daniel Craig", "EVRGvFwgNMU KiPJyQW9mC0 O-Y8-1esSLI", ""],
@@ -2944,7 +3156,7 @@ var _a, _b, _c, _d, _e, _f;
     ["Free Guy", "2021", "Shawn Levy", "En banktjänsteman upptäcker att han är en bifigur i ett datorspel.", "", "Ryan Reynolds", "GWBJAk0GNic@8-62 qyMCqblm7kE@8-50", ""],
     ["Le Mans '66", "2019", "James Mangold", "En amerikansk biltillverkare ska slå italienarna i ett tjugofyratimmarslopp.", "", "Christian Bale", "pLHmFnim1Ws@8-46 pNn8rK1VtIA@8-46", "ford v ferrari", "le mans 66"],
     ["Förr eller senare exploderar jag", "2014", "Josh Boone", "Två tonåringar med cancer blir kära och reser till Amsterdam.", "", "Shailene Woodley", "642lKXC97c4@8-46", "the fault in our stars"],
-    ["Birdman", "2014", "Alejandro G. Iñárritu", "En skådespelare känd som superhjälte sätter upp en pjäs på Broadway.", "M", "Michael Keaton", "pGQ-U8QxHBo@8-94 h2De2suTFDg@8-74 y-fQ-xd1whA@8-62", ""],
+    ["Birdman", "2014", "Alejandro G. Iñárritu", "En skådespelare känd som superhjälte sätter upp en pjäs på Broadway.", "M", "Michael Keaton", "pGQ-U8QxHBo@8-94 h2De2suTFDg@8-74 y-fQ-xd1whA@8-62 vimeo:102502147@12-72", ""],
     ["The Shape of Water", "2017", "Guillermo del Toro", "En stum städerska blir kär i en varelse i en vattentank.", "M", "Sally Hawkins", "tCBPQjM1KgE@8-44 ox72DC1KEyc@8-44", ""],
     ["Three Billboards", "2017", "Martin McDonagh", "En mamma hyr reklamtavlor för att få polisen att hitta dotterns mördare.", "M", "Frances McDormand", "Ap74F7K5u7A@8-80 WXGdCYgVMv4@8-56", "three billboards outside ebbing missouri"],
     ["The Favourite", "2018", "Yorgos Lanthimos", "Två kusiner tävlar om en sjuk drottnings gunst.", "M", "Olivia Colman", "w6O6wR44AY4@8-44", ""],
@@ -3022,10 +3234,10 @@ var _a, _b, _c, _d, _e, _f;
     ["Vi är bäst!", "2013", "Lukas Moodysson", "Tre tjejer i åttiotalets Stockholm startar ett punkband fast alla tycker att punken har dött.", "S", "Mira Barkhammar", "", "we are the best"],
     ["Unga Astrid", "2018", "Pernille Fischer Christensen", "En begåvad tonåring på en småländsk tidning blir gravid med chefen och måste lämna bort sitt barn.", "S", "Alba August", "", "becoming astrid"],
     ["The Hateful Eight", "2015", "Quentin Tarantino", "Under en snöstorm söker några främlingar skydd i en stuga, och någon av dem ljuger om vem han är.", "M", "Samuel L. Jackson", "", ""],
-    ["Rogue One", "2016", "Gareth Edwards", "En grupp rebeller ger sig ut på ett självmordsuppdrag för att stjäla ritningarna till ett supervapen.", "", "Felicity Jones", "", "rogue one: a star wars story"],
-    ["Fantastiska vidunder och var man hittar dem", "2016", "David Yates", "En blyg trollkarl kommer till New York med en resväska full av magiska djur, och några smiter.", "", "Eddie Redmayne", "", "fantastic beasts and where to find them", "fantastiska vidunder", "fantastic beasts"],
+    ["Rogue One", "2016", "Gareth Edwards", "En grupp rebeller ger sig ut på ett självmordsuppdrag för att stjäla ritningarna till ett supervapen.", "", "Felicity Jones", "vimeo:777303468@10-70", "rogue one: a star wars story"],
+    ["Fantastiska vidunder och var man hittar dem", "2016", "David Yates", "En blyg trollkarl kommer till New York med en resväska full av magiska djur, och några smiter.", "", "Eddie Redmayne", "vimeo:162451232@10-70", "fantastic beasts and where to find them", "fantastiska vidunder", "fantastic beasts"],
     ["Manchester by the Sea", "2016", "Kenneth Lonergan", "En tystlåten vaktmästare måste återvända till sin hemort när brodern dör och lämnar en tonårsson.", "M", "Casey Affleck", "", ""],
-    ["Blade Runner 2049", "2017", "Denis Villeneuve", "En konstgjord polis i ett framtida Los Angeles hittar spår av ett barn som inte borde finnas.", "", "Ryan Gosling", "", ""],
+    ["Blade Runner 2049", "2017", "Denis Villeneuve", "En konstgjord polis i ett framtida Los Angeles hittar spår av ett barn som inte borde finnas.", "", "Ryan Gosling", "vimeo:237895094@10-70", ""],
     ["The Greatest Showman", "2017", "Michael Gracey", "En fattig skräddarson startar en cirkus med en skäggig dam och sjungande akrobater.", "", "Hugh Jackman", "", ""],
     ["A Quiet Place", "2018", "John Krasinski", "En familj måste leva helt ljudlöst för att inte jagas av blinda monster.", "", "Emily Blunt", "", "quiet place"],
     ["Avengers: Infinity War", "2018", "Anthony Russo och Joe Russo", "En jätte från rymden samlar sex stenar för att utplåna hälften av allt liv, och hjältarna är för få.", "", "Robert Downey Jr.", "", ""],
@@ -3034,14 +3246,14 @@ var _a, _b, _c, _d, _e, _f;
     ["Rocketman", "2019", "Dexter Fletcher", "En blyg pianopojke blir världsstjärna i paljetter och måste ta itu med sitt missbruk.", "", "Taron Egerton", "", ""],
     ["Nomadland", "2020", "Chloé Zhao", "När fabriken och staden försvinner bosätter sig en änka i sin skåpbil och följer säsongsjobben.", "M", "Frances McDormand", "", ""],
     ["Avatar: The Way of Water", "2022", "James Cameron", "En familj av blå skogsbor flyr till kusten och måste lära sig leva med havet.", "", "Sam Worthington", "", "avatar 2"],
-    ["The Batman", "2022", "Matt Reeves", "En maskerad hämnare jagar en mördare som lämnar gåtor hos stadens korrupta makthavare.", "", "Robert Pattinson", "", ""],
+    ["The Batman", "2022", "Matt Reeves", "En maskerad hämnare jagar en mördare som lämnar gåtor hos stadens korrupta makthavare.", "", "Robert Pattinson", "vimeo:671497889@10-70", ""],
     ["Killers of the Flower Moon", "2023", "Martin Scorsese", "När ett ursprungsfolk blir rikt på olja börjar dess medlemmar dö en efter en.", "M", "Leonardo DiCaprio", "", ""],
     ["Konklaven", "2024", "Edward Berger", "En kardinal ska leda valet av en ny påve och hittar hemligheter hos kandidaterna.", "", "Ralph Fiennes", "", "conclave", "konklav"],
     ["The Substance", "2024", "Coralie Fargeat", "En åldrande aerobicsstjärna tar en spruta som föder fram en yngre version av henne själv.", "", "Demi Moore", "", ""],
-    ["Deadpool & Wolverine", "2024", "Shawn Levy", "En pratglad maskerad legosoldat tvingar med sig en bitter mutant för att rädda sin egen värld.", "", "Ryan Reynolds", "", "deadpool 3"],
+    ["Deadpool & Wolverine", "2024", "Shawn Levy", "En pratglad maskerad legosoldat tvingar med sig en bitter mutant för att rädda sin egen värld.", "", "Ryan Reynolds", "vimeo:916847944@10-70", "deadpool 3"],
     ["Sinners", "2025", "Ryan Coogler", "Tvillingbröder öppnar en bluesklubb i Mississippi, och vampyrer vill bli insläppta.", "", "Michael B. Jordan", "", ""],
-    ["The Odyssey", "2026", "Christopher Nolan", "En krigshjälte försöker ta sig hem över havet till sin fru medan gudar, monster och friare ställer till det.", "", "Matt Damon", "", ""],
-    ["Dumbo", "1941", "Ben Sharpsteen m.fl.", "En elefantunge på cirkus blir retad för sina öron tills en mus hjälper honom att flyga.", "", "", "", ""],
+    ["The Odyssey", "2026", "Christopher Nolan", "En krigshjälte försöker ta sig hem över havet till sin fru medan gudar, monster och friare ställer till det.", "", "Matt Damon", "vimeo:1251632897@10-60", ""],
+    ["Dumbo", "1941", "Ben Sharpsteen m.fl.", "En elefantunge på cirkus blir retad för sina öron tills en mus hjälper honom att flyga.", "", "", "fri:3/36/Dumbo_trailer_(1941).webm@26-86", ""],
     ["Alice i Underlandet", "1951", "Clyde Geronimi, Wilfred Jackson och Hamilton Luske", "En flicka följer efter en stressad kanin och hamnar hos en hattmakare och en drottning med kort stubin.", "", "", "", "alice in wonderland"],
     ["Svärdet i stenen", "1963", "Wolfgang Reitherman", "En föräldralös pojke får en förvirrad trollkarl som lärare och förvandlas till både fisk och ekorre.", "", "", "", "the sword in the stone"],
     ["Willy Wonka och chokladfabriken", "1971", "Mel Stuart", "Fem barn hittar en gyllene biljett och får besöka en hemlighetsfull godismakare.", "", "Gene Wilder", "", "willy wonka & the chocolate factory", "willy wonka"],
@@ -3074,35 +3286,35 @@ var _a, _b, _c, _d, _e, _f;
     ["Draktränaren", "2010", "Chris Sanders och Dean DeBlois", "En mager vikingapojke blir vän med den svarta best som hans by vill döda.", "", "", "", "how to train your dragon"],
     ["Trassel", "2010", "Nathan Greno och Byron Howard", "En prinsessa med magiskt långt hår rymmer från sitt torn med en tjuv och en stekpanna.", "", "", "", "tangled", "rapunzel"],
     ["Zootropolis 2", "2025", "Jared Bush och Byron Howard", "En kanin och en räv i polisuniform jagar en orm och upptäcker att stadens historia är en lögn.", "", "", "", "zootopia 2"],
-    ["Rebecca", "1940", "Alfred Hitchcock", "En ung hustru flyttar in på ett gods där hushållerskan vägrar släppa taget om den förra frun.", "N", "Laurence Olivier", "", ""],
-    ["Diktatorn", "1940", "Charlie Chaplin", "En judisk barberare förväxlas med landets ledare, som dansar med en jordglob.", "", "Charlie Chaplin", "", "the great dictator"],
-    ["Fantasia", "1940", "James Algar m.fl.", "Klassisk musik får bilder av dansande svampar, flodhästar och en trollkarlslärling med för många kvastar.", "", "", "", ""],
-    ["Vredens druvor", "1940", "John Ford", "En familj förlorar sin gård i Oklahoma och kör västerut i hopp om arbete som fruktplockare.", "N", "Henry Fonda", "", "the grapes of wrath"],
-    ["Riddarfalken från Malta", "1941", "John Huston", "En privatdetektiv dras in i jakten på en dyrbar svart staty som flera personer är beredda att döda för.", "N", "Humphrey Bogart", "", "the maltese falcon"],
-    ["Kvinna utan samvete", "1944", "Billy Wilder", "En försäkringsman låter sig lockas av en gift dam att ordna en dödsolycka som ger dubbelt betalt.", "N", "Barbara Stanwyck", "", "double indemnity"],
-    ["Afrikas drottning", "1951", "John Huston", "En ginpimplande skeppare och en sträng missionär tar en skruttig ångbåt nedför en farlig flod.", "", "Humphrey Bogart", "", "the african queen"],
-    ["Linje Lusta", "1951", "Elia Kazan", "En skör kvinna flyttar in hos sin syster i New Orleans och krockar med systerns brutala man.", "M", "Marlon Brando", "", "a streetcar named desire"],
-    ["Sheriffen", "1952", "Fred Zinnemann", "En lagman får vänta ensam på banditerna när ingen i staden vågar ställa upp, och klockan tickar.", "M", "Gary Cooper", "", "high noon"],
+    ["Rebecca", "1940", "Alfred Hitchcock", "En ung hustru flyttar in på ett gods där hushållerskan vägrar släppa taget om den förra frun.", "N", "Laurence Olivier", "fri:7/7b/Rebecca_(1940)_-_Trailer.webm@74-101", ""],
+    ["Diktatorn", "1940", "Charlie Chaplin", "En judisk barberare förväxlas med landets ledare, som dansar med en jordglob.", "", "Charlie Chaplin", "fri:1080:9/91/The_Great_Dictator_trailer_(1940).webm@6-66", "the great dictator"],
+    ["Fantasia", "1940", "James Algar m.fl.", "Klassisk musik får bilder av dansande svampar, flodhästar och en trollkarlslärling med för många kvastar.", "", "", "fri:1080:0/07/Fantasia_(1940)_-_35mm_trailer.webm@38-98", ""],
+    ["Vredens druvor", "1940", "John Ford", "En familj förlorar sin gård i Oklahoma och kör västerut i hopp om arbete som fruktplockare.", "N", "Henry Fonda", "fri:c/ce/The_Grapes_of_Wrath_(1940)_-_Trailer.webm@94-139", "the grapes of wrath"],
+    ["Riddarfalken från Malta", "1941", "John Huston", "En privatdetektiv dras in i jakten på en dyrbar svart staty som flera personer är beredda att döda för.", "N", "Humphrey Bogart", "fri:4/44/The_Maltese_Falcon_trailer(1941).webm@39-89", "the maltese falcon"],
+    ["Kvinna utan samvete", "1944", "Billy Wilder", "En försäkringsman låter sig lockas av en gift dam att ordna en dödsolycka som ger dubbelt betalt.", "N", "Barbara Stanwyck", "fri:480:5/5f/Double_Indemnity_(1944)_-_Trailer.webm@38-98", "double indemnity"],
+    ["Afrikas drottning", "1951", "John Huston", "En ginpimplande skeppare och en sträng missionär tar en skruttig ångbåt nedför en farlig flod.", "", "Humphrey Bogart", "fri:240:a/af/The_African_Queen_-_trailer.ogv@46-106", "the african queen"],
+    ["Linje Lusta", "1951", "Elia Kazan", "En skör kvinna flyttar in hos sin syster i New Orleans och krockar med systerns brutala man.", "M", "Marlon Brando", "fri:b/b9/A_Streetcar_Named_Desire_(1951)_-_trailer.webm@46-100", "a streetcar named desire"],
+    ["Sheriffen", "1952", "Fred Zinnemann", "En lagman får vänta ensam på banditerna när ingen i staden vågar ställa upp, och klockan tickar.", "M", "Gary Cooper", "fri:c/c6/High_Noon_(1952)_-_Trailer.webm@27-76", "high noon"],
     ["Herrar föredrar blondiner", "1953", "Howard Hawks", "Två showflickor åker båt till Paris, den ena på jakt efter kärlek och den andra efter diamanter.", "", "Marilyn Monroe", "", "gentlemen prefer blondes"],
     ["Slå nollan till polisen", "1954", "Alfred Hitchcock", "En före detta tennisspelare planerar det perfekta mordet på sin fru, men hon har en sax inom räckhåll.", "M", "Grace Kelly", "", "dial m for murder"],
-    ["Ung rebell", "1955", "Nicholas Ray", "En ny kille i skolan i röd jacka utmanas på bilkörning mot ett stup.", "", "James Dean", "", "rebel without a cause"],
-    ["Flickan ovanpå", "1955", "Billy Wilder", "En gräsänkling i ett hett New York fantiserar om grannen, vars kjol blåser upp över ett galler.", "", "Marilyn Monroe", "", "the seven year itch"],
-    ["De tio budorden", "1956", "Cecil B. DeMille", "En prins i Egypten visar sig vara slavbarn, leder sitt folk ut ur landet och delar ett hav.", "", "Charlton Heston", "", "the ten commandments"],
+    ["Ung rebell", "1955", "Nicholas Ray", "En ny kille i skolan i röd jacka utmanas på bilkörning mot ett stup.", "", "James Dean", "fri:1/11/Rebel_Without_a_Cause_(1955)_-_Trailer.webm@33-93", "rebel without a cause"],
+    ["Flickan ovanpå", "1955", "Billy Wilder", "En gräsänkling i ett hett New York fantiserar om grannen, vars kjol blåser upp över ett galler.", "", "Marilyn Monroe", "fri:6/6d/The_Seven_Year_Itch_trailer_(1955).webm@26-78", "the seven year itch"],
+    ["De tio budorden", "1956", "Cecil B. DeMille", "En prins i Egypten visar sig vara slavbarn, leder sitt folk ut ur landet och delar ett hav.", "", "Charlton Heston", "fri:1080:6/6c/The_Ten_Commandments_(1956)_-_Trailer.webm@271-325", "the ten commandments"],
     ["Jorden runt på 80 dagar", "1956", "Michael Anderson", "En punktlig engelsman slår vad på sin klubb och ger sig av med ballong, tåg och elefant.", "", "David Niven", "", "around the world in 80 days"],
-    ["Bron över floden Kwai", "1957", "David Lean", "En stolt överste i japansk fångenskap låter sina män bygga så väl åt fienden att han glömmer vems sida han är på.", "", "Alec Guinness", "", "the bridge on the river kwai"],
-    ["I sista minuten", "1959", "Alfred Hitchcock", "En reklamman tas för en spion och jagas av ett besprutningsplan över öde åkrar.", "", "Cary Grant", "", "north by northwest"],
-    ["Spartacus", "1960", "Stanley Kubrick", "En gladiator leder ett slavuppror mot Rom, och hans män vägrar peka ut honom.", "", "Kirk Douglas", "", ""],
-    ["Ungkarlslägenheten", "1960", "Billy Wilder", "En kontorist lånar ut sin bostad till chefernas kärleksaffärer och blir kär i hisskonduktören.", "M", "Jack Lemmon", "", "the apartment"],
+    ["Bron över floden Kwai", "1957", "David Lean", "En stolt överste i japansk fångenskap låter sina män bygga så väl åt fienden att han glömmer vems sida han är på.", "", "Alec Guinness", "fri:1080:b/b0/The_Bridge_On_The_River_Kwai_(1957)_-_Trailer.webm@70-130", "the bridge on the river kwai"],
+    ["I sista minuten", "1959", "Alfred Hitchcock", "En reklamman tas för en spion och jagas av ett besprutningsplan över öde åkrar.", "", "Cary Grant", "fri:8/87/North_by_Northwest_trailer_(1959).webm@46-87", "north by northwest"],
+    ["Spartacus", "1960", "Stanley Kubrick", "En gladiator leder ett slavuppror mot Rom, och hans män vägrar peka ut honom.", "", "Kirk Douglas", "fri:8/8a/Spartacus_(1960)_-_Trailer.webm@99-131", ""],
+    ["Ungkarlslägenheten", "1960", "Billy Wilder", "En kontorist lånar ut sin bostad till chefernas kärleksaffärer och blir kär i hisskonduktören.", "M", "Jack Lemmon", "fri:1080:4/4e/The_Apartment_(1960)_-_trailer.webm@70-115", "the apartment"],
     ["7 vågade livet", "1960", "John Sturges", "Fattiga bybor i Mexiko hyr revolvermän för att bli av med ett rövarband.", "", "Yul Brynner", "", "the magnificent seven", "sju vågade livet"],
-    ["Skuggor över södern", "1962", "Robert Mulligan", "En flicka ser sin pappa försvara en oskyldigt anklagad svart man i en fördomsfull småstad.", "M", "Gregory Peck", "", "to kill a mockingbird", "dödssynden"],
+    ["Skuggor över södern", "1962", "Robert Mulligan", "En flicka ser sin pappa försvara en oskyldigt anklagad svart man i en fördomsfull småstad.", "M", "Gregory Peck", "fri:2/2a/To_Kill_a_Mockingbird_(1962)_-_Trailer.webm@40-100", "to kill a mockingbird", "dödssynden"],
     ["Cleopatra", "1963", "Joseph L. Mankiewicz", "En egyptisk härskarinna förför två romerska ledare för att rädda sitt rike.", "", "Elizabeth Taylor", "", "kleopatra"],
-    ["Den rosa pantern", "1963", "Blake Edwards", "En klumpig fransk kommissarie jagar en juveltjuv på en skidort utan att se vad hans egen fru gör.", "", "Peter Sellers", "", "the pink panther"],
+    ["Den rosa pantern", "1963", "Blake Edwards", "En klumpig fransk kommissarie jagar en juveltjuv på en skidort utan att se vad hans egen fru gör.", "", "Peter Sellers", "fri:0/0d/The_Pink_Panther_trailer_(1963).webm@177-200", "the pink panther"],
     ["My Fair Lady", "1964", "George Cukor", "En språkprofessor slår vad om att han kan få en blomsterförsäljerska att låta som en hertiginna.", "", "Audrey Hepburn", "", ""],
     ["Yeah! Yeah! Yeah!", "1964", "Richard Lester", "Några skojfriska musiker flyr från sina fans, tar tåget och tappar bort trummisen strax före en sändning.", "", "John Lennon", "", "a hard days night"],
     ["Doktor Zjivago", "1965", "David Lean", "En läkare och poet älskar två kvinnor medan revolutionen river sönder hans ryska hemland.", "", "Omar Sharif", "", "doctor zhivago"],
     ["I nattens hetta", "1967", "Norman Jewison", "En svart polis från storstaden grips av misstag i en sydstatshåla och får sedan hjälpa till att lösa mordet.", "M", "Sidney Poitier", "", "in the heat of the night"],
     ["Bullitt", "1968", "Peter Yates", "En kommissarie i San Francisco skyddar ett vittne och kör bil i backarna som ingen gjort förut.", "M", "Steve McQueen", "", ""],
-    ["Butch Cassidy och Sundance Kid", "1969", "George Roy Hill", "Två charmiga tågrånare flyr till Bolivia och hoppar från en klippa på vägen.", "", "Paul Newman", "", "butch cassidy"],
+    ["Butch Cassidy och Sundance Kid", "1969", "George Roy Hill", "Två charmiga tågrånare flyr till Bolivia och hoppar från en klippa på vägen.", "", "Paul Newman", "fri:c/c5/Butch_Cassidy_and_the_Sundance_Kid_(1969)_-_Trailer.webm@60-120", "butch cassidy"],
     ["Midnight Cowboy", "1969", "John Schlesinger", "En naiv texasbo vill försörja sig som gigolo i New York och får en hostande småskojare till vän.", "M", "Dustin Hoffman", "", ""],
     ["Babettes gästabud", "1987", "Gabriel Axel", "En fransk hushållerska hos två fromma systrar på Jylland lägger allt hon äger på en enda middag.", "M", "Stéphane Audran", "", "babettes feast", "babettes gæstebud"],
     ["Pelle Erövraren", "1987", "Bille August", "En gammal änkling och hans son lämnar Skåne för ett hårt liv som drängar på Bornholm.", "S", "Max von Sydow", "", "pelle erobreren", "pelle the conqueror"],
@@ -3125,7 +3337,7 @@ var _a, _b, _c, _d, _e, _f;
     ["Den stora skönheten", "2013", "Paolo Sorrentino", "En åldrad journalist driver runt bland fester på takterrasser i Rom och undrar vart livet tog vägen.", "N", "Toni Servillo", "", "la grande bellezza", "the great beauty"],
     ["Kvinnor på gränsen till nervsammanbrott", "1988", "Pedro Almodóvar", "En övergiven skådespelerska i Madrid blandar sömntabletter i gazpachon medan lägenheten fylls av folk.", "M", "Carmen Maura", "", "women on the verge of a nervous breakdown", "mujeres al borde de un ataque de nervios"],
     ["Volver", "2006", "Pedro Almodóvar", "En städerska gömmer ett lik i en frys, och samtidigt dyker hennes döda mamma upp igen.", "M", "Penélope Cruz", "", ""],
-    ["Godzilla", "1954", "Ishirō Honda", "En jättelik urtidsvarelse stiger ur havet och trampar sönder Tokyo.", "M", "Takashi Shimura", "", "gojira"],
+    ["Godzilla", "1954", "Ishirō Honda", "En jättelik urtidsvarelse stiger ur havet och trampar sönder Tokyo.", "M", "Takashi Shimura", "fri:1/1e/Godzilla_(1954)_trailer.webm@87-115", "gojira"],
     ["Min granne Totoro", "1988", "Hayao Miyazaki", "Två systrar flyttar till landet och träffar ett stort lurvigt skogsväsen vid en busshållplats.", "", "", "", "my neighbor totoro", "tonari no totoro"],
     ["Prinsessan Mononoke", "1997", "Hayao Miyazaki", "En förbannad krigare hamnar mellan en järnsmedja och en flicka som uppfostrats av vargar.", "M", "", "", "princess mononoke", "mononoke-hime"],
     ["Crouching Tiger, Hidden Dragon", "2000", "Ang Lee", "Kämpar springer över trädtoppar i jakten på ett stulet svärd och en flicka som inte vill giftas bort.", "", "Chow Yun-fat", "", "wo hu cang long"],
@@ -3144,7 +3356,7 @@ var _a, _b, _c, _d, _e, _f;
     ["Huvudjägarna", "2011", "Morten Tyldum", "En rekryterare i Oslo stjäl dyr konst på fritiden, tills han ger sig på fel man.", "", "Aksel Hennie", "", "hodejegerne", "headhunters"],
     ["Affektionsvärde", "2025", "Joachim Trier", "En åldrad regissör vill att dottern han svek ska spela huvudrollen i hans nya film.", "", "Stellan Skarsgård", "", "affeksjonsverdi", "sentimental value"],
     ["På västfronten intet nytt", "2022", "Edward Berger", "En ivrig tysk skolpojke tar värvning och möter verkligheten i skyttegravarna.", "", "Daniel Brühl", "", "im westen nichts neues", "all quiet on the western front"],
-    ["Moulin Rouge!", "2001", "Baz Luhrmann", "En fattig författare i Paris blir kär i en nattklubbsstjärna, och alla sjunger moderna poplåtar.", "", "Nicole Kidman", "", ""],
+    ["Moulin Rouge!", "2001", "Baz Luhrmann", "En fattig författare i Paris blir kär i en nattklubbsstjärna, och alla sjunger moderna poplåtar.", "", "Nicole Kidman", "vimeo:23067542@12-72", ""],
     ["Den skyldige", "2018", "Gustav Möller", "En dansk polis på larmcentralen försöker rädda en kidnappad kvinna med bara telefonen till hjälp.", "", "Jakob Cedergren", "", "the guilty"],
     ["Jag är Zlatan", "2021", "Jens Sjögren", "En bråkig kille från Rosengård dribblar sig till Ajax och proffslivet.", "S", "Granit Rushiti", "", "zlatan", "i am zlatan"],
     ["Skenbart", "2003", "Peter Dalle", "En klumpig världsförbättrare ställer till kaos bland passagerarna på väg till Berlin strax efter kriget.", "S", "Robert Gustafsson", "", "skenbart en film om tåg", "illusive tracks"],
@@ -3362,7 +3574,7 @@ var _a, _b, _c, _d, _e, _f;
   const servern = (kod) => BORJAN.findIndex((b2) => b2.includes(kod[0]));
   const TIDER = [30, 60, 90];
   let H, M, kopp, tvHtml = "", natfel = "";
-  const VER = "1d330159";
+  const VER = "add64eb4";
   async function anslut(nr, kod, pa) {
     if (!self.mqtt) await HAMTA("mqtt.min.js");
     const nyckel = await lasnyckel(kod);
@@ -3443,9 +3655,10 @@ var _a, _b, _c, _d, _e, _f;
     const d = (t) => `<i class="del">${t}</i>`;
     return d(n === "proffs" ? "Årtal" : "Plats") + (n === "latt" ? "" : n === "medel" ? " och " + d("Namn") + " eller " + d("Regissör") : ", " + d("Namn") + " och " + d("Regissör"));
   };
+  const KLIPP_STEG = ["Titta på tv:n", "Där kommer ett klipp ur filmen, eller en ledtråd om vad den handlar om."];
   const LYSSNA_STEG = ["Lyssna först", "Titta i mobilen och lyssna. Den säger till när ni får titta på klippet."];
-  const stegen = (n, l, en, bio = en ? false : M ? M.d.bio : klippPa() && ytKlar) => n === "proffs" ? [bio ? LYSSNA_STEG : ["Läs ledtråden", "Den står på tv:n och berättar vad filmen handlar om."], ["Vilket år?", "Skriv året då filmen först hade premiär i världen."], ["Vad heter den?", "Skriv både filmens namn och regissören." + (bio ? " Inga ledtrådar." : "")], ["Närmast vinner", "Den som är närmast tar filmen, men bara med rätt namn och regissör."]] : [
-    !en && bio && n === "svar" ? LYSSNA_STEG : en === 2 ? ["Läs ledtråden", "Den berättar vad filmen handlar om."] : en ? ["Läs ledtråden högt", "Den som har mobilen svarar. De andra säger inget än."] : !bio ? ["Läs ledtråden", "Den står på tv:n och berättar vad filmen handlar om."] : ["Titta i mobilen först", "Filmens namn syns på tv:n i början. När det plingar tittar ni upp."],
+  const stegen = (n, l, en, bio = en ? "" : M ? M.d.bio : bioLage()) => n === "proffs" ? [bio === "alla" ? LYSSNA_STEG : bio ? KLIPP_STEG : ["Läs ledtråden", "Den står på tv:n och berättar vad filmen handlar om."], ["Vilket år?", "Skriv året då filmen först hade premiär i världen."], ["Vad heter den?", "Skriv både filmens namn och regissören." + (bio ? " Inga ledtrådar." : "")], ["Närmast vinner", "Den som är närmast tar filmen, men bara med rätt namn och regissör."]] : [
+    !en && bio === "alla" && n === "svar" ? LYSSNA_STEG : !en && bio === "fria" ? KLIPP_STEG : en === 2 ? ["Läs ledtråden", "Den berättar vad filmen handlar om."] : en ? ["Läs ledtråden högt", "Den som har mobilen svarar. De andra säger inget än."] : !bio ? ["Läs ledtråden", "Den står på tv:n och berättar vad filmen handlar om."] : ["Titta i mobilen först", "Filmens namn syns på tv:n i början. När det plingar tittar ni upp."],
     ["När kom filmen?", "Lägg den före eller efter filmerna du redan har."],
     ...n === "latt" ? [] : [n === "medel" ? ["Vad heter den?", "Skriv filmens namn eller regissören. En av dem räcker."] : ["Vad heter den?", "Skriv både filmens namn och regissören." + (bio ? " Inga ledtrådar." : "")]],
     ["Då är filmen din", (n === "latt" ? "Ligger den rätt i tiden får du behålla den." : n === "medel" ? "Om platsen är rätt, och namnet eller regissören." : "Om platsen, namnet och regissören är rätt.") + (en === 2 ? " Du har tre liv." : l === "tur" ? " Först till " + filmer(malet()) + " vinner." : " Flest filmer vinner.")],
@@ -3479,7 +3692,7 @@ var _a, _b, _c, _d, _e, _f;
     const n = kvall()[p.id];
     return Number.isInteger(n) ? n : 0;
   };
-  const EROR = [[1960, 0.05], [1980, 0.09], [1990, 0.08], [2e3, 0.13], [2010, 0.22], [2020, 0.24], [9999, 0.19]], era = (i) => EROR.findIndex(([y]) => F[i].y < y);
+  const EROR = [[1960, 0.05, 0.1], [1980, 0.09, 0.14], [1990, 0.08, 0.07], [2e3, 0.13, 0.09], [2010, 0.22, 0.12], [2020, 0.24, 0.28], [9999, 0.19, 0.2]], era = (i) => EROR.findIndex(([y]) => F[i].y < y);
   const lagst = (l) => l.indexOf(Math.min(...l));
   const FARG = ["#ffd166", "#7fe0d2", "#ff9e80", "#a7c7ff", "#d3f07a", "#f6a6d7", "#c9b6ff", "#ffffff", "#ffb400", "#6fd3ff"];
   const ledigFarg = () => FARG.findIndex((_, i) => !H.sp.some((p) => p.f === i));
@@ -3510,7 +3723,7 @@ var _a, _b, _c, _d, _e, _f;
     bioStart2();
     (async () => {
       var _a3, _b2;
-      for (let i = 0; i < 40 && !ytKlar; i++) await new Promise((r) => setTimeout(r, 100));
+      for (let i = 0; i < 40 && !bioRedo(); i++) await new Promise((r) => setTimeout(r, 100));
       (_b2 = (_a3 = document.documentElement).requestFullscreen) == null ? void 0 : _b2.call(_a3).catch(() => {
       });
     })();
@@ -3574,10 +3787,11 @@ var _a, _b, _c, _d, _e, _f;
     H.rull = 0;
     H.tryck = 0;
     H.byten = H.byten || 0;
-    if (!klippPa() || ["gissa", "utmana", "duell"].includes(H.fas)) H.klipp = "";
+    H.tit = slag(H.klipp) === "yt";
+    if (!klippPa() || H.tit && !ytPa() || ["gissa", "utmana", "duell"].includes(H.fas)) H.klipp = "";
     if (H.fas === "ladda" && !H.klipp) hKor2();
     if (H.klipp) setTimeout(() => {
-      if (ytKlar || !H.klipp) return;
+      if (!H.klipp || klar(H.klipp)) return;
       H.klipp = "";
       if (H.fas === "ladda") hKor2();
       hUt2();
@@ -3607,21 +3821,119 @@ var _a, _b, _c, _d, _e, _f;
   }
   const LYSSNA_MS = 15e3, lyssnarNiva = (n) => n === "svar" || n === "proffs";
   let uppNar = -1;
+  const slag = (k) => !k ? "" : k.startsWith("fri:") ? "fri" : k.startsWith("vimeo:") ? "vimeo" : "yt";
   const NER_MS = 3e3, TITEL_MS = 4500, SPARRAT = "premiaret-sparrat";
   let yt, ytKlar = false, ytNu = "", ytTid = 0, ytSist = 0, ytGar = 0, ytNar = 0, ytBytt = false, ytMiss = 0, ytStilla = 0, ytVila = 0, ytFri = -1, ytTryckt = 0, bioPa = false, ytForbi = false;
-  const KLIPPVAL = "premiaret-klipp", klippVal = () => las(KLIPPVAL, null), klippPa = () => klippVal() === "ja";
+  const KLIPPVAL = "premiaret-klipp2", klippVal = () => {
+    const v = las(KLIPPVAL, null);
+    return ["fria", "alla", "nej"].includes(v) ? v : null;
+  }, klippPa = () => ["fria", "alla"].includes(klippVal()), ytPa = () => klippVal() === "alla";
+  let fri = null, friKlar = false, vm = null, vmPa = false, vmKlar = false, vmTid = 0, vmSpelar = false, vmSlut = false;
+  const klar = (k) => !!{ yt: ytKlar, vimeo: vmKlar, fri: friKlar }[slag(k)], bioRedo = () => !klippPa() || (!ytPa() || ytKlar) && (!vmPa || vmKlar), bioLage = () => !klippPa() ? "" : ytPa() && ytKlar ? "alla" : friKlar || vmKlar ? "fria" : "";
   const ytFel = Object.assign({}, las(SPARRAT, {}));
   Object.keys(ytFel).forEach((k) => {
     if (!(Date.now() - ytFel[k] < 432e5)) delete ytFel[k];
   });
-  const klTid = (k) => k[11] === "@" ? k.slice(12).split("-").map(Number) : [8, 0];
-  const klippTill = (i) => {
-    const l = klippPa() && ytKlar && H.r > ytVila ? F[i].k.filter((v) => !ytFel[v]) : [];
-    return l.length ? slump(l) : "";
+  const klTid = (k) => {
+    const m = /@(\d+)-(\d+)$/.exec(k);
+    return m ? [+m[1], +m[2]] : [8, 0];
   };
-  const stilla = () => Date.now() - Math.max(H.ror || 0, H.laddar || 0), fast = () => H.fas === "ladda" && !H.rull && stilla() > 9e3;
+  const gar = (v) => klippPa() && (slag(v) !== "yt" || ytPa()) && klar(v) && !ytFel[v];
+  const klippTill = (i) => {
+    if (!(H.r > ytVila)) return "";
+    const l = F[i].k.filter(gar), utan = l.filter((v) => slag(v) !== "yt");
+    return slump(utan.length ? utan : l) || "";
+  };
+  const finns = (t) => {
+    for (const f of F) for (const k of f.k) if (slag(k) === t) return k;
+    return "";
+  };
+  const COMMONS = "https://upload.wikimedia.org/wikipedia/commons/", friUrl = (k) => {
+    const m = /^fri:(?:(\d+):)?(.+)@/.exec(k), l = m[2].split("/").map(encodeURIComponent), p = l.join("/");
+    return m[1] ? COMMONS + "transcoded/" + p + "/" + l[l.length - 1] + "." + m[1] + "p.vp9.webm" : COMMONS + p;
+  };
+  const vmId = (k) => +/^vimeo:(\d+)/.exec(k)[1];
+  let vmVill = null, vmHopp = null, vmNr = -1;
+  const vmFramme = (v) => {
+    if (vmHopp !== v) return;
+    vmHopp = null;
+    if (v.nr === spNr) {
+      vmNr = v.nr;
+      SP.vimeo.spela();
+    }
+  };
+  const vmBorja = (id) => {
+    const v = vmVill;
+    if (!v || v.id !== +id || v.nr !== spNr) return;
+    vmVill = null;
+    vmHopp = v;
+    vm.setCurrentTime(v.t).then(() => vmFramme(v)).catch((x) => spStrul(v.nr, x));
+  };
+  let spNu = "", spNr = 0, spSlag = "", spTid = -1, spRor = 0, spFel = "", spSyns = false, spPaus = false, spVol = 100, spHopp = 0;
+  const spStrul = (nr, x) => {
+    if (nr === spNr && !(x && x.name === "AbortError")) spFel = x && x.name === "NotAllowedError" ? "tryck" : "fel";
+  };
+  const SP = {
+    fri: { ladda: (k, t) => {
+      fri.src = friUrl(k) + "#t=" + t;
+      SP.fri.spela();
+    }, spela: () => {
+      const nr = spNr, p = fri.play();
+      if (p) p.catch((x) => spStrul(nr, x));
+    }, paus: () => fri.pause(), hoppa: (t) => {
+      fri.currentTime = t;
+      SP.fri.spela();
+    }, volym: (v) => {
+      fri.volume = v / 100;
+    }, tid: () => fri.currentTime, rullar: () => !fri.paused && fri.readyState > 2, slut: () => fri.ended, stopp: () => {
+      fri.pause();
+      fri.removeAttribute("src");
+      fri.load();
+    } },
+    vimeo: { ladda: (k, t) => {
+      const nr = spNr, id = vmId(k);
+      vmTid = 0;
+      vmSpelar = vmSlut = false;
+      vmHopp = null;
+      vmVill = { id, t, nr };
+      vm.loadVideo(id).then(() => vmBorja(id)).catch((x) => spStrul(nr, x));
+    }, spela: () => {
+      const nr = spNr;
+      vm.play().catch((x) => spStrul(nr, x));
+    }, paus: () => {
+      vm.pause().catch(() => {
+      });
+    }, hoppa: (t) => {
+      const nr = spNr;
+      vmSlut = false;
+      vm.setCurrentTime(t).then(() => {
+        if (nr === spNr && !spPaus) SP.vimeo.spela();
+      }).catch(() => {
+      });
+    }, volym: (v) => {
+      vm.setVolume(v / 100).catch(() => {
+      });
+    }, tid: () => vmTid, rullar: () => vmSpelar, slut: () => vmSlut, stopp: () => {
+      vmSpelar = false;
+      vm.pause().catch(() => {
+      });
+    } }
+  };
+  const stilla = () => Date.now() - Math.max(H.ror || 0, H.laddar || 0), fast = () => H.fas === "ladda" && !H.rull && stilla() > (H.tit ? 9e3 : 5e3);
   const fa = () => H.sp.length < 3;
   const bioHojd = () => Math.max(H.sp.length > 8 ? 40 : H.sp.length > 6 ? 46 : fa() ? 52 : 56, 27200 / innerHeight);
+  const bioMatt = (e) => {
+    const hv = bioHojd() + "vh", bv = (bioHojd() * 16 / 9).toFixed(2) + "vh";
+    if (e.style.height !== hv) {
+      e.style.height = hv;
+      e.style.width = bv;
+    }
+    const c = app.querySelector(".scen.bio");
+    if (c) {
+      c.style.height = hv;
+      c.style.paddingLeft = (bioHojd() * 16 / 9 + 3).toFixed(1) + "vh";
+    }
+  };
   const adress = () => location.host + location.pathname.replace(/index\.html$/, "");
   const lank = () => {
     const q = new URLSearchParams(location.search);
@@ -3809,12 +4121,12 @@ var _a, _b, _c, _d, _e, _f;
   const faltdel = (n, h) => `<div id="mfalt" data-n="${n}">${h}</div>`;
   const proffsdel = () => faltdel("proffs", `<h2 class="steg">1. Vilket år kom den?</h2>${arfalt()}${mFalt("proffs")}`) + `<div class="rad liten tyst">${b("mpaus", "Paus")}</div>` + fot('<p id="msnart"></p>' + b("mklar", klart(), 'class="go"'));
   let kortNu = "";
-  const mSvar = (klar) => {
+  const mSvar = (klar2) => {
     var _a2;
     const alla = { g: M.g, t: M.t || "", rg: M.rg || "", ar: M.ar || "" };
     if (!((_a2 = M.d) == null ? void 0 : _a2.delat) || M.d.fas === "utmana") return alla;
     const n = M.nr = Math.max(Date.now(), (M.nr || 0) + 1), v = { d: 1, n };
-    for (const f in alla) if (M.smuts[f] || klar && alla[f] !== "" && alla[f] != null) {
+    for (const f in alla) if (M.smuts[f] || klar2 && alla[f] !== "" && alla[f] != null) {
       v[f] = alla[f];
       M.smuts[f] = n;
     }
@@ -3990,19 +4302,20 @@ var _a, _b, _c, _d, _e, _f;
     const g = las(TV, null);
     tvStart(v === "igen" && g ? g : null);
   };
-  const fragaHtml = () => `<h2>Vill ni ha filmklipp?</h2><p>Klippen spelas direkt från YouTube, med YouTubes reklam. Då får Google bland annat veta skärmens ip-adress och kan spara kakor på den.</p><p>Säger ni ja godkänner ni ${ut("https://www.youtube.com/t/terms", "YouTubes villkor")} och har läst ${ut("https://policies.google.com/privacy", "Googles integritetspolicy")} och ${ut("om.html", "spelets egna villkor")}.</p><div class="val">${b("tvja", "<b>Ja, med filmklipp</b><span>Som på bio, med reklam ibland. Har ni YouTube Premium slipper ni reklamen om ni är inloggade på YouTube i den här webbläsaren</span>")}${b("tvnej", "<b>Nej, med ledtrådar</b><span>Tv:n berättar vad filmen handlar om. Inget hämtas från YouTube</span>")}</div><div class="rad liten tyst">${b("tvavbryt", "Tillbaka")}</div>`;
   const ut = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const fragaHtml = () => `<h2>Vill ni ha filmklipp?</h2><div class="val">${b("tvfria", "<b>Ja, utan titel</b><span>Trailrar från Vimeo och Wikimedia Commons. Klippet startar direkt, filmens namn visas inte och det är ingen reklam. De andra filmerna får en ledtråd</span>", innerWidth > 1e3 ? 'class="stor" autofocus' : "")}${b("tvja", "<b>Ja, också från YouTube</b><span>Då får fler filmer klipp. Där syns filmens namn i några sekunder, så ni tittar i mobilen först, och ibland kommer det reklam. Med YouTube Premium slipper ni den, om ni är inloggade i den här webbläsaren</span>")}${b("tvnej", "<b>Nej, med ledtrådar</b><span>Tv:n berättar vad filmen handlar om. Inga klipp hämtas</span>")}</div><p>Den som visar klippet får veta skärmens ip-adress: Vimeo och Wikimedia, och Google om ni väljer YouTube. De kan också spara kakor.</p><p>Säger ni ja godkänner ni ${ut("https://vimeo.com/terms", "Vimeos villkor")} och ${ut("om.html", "spelets egna villkor")}. Väljer ni YouTube godkänner ni också ${ut("https://www.youtube.com/t/terms", "YouTubes villkor")} och har läst ${ut("https://policies.google.com/privacy", "Googles integritetspolicy")}.</p><div class="rad liten tyst">${b("tvavbryt", "Tillbaka")}</div>`;
   const svara = (v) => {
     const f = fraga;
     fraga = "";
     spara(KLIPPVAL, v);
     if (f === "val") {
-      if (v === "nej" && (yt || bioPa)) return location.reload();
+      if (v !== "alla" && (yt || bioPa) || v === "nej" && (vmPa || fri)) return location.reload();
       bioStart2();
       rita2();
     } else starta(f);
   };
-  A.tvja = () => svara("ja");
+  A.tvfria = () => svara("fria");
+  A.tvja = () => svara("alla");
   A.tvnej = () => svara("nej");
   A.tvavbryt = () => {
     fraga = "";
@@ -4022,7 +4335,9 @@ var _a, _b, _c, _d, _e, _f;
   };
   A.tvspela = () => {
     ytTryckt = Date.now();
-    yt && yt.playVideo();
+    const k = H ? slag(H.klipp) : "";
+    if (k === "yt") yt && yt.playVideo();
+    else if (k && klar(H.klipp)) SP[k].spela();
   };
   A.tvigen = () => {
     if (klippVal()) starta("igen");
@@ -4049,7 +4364,7 @@ var _a, _b, _c, _d, _e, _f;
  ${b("tv", igang ? "<b>Starta ett nytt spel</b><span>Ny kod, alla skannar igen</span>" : "<b>Den här skärmen är tv:n</b><span>Tv eller dator som alla ser</span>", igang ? "" : stor)}
  <div class="gm"><label for="kod">Koden på tv:n</label><div class="nam"><input id="kod" maxlength="14" placeholder="ABCD EFGH IJKL" autocapitalize="characters" autocomplete="off">${b("gamed", "Gå med")}</div></div>
  ${b("en", "<b>Spela på en mobil</b><span>Mobilen går runt i soffan, ingen tv behövs</span>")}</div>
- <div class="rad liten tyst">${klippVal() ? b("tvval", klippPa() ? "Filmklipp är på" : "Filmklipp är av") : ""}<a class="lank" href="om.html">Villkor och integritet</a></div>`;
+ <div class="rad liten tyst">${klippVal() ? b("tvval", { fria: "Filmklipp är på, utan titel", alla: "Filmklipp är på, också från YouTube", nej: "Filmklipp är av" }[klippVal()]) : ""}<a class="lank" href="om.html">Villkor och integritet</a></div>`;
   };
   A.en = () => {
     S.en = true;

@@ -21,7 +21,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 qrcode-generator 1.4.4
 
-MIT, "Kazuhiko Arase"
+The MIT License (MIT)
+
+Copyright (c) Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+----
+
+@vimeo/player 2.30.4
+
+Copyright (c) 2016 [Vimeo](https://vimeo.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+----
+
+native-promise-only 0.8.1
+
+The MIT License (MIT)
+
+Copyright (c) Kyle Simpson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+----
+
+weakmap-polyfill 2.0.4
+
+The MIT License (MIT)
+
+Copyright (c) 2015-2021 polygonplanet
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
 
 ----
 
@@ -120,3 +183,107 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+----
+
+Trailrar från Wikimedia Commons, märkta public domain
+
+Casablanca, 1942
+https://commons.wikimedia.org/wiki/File:Casablanca_trailer_(1942).webm
+Citizen Kane, 1941
+https://commons.wikimedia.org/wiki/File:Citizen_Kane_Trailer_(1940).webm
+Bambi, 1942
+https://commons.wikimedia.org/wiki/File:Bambi_(Original_Theatrical_Trailer)_1942.ogv
+Trollkarlen från Oz, 1939
+https://commons.wikimedia.org/wiki/File:The_Wizard_Of_Oz_1949_Reissue_Trailer.ogg
+Snövit och de sju dvärgarna, 1937
+https://commons.wikimedia.org/wiki/File:Snow_White_and_the_Seven_Dwarfs_trailer_(1937).webm
+Moderna tider, 1936
+https://commons.wikimedia.org/wiki/File:Modern_Times_trailer_(1936).webm
+Livet är underbart, 1946
+https://commons.wikimedia.org/wiki/File:It's_A_Wonderful_Life_trailer_(1946).webm
+Singin' in the Rain, 1952
+https://commons.wikimedia.org/wiki/File:Singin'_in_the_Rain_trailer_(1952).webm
+Fönstret åt gården, 1954
+https://commons.wikimedia.org/wiki/File:Rear_Window_(1954)_-_Trailer.webm
+12 edsvurna män, 1957
+https://commons.wikimedia.org/wiki/File:12_Angry_Men_(1957)_-_Trailer.webm
+I hetaste laget, 1959
+https://commons.wikimedia.org/wiki/File:Some_Like_it_Hot_(1959)_trailer.webm
+Psycho, 1960
+https://commons.wikimedia.org/wiki/File:Psycho_Theatrical_Trailer_(1960).webm
+Lawrence av Arabien, 1962
+https://commons.wikimedia.org/wiki/File:Lawrence_Of_Arabia_(1962)_-_Trailer.webm
+Goldfinger, 1964
+https://commons.wikimedia.org/wiki/File:Goldfinger_(1964)%2C_trailer.webm
+Den gode, den onde, den fule, 1966
+https://commons.wikimedia.org/wiki/File:The_Good%2C_the_Bad%2C_and_the_Ugly_Trailer_Youtube-IFNUGzCOQoI.83f6bf27.webm
+2001: Ett rymdäventyr, 1968
+https://commons.wikimedia.org/wiki/File:2001_A_Space_Odyssey_(1968)_-_Trailer.webm
+Apornas planet, 1968
+https://commons.wikimedia.org/wiki/File:Planet_of_the_Apes_(1968)_-_Teaser_Trailer.webm
+King Kong, 1933
+https://commons.wikimedia.org/wiki/File:King_Kong_Re-release_Trailer.webm
+Pinocchio, 1940
+https://commons.wikimedia.org/wiki/File:Pinocchio_1940_Theatrical_Trailer.webm
+Prinsessa på vift, 1953
+https://commons.wikimedia.org/wiki/File:ROMAN_HOLIDAY_%E2%80%93_Trailer_1953.webm
+Frukost på Tiffany's, 1961
+https://commons.wikimedia.org/wiki/File:Breakfast-at-tiffany-s-official%C2%AE-trailer-hd.ogv
+Sunset Boulevard, 1950
+https://commons.wikimedia.org/wiki/File:Sunset_Boulevard_(1950)_-_Trailer.webm
+Storstadshamn, 1954
+https://commons.wikimedia.org/wiki/File:On_the_Waterfront_trailer_(1954).webm
+Förföljaren, 1956
+https://commons.wikimedia.org/wiki/File:The_Searchers_(1956)_-_Trailer.webm
+Ärans väg, 1957
+https://commons.wikimedia.org/wiki/File:Paths_of_Glory_(1957)_-_Trailer.webm
+Studie i brott, 1958
+https://commons.wikimedia.org/wiki/File:Vertigo_theatrical_trailer.webm
+Dr. Strangelove, 1964
+https://commons.wikimedia.org/wiki/File:Dr_Strangelove_-_Official_Trailer.webm
+Eraserhead, 1977
+https://commons.wikimedia.org/wiki/File:Eraserhead_(1977)_-_Trailer.webm
+Dumbo, 1941
+https://commons.wikimedia.org/wiki/File:Dumbo_trailer_(1941).webm
+Rebecca, 1940
+https://commons.wikimedia.org/wiki/File:Rebecca_(1940)_-_Trailer.webm
+Diktatorn, 1940
+https://commons.wikimedia.org/wiki/File:The_Great_Dictator_trailer_(1940).webm
+Fantasia, 1940
+https://commons.wikimedia.org/wiki/File:Fantasia_(1940)_-_35mm_trailer.webm
+Vredens druvor, 1940
+https://commons.wikimedia.org/wiki/File:The_Grapes_of_Wrath_(1940)_-_Trailer.webm
+Riddarfalken från Malta, 1941
+https://commons.wikimedia.org/wiki/File:The_Maltese_Falcon_trailer(1941).webm
+Kvinna utan samvete, 1944
+https://commons.wikimedia.org/wiki/File:Double_Indemnity_(1944)_-_Trailer.webm
+Afrikas drottning, 1951
+https://commons.wikimedia.org/wiki/File:The_African_Queen_-_trailer.ogv
+Linje Lusta, 1951
+https://commons.wikimedia.org/wiki/File:A_Streetcar_Named_Desire_(1951)_-_trailer.webm
+Sheriffen, 1952
+https://commons.wikimedia.org/wiki/File:High_Noon_(1952)_-_Trailer.webm
+Ung rebell, 1955
+https://commons.wikimedia.org/wiki/File:Rebel_Without_a_Cause_(1955)_-_Trailer.webm
+Flickan ovanpå, 1955
+https://commons.wikimedia.org/wiki/File:The_Seven_Year_Itch_trailer_(1955).webm
+De tio budorden, 1956
+https://commons.wikimedia.org/wiki/File:The_Ten_Commandments_(1956)_-_Trailer.webm
+Bron över floden Kwai, 1957
+https://commons.wikimedia.org/wiki/File:The_Bridge_On_The_River_Kwai_(1957)_-_Trailer.webm
+I sista minuten, 1959
+https://commons.wikimedia.org/wiki/File:North_by_Northwest_trailer_(1959).webm
+Spartacus, 1960
+https://commons.wikimedia.org/wiki/File:Spartacus_(1960)_-_Trailer.webm
+Ungkarlslägenheten, 1960
+https://commons.wikimedia.org/wiki/File:The_Apartment_(1960)_-_trailer.webm
+Skuggor över södern, 1962
+https://commons.wikimedia.org/wiki/File:To_Kill_a_Mockingbird_(1962)_-_Trailer.webm
+Den rosa pantern, 1963
+https://commons.wikimedia.org/wiki/File:The_Pink_Panther_trailer_(1963).webm
+Butch Cassidy och Sundance Kid, 1969
+https://commons.wikimedia.org/wiki/File:Butch_Cassidy_and_the_Sundance_Kid_(1969)_-_Trailer.webm
+Godzilla, 1954
+https://commons.wikimedia.org/wiki/File:Godzilla_(1954)_trailer.webm

@@ -1,3 +1,4 @@
 const A=require('aedes'),a=(A.Aedes?new A.Aedes():A()),h=require('http').createServer(),w=require('ws'),fs=require('fs');
 new w.WebSocketServer({server:h}).on('connection',c=>a.handle(w.createWebSocketStream(c)));h.listen(8899);
-require('http').createServer((q,r)=>{let f=q.url.split('?')[0];if(f==='/')f='/index.html';const p=__dirname+'/../docs'+f;if(!fs.existsSync(p)){r.statusCode=404;return r.end()}r.setHeader('content-type',f.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');r.end(fs.readFileSync(p))}).listen(8898);
+// Klippen utan titel provas för sig (fria.py, med &fria=1). De andra proven ser bara YouTubes, så att de inte beror på vilken film som dras
+require('http').createServer((q,r)=>{let f=q.url.split('?')[0];if(f==='/')f='/index.html';const p=__dirname+'/../docs'+f;if(!fs.existsSync(p)){r.statusCode=404;return r.end()}r.setHeader('content-type',f.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');let d=fs.readFileSync(p);if(f==='/index.html'&&!/[?&]fria=1/.test(q.url))d=d.toString().replace(/ ?(?:vimeo:\d+@|fri:(?:\d+:)?[0-9a-f]\/[0-9a-f]{2}\/)[^ "]+/g,'');r.end(d)}).listen(8898);

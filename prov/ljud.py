@@ -2,6 +2,7 @@
 # Spelaren är låtsad men ligger på en annan webbplats och spelar ett riktigt ljud. Inget här får köras som ett klick, därför CDP med userGesture av
 from playwright.sync_api import sync_playwright
 import os,sys,time
+from vimeo import SIDA,LJUD
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
 API="""window.YT={Player:function(id,o){const e=document.getElementById(id),i=document.createElement('iframe');i.allow='autoplay';i.src='http://localhost:8898/ruta.html';e.replaceWith(i);let s=5,t=0,till=0;window.__logg=[];
  addEventListener('message',e=>{if(e.source!==i.contentWindow)return;const d=e.data;if(d.klar)setTimeout(()=>o.events.onReady({}),window.__sen||0);else{if(d.s!==s)__logg.push(d.s);s=d.s;t=d.t}});const m=x=>i.contentWindow.postMessage(x,'*');
@@ -12,7 +13,7 @@ addEventListener('message',e=>{const d=e.data;if(d.a==='vol'){vol=d.v/100;l.volu
 with sync_playwright() as p:
     def ny(sen):
         # sen: spelaren blir klar först så här många millisekunder efter att sidan hämtat den
-        b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--autoplay-policy=document-user-activation-required','--site-per-process']);c=b.new_context(viewport={'width':1280,'height':720});c.route('**/iframe_api',lambda r:r.fulfill(body='window.__sen=%d;'%sen+API,content_type='text/javascript'));c.route('**/ruta.html',lambda r:r.fulfill(body=RUTA,content_type='text/html'));g=c.new_page();s=c.new_cdp_session(g)
+        b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--autoplay-policy=document-user-activation-required','--site-per-process']);c=b.new_context(viewport={'width':1280,'height':720});c.route('**/iframe_api',lambda r:r.fulfill(body='window.__sen=%d;'%sen+API,content_type='text/javascript'));c.route('**/ruta.html',lambda r:r.fulfill(body=RUTA,content_type='text/html'));c.route('https://player.vimeo.com/**',lambda r:r.fulfill(body='<script>window.__sen=%d</script>'%sen+SIDA+LJUD,content_type='text/html'));g=c.new_page();s=c.new_cdp_session(g)
         def E(x):
             r=s.send('Runtime.evaluate',{'expression':x,'returnByValue':True,'userGesture':False});assert 'exceptionDetails' not in r,r;return r['result'].get('value')
         def vanta(x,t=20):
@@ -22,8 +23,8 @@ with sync_playwright() as p:
                 time.sleep(.1)
             raise AssertionError('väntade på '+x+' '+str(E('JSON.stringify([window.__logg,__prov.H&&__prov.H.fas,__prov.H&&__prov.H.tryck])')))
         return b,g,E,vanta
-    def lobby(b,g,E,vanta,vila):
-        g.goto(U);vanta("document.getElementById('tv')");time.sleep(vila);r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tv').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("document.getElementById('tvja')");assert not E("!!window.YT||!!document.querySelector('script[src*=youtube]')"),'YouTube får inte laddas före svaret';r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tvja').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H&&document.querySelector('.kod')")
+    def lobby(b,g,E,vanta,vila,U=U,val='tvja'):
+        g.goto(U);vanta("document.getElementById('tv')");time.sleep(vila);r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tv').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("document.getElementById('%s')"%val);assert not E("!!window.YT||!!document.querySelector('script[src*=youtube],iframe')"),'inget får laddas före svaret';r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('%s').getBoundingClientRect()))"%val);x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H&&document.querySelector('.kod')")
         c=b.new_context(viewport={'width':390,'height':664});m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');m.wait_for_selector('#mstart');return m
     # ett vanligt klick räcker, både när spelaren hunnit laddas före klicket och när den inte har det
     for sen,vila in((0,1.5),(0,0),(1500,0)):
@@ -37,4 +38,14 @@ with sync_playwright() as p:
     c=b.new_context(viewport={'width':390,'height':664});m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");m.click('#mstart')
     vanta('__prov.H.tryck',12);m.wait_for_selector('text=Tryck på Starta klippet på tv:n');r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tvspela').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H.fas==='gissa'&&__prov.H.klipp",12)
     E('__prov.H.till=0;0');vanta("__prov.H.fas==='facit'");time.sleep(6);m.click('#mnasta');vanta("__prov.H.r===2&&__prov.H.fas==='gissa'&&__prov.H.klipp",12);assert not E('__prov.H.tryck');b.close()
+    # Vimeos ruta har samma krav: den skapas vid klicket och får spela film efter film också när helskärm har förbrukat trycket. Bara filmer med klipp från Vimeo är med här
+    BARA="__prov.F.forEach(f=>{f.k=f.k.filter(v=>v.startsWith('vimeo:'));if(!f.k.length)f.n=true});Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0"
+    for sen,vila in((60,1.5),(1500,0)):
+        b,g,E,vanta=ny(sen);m=lobby(b,g,E,vanta,vila,U+'&fria=1','tvfria');vanta('!!document.fullscreenElement',6);time.sleep(1.5);E(BARA);m.click('#mstart')
+        for varv in range(3):
+            vanta("__prov.H.fas==='gissa'&&__prov.H.klipp",12);assert E('__prov.H.klipp').startswith('vimeo:') and not E('__prov.H.tryck') and E("getComputedStyle(document.querySelector('#bio .vm')).visibility")=='visible'
+            E('__prov.H.till=0;0');vanta("__prov.H.fas==='facit'");time.sleep(4.2);m.click('#mnasta');vanta("__prov.H.fas!=='facit'")
+        b.close()
+    b,g,E,vanta=ny(60);g.goto(U+'&fria=1');vanta("document.getElementById('tv')");E("document.getElementById('tv').click();document.getElementById('tvfria').click();0");vanta("document.querySelector('.kod')");c=b.new_context(viewport={'width':390,'height':664});m=c.new_page();m.goto(U+'#'+E('__prov.H.kod'));m.fill('#mnamn','Ada');m.click('#mmed');E(BARA);m.click('#mstart')
+    vanta('__prov.H.tryck',12);m.wait_for_selector('text=Tryck på Starta klippet på tv:n');r=E("JSON.stringify((r=>[r.x+r.width/2,r.y+r.height/2])(document.getElementById('tvspela').getBoundingClientRect()))");x,y=eval(r);g.mouse.click(x,y);vanta("__prov.H.fas==='gissa'&&__prov.H.klipp",12);b.close()
     print('LJUDET OK')
