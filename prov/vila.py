@@ -2,11 +2,13 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 SPARA='const W=WebSocket;window.__ws=[];window.WebSocket=class extends W{constructor(...a){super(...a);__ws.push(this)}addEventListener(t,f,o){super.addEventListener(t,e=>{if(!this.dod)f.call(this,e)},o)}send(x){if(!this.dod)super.send(x)}}'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script(SPARA);g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script(SPARA);g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');A=ny();B=ny()
     for g,n in((A,'Ada'),(B,'Bo')):g.goto(U+'#'+kod);g.fill('#mnamn',n);g.press('#mnamn','Enter');g.wait_for_selector('#mstart')
     tv.evaluate("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");A.click('#mstart');tv.wait_for_function("__prov.H.fas==='gissa'");A.wait_for_selector('#svep')

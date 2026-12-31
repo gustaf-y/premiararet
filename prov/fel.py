@@ -1,15 +1,19 @@
 from playwright.sync_api import sync_playwright
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME'));err=[]
     def ny(w=390,h=844):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.add_init_script("localStorage.getItem('premiaret-allt')??localStorage.setItem('premiaret-allt','true')");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     for n in 'ABCD':
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
     namn=lambda:E("__prov.H.sp.find(p=>p.id===__prov.H.akt).n")
     fas=lambda f:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=9000)
-    E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");T[0].click('#mniva-medel');T[0].click('#mlage-tur');T[0].wait_for_selector('#mlage-tur[aria-pressed=true]');T[0].click('#mstart');fas('gissa');assert namn()=='A'
+    E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0");T[0].click('#mniva-medel');T[0].click('#mlage-tur');T[0].wait_for_selector('#mlage-tur[aria-pressed=true]');T[0].click('#mstart');fas('gissa')
+    # den med äldst startfilm börjar, men här ska A göra det
+    E("(()=>{const H=__prov.H;H.tur=0;H.akt=H.sp[0].id})();0");T[0].wait_for_selector('#mlucka-0');assert namn()=='A'
     # 5 titel överlever omladdning
     T[0].click('#mlucka-0');T[0].fill('#mf-t','gudfad');T[0].wait_for_timeout(500);T[0].reload();T[0].wait_for_selector('#mf-t');assert T[0].input_value('#mf-t')=='gudfad';T[0].wait_for_timeout(500);assert E("__prov.H.sp[0].svar.t")=='gudfad'
     # 4 dubbel paus

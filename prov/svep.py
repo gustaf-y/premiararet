@@ -2,10 +2,12 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.screenshot(path='s0.png');tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     for n in ['Ada','Bo','Cim']:
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');g.wait_for_selector('#mstart')
@@ -98,6 +100,6 @@ with sync_playwright() as p:
     C.wait_for_selector('#svep');C.wait_for_timeout(300);C.screenshot(path='s9.png');tv.screenshot(path='s10.png')
     # tv:n minns valen till nästa spel, och trasiga värden ger förvalen
     val=lambda g:[g.evaluate('__prov.H.'+x) for x in('niva','pack','mal','tid','lage')];n2=tv.context.new_page();n2.set_default_timeout(9000);n2.goto(U);n2.click('#tv');n2.wait_for_selector('.kod');assert val(n2)==['latt','nord',5,60,'alla'],val(n2)
-    n2.evaluate("localStorage.setItem('premiaret-val','{\"niva\":\"x\",\"mal\":7,\"tid\":null,\"pack\":\"toString\"}')");n2.reload();n2.click('#tv');n2.wait_for_selector('.kod');assert val(n2)==['medel','kanda',10,90,'alla'],val(n2)
+    n2.evaluate("localStorage.setItem('premiaret-val2','{\"niva\":\"x\",\"mal\":6,\"tid\":null,\"pack\":\"toString\"}')");n2.reload();n2.click('#tv');n2.wait_for_selector('.kod');assert val(n2)==['latt','kanda',10,60,'tur'],val(n2)
     assert not err,err
     print('SVEPET OK, ronder',nr,'sidfel:',err);b.close()

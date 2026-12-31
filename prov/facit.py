@@ -2,10 +2,12 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');fas=lambda f,t=12000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
     E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});0")
     T=[]
@@ -14,7 +16,7 @@ with sync_playwright() as p:
     med('Ada');med('Bo');A,B=T
     # allt man väljer syns utan att rulla på en vanlig mobil
     A.wait_for_selector('text=Bo');assert A.evaluate("document.querySelector('.valen').getBoundingClientRect().bottom<=document.querySelector('.fot').getBoundingClientRect().top"),'lobbyn ska rymmas på en skärm'
-    A.click('#mlage-tur');A.wait_for_selector('text=Turen går runt.');A.click('#mlage-alla');A.click('#mmal-5');A.wait_for_selector('#mmal-5[aria-pressed=true]');A.click('#mstart')
+    A.click('#mlage-tur');A.wait_for_selector('text=Har du rätt på din tur är filmen din');A.click('#mlage-alla');A.click('#mmal-5');A.wait_for_selector('#mmal-5[aria-pressed=true]');A.click('#mstart')
     namn=lambda f:f['d'].split(' och ')[0].replace(' m.fl.','')
     def lagg(g,f,fel=False):
         while g.query_selector('#svep'):g.click('#mfore' if (f['y']<=int(g.inner_text('#svep .ar')))!=fel else '#mefter');g.wait_for_timeout(50)

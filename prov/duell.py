@@ -2,11 +2,13 @@
 from playwright.sync_api import sync_playwright
 import os,re
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'klipp.py'),encoding='utf8').read();YT=re.search(r"YT='''(.*?)'''",src,re.S).group(1)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664):
-        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);c.add_init_script("addEventListener('DOMContentLoaded',()=>window.__prov&&__prov.sparr(0))");c.route('**/iframe_api',lambda r:r.fulfill(body=YT,content_type='text/javascript'));g=c.new_page();g.set_default_timeout(12000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1280,720);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('text=Slå på ljudet');E=tv.evaluate;kod=E('__prov.H.kod');T=[]
     def med(n):
         g=ny();T.append(g);g.goto(U+'#'+kod);g.fill('#mnamn',n);g.click('#mmed');return g
@@ -21,7 +23,8 @@ with sync_playwright() as p:
     def gissa(ra=True,rb=True):
         fas('gissa');f=film()
         for g,r in((A,ra),(B,rb)):lagg(g,f);g.fill('#mf-t',f['t'] if r else 'helt fel film')
-        A.click('#mklar');B.click('#mklar');return f
+        # vänta tills tv:n har fått båda svaren. Annars kan provet nolla klockan medan Bos svar är på väg, och då blir det ingen duell
+        A.click('#mklar');B.click('#mklar');tv.wait_for_function("__prov.H.fas!=='gissa'||['Ada','Bo'].every(n=>__prov.H.sp.find(p=>p.n===n).svar.klar)");return f
     def vidare():tv.wait_for_timeout(1750);A.click('#mnasta');tv.wait_for_function("__prov.H.fas!=='facit'")
     def ar(g,y,klar=True):
         g.wait_for_selector('h1:text-is("Duell!")');g.fill('#mf-ar',str(y));g.wait_for_timeout(400)
@@ -58,7 +61,7 @@ with sync_playwright() as p:
     A.click('#mrevansch');fas('ladda');assert E('[__prov.H.film,__prov.H.mal,__prov.H.niva,__prov.H.due]')==[1,10,'medel',False] and tal()==[0,0,0]
     E("__prov.H.film=__prov.H.spelade=50;__prov.H.extra=3;__prov.H.sp.find(p=>p.n==='Bo').tagna.push(0,1,2,3);0");fas('gissa');E('__prov.H.till=0;0');fas('facit');E("__prov.H.sp.forEach(p=>p.tagna=p.n==='Bo'?[0,1]:[]);0");tv.wait_for_timeout(1750);A.click('#mnasta');fas('slut');A.wait_for_selector('text=Kvällens ställning: Bo 2')
     # 10 Svår: klockan går, men man lyssnar i femton sekunder innan man får titta upp. Spelaren är densamma hela tiden
-    A.click('#migen');A.wait_for_selector('#mstart');A.click('#mniva-svar');A.wait_for_selector('#mniva-svar[aria-pressed=true]');assert E("JSON.parse(localStorage.getItem('premiaret-val')).due")is False;A.click('#mstart');fas('regler');assert 'Lyssna först' in tv.inner_text('.tvregler');[g.click('#mklar') for g in T];fas('ladda');tv.wait_for_selector('text=Lyssna, mobilen säger till');A.wait_for_selector('text=Titta inte på tv:n än');fas('gissa');tv.wait_for_timeout(500)
+    A.click('#migen');A.wait_for_selector('#mstart');A.click('#mniva-svar');A.wait_for_selector('#mniva-svar[aria-pressed=true]');assert E("JSON.parse(localStorage.getItem('premiaret-val2')).due")is False;A.click('#mstart');fas('regler');assert 'Lyssna först' in tv.inner_text('.tvregler');[g.click('#mklar') for g in T];fas('ladda');tv.wait_for_selector('text=Lyssna, mobilen säger till');A.wait_for_selector('text=Titta inte på tv:n än');fas('gissa');tv.wait_for_timeout(500)
     h=lambda:E("Math.round(document.querySelector('#bio').getBoundingClientRect().height)");h0=h();assert h0>=270 and 'Bara lyssna. Titta upp om' in tv.inner_text('#tvmer');A.wait_for_selector('text=Bara lyssna. Titta upp om');tv.screenshot(path='d11.png');E('__prov.H.till-=14500');A.evaluate('__prov.M.till-=14500');A.wait_for_selector('.titta');A.screenshot(path='d13.png');tv.wait_for_timeout(900);assert h()==h0 and tv.inner_text('#tvmer')=='Titta på tv:n nu!';tv.screenshot(path='d12.png')
     assert E("document.documentElement.scrollHeight<=innerHeight")
     assert not err,err

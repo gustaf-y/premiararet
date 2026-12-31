@@ -2,11 +2,13 @@
 from playwright.sync_api import sync_playwright
 import os
 U='http://127.0.0.1:8898/?b=ws://127.0.0.1:8899'
+# proven av Alla samtidigt väljer det själva, för En i taget är förvalt
+ALLA="localStorage.getItem('premiaret-val2')||localStorage.setItem('premiaret-val2',JSON.stringify({lage:'alla',niva:'medel',mal:10,tid:90,pack:'kanda'}))"
 WS="const W=WebSocket;window.__ws=[];window.WebSocket=class extends W{constructor(...a){super(...a);__ws.push(this)}addEventListener(t,f,o){super.addEventListener(t,e=>{if(!this.dod)f.call(this,e)},o)}send(x){if(!this.dod)super.send(x)}};window.__vak=0;Object.defineProperty(navigator,'wakeLock',{value:{request:()=>{window.__vak++;return Promise.resolve({})}},configurable:true})"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def ny(w=390,h=664,c=None):
-        if not c:c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(WS)
+        if not c:c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(ALLA);c.add_init_script(WS)
         g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:err.append(str(e)));return g
     tv=ny(1366,768);tv.goto(U);tv.click('#tv');tv.click('#tvja');tv.wait_for_selector('.kod');E=tv.evaluate;kod=E('__prov.H.kod');fas=lambda f,t=9000:tv.wait_for_function(f"__prov.H.fas==='{f}'",timeout=t)
     utan=lambda:E("Object.defineProperty(__prov.H,'visat',{get(){return this.lage+this.niva},set(){},enumerable:true,configurable:true});__prov.H.due=false;0");utan()
@@ -42,14 +44,14 @@ with sync_playwright() as p:
     B.screenshot(path='o2.png');B.set_viewport_size({'width':390,'height':664})
     # en omladdad tv: Fortsätt spelet är förvalet, och ett nytt tomt rum skriver inte över det gamla
     tv.reload();tv.wait_for_selector('#tvigen');assert E('document.activeElement.id')=='tvigen' and 'Starta ett nytt spel' in tv.inner_text('#tv');tv.click('#tv');tv.wait_for_selector('.kod');assert E('__prov.H.kod')!=kod;tv.wait_for_timeout(4500);tv.reload();tv.wait_for_selector(f'text=Fortsätt spelet {kod[:4]} {kod[4:8]} {kod[8:]}');tv.keyboard.press('Enter');tv.wait_for_selector('.tvsp');assert E('__prov.H.kod')==kod and E('__prov.H.sp.length')==2;utan()
-    # En i taget: lika många turer var, så oavgjort är delad seger och ingen får en film extra
+    # En i taget: först till fem filmer vinner direkt, startfilmen medräknad
     E("__prov.H.fas='slut';0");A.reload();A.wait_for_selector('#migen');A.click('#migen');A.wait_for_selector('#mstart');A.click('#mlage-tur');A.click('#mniva-latt');A.wait_for_selector('#mniva-latt[aria-pressed=true]');A.click('#mstart')
-    for v in range(6):
+    for v in range(7):
         fas('gissa');r=E('__prov.H.r');E("(()=>{const H=__prov.H,F=__prov.F,p=H.sp.find(p=>p.id===H.akt),y=F[H.nu].y;let g=0;while(g<p.kort.length&&F[p.kort[g]].y<=y)g++;p.svar.g=g;p.svar.klar=true})();0");fas('utmana');E('__prov.H.till=0;0');fas('facit');tv.wait_for_function("Date.now()-__prov.H.facitNar>3900");A.wait_for_selector('#mnasta')
         if v==0: # den som hade turen går vid facit: de andra ser ingen rubrik utan namn
             i=E('__prov.H.akt');E("(()=>{const H=__prov.H;window.__spar=H.sp.find(p=>p.id===H.akt);H.sp=H.sp.filter(p=>p!==__spar)})();0");g=B if E("__spar.n")=='Ada' else A;tv.wait_for_timeout(4500);assert g.inner_text('.plus').strip()=='',g.inner_text('.plus');E("__spar.sen=Date.now()+1e6;__prov.H.sp.splice(__prov.H.tur,0,__spar);0")
         A.click('#mnasta')
-    fas('slut');assert E('__prov.H.sp.map(p=>p.tagna.length)')==[3,3] and 'Delad seger' in tv.inner_text('.duk'),E('__prov.H.sp.map(p=>p.tagna.length)')
+    fas('slut');assert sorted(E('__prov.H.sp.map(p=>p.kort.length)'))==[4,5] and 'Vinnare' in tv.inner_text('.duk') and E('__prov.H.sp.find(p=>p.kort.length===5).n') in tv.inner_text('.duk'),E('__prov.H.sp.map(p=>p.kort.length)')
     # slutskärmen med många spelare där alla delar på allt: inget hamnar utanför eller ovanpå annat
     E("while(__prov.H.sp.length<10)__prov.H.sp.push(Object.assign(JSON.parse(JSON.stringify(__prov.H.sp[0])),{id:'x'+__prov.H.sp.length+'aaaaaa',n:'Farmor Gun '+__prov.H.sp.length,f:__prov.H.sp.length,sen:Date.now()+1e6,vill:[1,2,3]}));__prov.H.sp.forEach(p=>p.st={r:3,ti:3,re:2,max:3,rad:0,f:9,a:3});0")
     for w,h in((1366,768),(1280,620),(1920,1080)):
