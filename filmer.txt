@@ -1,35 +1,39 @@
-# titel|premiärår|regissör|ledtråd|flaggor (S svensk, N nörd, M känd men nördig)|skådespelare|klipp (YouTube-id, högst tre, helst utan årtal i videons titel, genomtittat av en människa och utan filmens titel i bild, vid behov med start och slut i sekunder: id@26-62)|andra titlar som godkänns...
+# titel|premiärår|regissör|ledtråd|flaggor (S svensk, N nörd, M känd men nördig)|skådespelare|klipp|andra titlar som godkänns...
+# Klippen har mellanslag emellan sig. Start och slut är sekunder, och filmens titel får inte synas däremellan:
+#   id@26-62  YouTube, högst tre, helst utan årtal i videons titel. Genomtittat av en människa. Titeln syns alltid i början
+#   vimeo:456293878@12-72  Vimeo, upplagt av någon som har gjort, marknadsför eller visar filmen och som låter andra visa klippet. Genomtittat av en människa
+#   fri:1080:0/0c/Namn.webm@36-96  Wikimedia Commons, märkt public domain. Sökvägen efter /commons/. Siffran först (1080, 480 eller 240) är Commons egen omkodade version, utan siffra är det originalet
 # Lägg alltid nya filmer sist: sparade spel pekar på platsen.
-Casablanca|1942|Michael Curtiz|En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.|M|Humphrey Bogart|7SK6E49er2A@8-62|
-Citizen Kane|1941|Orson Welles|En reporter försöker förstå vad en tidningskungs sista ord betydde.|M|Orson Welles||
-Bambi|1942|David Hand|En rådjurskid växer upp i skogen och förlorar sin mamma.||||
-Trollkarlen från Oz|1939|Victor Fleming|En virvelstorm för en flicka från Kansas till ett land med en gul väg.||Judy Garland|siLUup2dh2I 89EUWVtWK14|wizard of oz
+Casablanca|1942|Michael Curtiz|En bitter barägare i Marocko får hjälpa sin gamla kärlek att fly med en annan man.|M|Humphrey Bogart|7SK6E49er2A@8-62 fri:b/b3/Casablanca_trailer_(1942).webm@43-93|
+Citizen Kane|1941|Orson Welles|En reporter försöker förstå vad en tidningskungs sista ord betydde.|M|Orson Welles|fri:b/be/Citizen_Kane_Trailer_(1940).webm@44-104|
+Bambi|1942|David Hand|En rådjurskid växer upp i skogen och förlorar sin mamma.|||fri:240:7/70/Bambi_(Original_Theatrical_Trailer)_1942.ogv@24-74|
+Trollkarlen från Oz|1939|Victor Fleming|En virvelstorm för en flicka från Kansas till ett land med en gul väg.||Judy Garland|siLUup2dh2I 89EUWVtWK14 fri:240:6/66/The_Wizard_Of_Oz_1949_Reissue_Trailer.ogg@40-92|wizard of oz
 Borta med vinden|1939|Victor Fleming|En bortskämd plantageägardotter kämpar sig genom amerikanska inbördeskriget.||Clark Gable||gone with the wind
-Snövit och de sju dvärgarna|1937|David Hand|En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.||||snövit|snow white
-Moderna tider|1936|Charlie Chaplin|En luffare fastnar bland kugghjulen vid det löpande bandet.|M|Charlie Chaplin||
-Livet är underbart|1946|Frank Capra|En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.||James Stewart|uDQVRxRlGdQ|its a wonderful life
-Singin' in the Rain|1952|Stanley Donen och Gene Kelly|En stumfilmsstjärna dansar med paraply när Hollywood får ljud.||Gene Kelly|iGCNBdCvzL4 M4ox_zJG7Xk|
-Fönstret åt gården|1954|Alfred Hitchcock|En fotograf med benet i gips tror att grannen mitt emot är en mördare.||Grace Kelly|I3uo8sd_xBc|rear window
+Snövit och de sju dvärgarna|1937|David Hand|En prinsessa gömmer sig hos gruvarbetare undan sin avundsjuka styvmor.|||fri:a/ad/Snow_White_and_the_Seven_Dwarfs_trailer_(1937).webm@44-80|snövit|snow white
+Moderna tider|1936|Charlie Chaplin|En luffare fastnar bland kugghjulen vid det löpande bandet.|M|Charlie Chaplin|fri:8/86/Modern_Times_trailer_(1936).webm@13-73|
+Livet är underbart|1946|Frank Capra|En ängel visar en förtvivlad man på julafton hur staden sett ut utan honom.||James Stewart|uDQVRxRlGdQ fri:0/0c/It's_A_Wonderful_Life_trailer_(1946).webm@53-84|its a wonderful life
+Singin' in the Rain|1952|Stanley Donen och Gene Kelly|En stumfilmsstjärna dansar med paraply när Hollywood får ljud.||Gene Kelly|iGCNBdCvzL4 M4ox_zJG7Xk fri:1/1e/Singin'_in_the_Rain_trailer_(1952).webm@46-84|
+Fönstret åt gården|1954|Alfred Hitchcock|En fotograf med benet i gips tror att grannen mitt emot är en mördare.||Grace Kelly|I3uo8sd_xBc fri:1080:0/0c/Rear_Window_(1954)_-_Trailer.webm@36-96|rear window
 Lady och Lufsen|1955|Clyde Geronimi m.fl.|En fin cockerspaniel och en gatuhund delar en tallrik spagetti.||||lady and the tramp
 Det sjunde inseglet|1957|Ingmar Bergman|En riddare spelar schack mot döden under pesten.|SM|Max von Sydow||sjunde inseglet
 Smultronstället|1957|Ingmar Bergman|En gammal professor åker bil till Lund för att bli hedersdoktor och minns sin ungdom.|SM|Victor Sjöström||
-12 edsvurna män|1957|Sidney Lumet|En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.|M|Henry Fonda||
-I hetaste laget|1959|Billy Wilder|Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.||Marilyn Monroe|NYWv8bRnODc FixhgwGoqsE KJJlcNayRQk|some like it hot
+12 edsvurna män|1957|Sidney Lumet|En ensam jurymedlem vägrar att fälla en ung man i ett kvavt rum.|M|Henry Fonda|fri:1080:c/cd/12_Angry_Men_(1957)_-_Trailer.webm@56-79|
+I hetaste laget|1959|Billy Wilder|Två musiker klär ut sig till kvinnor och gömmer sig i en damorkester.||Marilyn Monroe|NYWv8bRnODc FixhgwGoqsE KJJlcNayRQk fri:1080:d/d5/Some_Like_it_Hot_(1959)_trailer.webm@18-78|some like it hot
 Ben-Hur|1959|William Wyler|En judisk furste blir slav och hämnas i en hästkapplöpning med vagnar.||Charlton Heston|Q15klV5vlI0@8-62|
-Psycho|1960|Alfred Hitchcock|En kvinna på flykt med stulna pengar tar in på fel motell och duschar.||Anthony Perkins|BwVKSGu8wEA@8-62|
+Psycho|1960|Alfred Hitchcock|En kvinna på flykt med stulna pengar tar in på fel motell och duschar.||Anthony Perkins|BwVKSGu8wEA@8-62 fri:5/55/Psycho_Theatrical_Trailer_(1960).webm@48-108|
 Pongo och de 101 dalmatinerna|1961|Wolfgang Reitherman m.fl.|En modegalen skurk vill göra päls av prickiga valpar.||||101 dalmatiner|101 dalmatians
 West Side Story|1961|Robert Wise och Jerome Robbins|Romeo och Julia flyttas till två gatugäng i New York.||Natalie Wood|1u9CAaxMKWY|
-Lawrence av Arabien|1962|David Lean|En brittisk officer leder ett uppror i öknen under första världskriget.||Peter O'Toole||
+Lawrence av Arabien|1962|David Lean|En brittisk officer leder ett uppror i öknen under första världskriget.||Peter O'Toole|fri:1080:f/fe/Lawrence_Of_Arabia_(1962)_-_Trailer.webm@14-43|
 Agent 007 med rätt att döda|1962|Terence Young|En brittisk spion skickas till Jamaica i sin allra första biofilm.||Sean Connery|b15-P12gIf0 FQXnfjBd-hA|dr no
 Fåglarna|1963|Alfred Hitchcock|En kuststad attackeras av måsar och kråkor.||Tippi Hedren||birds
 Mary Poppins|1964|Robert Stevenson|En barnflicka landar med paraply hos en familj i London.||Julie Andrews||
-Goldfinger|1964|Guy Hamilton|En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.||Sean Connery|wzwPI1zJ9K0 QFi-k_zQqe4 Yfl3DKbQ73E|
+Goldfinger|1964|Guy Hamilton|En spion stoppar en skurk som vill åt Fort Knox och målar en kvinna i ädelmetall.||Sean Connery|wzwPI1zJ9K0 QFi-k_zQqe4 Yfl3DKbQ73E fri:a/a2/Goldfinger_(1964),_trailer.webm@56-84|
 Sound of Music|1965|Robert Wise|En nunna blir guvernant åt sju barn som lär sig sjunga i Österrike.||Julie Andrews|U9v85Bc1fR0|
-Den gode, den onde, den fule|1966|Sergio Leone|Tre revolvermän jagar samma begravda guldskatt.|M|Clint Eastwood|9sDUQt4suHk|good bad ugly
+Den gode, den onde, den fule|1966|Sergio Leone|Tre revolvermän jagar samma begravda guldskatt.|M|Clint Eastwood|9sDUQt4suHk fri:4/4c/The_Good,_the_Bad,_and_the_Ugly_Trailer_Youtube-IFNUGzCOQoI.83f6bf27.webm@8-68|good bad ugly
 Djungelboken|1967|Wolfgang Reitherman|En pojke uppfostrad av vargar får lära sig ta det lugnt av en björn.||||jungle book
 Mandomsprovet|1967|Mike Nichols|En nyutexaminerad ung man förförs av en äldre gift kvinna.|M|Dustin Hoffman|KVNFaxJspMQ@8-54|graduate
-2001: Ett rymdäventyr|1968|Stanley Kubrick|En skeppsdator vägrar öppna dörren på väg mot Jupiter.|M|Keir Dullea||space odyssey|2001
-Apornas planet|1968|Franklin J. Schaffner|En astronaut kraschar där människan är boskap och hittar en förstörd staty.||Charlton Heston||planet of the apes
+2001: Ett rymdäventyr|1968|Stanley Kubrick|En skeppsdator vägrar öppna dörren på väg mot Jupiter.|M|Keir Dullea|fri:c/ca/2001_A_Space_Odyssey_(1968)_-_Trailer.webm@44-104|space odyssey|2001
+Apornas planet|1968|Franklin J. Schaffner|En astronaut kraschar där människan är boskap och hittar en förstörd staty.||Charlton Heston|fri:f/f1/Planet_of_the_Apes_(1968)_-_Teaser_Trailer.webm@42-102|planet of the apes
 Aristocats|1970|Wolfgang Reitherman|En kattfamilj i Paris ska ärva allt, men betjänten vill annat.||||
 En kärlekshistoria|1970|Roy Andersson|Två tonåringar blir kära en svensk sommar medan de vuxna är olyckliga.|SMN|Ann-Sofie Kylin|Grr8-7bqOfA@8-60|
 Gudfadern|1972|Francis Ford Coppola|Den yngste sonen dras in i familjens maffiaaffärer efter ett attentat.||Marlon Brando|Ew9ngL1GZvs@8-35|godfather
@@ -150,10 +154,10 @@ Frost|2013|Chris Buck och Jennifer Lee|En drottning med iskrafter flyr och henne
 The Wolf of Wall Street|2013|Martin Scorsese|En börsmäklare säljer skräpaktier och festar på en lyxbåt.||Leonardo DiCaprio|ViEjSgM4hIs@8-37|
 Gravity|2013|Alfonso Cuarón|En astronaut driver ensam i omloppsbana efter en olycka.||Sandra Bullock|zOufQR3JMiY@8-70|
 Hundraåringen som klev ut genom fönstret och försvann|2013|Felix Herngren|En mycket gammal man rymmer från äldreboendet på sin födelsedag.|S|Robert Gustafsson|pjiJ1cL3Uss@8-62 M2e6bX_7iS4@8-48|hundraåringen
-Interstellar|2014|Christopher Nolan|En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.||Matthew McConaughey|v2H1s9gj5DA 60h6lpnSgck Rvns5DaW-ug|
+Interstellar|2014|Christopher Nolan|En bonde lämnar sin dotter för att leta efter en ny planet genom ett maskhål.||Matthew McConaughey|v2H1s9gj5DA 60h6lpnSgck Rvns5DaW-ug vimeo:1030871131@12-72|
 Whiplash|2014|Damien Chazelle|En ung trummis drivs till gränsen av sin lärare.|M|Miles Teller|Q-aXOrAp_zA@8-64|
 Turist|2014|Ruben Östlund|En pappa springer ifrån familjen när en lavin närmar sig restaurangen.|SM|Johannes Bah Kuhnke|saNvY4tD3wA|
-Mad Max: Fury Road|2015|George Miller|En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.||Charlize Theron|YWNWi-ZWL3c@8-62|fury road|mad max 4
+Mad Max: Fury Road|2015|George Miller|En lång biljakt genom öknen med en enarmad förare och en eldsprutande gitarr.||Charlize Theron|YWNWi-ZWL3c@8-62 vimeo:270070750@12-72|fury road|mad max 4
 Insidan ut|2015|Pete Docter|Känslorna i en elvaårings huvud tappar kontrollen efter en flytt.|||qjZXuRg2XE0 JhAzwl6pWq0|inside out
 The Big Short|2015|Adam McKay|Några investerare satsar mot den amerikanska bostadsmarknaden.||Christian Bale|-w9ck-07XVU QpsI_Gvn7C8|
 En man som heter Ove|2015|Hannes Holm|En butter änkling patrullerar sitt radhusområde och får nya grannar.|S|Rolf Lassgård|1gBvTE39CXg@8-70 jB1O86VD1j0|ove
@@ -162,14 +166,14 @@ Zootropolis|2016|Byron Howard och Rich Moore|En kaninpolis och en räv löser et
 The Square|2017|Ruben Östlund|En museichef får sin mobil stulen och en konstfest spårar ur.|SM|Claes Bang|9m0d5Px7jzo|
 Borg|2017|Janus Metz|En iskall svensk tennisspelare möter en hetlevrad amerikan i Wimbledon.|S|Sverrir Gudnason|JD4Eui3rmBw@8-62|borg mcenroe|borg vs mcenroe
 Get Out|2017|Jordan Peele|En ung man följer med hem till flickvännens föräldrar och allt känns fel.||Daniel Kaluuya|s8p-OVSZj_A@8-32|
-Black Panther|2018|Ryan Coogler|En kung försvarar ett högteknologiskt land gömt i Afrika.||Chadwick Boseman|4MVQXdtrEQM PyY_tjhFNBg|
+Black Panther|2018|Ryan Coogler|En kung försvarar ett högteknologiskt land gömt i Afrika.||Chadwick Boseman|4MVQXdtrEQM PyY_tjhFNBg vimeo:307681123@10-70|
 Bohemian Rhapsody|2018|Bryan Singer|En sångare med stora framtänder tar sitt band till Live Aid.||Rami Malek|ojhKHe8sDtg 7954xNZcRUI@8-50|
 Avengers: Endgame|2019|Anthony Russo och Joe Russo|Hjältar reser i tiden för att få tillbaka halva universum.||Robert Downey Jr.||endgame|avengers
 Joker|2019|Todd Phillips|En ensam clown med skrattattacker blir symbol för ett uppror.||Joaquin Phoenix|t433PEQGErc@8-62 xRjvmVaFHkk@8-62|
-Parasit|2019|Bong Joon-ho|En fattig familj nästlar sig in hos en rik i Seoul.|M|Song Kang-ho|ZNFdGfouBh0|parasite
+Parasit|2019|Bong Joon-ho|En fattig familj nästlar sig in hos en rik i Seoul.|M|Song Kang-ho|ZNFdGfouBh0 vimeo:395294956@10-60|parasite
 Once Upon a Time in Hollywood|2019|Quentin Tarantino|En avdankad tv-skådis och hans stuntman är grannar med Sharon Tate.||Brad Pitt|4EksMw2W7y0@8-37|
 Tenet|2020|Christopher Nolan|En agent försöker stoppa ett krig där kulor går baklänges.||John David Washington|LdOM0x0XDMo@8-62|
-Dune|2021|Denis Villeneuve|En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.||Timothée Chalamet|n9xhJrPXop4@8-62 8g18jFHCLXk@8-62|
+Dune|2021|Denis Villeneuve|En adelsson hamnar på en ökenplanet med jättemaskar, i första delen av nyinspelningen.||Timothée Chalamet|n9xhJrPXop4@8-62 8g18jFHCLXk@8-62 vimeo:456293878@12-72|
 No Time to Die|2021|Cary Joji Fukunaga|En pensionerad agent tar ett sista uppdrag från Jamaica.||Daniel Craig||
 Top Gun: Maverick|2022|Joseph Kosinski|En åldrad stridspilot kommer tillbaka som lärare.||Tom Cruise|oJlGAqAm7Ew@8-62|maverick|top gun 2
 Triangle of Sadness|2022|Ruben Östlund|Två modeller åker på lyxkryssning som slutar i sjösjuka och skeppsbrott.|S|Harris Dickinson|VDvfFIZQIuQ@8-62|
@@ -177,14 +181,14 @@ Barbie|2023|Greta Gerwig|En docka lämnar sin perfekta rosa värld för den rikt
 Oppenheimer|2023|Christopher Nolan|En fysiker leder arbetet med den första atombomben.||Cillian Murphy|uYPbbksJxIg@8-62 bK6ldnjE3Y0@8-62|
 Insidan ut 2|2024|Kelsey Mann|En tonåring får ångest som ny känsla i huvudet.||||inside out 2
 Gladiator II|2024|Ridley Scott|En ny kämpe går in på Colosseum, med hajar i vattnet.||Paul Mescal|UNxfpXD2eGA ROfw3912xug|gladiator 2
-King Kong|1933|Merian C. Cooper och Ernest B. Schoedsack|En jätteapa klättrar upp på en skyskrapa i New York.||Fay Wray||
-Pinocchio|1940|Ben Sharpsteen m.fl.|En trädocka får längre näsa när han ljuger.||||
+King Kong|1933|Merian C. Cooper och Ernest B. Schoedsack|En jätteapa klättrar upp på en skyskrapa i New York.||Fay Wray|fri:3/38/King_Kong_Re-release_Trailer.webm@29-70|
+Pinocchio|1940|Ben Sharpsteen m.fl.|En trädocka får längre näsa när han ljuger.|||fri:9/95/Pinocchio_1940_Theatrical_Trailer.webm@57-106|
 Askungen|1950|Clyde Geronimi m.fl.|En piga tappar skon när klockan slår tolv i Disneys tecknade version.||||cinderella
 Peter Pan|1953|Clyde Geronimi m.fl.|En pojke som aldrig vill bli vuxen slåss mot en kapten med krok, tecknat av Disney.||||
-Prinsessa på vift|1953|William Wyler|En kunglighet smiter ut och åker vespa genom Rom med en reporter.||Audrey Hepburn|Txo7AiiHid0 o5y-zm-naRA aoLGpB9-bVw@8-61|roman holiday
+Prinsessa på vift|1953|William Wyler|En kunglighet smiter ut och åker vespa genom Rom med en reporter.||Audrey Hepburn|Txo7AiiHid0 o5y-zm-naRA aoLGpB9-bVw@8-61 fri:a/a8/ROMAN_HOLIDAY_–_Trailer_1953.webm@29-62|roman holiday
 Hon dansade en sommar|1951|Arne Mattsson|En student och en bondflicka badar nakna och förälskar sig på landet.|SM|Ulla Jacobsson||
 Törnrosa|1959|Clyde Geronimi m.fl.|En prinsessa sticker sig på en slända och somnar i Disneys tecknade version.||||sleeping beauty
-Frukost på Tiffany's|1961|Blake Edwards|En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.||Audrey Hepburn|KlZ4fYqjGJI@8-62|
+Frukost på Tiffany's|1961|Blake Edwards|En festprisse i svart klänning äter wienerbröd framför ett juvelerarfönster.||Audrey Hepburn|KlZ4fYqjGJI@8-62 fri:480:0/0b/Breakfast-at-tiffany-s-official®-trailer-hd.ogv@14-74|
 Den stora flykten|1963|John Sturges|Krigsfångar gräver tre tunnlar och en av dem hoppar motorcykel.||Steve McQueen|2jiki81iGvk wbH9x_ajimo M7CljzYlacE|great escape
 Persona|1966|Ingmar Bergman|En skådespelerska slutar tala och bor i ett sommarhus med sin sjuksköterska.|SMN|Liv Ullmann|8ZO01M8k1mg@8-58|
 Bonnie och Clyde|1967|Arthur Penn|Ett kärlekspar rånar banker under depressionen.||Warren Beatty||
@@ -263,7 +267,7 @@ Berättelsen om Pi|2012|Ang Lee|En pojke delar livbåt med en tiger.||Suraj Shar
 Monica Z|2013|Per Fly|En telefonist från Hagfors blir jazzstjärna i New York och Stockholm.|S|Edda Magnason||
 Grand Budapest Hotel|2014|Wes Anderson|En concierge i lila uniform anklagas för mord i rosa kulisser.||Ralph Fiennes|JN5sqSEXxm4@8-69 9D6yJ2q3NQU@8-52 FIlqIj0fuk0@8-53|
 Gone Girl|2014|David Fincher|En fru försvinner på bröllopsdagen och alla misstänker maken.||Ben Affleck|5KNvRccCgME@8-50|
-The Revenant|2015|Alejandro G. Iñárritu|En pälsjägare överlever en björn och kryper genom snön efter hämnd.||Leonardo DiCaprio|6h6avrP_vt0@8-50 XJ44ZRFFRUU|
+The Revenant|2015|Alejandro G. Iñárritu|En pälsjägare överlever en björn och kryper genom snön efter hämnd.||Leonardo DiCaprio|6h6avrP_vt0@8-50 XJ44ZRFFRUU vimeo:330437024@1-22|
 Spotlight|2015|Tom McCarthy|Reportrar i Boston avslöjar övergrepp inom kyrkan.||Mark Ruffalo||
 Star Wars: The Force Awakens|2015|J.J. Abrams|En skrotsamlare och en avhoppad soldat hittar en rund robot.||Daisy Ridley||force awakens|star wars 7
 Deadpool|2016|Tim Miller|En hjälte i rött svär och pratar med publiken.||Ryan Reynolds|ONHBaC-pfsk@26-62|
@@ -314,22 +318,22 @@ Den stora illusionen|1937|Jean Renoir|Franska officerare planerar flykt från en
 Spelets regler|1939|Jean Renoir|En jakthelg på ett franskt slott slutar med fel person skjuten.|N|Marcel Dalio||la regle du jeu|rules of the game
 Cykeltjuven|1948|Vittorio De Sica|En far och hans son letar genom Rom efter det han behöver för sitt jobb.|N|Lamberto Maggiorani||ladri di biciclette|bicycle thieves|bicycle thief
 Den tredje mannen|1949|Carol Reed|En författare söker en död vän i Wien till cittramusik.|N|Orson Welles|gxmT1fjFQuI@20-50|third man
-Sunset Boulevard|1950|Billy Wilder|En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.|N|Gloria Swanson|UvD-F5hqLU8@8-76 TVi1NlYBljU|sunset blvd
+Sunset Boulevard|1950|Billy Wilder|En död manusförfattare i en pool berättar om en bortglömd stumfilmsstjärna.|N|Gloria Swanson|UvD-F5hqLU8@8-76 TVi1NlYBljU fri:1080:0/0d/Sunset_Boulevard_(1950)_-_Trailer.webm@33-93|sunset blvd
 Rashomon|1950|Akira Kurosawa|Ett brott i skogen berättas på fyra olika sätt.|N|Toshiro Mifune||demonernas port
 Allt om Eva|1950|Joseph L. Mankiewicz|En beundrarinna nästlar sig in hos en stjärna på Broadway.|N|Bette Davis||all about eve
 Tokyo Story|1953|Yasujiro Ozu|Ett äldre par besöker sina barn i storstaden, men ingen har tid.|N|Chishu Ryu||tokyo monogatari|föräldrarna
 De sju samurajerna|1954|Akira Kurosawa|Fattiga bönder anlitar krigare mot rövare och betalar i ris.|N|Toshiro Mifune|mEY3NhFhIMM@8-50|seven samurai|sju samurajer
 La strada|1954|Federico Fellini|En stark man på motorcykel köper en flicka som spelar trumpet.|N|Giulietta Masina||landsvägen
-Storstadshamn|1954|Elia Kazan|En före detta boxare vittnar mot facket på kajen och kunde ha blivit något.|N|Marlon Brando||on the waterfront
-Förföljaren|1956|John Ford|En bitter krigsveteran letar i åratal efter sin rövade brorsdotter.|N|John Wayne||searchers
-Ärans väg|1957|Stanley Kubrick|Tre franska soldater ska avrättas för en anfallsorder ingen kunde lyda.|N|Kirk Douglas||paths of glory
-Studie i brott|1958|Alfred Hitchcock|En höjdrädd detektiv gör om en kvinna till en annan i San Francisco.|N|James Stewart||vertigo
+Storstadshamn|1954|Elia Kazan|En före detta boxare vittnar mot facket på kajen och kunde ha blivit något.|N|Marlon Brando|fri:1080:d/dd/On_the_Waterfront_trailer_(1954).webm@67-120|on the waterfront
+Förföljaren|1956|John Ford|En bitter krigsveteran letar i åratal efter sin rövade brorsdotter.|N|John Wayne|fri:d/df/The_Searchers_(1956)_-_Trailer.webm@25-85|searchers
+Ärans väg|1957|Stanley Kubrick|Tre franska soldater ska avrättas för en anfallsorder ingen kunde lyda.|N|Kirk Douglas|fri:1080:2/24/Paths_of_Glory_(1957)_-_Trailer.webm@60-105|paths of glory
+Studie i brott|1958|Alfred Hitchcock|En höjdrädd detektiv gör om en kvinna till en annan i San Francisco.|N|James Stewart|fri:5/5e/Vertigo_theatrical_trailer.webm@28-88|vertigo
 De 400 slagen|1959|François Truffaut|En pojke i Paris skolkar, stjäl en skrivmaskin och springer till havet.|N|Jean-Pierre Léaud||les quatre cents coups|400 blows|400 slagen
 Till sista andetaget|1960|Jean-Luc Godard|En biltjuv som vill vara Bogart gömmer sig hos en amerikansk tidningsflicka i Paris.|N|Jean-Paul Belmondo|iAuqDI4EAl4@8-62|a bout de souffle|breathless
 Det ljuva livet|1960|Federico Fellini|En skvallerjournalist driver genom Rom och en filmstjärna badar i en fontän.|N|Marcello Mastroianni||la dolce vita|dolce vita
 Cléo från 5 till 7|1962|Agnès Varda|En sångerska går runt i Paris i väntan på ett läkarbesked.|N|Corinne Marchand||cleo de 5 a 7|cleo from 5 to 7
 8½|1963|Federico Fellini|En regissör med skrivkramp fastnar i en bilkö och svävar iväg.|N|Marcello Mastroianni|6TsElhgMeXE|8 1 2|otto e mezzo|8 och en halv|8 5
-Dr. Strangelove|1964|Stanley Kubrick|En galen general skickar bombplan och en pilot rider på bomben.|N|Peter Sellers||doktor strangelove
+Dr. Strangelove|1964|Stanley Kubrick|En galen general skickar bombplan och en pilot rider på bomben.|N|Peter Sellers|fri:2/23/Dr_Strangelove_-_Official_Trailer.webm@84-124|doktor strangelove
 Blow-Up|1966|Michelangelo Antonioni|En modefotograf i London tror att han har plåtat ett mord i en park.|N|David Hemmings||blowup|förstoringen
 Andrej Rubljov|1966|Andrej Tarkovskij|En ikonmålare tystnar i medeltidens Ryssland och en pojke gjuter en klocka.|N|Anatolij Solonitsyn||andrei rublev
 Playtime|1967|Jacques Tati|En herre med hatt och paraply går vilse i ett Paris av glas och stål.|N|Jacques Tati||
@@ -340,7 +344,7 @@ Chinatown|1974|Roman Polanski|En privatdetektiv får näsan uppskuren när han s
 Avlyssningen|1974|Francis Ford Coppola|En ensam expert spelar om samma band tills han hör vad paret i parken egentligen sa.|N|Gene Hackman||conversation
 Motorsågsmassakern|1974|Tobe Hooper|Ungdomar stannar vid fel hus i Texas och möter en man med ansiktsmask.|N|Marilyn Burns||texas chain saw massacre|texas chainsaw massacre
 Suspiria|1977|Dario Argento|En amerikansk elev börjar på en balettskola i Tyskland som styrs av häxor.|N|Jessica Harper||
-Eraserhead|1977|David Lynch|En man med högt hår tar hand om ett gråtande missfoster.|N|Jack Nance||
+Eraserhead|1977|David Lynch|En man med högt hår tar hand om ett gråtande missfoster.|N|Jack Nance|fri:2/25/Eraserhead_(1977)_-_Trailer.webm@3-40|
 Stalker|1979|Andrej Tarkovskij|En guide leder en författare och en professor till ett rum som uppfyller önskningar.|N|Aleksandr Kajdanovskij||
 Tjuren från Bronx|1980|Martin Scorsese|En svartsjuk boxare slår sig till toppen och äter sig därifrån.|N|Robert De Niro||raging bull
 Das Boot|1981|Wolfgang Petersen|En tysk besättning svettas under ytan i Atlanten.|N|Jürgen Prochnow||ubåten
@@ -419,11 +423,11 @@ Jurassic World|2015|Colin Trevorrow|Dinosaurieparken har öppnat igen och en fra
 Creed|2015|Ryan Coogler|En gammal mästarboxare tränar sin döde rivals son.||Michael B. Jordan|l5WZDg1YwWI h0XB4SC1hiA|
 Fifty Shades of Grey|2015|Sam Taylor-Johnson|En student intervjuar en ung miljardär med en stor hemlighet.||Dakota Johnson||femtio nyanser av honom|50 shades of grey
 Straight Outta Compton|2015|F. Gary Gray|Fem unga män från Los Angeles startar en rappgrupp som retar polisen.||O'Shea Jackson Jr.|vf_gPXlPLo4|
-Dolda tillgångar|2016|Theodore Melfi|Tre kvinnor räknar ut hur USA ska få upp en man i omloppsbana.||Taraji P. Henson|JAEnv1PvBvw@8-66 eEJWtAMnAlA@8-55|hidden figures
+Dolda tillgångar|2016|Theodore Melfi|Tre kvinnor räknar ut hur USA ska få upp en man i omloppsbana.||Taraji P. Henson|JAEnv1PvBvw@8-66 eEJWtAMnAlA@8-55 vimeo:224036435@12-72|hidden figures
 Sing|2016|Garth Jennings|En koala ordnar en sångtävling för att rädda sin teater.||||
 Train to Busan|2016|Yeon Sang-ho|En smitta sprider sig vagn för vagn på ett sydkoreanskt snabbtåg.||Gong Yoo||busanhaeng
 Det|2017|Andy Muschietti|Sju barn i en småstad jagas av en clown i kloakerna.||Bill Skarsgård|WzZjjkcNaLY|it|det kapitel ett
-Wonder Woman|2017|Patty Jenkins|En amasonprinsessa lämnar sin ö för att stoppa första världskriget.||Gal Gadot|PoW61oAkZN4|
+Wonder Woman|2017|Patty Jenkins|En amasonprinsessa lämnar sin ö för att stoppa första världskriget.||Gal Gadot|PoW61oAkZN4 vimeo:190175415@10-70|
 Baby Driver|2017|Edgar Wright|En ung flyktbilsförare med tinnitus kör i takt med musiken.||Ansel Elgort||
 Jumanji: Welcome to the Jungle|2017|Jake Kasdan|Fyra tonåringar sugs in i ett tv-spel och får nya kroppar.||Dwayne Johnson||jumanji
 Crazy Rich Asians|2018|Jon M. Chu|En lärare från New York upptäcker att pojkvännen tillhör Singapores rikaste familj.||Constance Wu|CQc7LMVlnOc doAnYsLl5-Y QC8Fdx0OZYY|
@@ -442,9 +446,9 @@ Saltburn|2023|Emerald Fennell|En student bjuds hem till en rik klasskamrats gods
 Wonka|2023|Paul King|En ung chokladmakare kommer till staden med en hatt full av drömmar.||Timothée Chalamet|Ezcbdeng8-s|
 Beetlejuice Beetlejuice|2024|Tim Burton|Ett busigt spöke kommer tillbaka när familjen samlas till en begravning.||Michael Keaton||beetlejuice 2
 F1|2025|Joseph Kosinski|En åldrad racerförare får en sista chans i ett stall som ligger sist.||Brad Pitt|kyn3p8bItSE|f1 the movie
-Superman|2025|James Gunn|En hjälte från en annan planet får hjälp av en ouppfostrad hund.||David Corenswet|ijKw6F6VnDA|
+Superman|2025|James Gunn|En hjälte från en annan planet får hjälp av en ouppfostrad hund.||David Corenswet|ijKw6F6VnDA vimeo:1084412628@12-72|
 Den nakna pistolen|2025|Akiva Schaffer|En klumpig kriminalare går i sin pappas fotspår.||Liam Neeson||the naked gun|naked gun
-Project Hail Mary|2026|Phil Lord och Christopher Miller|En lärare vaknar ensam på ett rymdskepp och får en vän av sten.||Ryan Gosling|xsszh6GAqPk|hail mary
+Project Hail Mary|2026|Phil Lord och Christopher Miller|En lärare vaknar ensam på ett rymdskepp och får en vän av sten.||Ryan Gosling|xsszh6GAqPk vimeo:1190604593@12-72|hail mary
 Djävulen bär Prada 2|2026|David Frankel|En modechef möter sin gamla assistent igen när tidningarna krisar.||Meryl Streep|2GKnkboclyQ|the devil wears prada 2
 The Super Mario Galaxy Movie|2026|Aaron Horvath och Michael Jelenic|Två bröder i snickarbyxor reser ut i rymden.||||super mario galaxy
 Spectre|2015|Sam Mendes|En agent får ett meddelande från det förflutna och spårar en bläckfisk på en ring.||Daniel Craig|EVRGvFwgNMU KiPJyQW9mC0 O-Y8-1esSLI|
@@ -461,7 +465,7 @@ Logan|2017|James Mangold|En trött mutant med klor tar hand om en flicka som lik
 Free Guy|2021|Shawn Levy|En banktjänsteman upptäcker att han är en bifigur i ett datorspel.||Ryan Reynolds|GWBJAk0GNic@8-62 qyMCqblm7kE@8-50|
 Le Mans '66|2019|James Mangold|En amerikansk biltillverkare ska slå italienarna i ett tjugofyratimmarslopp.||Christian Bale|pLHmFnim1Ws@8-46 pNn8rK1VtIA@8-46|ford v ferrari|le mans 66
 Förr eller senare exploderar jag|2014|Josh Boone|Två tonåringar med cancer blir kära och reser till Amsterdam.||Shailene Woodley|642lKXC97c4@8-46|the fault in our stars
-Birdman|2014|Alejandro G. Iñárritu|En skådespelare känd som superhjälte sätter upp en pjäs på Broadway.|M|Michael Keaton|pGQ-U8QxHBo@8-94 h2De2suTFDg@8-74 y-fQ-xd1whA@8-62|
+Birdman|2014|Alejandro G. Iñárritu|En skådespelare känd som superhjälte sätter upp en pjäs på Broadway.|M|Michael Keaton|pGQ-U8QxHBo@8-94 h2De2suTFDg@8-74 y-fQ-xd1whA@8-62 vimeo:102502147@12-72|
 The Shape of Water|2017|Guillermo del Toro|En stum städerska blir kär i en varelse i en vattentank.|M|Sally Hawkins|tCBPQjM1KgE@8-44 ox72DC1KEyc@8-44|
 Three Billboards|2017|Martin McDonagh|En mamma hyr reklamtavlor för att få polisen att hitta dotterns mördare.|M|Frances McDormand|Ap74F7K5u7A@8-80 WXGdCYgVMv4@8-56|three billboards outside ebbing missouri
 The Favourite|2018|Yorgos Lanthimos|Två kusiner tävlar om en sjuk drottnings gunst.|M|Olivia Colman|w6O6wR44AY4@8-44|
@@ -539,10 +543,10 @@ I rymden finns inga känslor|2010|Andreas Öhman|En ung man som avskyr förändr
 Vi är bäst!|2013|Lukas Moodysson|Tre tjejer i åttiotalets Stockholm startar ett punkband fast alla tycker att punken har dött.|S|Mira Barkhammar||we are the best
 Unga Astrid|2018|Pernille Fischer Christensen|En begåvad tonåring på en småländsk tidning blir gravid med chefen och måste lämna bort sitt barn.|S|Alba August||becoming astrid
 The Hateful Eight|2015|Quentin Tarantino|Under en snöstorm söker några främlingar skydd i en stuga, och någon av dem ljuger om vem han är.|M|Samuel L. Jackson||
-Rogue One|2016|Gareth Edwards|En grupp rebeller ger sig ut på ett självmordsuppdrag för att stjäla ritningarna till ett supervapen.||Felicity Jones||rogue one: a star wars story
-Fantastiska vidunder och var man hittar dem|2016|David Yates|En blyg trollkarl kommer till New York med en resväska full av magiska djur, och några smiter.||Eddie Redmayne||fantastic beasts and where to find them|fantastiska vidunder|fantastic beasts
+Rogue One|2016|Gareth Edwards|En grupp rebeller ger sig ut på ett självmordsuppdrag för att stjäla ritningarna till ett supervapen.||Felicity Jones|vimeo:777303468@10-70|rogue one: a star wars story
+Fantastiska vidunder och var man hittar dem|2016|David Yates|En blyg trollkarl kommer till New York med en resväska full av magiska djur, och några smiter.||Eddie Redmayne|vimeo:162451232@10-70|fantastic beasts and where to find them|fantastiska vidunder|fantastic beasts
 Manchester by the Sea|2016|Kenneth Lonergan|En tystlåten vaktmästare måste återvända till sin hemort när brodern dör och lämnar en tonårsson.|M|Casey Affleck||
-Blade Runner 2049|2017|Denis Villeneuve|En konstgjord polis i ett framtida Los Angeles hittar spår av ett barn som inte borde finnas.||Ryan Gosling||
+Blade Runner 2049|2017|Denis Villeneuve|En konstgjord polis i ett framtida Los Angeles hittar spår av ett barn som inte borde finnas.||Ryan Gosling|vimeo:237895094@10-70|
 The Greatest Showman|2017|Michael Gracey|En fattig skräddarson startar en cirkus med en skäggig dam och sjungande akrobater.||Hugh Jackman||
 A Quiet Place|2018|John Krasinski|En familj måste leva helt ljudlöst för att inte jagas av blinda monster.||Emily Blunt||quiet place
 Avengers: Infinity War|2018|Anthony Russo och Joe Russo|En jätte från rymden samlar sex stenar för att utplåna hälften av allt liv, och hjältarna är för få.||Robert Downey Jr.||
@@ -551,14 +555,14 @@ Midsommar|2019|Ari Aster|En sorgsen amerikanska följer med pojkvännen till en 
 Rocketman|2019|Dexter Fletcher|En blyg pianopojke blir världsstjärna i paljetter och måste ta itu med sitt missbruk.||Taron Egerton||
 Nomadland|2020|Chloé Zhao|När fabriken och staden försvinner bosätter sig en änka i sin skåpbil och följer säsongsjobben.|M|Frances McDormand||
 Avatar: The Way of Water|2022|James Cameron|En familj av blå skogsbor flyr till kusten och måste lära sig leva med havet.||Sam Worthington||avatar 2
-The Batman|2022|Matt Reeves|En maskerad hämnare jagar en mördare som lämnar gåtor hos stadens korrupta makthavare.||Robert Pattinson||
+The Batman|2022|Matt Reeves|En maskerad hämnare jagar en mördare som lämnar gåtor hos stadens korrupta makthavare.||Robert Pattinson|vimeo:671497889@10-70|
 Killers of the Flower Moon|2023|Martin Scorsese|När ett ursprungsfolk blir rikt på olja börjar dess medlemmar dö en efter en.|M|Leonardo DiCaprio||
 Konklaven|2024|Edward Berger|En kardinal ska leda valet av en ny påve och hittar hemligheter hos kandidaterna.||Ralph Fiennes||conclave|konklav
 The Substance|2024|Coralie Fargeat|En åldrande aerobicsstjärna tar en spruta som föder fram en yngre version av henne själv.||Demi Moore||
-Deadpool & Wolverine|2024|Shawn Levy|En pratglad maskerad legosoldat tvingar med sig en bitter mutant för att rädda sin egen värld.||Ryan Reynolds||deadpool 3
+Deadpool & Wolverine|2024|Shawn Levy|En pratglad maskerad legosoldat tvingar med sig en bitter mutant för att rädda sin egen värld.||Ryan Reynolds|vimeo:916847944@10-70|deadpool 3
 Sinners|2025|Ryan Coogler|Tvillingbröder öppnar en bluesklubb i Mississippi, och vampyrer vill bli insläppta.||Michael B. Jordan||
-The Odyssey|2026|Christopher Nolan|En krigshjälte försöker ta sig hem över havet till sin fru medan gudar, monster och friare ställer till det.||Matt Damon||
-Dumbo|1941|Ben Sharpsteen m.fl.|En elefantunge på cirkus blir retad för sina öron tills en mus hjälper honom att flyga.||||
+The Odyssey|2026|Christopher Nolan|En krigshjälte försöker ta sig hem över havet till sin fru medan gudar, monster och friare ställer till det.||Matt Damon|vimeo:1251632897@10-60|
+Dumbo|1941|Ben Sharpsteen m.fl.|En elefantunge på cirkus blir retad för sina öron tills en mus hjälper honom att flyga.|||fri:3/36/Dumbo_trailer_(1941).webm@26-86|
 Alice i Underlandet|1951|Clyde Geronimi, Wilfred Jackson och Hamilton Luske|En flicka följer efter en stressad kanin och hamnar hos en hattmakare och en drottning med kort stubin.||||alice in wonderland
 Svärdet i stenen|1963|Wolfgang Reitherman|En föräldralös pojke får en förvirrad trollkarl som lärare och förvandlas till både fisk och ekorre.||||the sword in the stone
 Willy Wonka och chokladfabriken|1971|Mel Stuart|Fem barn hittar en gyllene biljett och får besöka en hemlighetsfull godismakare.||Gene Wilder||willy wonka & the chocolate factory|willy wonka
@@ -591,35 +595,35 @@ Kung Fu Panda|2008|John Stevenson och Mark Osborne|En klumpig nudelkock blir utv
 Draktränaren|2010|Chris Sanders och Dean DeBlois|En mager vikingapojke blir vän med den svarta best som hans by vill döda.||||how to train your dragon
 Trassel|2010|Nathan Greno och Byron Howard|En prinsessa med magiskt långt hår rymmer från sitt torn med en tjuv och en stekpanna.||||tangled|rapunzel
 Zootropolis 2|2025|Jared Bush och Byron Howard|En kanin och en räv i polisuniform jagar en orm och upptäcker att stadens historia är en lögn.||||zootopia 2
-Rebecca|1940|Alfred Hitchcock|En ung hustru flyttar in på ett gods där hushållerskan vägrar släppa taget om den förra frun.|N|Laurence Olivier||
-Diktatorn|1940|Charlie Chaplin|En judisk barberare förväxlas med landets ledare, som dansar med en jordglob.||Charlie Chaplin||the great dictator
-Fantasia|1940|James Algar m.fl.|Klassisk musik får bilder av dansande svampar, flodhästar och en trollkarlslärling med för många kvastar.||||
-Vredens druvor|1940|John Ford|En familj förlorar sin gård i Oklahoma och kör västerut i hopp om arbete som fruktplockare.|N|Henry Fonda||the grapes of wrath
-Riddarfalken från Malta|1941|John Huston|En privatdetektiv dras in i jakten på en dyrbar svart staty som flera personer är beredda att döda för.|N|Humphrey Bogart||the maltese falcon
-Kvinna utan samvete|1944|Billy Wilder|En försäkringsman låter sig lockas av en gift dam att ordna en dödsolycka som ger dubbelt betalt.|N|Barbara Stanwyck||double indemnity
-Afrikas drottning|1951|John Huston|En ginpimplande skeppare och en sträng missionär tar en skruttig ångbåt nedför en farlig flod.||Humphrey Bogart||the african queen
-Linje Lusta|1951|Elia Kazan|En skör kvinna flyttar in hos sin syster i New Orleans och krockar med systerns brutala man.|M|Marlon Brando||a streetcar named desire
-Sheriffen|1952|Fred Zinnemann|En lagman får vänta ensam på banditerna när ingen i staden vågar ställa upp, och klockan tickar.|M|Gary Cooper||high noon
+Rebecca|1940|Alfred Hitchcock|En ung hustru flyttar in på ett gods där hushållerskan vägrar släppa taget om den förra frun.|N|Laurence Olivier|fri:7/7b/Rebecca_(1940)_-_Trailer.webm@74-101|
+Diktatorn|1940|Charlie Chaplin|En judisk barberare förväxlas med landets ledare, som dansar med en jordglob.||Charlie Chaplin|fri:1080:9/91/The_Great_Dictator_trailer_(1940).webm@6-66|the great dictator
+Fantasia|1940|James Algar m.fl.|Klassisk musik får bilder av dansande svampar, flodhästar och en trollkarlslärling med för många kvastar.|||fri:1080:0/07/Fantasia_(1940)_-_35mm_trailer.webm@38-98|
+Vredens druvor|1940|John Ford|En familj förlorar sin gård i Oklahoma och kör västerut i hopp om arbete som fruktplockare.|N|Henry Fonda|fri:c/ce/The_Grapes_of_Wrath_(1940)_-_Trailer.webm@94-139|the grapes of wrath
+Riddarfalken från Malta|1941|John Huston|En privatdetektiv dras in i jakten på en dyrbar svart staty som flera personer är beredda att döda för.|N|Humphrey Bogart|fri:4/44/The_Maltese_Falcon_trailer(1941).webm@39-89|the maltese falcon
+Kvinna utan samvete|1944|Billy Wilder|En försäkringsman låter sig lockas av en gift dam att ordna en dödsolycka som ger dubbelt betalt.|N|Barbara Stanwyck|fri:480:5/5f/Double_Indemnity_(1944)_-_Trailer.webm@38-98|double indemnity
+Afrikas drottning|1951|John Huston|En ginpimplande skeppare och en sträng missionär tar en skruttig ångbåt nedför en farlig flod.||Humphrey Bogart|fri:240:a/af/The_African_Queen_-_trailer.ogv@46-106|the african queen
+Linje Lusta|1951|Elia Kazan|En skör kvinna flyttar in hos sin syster i New Orleans och krockar med systerns brutala man.|M|Marlon Brando|fri:b/b9/A_Streetcar_Named_Desire_(1951)_-_trailer.webm@46-100|a streetcar named desire
+Sheriffen|1952|Fred Zinnemann|En lagman får vänta ensam på banditerna när ingen i staden vågar ställa upp, och klockan tickar.|M|Gary Cooper|fri:c/c6/High_Noon_(1952)_-_Trailer.webm@27-76|high noon
 Herrar föredrar blondiner|1953|Howard Hawks|Två showflickor åker båt till Paris, den ena på jakt efter kärlek och den andra efter diamanter.||Marilyn Monroe||gentlemen prefer blondes
 Slå nollan till polisen|1954|Alfred Hitchcock|En före detta tennisspelare planerar det perfekta mordet på sin fru, men hon har en sax inom räckhåll.|M|Grace Kelly||dial m for murder
-Ung rebell|1955|Nicholas Ray|En ny kille i skolan i röd jacka utmanas på bilkörning mot ett stup.||James Dean||rebel without a cause
-Flickan ovanpå|1955|Billy Wilder|En gräsänkling i ett hett New York fantiserar om grannen, vars kjol blåser upp över ett galler.||Marilyn Monroe||the seven year itch
-De tio budorden|1956|Cecil B. DeMille|En prins i Egypten visar sig vara slavbarn, leder sitt folk ut ur landet och delar ett hav.||Charlton Heston||the ten commandments
+Ung rebell|1955|Nicholas Ray|En ny kille i skolan i röd jacka utmanas på bilkörning mot ett stup.||James Dean|fri:1/11/Rebel_Without_a_Cause_(1955)_-_Trailer.webm@33-93|rebel without a cause
+Flickan ovanpå|1955|Billy Wilder|En gräsänkling i ett hett New York fantiserar om grannen, vars kjol blåser upp över ett galler.||Marilyn Monroe|fri:6/6d/The_Seven_Year_Itch_trailer_(1955).webm@26-78|the seven year itch
+De tio budorden|1956|Cecil B. DeMille|En prins i Egypten visar sig vara slavbarn, leder sitt folk ut ur landet och delar ett hav.||Charlton Heston|fri:1080:6/6c/The_Ten_Commandments_(1956)_-_Trailer.webm@271-325|the ten commandments
 Jorden runt på 80 dagar|1956|Michael Anderson|En punktlig engelsman slår vad på sin klubb och ger sig av med ballong, tåg och elefant.||David Niven||around the world in 80 days
-Bron över floden Kwai|1957|David Lean|En stolt överste i japansk fångenskap låter sina män bygga så väl åt fienden att han glömmer vems sida han är på.||Alec Guinness||the bridge on the river kwai
-I sista minuten|1959|Alfred Hitchcock|En reklamman tas för en spion och jagas av ett besprutningsplan över öde åkrar.||Cary Grant||north by northwest
-Spartacus|1960|Stanley Kubrick|En gladiator leder ett slavuppror mot Rom, och hans män vägrar peka ut honom.||Kirk Douglas||
-Ungkarlslägenheten|1960|Billy Wilder|En kontorist lånar ut sin bostad till chefernas kärleksaffärer och blir kär i hisskonduktören.|M|Jack Lemmon||the apartment
+Bron över floden Kwai|1957|David Lean|En stolt överste i japansk fångenskap låter sina män bygga så väl åt fienden att han glömmer vems sida han är på.||Alec Guinness|fri:1080:b/b0/The_Bridge_On_The_River_Kwai_(1957)_-_Trailer.webm@70-130|the bridge on the river kwai
+I sista minuten|1959|Alfred Hitchcock|En reklamman tas för en spion och jagas av ett besprutningsplan över öde åkrar.||Cary Grant|fri:8/87/North_by_Northwest_trailer_(1959).webm@46-87|north by northwest
+Spartacus|1960|Stanley Kubrick|En gladiator leder ett slavuppror mot Rom, och hans män vägrar peka ut honom.||Kirk Douglas|fri:8/8a/Spartacus_(1960)_-_Trailer.webm@99-131|
+Ungkarlslägenheten|1960|Billy Wilder|En kontorist lånar ut sin bostad till chefernas kärleksaffärer och blir kär i hisskonduktören.|M|Jack Lemmon|fri:1080:4/4e/The_Apartment_(1960)_-_trailer.webm@70-115|the apartment
 7 vågade livet|1960|John Sturges|Fattiga bybor i Mexiko hyr revolvermän för att bli av med ett rövarband.||Yul Brynner||the magnificent seven|sju vågade livet
-Skuggor över södern|1962|Robert Mulligan|En flicka ser sin pappa försvara en oskyldigt anklagad svart man i en fördomsfull småstad.|M|Gregory Peck||to kill a mockingbird|dödssynden
+Skuggor över södern|1962|Robert Mulligan|En flicka ser sin pappa försvara en oskyldigt anklagad svart man i en fördomsfull småstad.|M|Gregory Peck|fri:2/2a/To_Kill_a_Mockingbird_(1962)_-_Trailer.webm@40-100|to kill a mockingbird|dödssynden
 Cleopatra|1963|Joseph L. Mankiewicz|En egyptisk härskarinna förför två romerska ledare för att rädda sitt rike.||Elizabeth Taylor||kleopatra
-Den rosa pantern|1963|Blake Edwards|En klumpig fransk kommissarie jagar en juveltjuv på en skidort utan att se vad hans egen fru gör.||Peter Sellers||the pink panther
+Den rosa pantern|1963|Blake Edwards|En klumpig fransk kommissarie jagar en juveltjuv på en skidort utan att se vad hans egen fru gör.||Peter Sellers|fri:0/0d/The_Pink_Panther_trailer_(1963).webm@177-200|the pink panther
 My Fair Lady|1964|George Cukor|En språkprofessor slår vad om att han kan få en blomsterförsäljerska att låta som en hertiginna.||Audrey Hepburn||
 Yeah! Yeah! Yeah!|1964|Richard Lester|Några skojfriska musiker flyr från sina fans, tar tåget och tappar bort trummisen strax före en sändning.||John Lennon||a hard days night
 Doktor Zjivago|1965|David Lean|En läkare och poet älskar två kvinnor medan revolutionen river sönder hans ryska hemland.||Omar Sharif||doctor zhivago
 I nattens hetta|1967|Norman Jewison|En svart polis från storstaden grips av misstag i en sydstatshåla och får sedan hjälpa till att lösa mordet.|M|Sidney Poitier||in the heat of the night
 Bullitt|1968|Peter Yates|En kommissarie i San Francisco skyddar ett vittne och kör bil i backarna som ingen gjort förut.|M|Steve McQueen||
-Butch Cassidy och Sundance Kid|1969|George Roy Hill|Två charmiga tågrånare flyr till Bolivia och hoppar från en klippa på vägen.||Paul Newman||butch cassidy
+Butch Cassidy och Sundance Kid|1969|George Roy Hill|Två charmiga tågrånare flyr till Bolivia och hoppar från en klippa på vägen.||Paul Newman|fri:c/c5/Butch_Cassidy_and_the_Sundance_Kid_(1969)_-_Trailer.webm@60-120|butch cassidy
 Midnight Cowboy|1969|John Schlesinger|En naiv texasbo vill försörja sig som gigolo i New York och får en hostande småskojare till vän.|M|Dustin Hoffman||
 Babettes gästabud|1987|Gabriel Axel|En fransk hushållerska hos två fromma systrar på Jylland lägger allt hon äger på en enda middag.|M|Stéphane Audran||babettes feast|babettes gæstebud
 Pelle Erövraren|1987|Bille August|En gammal änkling och hans son lämnar Skåne för ett hårt liv som drängar på Bornholm.|S|Max von Sydow||pelle erobreren|pelle the conqueror
@@ -642,7 +646,7 @@ Amarcord|1973|Federico Fellini|En regissör minns sin barndomsstad vid Adriatisk
 Den stora skönheten|2013|Paolo Sorrentino|En åldrad journalist driver runt bland fester på takterrasser i Rom och undrar vart livet tog vägen.|N|Toni Servillo||la grande bellezza|the great beauty
 Kvinnor på gränsen till nervsammanbrott|1988|Pedro Almodóvar|En övergiven skådespelerska i Madrid blandar sömntabletter i gazpachon medan lägenheten fylls av folk.|M|Carmen Maura||women on the verge of a nervous breakdown|mujeres al borde de un ataque de nervios
 Volver|2006|Pedro Almodóvar|En städerska gömmer ett lik i en frys, och samtidigt dyker hennes döda mamma upp igen.|M|Penélope Cruz||
-Godzilla|1954|Ishirō Honda|En jättelik urtidsvarelse stiger ur havet och trampar sönder Tokyo.|M|Takashi Shimura||gojira
+Godzilla|1954|Ishirō Honda|En jättelik urtidsvarelse stiger ur havet och trampar sönder Tokyo.|M|Takashi Shimura|fri:1/1e/Godzilla_(1954)_trailer.webm@87-115|gojira
 Min granne Totoro|1988|Hayao Miyazaki|Två systrar flyttar till landet och träffar ett stort lurvigt skogsväsen vid en busshållplats.||||my neighbor totoro|tonari no totoro
 Prinsessan Mononoke|1997|Hayao Miyazaki|En förbannad krigare hamnar mellan en järnsmedja och en flicka som uppfostrats av vargar.|M|||princess mononoke|mononoke-hime
 Crouching Tiger, Hidden Dragon|2000|Ang Lee|Kämpar springer över trädtoppar i jakten på ett stulet svärd och en flicka som inte vill giftas bort.||Chow Yun-fat||wo hu cang long
@@ -661,7 +665,7 @@ Adams äpplen|2005|Anders Thomas Jensen|En nynazist på samhällstjänst hos en 
 Huvudjägarna|2011|Morten Tyldum|En rekryterare i Oslo stjäl dyr konst på fritiden, tills han ger sig på fel man.||Aksel Hennie||hodejegerne|headhunters
 Affektionsvärde|2025|Joachim Trier|En åldrad regissör vill att dottern han svek ska spela huvudrollen i hans nya film.||Stellan Skarsgård||affeksjonsverdi|sentimental value
 På västfronten intet nytt|2022|Edward Berger|En ivrig tysk skolpojke tar värvning och möter verkligheten i skyttegravarna.||Daniel Brühl||im westen nichts neues|all quiet on the western front
-Moulin Rouge!|2001|Baz Luhrmann|En fattig författare i Paris blir kär i en nattklubbsstjärna, och alla sjunger moderna poplåtar.||Nicole Kidman||
+Moulin Rouge!|2001|Baz Luhrmann|En fattig författare i Paris blir kär i en nattklubbsstjärna, och alla sjunger moderna poplåtar.||Nicole Kidman|vimeo:23067542@12-72|
 Den skyldige|2018|Gustav Möller|En dansk polis på larmcentralen försöker rädda en kidnappad kvinna med bara telefonen till hjälp.||Jakob Cedergren||the guilty
 Jag är Zlatan|2021|Jens Sjögren|En bråkig kille från Rosengård dribblar sig till Ajax och proffslivet.|S|Granit Rushiti||zlatan|i am zlatan
 Skenbart|2003|Peter Dalle|En klumpig världsförbättrare ställer till kaos bland passagerarna på väg till Berlin strax efter kriget.|S|Robert Gustafsson||skenbart en film om tåg|illusive tracks
