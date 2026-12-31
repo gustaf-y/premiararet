@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><title>Nätprov</title></head><body><iframe id="a" width="640" height="360" allow="encrypted-media"></iframe><p id="s">laddar</p><script src="vimeo.min.js"></script><script>
+const e=document.getElementById('a');e.src='https://player.vimeo.com/video/456293878?title=0&byline=0&portrait=0&badge=0&dnt=1&pip=0&keyboard=0&playsinline=1'+(location.search.includes('utan')?'&chromecast=0':'');const p=new Vimeo.Player(e);p.ready().then(()=>p.loadVideo(102502147)).then(()=>{document.getElementById('s').textContent='KLAR'}).catch(x=>{document.getElementById('s').textContent='FEL '+x.message});
+</script></body></html>
