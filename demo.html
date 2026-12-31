@@ -3,13 +3,16 @@
 let h=await (await fetch('https://raw.githubusercontent.com/gustaf-y/premiararet/'+sha+'/docs/index.html')).text();
 const extra=`<base href="${bas}"><script>
 const nat=[];self.mqtt={connect(){const l={},subs=new Set(),k={publish(a,m){setTimeout(()=>nat.forEach(x=>x.subs.has(a)&&(x.l.message||[]).forEach(f=>f(a,{toString:()=>String(m)}))),5)},subscribe(a){[].concat(a).forEach(t=>subs.add(t))},on(h,f){(l[h]=l[h]||[]).push(f);if(h==='connect')setTimeout(f,10)},end(){}};nat.push({l,subs});return k}};
-const FILMER=${JSON.stringify((q.get('film')||'Fönstret åt gården').split(';'))};let steg=0,c=null,t0=0,logg=[],sista='';
+const FILMER=${JSON.stringify((q.get('film')||'Fönstret åt gården').split(';'))};let puls=0,utm=0,fac=0,steg=0,c=null,t0=0,logg=[],sista='';
 setInterval(()=>{const P=window.__prov;if(!P||!P.H)return;const H=P.H,S=(id,a,v)=>c.skicka('m',{id,a,v,r:H.r});
+ if(c&&Date.now()-puls>5000){puls=Date.now();H.sp.forEach(p=>S(p.id,'ping'))}
+ if(q2&&H.fas==='utmana'&&utm!==H.r){utm=H.r;setTimeout(()=>H.sp.forEach(p=>p.id!==H.akt&&S(p.id,'avsta')),600)}
+ if(q2&&H.fas==='facit'&&fac!==H.r){fac=H.r;setTimeout(()=>S('adaadaada1','nasta'),7500)}
  if(steg===0&&H.fas==='lobby'){steg=1;P.F.forEach(f=>{f.k=f.k.filter(v=>v.startsWith('fri:'))});P.anslut(H.kod).then(x=>{c=x;S('adaadaada1','med','Ada');setTimeout(()=>S('bobobobob1','med','Bo'),200);setTimeout(()=>S('adaadaada1','start'),900)})}
  if(steg===1&&H.fas==='regler'&&H.sp.length===2){steg=2;FILMER.slice().reverse().forEach(t=>{const i=P.F.findIndex(f=>f.t===t);H.hog=H.hog.filter(x=>x!==i);H.hog.push(i)});setTimeout(()=>{S('adaadaada1','klar');S('bobobobob1','klar')},400)}
- const f=H.fas+H.r;if(f!==sista){if(H.fas==='ladda')t0=Date.now();if(H.fas==='gissa'&&H.klipp)logg.push(P.F[H.nu].t+' rullade efter '+(Date.now()-t0)+' ms');sista=f;if(H.fas==='gissa'&&H.klipp)setTimeout(()=>{const p=H.sp.find(p=>p.id===H.akt);if(p&&q2)S(p.id,'klar',{g:0,n:Date.now()})},7000)}
+ const f=H.fas+H.r;if(f!==sista){if(H.fas==='ladda')t0=Date.now();if(H.fas==='gissa'&&H.klipp)logg.push(P.F[H.nu].t+' rullade efter '+(Date.now()-t0)+' ms');sista=f;if(H.fas==='gissa'&&H.klipp)setTimeout(()=>{const p=H.sp.find(p=>p.id===H.akt);if(p&&q2)S(p.id,'klar',{g:0,n:Date.now()})},VANTA)}
  let e=document.getElementById('demo');if(!e){e=document.createElement('div');e.id='demo';e.style.cssText='position:fixed;right:4px;bottom:2px;font:11px monospace;color:#777';document.body.append(e)}
- const v=document.getElementById('fri');e.textContent='[fas '+H.fas+' r'+H.r+' klipp '+(H.klipp?'ja':'nej')+' tid '+(v?v.currentTime.toFixed(1):'-')+' '+(v?v.videoWidth+'x'+v.videoHeight+' vol '+v.volume+(v.muted?' tyst':''):'')+'] '+logg.join(', ')},100);const q2=${q.get('svara')?1:0};
+ const v=document.getElementById('fri');e.textContent='[fas '+H.fas+' r'+H.r+' klipp '+(H.klipp?'ja':'nej')+' tid '+(v?v.currentTime.toFixed(1):'-')+' '+(v?v.videoWidth+'x'+v.videoHeight+' vol '+v.volume+(v.muted?' tyst':''):'')+'] '+logg.join(', ')},100);const VANTA=${+(q.get('vanta')||7000)};const q2=${q.get('svara')?1:0};
 <\/script>`;
 h=h.replace('<head>','<head>'+extra);document.open();document.write(h);document.close()})();
 </script></body></html>
